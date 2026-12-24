@@ -35,8 +35,7 @@ theorem rule1_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (Q : Root
   simp [rule1_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, hS.head,
     hS.dom, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨-, hf, hd⟩ := hcs
-  obtain ⟨hr, hr0⟩ := Q.pos _ hd
+  obtain ⟨-, hf, hr, hr0⟩ := hcs
   have hr2 := Q.sq _ hr
   obtain ⟨h1, h2, h3⟩ := hh
   have hpi := S.pi_ne
@@ -79,8 +78,7 @@ theorem rule2_nondegenerate_holdsF [CharZero 𝕜] (K : PowerCalc I P) (Q : Root
   simp [rule2_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, hC.head,
     hC.dom, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨-, hf, hd⟩ := hcs
-  obtain ⟨hr, hr0⟩ := Q.pos _ hd
+  obtain ⟨-, hf, hr, hr0⟩ := hcs
   have hr2 := Q.sq _ hr
   obtain ⟨h1, h2, h3⟩ := hh
   have hpi := S.pi_ne

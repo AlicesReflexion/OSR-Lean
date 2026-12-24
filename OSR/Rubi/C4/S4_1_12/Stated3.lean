@@ -34,7 +34,7 @@ def rule1 : CRule where
 /-- The heads `rule1` uses, with their registered meanings. -/
 noncomputable def rule1.heads : List OSR.HeadSem := [OSR.Heads.fresnelS]
 
-/-- RUBI 4.1.12 #1 for `d > 0`. -/
+/-- RUBI 4.1.12 #1 where the square root of `d` has a value and is not 0. -/
 def rule1_nondegenerate : CRule where
   id := "integration.rubi_4_1_12_r1_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:1"
   shape := .antideriv; x := "x"
@@ -43,7 +43,7 @@ def rule1_nondegenerate : CRule where
   independent := ["d", "e", "f"]
   conditions := [.ne (.var "d") (.int 0),
     .ne (.var "f") (.int 0),
-    .gt (.var "d") (.int 0)]
+    .ne (.app2 .root (.var "d") (.int 2)) (.int 0)]
   priority := 204559
   description := "RUBI 4.1.12 #1"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:1" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#1"
@@ -67,7 +67,7 @@ def rule2 : CRule where
 /-- The heads `rule2` uses, with their registered meanings. -/
 noncomputable def rule2.heads : List OSR.HeadSem := [OSR.Heads.fresnelC]
 
-/-- RUBI 4.1.12 #2 for `d > 0`. -/
+/-- RUBI 4.1.12 #2 where the square root of `d` has a value and is not 0. -/
 def rule2_nondegenerate : CRule where
   id := "integration.rubi_4_1_12_r2_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:2"
   shape := .antideriv; x := "x"
@@ -76,7 +76,7 @@ def rule2_nondegenerate : CRule where
   independent := ["d", "e", "f"]
   conditions := [.ne (.var "d") (.int 0),
     .ne (.var "f") (.int 0),
-    .gt (.var "d") (.int 0)]
+    .ne (.app2 .root (.var "d") (.int 2)) (.int 0)]
   priority := 204560
   description := "RUBI 4.1.12 #2"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:2" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#2"

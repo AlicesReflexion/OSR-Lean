@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C7.S7_2_6.Stated3
 public import OSR.Toolkit.HalfAngles
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitCoefficient
 
 @[expose] public section
 noncomputable section
@@ -19,7 +20,8 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : Pow
   {GE GEi : 𝕜 → 𝕜}
 
 /-- RUBI 7.2.6 #5 with the added condition, in any interpretation with these laws. -/
-theorem rule5_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hE : IsErf I GE)
+theorem rule5_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hE : IsErf I GE)
     (hEi : IsErfi I GEi) :
     rule5_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -30,13 +32,14 @@ theorem rule5_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (
   generalize env "a" = a, env "b" = b, env "d" = d at *
   simp only [mul_comm (2 : 𝕜)⁻¹ (I.fn _ _), mul_comm (I.root (2 * b) 2)⁻¹]
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨ha, hr⟩, hv⟩ := hF
   have H := C.arccosh_one hv.self_of_nhds hd ha
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccosh (1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
   simp only [← hθ] at *
   have hu := H.u_ne C hb0 (one_ne_zero) hr
-  have c1 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
-  have c2 := C.root_pos _ hb
+  have c1 := S.root (S.mul C.two_pos hb).1
+  have c2 := S.root hb
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
   refine ⟨?_, ?_⟩
   · repeat' apply And.intro
@@ -46,7 +49,7 @@ theorem rule5_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (
       | (filter_upwards [hv, H.p_near, hr] with v h1 h2 h3
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   obtain ⟨e1, e2⟩ := erf_combinations e1 e2
   have h := H.int_root (g := -2 * d⁻¹) hR
     (scaled (l := -(I.root b 2 * d⁻¹)) e2 (by
@@ -63,7 +66,7 @@ theorem rule5_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (
 theorem rule5_nondegenerate_v2fractional_real : CRule.HoldsFX rule5_nondegenerate.heads
     rule5_nondegenerate .real :=
   ⟨by simp [Supported, rule5_nondegenerate.heads, rule5.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule5_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule5_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsErf.real (by simp [rule5_nondegenerate.heads, rule5.heads]) hE)
       (IsErfi.real (by simp [rule5_nondegenerate.heads, rule5.heads]) hE)⟩
 
@@ -71,12 +74,13 @@ theorem rule5_nondegenerate_v2fractional_real : CRule.HoldsFX rule5_nondegenerat
 theorem rule5_nondegenerate_v2fractional_complex : CRule.HoldsFX rule5_nondegenerate.heads
     rule5_nondegenerate .complex :=
   ⟨by simp [Supported, rule5_nondegenerate.heads, rule5.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule5_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule5_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule5_nondegenerate.heads, rule5.heads]) hE)
       (IsErfi.complex (by simp [rule5_nondegenerate.heads, rule5.heads]) hE)⟩
 
 /-- RUBI 7.2.6 #6 with the added condition, in any interpretation with these laws. -/
-theorem rule6_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE : IsErf I GE) (hEi :
+theorem rule6_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hE : IsErf I GE) (hEi :
     IsErfi I GEi) :
     AntiderivHoldsUnderF I P "x" rule6_nondegenerate.conditions rule6_nondegenerate.body
         rule6_nondegenerate.result := by
@@ -87,14 +91,15 @@ theorem rule6_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE : 
   generalize env "a" = a, env "b" = b, env "d" = d at *
   simp only [mul_comm (2 : 𝕜)⁻¹ (I.fn _ _), mul_comm (I.root (2 * b) 2)⁻¹]
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨ha, hr⟩ := hF
   have H := C.arccosh_neg_one hd ha
   have hv := H.v_ne
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccosh (-1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
   simp only [← hθ] at *
   have hu := H.u_ne C hb0 (one_ne_zero) hr
-  have c1 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
-  have c2 := C.root_pos _ hb
+  have c1 := S.root (S.mul C.two_pos hb).1
+  have c2 := S.root hb
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
   refine ⟨?_, ?_⟩
   · repeat' apply And.intro
@@ -104,7 +109,7 @@ theorem rule6_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE : 
       | (filter_upwards [hv, H.p_near, hr] with v h1 h2 h3
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   obtain ⟨e1, e2⟩ := erf_combinations e1 e2
   have h := H.int_root (g := -2 * d⁻¹) hR
     (scaled (l := -(I.root b 2 * d⁻¹)) e1 (by
@@ -121,7 +126,7 @@ theorem rule6_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE : 
 theorem rule6_nondegenerate_v2fractional_real : CRule.HoldsFX rule6_nondegenerate.heads
     rule6_nondegenerate .real :=
   ⟨by simp [Supported, rule6_nondegenerate.heads, rule6.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule6_nondegenerate_holdsF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule6_nondegenerate_holdsF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsErf.real (by simp [rule6_nondegenerate.heads, rule6.heads]) hE)
       (IsErfi.real (by simp [rule6_nondegenerate.heads, rule6.heads]) hE)⟩
 
@@ -129,12 +134,13 @@ theorem rule6_nondegenerate_v2fractional_real : CRule.HoldsFX rule6_nondegenerat
 theorem rule6_nondegenerate_v2fractional_complex : CRule.HoldsFX rule6_nondegenerate.heads
     rule6_nondegenerate .complex :=
   ⟨by simp [Supported, rule6_nondegenerate.heads, rule6.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule6_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule6_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule6_nondegenerate.heads, rule6.heads]) hE)
       (IsErfi.complex (by simp [rule6_nondegenerate.heads, rule6.heads]) hE)⟩
 
 /-- RUBI 7.2.6 #10 with the added condition, in any interpretation with these laws. -/
-theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hE : IsErf I GE)
+theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hE : IsErf I GE)
     (hEi : IsErfi I GEi) :
     rule10_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -144,6 +150,7 @@ theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨⟨ha, hr⟩, hi⟩, hv⟩ := hF
   have H := C.arccosh_one hv.self_of_nhds hd ha
   obtain ⟨θ, hθ⟩ : ∃ θ : 𝕜 → 𝕜, ∀ v, θ v = I.fn .arccosh (1 + d * v ^ 2) := ⟨_, fun _ => rfl⟩
@@ -154,8 +161,8 @@ theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     have := C.inv.root_sq _ h1
     rw [h0] at this
     exact h2 (h0 ▸ (pow_eq_zero_iff two_ne_zero).1 this)
-  have c1 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
-  have c2 := C.root_pos _ hb
+  have c1 := S.root (S.mul C.two_pos hb).1
+  have c2 := S.root hb
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
   refine ⟨?_, ?_⟩
   · repeat' apply And.intro
@@ -165,7 +172,7 @@ theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
       | (filter_upwards [hv, H.p_near, hr, hr1] with v h1 h2 h3 h4
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu.self_of_nhds
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   obtain ⟨e1, e2⟩ := erf_combinations e1 e2
   have h := H.int_inv_root C (g := 2 * d⁻¹ * b⁻¹) hr1.self_of_nhds
     (scaled (l := d⁻¹ * (I.root b 2)⁻¹) e1 (by
@@ -182,7 +189,7 @@ theorem rule10_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule10_nondegenerate_v2fractional_real : CRule.HoldsFX rule10_nondegenerate.heads
     rule10_nondegenerate .real :=
   ⟨by simp [Supported, rule10_nondegenerate.heads, rule10.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsErf.real (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)
       (IsErfi.real (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)⟩
 
@@ -190,12 +197,13 @@ theorem rule10_nondegenerate_v2fractional_real : CRule.HoldsFX rule10_nondegener
 theorem rule10_nondegenerate_v2fractional_complex : CRule.HoldsFX rule10_nondegenerate.heads
     rule10_nondegenerate .complex :=
   ⟨by simp [Supported, rule10_nondegenerate.heads, rule10.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule10_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)
       (IsErfi.complex (by simp [rule10_nondegenerate.heads, rule10.heads]) hE)⟩
 
 /-- RUBI 7.2.6 #11 with the added condition, in any interpretation with these laws. -/
-theorem rule11_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE : IsErf I GE) (hEi :
+theorem rule11_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hE : IsErf I GE) (hEi :
     IsErfi I GEi) :
     AntiderivHoldsUnderF I P "x" rule11_nondegenerate.conditions rule11_nondegenerate.body
         rule11_nondegenerate.result := by
@@ -205,6 +213,7 @@ theorem rule11_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
     hEi.head, hEi.dom, C.fn.sinh_def, C.fn.cosh_def, h02, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨ha, hr⟩, hi⟩ := hF
   have H := C.arccosh_neg_one hd ha
   have hv := H.v_ne
@@ -216,8 +225,8 @@ theorem rule11_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
     have := C.inv.root_sq _ h1
     rw [h0] at this
     exact h2 (h0 ▸ (pow_eq_zero_iff two_ne_zero).1 this)
-  have c1 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
-  have c2 := C.root_pos _ hb
+  have c1 := S.root (S.mul C.two_pos hb).1
+  have c2 := S.root hb
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
   refine ⟨?_, ?_⟩
   · repeat' apply And.intro
@@ -227,7 +236,7 @@ theorem rule11_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
       | (filter_upwards [hv, H.p_near, hr, hr1] with v h1 h2 h3 h4
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu.self_of_nhds
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   obtain ⟨e1, e2⟩ := erf_combinations e1 e2
   have h := H.int_inv_root C (g := 2 * d⁻¹ * b⁻¹) hr1.self_of_nhds
     (scaled (l := d⁻¹ * (I.root b 2)⁻¹) e2 (by
@@ -244,7 +253,7 @@ theorem rule11_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
 theorem rule11_nondegenerate_v2fractional_real : CRule.HoldsFX rule11_nondegenerate.heads
     rule11_nondegenerate .real :=
   ⟨by simp [Supported, rule11_nondegenerate.heads, rule11.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule11_nondegenerate_holdsF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule11_nondegenerate_holdsF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsErf.real (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)
       (IsErfi.real (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)⟩
 
@@ -252,12 +261,13 @@ theorem rule11_nondegenerate_v2fractional_real : CRule.HoldsFX rule11_nondegener
 theorem rule11_nondegenerate_v2fractional_complex : CRule.HoldsFX rule11_nondegenerate.heads
     rule11_nondegenerate .complex :=
   ⟨by simp [Supported, rule11_nondegenerate.heads, rule11.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule11_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule11_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)
       (IsErfi.complex (by simp [rule11_nondegenerate.heads, rule11.heads]) hE)⟩
 
 /-- RUBI 7.2.6 #12 with the added condition, in any interpretation with these laws. -/
-theorem rule12_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) (hE : IsErf I GE)
+theorem rule12_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hE : IsErf I GE)
     (hEi : IsErfi I GEi) :
     rule12_nondegenerate.HoldsShapeF I P := by
   refine ⟨excludedIsolated_var, antiderivHoldsUnderF_away.2 fun env hcs t hF => ?_⟩
@@ -267,6 +277,7 @@ theorem rule12_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
     K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨⟨ha, hp⟩, hi⟩, hv⟩ := hF
   have H := C.arccosh_one hv.self_of_nhds hd ha
   have hq : ∀ᶠ v in 𝓝 t, _ := ha.mono fun v h =>
@@ -281,10 +292,10 @@ theorem rule12_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
   have hr := hr3.mono fun _ h => h.1
   have hr1 : ∀ᶠ v in 𝓝 t, I.root (a + b * θ v) 2 ≠ 0 := by
     filter_upwards [hr, hu] with v h1 h2 using C.inv.root_ne h1 h2
-  have c1 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
-  have c2 := C.root_pos _ hb
+  have c1 := S.root (S.mul C.two_pos hb).1
+  have c2 := S.root hb
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
-  have c4 := C.three_half_pos _ hb
+  have c4 := S.power hb (3 * 2⁻¹)
   have c6 : P.pow b (3 * 2⁻¹) ≠ 0 := by
     rw [(C.three_half _ c4).2]; exact mul_ne_zero hb0 c2.2
   refine ⟨?_, ?_⟩
@@ -295,7 +306,7 @@ theorem rule12_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
       | (filter_upwards [hv, H.p_near, hr, hr1, hq] with v h1 h2 h3 h4 h9
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu.self_of_nhds
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   obtain ⟨e1, e2⟩ := erf_combinations e1 e2
   have h := H.int_three_half C (g := 2 * d⁻¹ * (b⁻¹ * b⁻¹)) (h := -(2 * d⁻¹ * b⁻¹)) hb0
       hr.self_of_nhds hu.self_of_nhds
@@ -315,7 +326,7 @@ theorem rule12_nondegenerate_holdsShapeF (K : PowerCalc I P) (C : HalfCalc I P) 
 theorem rule12_nondegenerate_v2fractional_real : CRule.HoldsFX rule12_nondegenerate.heads
     rule12_nondegenerate .real :=
   ⟨by simp [Supported, rule12_nondegenerate.heads, rule12.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule12_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule12_nondegenerate_holdsShapeF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsErf.real (by simp [rule12_nondegenerate.heads, rule12.heads]) hE)
       (IsErfi.real (by simp [rule12_nondegenerate.heads, rule12.heads]) hE)⟩
 
@@ -323,12 +334,13 @@ theorem rule12_nondegenerate_v2fractional_real : CRule.HoldsFX rule12_nondegener
 theorem rule12_nondegenerate_v2fractional_complex : CRule.HoldsFX rule12_nondegenerate.heads
     rule12_nondegenerate .complex :=
   ⟨by simp [Supported, rule12_nondegenerate.heads, rule12.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule12_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule12_nondegenerate_holdsShapeF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule12_nondegenerate.heads, rule12.heads]) hE)
       (IsErfi.complex (by simp [rule12_nondegenerate.heads, rule12.heads]) hE)⟩
 
 /-- RUBI 7.2.6 #13 with the added condition, in any interpretation with these laws. -/
-theorem rule13_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE : IsErf I GE) (hEi :
+theorem rule13_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P) (hE : IsErf I GE) (hEi :
     IsErfi I GEi) :
     AntiderivHoldsUnderF I P "x" rule13_nondegenerate.conditions rule13_nondegenerate.body
         rule13_nondegenerate.result := by
@@ -339,6 +351,7 @@ theorem rule13_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
     K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "d" = d at *
   obtain ⟨hb0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨ha, hp⟩, hi⟩ := hF
   have H := C.arccosh_neg_one hd ha
   have hv := H.v_ne
@@ -354,10 +367,10 @@ theorem rule13_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
   have hr := hr3.mono fun _ h => h.1
   have hr1 : ∀ᶠ v in 𝓝 t, I.root (a + b * θ v) 2 ≠ 0 := by
     filter_upwards [hr, hu] with v h1 h2 using C.inv.root_ne h1 h2
-  have c1 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
-  have c2 := C.root_pos _ hb
+  have c1 := S.root (S.mul C.two_pos hb).1
+  have c2 := S.root hb
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
-  have c4 := C.three_half_pos _ hb
+  have c4 := S.power hb (3 * 2⁻¹)
   have c6 : P.pow b (3 * 2⁻¹) ≠ 0 := by
     rw [(C.three_half _ c4).2]; exact mul_ne_zero hb0 c2.2
   refine ⟨?_, ?_⟩
@@ -368,7 +381,7 @@ theorem rule13_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
       | (filter_upwards [hv, H.p_near, hr, hr1, hq] with v h1 h2 h3 h4 h9
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu.self_of_nhds
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   obtain ⟨e1, e2⟩ := erf_combinations e1 e2
   have h := H.int_three_half C (g := 2 * d⁻¹ * (b⁻¹ * b⁻¹)) (h := -(2 * d⁻¹ * b⁻¹)) hb0
       hr.self_of_nhds hu.self_of_nhds
@@ -388,7 +401,7 @@ theorem rule13_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (hE :
 theorem rule13_nondegenerate_v2fractional_real : CRule.HoldsFX rule13_nondegenerate.heads
     rule13_nondegenerate .real :=
   ⟨by simp [Supported, rule13_nondegenerate.heads, rule13.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule13_nondegenerate_holdsF (PowerCalc.realWith E) (HalfCalc.real E)
+    fun E hE => rule13_nondegenerate_holdsF (PowerCalc.realWith E) (HalfCalc.real E) (RadicandCalc.real E)
       (IsErf.real (by simp [rule13_nondegenerate.heads, rule13.heads]) hE)
       (IsErfi.real (by simp [rule13_nondegenerate.heads, rule13.heads]) hE)⟩
 
@@ -396,7 +409,7 @@ theorem rule13_nondegenerate_v2fractional_real : CRule.HoldsFX rule13_nondegener
 theorem rule13_nondegenerate_v2fractional_complex : CRule.HoldsFX rule13_nondegenerate.heads
     rule13_nondegenerate .complex :=
   ⟨by simp [Supported, rule13_nondegenerate.heads, rule13.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule13_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule13_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule13_nondegenerate.heads, rule13.heads]) hE)
       (IsErfi.complex (by simp [rule13_nondegenerate.heads, rule13.heads]) hE)⟩
 

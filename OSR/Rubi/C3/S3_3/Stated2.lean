@@ -27,12 +27,12 @@ def rule16 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))),
     ("I2", (.app2 .mul (.var "I1") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "n", "f", "g"]
-  conditions := [.gt (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
+  conditions := [.ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "n") (.int 0),
+    .ne (.var "f") (.int 0),
     .ne (.var "g") (.int 0)]
   offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 203630

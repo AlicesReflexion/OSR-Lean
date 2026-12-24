@@ -35,7 +35,7 @@ def rule5 : CRule where
 /-- The heads `rule5` uses, with their registered meanings. -/
 noncomputable def rule5.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.2.6 #5 for `b > 0`. -/
+/-- RUBI 7.2.6 #5 where the square root of `b` has a value and is not 0. -/
 def rule5_nondegenerate : CRule where
   id := "integration.rubi_7_2_6_r5_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:5"
   shape := .antideriv; x := "x"
@@ -44,7 +44,7 @@ def rule5_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 207242
   description := "RUBI 7.2.6 #5"
@@ -69,7 +69,7 @@ def rule6 : CRule where
 /-- The heads `rule6` uses, with their registered meanings. -/
 noncomputable def rule6.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.2.6 #6 for `b > 0`. -/
+/-- RUBI 7.2.6 #6 where the square root of `b` has a value and is not 0. -/
 def rule6_nondegenerate : CRule where
   id := "integration.rubi_7_2_6_r6_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:6"
   shape := .antideriv; x := "x"
@@ -78,7 +78,7 @@ def rule6_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   priority := 207243
   description := "RUBI 7.2.6 #6"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:6" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#6"
@@ -103,7 +103,7 @@ def rule10 : CRule where
 /-- The heads `rule10` uses, with their registered meanings. -/
 noncomputable def rule10.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.2.6 #10 for `b > 0`. -/
+/-- RUBI 7.2.6 #10 where the square root of `b` has a value and is not 0. -/
 def rule10_nondegenerate : CRule where
   id := "integration.rubi_7_2_6_r10_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:10"
   shape := .antideriv; x := "x"
@@ -112,7 +112,7 @@ def rule10_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 207247
   description := "RUBI 7.2.6 #10"
@@ -137,7 +137,7 @@ def rule11 : CRule where
 /-- The heads `rule11` uses, with their registered meanings. -/
 noncomputable def rule11.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.2.6 #11 for `b > 0`. -/
+/-- RUBI 7.2.6 #11 where the square root of `b` has a value and is not 0. -/
 def rule11_nondegenerate : CRule where
   id := "integration.rubi_7_2_6_r11_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:11"
   shape := .antideriv; x := "x"
@@ -146,7 +146,7 @@ def rule11_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   priority := 207248
   description := "RUBI 7.2.6 #11"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:11" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#11"
@@ -171,7 +171,7 @@ def rule12 : CRule where
 /-- The heads `rule12` uses, with their registered meanings. -/
 noncomputable def rule12.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.2.6 #12 for `b > 0`. -/
+/-- RUBI 7.2.6 #12 where the square root of `b` has a value and is not 0. -/
 def rule12_nondegenerate : CRule where
   id := "integration.rubi_7_2_6_r12_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:12"
   shape := .antideriv; x := "x"
@@ -180,7 +180,7 @@ def rule12_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   excluded := [(.var "x")]
   priority := 207249
   description := "RUBI 7.2.6 #12"
@@ -205,7 +205,7 @@ def rule13 : CRule where
 /-- The heads `rule13` uses, with their registered meanings. -/
 noncomputable def rule13.heads : List OSR.HeadSem := [OSR.Heads.erf, OSR.Heads.erfi]
 
-/-- RUBI 7.2.6 #13 for `b > 0`. -/
+/-- RUBI 7.2.6 #13 where the square root of `b` has a value and is not 0. -/
 def rule13_nondegenerate : CRule where
   id := "integration.rubi_7_2_6_r13_nondegenerate"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:13"
   shape := .antideriv; x := "x"
@@ -214,7 +214,7 @@ def rule13_nondegenerate : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0),
-    .gt (.var "b") (.int 0)]
+    .ne (.app2 .root (.var "b") (.int 2)) (.int 0)]
   priority := 207250
   description := "RUBI 7.2.6 #13"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine:13" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.6 Miscellaneous inverse hyperbolic cosine.m#13"

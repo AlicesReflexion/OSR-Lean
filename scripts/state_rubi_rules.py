@@ -236,6 +236,8 @@ _LN_CUT = ("the integrand has a value where the argument of its logarithm is a n
            "but the principal logarithm is not continuous there, so the result has no derivative.")
 _LN_X = ("the result contains ln(x), which has no value over R for x < 0 and is not continuous over C "
          "on the negative real axis, although the integrand has a value there.")
+_LN_X_ONLY = ("the result contains ln(x), which is not continuous over C on the negative real axis.  For b > 0 the "
+              "integrand has the same cut, and for other b it has a value there.")
 _JUMPS = (" The result jumps there (checked numerically at 12 random points of each cut, not proved in "
           "Lean), so the exclusion is necessary for general parameters.")
 _NO_VALUE = (" There the new integral has no value by the definition of arctanh, so the exclusion is "
@@ -864,6 +866,11 @@ BRANCH_CUTS = {
     "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
         ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
+    "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:25": (
+        [], ["Multiply[Add[c, Multiply[d, Power[x, 2]]], Power[c, -1]]"],
+        "EllipticF[ArcSin[w], 1/2] has a branch cut where 1 - w^2/2 = c/(c + d x^2) is a negative real "
+        "number, and the integrand has a value there."),
+    "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
     "1.1.2.3 (a+b x^2)^p (c+d x^2)^q:31": (
         [], [_QUADRATIC_RATIO],
         "Hypergeometric2F1 has a branch cut where 1 - z is a negative real number or 0, for its last "
@@ -906,6 +913,9 @@ BRANCH_CUTS = {
         *((_ARCTAN_LN_CUT, _JUMPS_ARCTAN_U) if n < 121 else (_ARCTAN_CUT, _JUMPS_ARCTAN)))
        for n in range(117, 125)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
+    **{f"rubi:8 Special functions/{s}:{n}": ([], ["x"], _LN_X_ONLY) for s, ns in (
+        ("8.3 Exponential integral functions", (3, 5)), ("8.4 Trig integral functions", (4,)),
+        ("8.5 Hyperbolic integral functions", (4,)), ("8.6 Gamma functions", (2, 5))) for n in ns},
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
     **{f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:{n}": (

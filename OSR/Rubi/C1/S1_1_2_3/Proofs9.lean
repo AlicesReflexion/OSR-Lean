@@ -4,6 +4,8 @@ public import OSR.Toolkit.Elliptic
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C1.S1_1_2_3.Stated3
 public import OSR.Rubi.C1.S1_1_2_3.Stated4
+public import OSR.Toolkit.BranchCutConstants
+public import OSR.Toolkit.EllipticPiComplex
 public import OSR.Toolkit.EllipticReal
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SlitRoots
@@ -273,7 +275,8 @@ theorem rule8_nondegenerate_v2fractional_real :
     K.pow_neg_one, Interp.withExt, Interp.real, intValue?_two_real, intValue?_neg_one_real]
     at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨hbc, ha, hd, b0, -, hc⟩ := hcs
+  obtain ⟨hbc, ha, ⟨-, hd⟩, b0, -, hc⟩ := hcs
+  have hd := pos_of_sqrt_ne hd
   obtain ⟨-, h2⟩ := hF
   have hb : b = -(a * d / c) := by field_simp; linear_combination hbc
   have eA : ∀ v, a + b * v ^ 2 = a / c * (c - d * v ^ 2) := fun v => by rw [hb]; field_simp; ring
@@ -339,63 +342,67 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Fil
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
   {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
 
-/-- RUBI 1.1.2.3 #25 for `c > 0`, in any interpretation with these laws. -/
-theorem rule8_nondegenerate_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P)
-    (R : EllipticRoot I P)
+/-- RUBI 1.1.2.3 #25 where `(c + d x²)/c` is off the cut of the square root, in any interpretation
+with these laws. With `y = d x²/c`, the result needs only `√((1 - y)/(1 + y)) = √(1 - y)/√(1 + y)`. -/
+theorem rule8_near [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P) (R : EllipticRoot I P)
     (C : EllipticCalc I F E DF DE) (S : PosCalc I) (T : SlitCalc I) (rd : ReadsF I F DF)
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 →
-      HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u) :
-    AntiderivHoldsUnderF I P "x" rule8_nondegenerate.conditions rule8_nondegenerate.body
-      rule8_nondegenerate.result := by
-  intro env hcs t hF
-  simp [rule8_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom,
+      HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
+    (env : String → 𝕜) (t : 𝕜) (hcs : ∀ c ∈ rule8.conditions, CondF I P env c)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) rule8.body)
+    (hq : ∀ᶠ v in 𝓝 t, RootOK I ((env "c" + env "d" * v ^ 2) * (env "c")⁻¹)) :
+    (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) rule8.result) ∧
+      HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule8.result)
+        (evalF I P (Function.update env "x" t) rule8.body) t := by
+  simp [rule8, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom,
       K.pow_neg_one, K.pow_two]
     at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨hbc, ha, hd, b0, c0, hc⟩ := hcs
+  obtain ⟨hbc, ha, ⟨hd, hd'⟩, b0, c0, d0⟩ := hcs
   obtain ⟨⟨h1, h2⟩, h3⟩ := hF
-  have d0 := (R.pos _ hd).2
   have a0 := (R.pos _ ha).2
-  have hac := S.mul _ _ ha (S.inv _ hc)
-  have h2d := S.mul _ _ T.two_pos hd
-  have q2 := R.sq _ (R.pos _ h2d).1
-  have qc := R.sq _ (R.pos _ hc).1
-  have k1 := (RootOK.of_pos R h2d).ne R
-  have k2 := (RootOK.of_pos R hc).ne R
+  have h1' : I.lt 0 1 := by simpa using S.mul _ _ T.two_pos (S.inv _ T.two_pos)
+  obtain ⟨o2d, -⟩ := RootOK.mul R S T.two_pos (RootOK.of_ne R hd hd')
+  obtain ⟨o2ad, e1⟩ := RootOK.mul R S ha o2d
+  rw [show a * (2 * d) = 2 * a * d by ring] at o2ad e1
+  have q2 := R.sq _ o2d.1
+  have k1 := o2d.ne R
   have k3 := (RootOK.of_pos R ha).ne R
-  have e1 : I.root (2 * a * d) 2 = I.root (2 * d) 2 * I.root a 2 := by
-    rw [show 2 * a * d = 2 * d * a by ring]; exact root_mul_pos R S h2d ha
-  have e2 : I.root a 2 = I.root (a * c⁻¹) 2 * I.root c 2 := by
-    rw [← root_mul_pos R S hac hc]; congr 1; field_simp
-  have eA : ∀ v, a + b * v ^ 2 = a * c⁻¹ * (c - d * v ^ 2) := fun v => by
+  have eV : ∀ v, (c + d * v ^ 2) * c⁻¹ = 1 + d * v ^ 2 * c⁻¹ := fun v => by field_simp
+  have eA : ∀ v, a + b * v ^ 2 = a * (1 - d * v ^ 2 * c⁻¹) := fun v => by
     field_simp; linear_combination v ^ 2 * hbc
-  have h : ∀ᶠ v in 𝓝 t, RootOK I (c + d * v ^ 2) ∧ RootOK I (c - d * v ^ 2) ∧
-      I.root (a + b * v ^ 2) 2 = I.root (a * c⁻¹) 2 * I.root (c - d * v ^ 2) 2 := by
-    filter_upwards [h1, h2, h3] with v g1 g2 g3
+  have h : ∀ᶠ v in 𝓝 t, RootOK I (c + d * v ^ 2) ∧ RootOK I (1 + d * v ^ 2 * c⁻¹) ∧
+      RootOK I (1 - d * v ^ 2 * c⁻¹) ∧
+      I.root (a + b * v ^ 2) 2 = I.root a 2 * I.root (1 - d * v ^ 2 * c⁻¹) 2 := by
+    filter_upwards [h1, h2, h3, hq] with v g1 g2 g3 g4
     have g3 : I.root (a + b * v ^ 2) 2 * I.root (c + d * v ^ 2) 2 ≠ 0 :=
       K.ne_of_closed_neg_one (by simpa using g3)
-    exact ⟨.of_ne R g2 (right_ne_zero_of_mul g3),
-      RootOK.of_mul R hac (eA v) (.of_ne R g1 (left_ne_zero_of_mul g3))⟩
+    exact ⟨.of_ne R g2 (right_ne_zero_of_mul g3), eV v ▸ g4,
+      RootOK.of_mul R ha (eA v) (.of_ne R g1 (left_ne_zero_of_mul g3))⟩
   have hw : ∀ v, RootOK I (c + d * v ^ 2) →
       (I.root (2 * d) 2 * v * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 = 2 * d * v ^ 2 *
         (c + d * v ^ 2)⁻¹ :=
     fun v hv => by rw [mul_pow, mul_pow, inv_pow, q2, R.sq _ hv.1]
+  have y0 : ∀ v, RootOK I (c + d * v ^ 2) → 1 + d * v ^ 2 * c⁻¹ ≠ 0 := fun v hv => by
+    rw [← eV]; exact mul_ne_zero hv.2 (inv_ne_zero c0)
   have w1 : ∀ v, RootOK I (c + d * v ^ 2) →
       1 - (I.root (2 * d) 2 * v * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 =
-        (c - d * v ^ 2) * (c + d * v ^ 2)⁻¹ := fun v hv => by
-    rw [hw v hv]; have := hv.2; field_simp; ring
+        (1 - d * v ^ 2 * c⁻¹) * (1 + d * v ^ 2 * c⁻¹)⁻¹ := fun v hv => by
+    rw [hw v hv, ← eV]; have := hv.2; field_simp; ring
   have w2 : ∀ v, RootOK I (c + d * v ^ 2) →
       1 - 2⁻¹ * (I.root (2 * d) 2 * v * (I.root (c + d * v ^ 2) 2)⁻¹) ^ 2 =
-        c * (c + d * v ^ 2)⁻¹ := fun v hv => by
-    rw [hw v hv]; have := hv.2; field_simp; ring
-  have o1 := h.mono fun v hv => T.div c (d * v ^ 2) hc hv.2.1 hv.1
-  have o2 := h.mono fun v hv => RootOK.mul R S hc (T.inv _ hv.1).1
-  obtain ⟨hV, hU, hA⟩ := h.self_of_nhds
+        (1 + d * v ^ 2 * c⁻¹)⁻¹ := fun v hv => by
+    rw [hw v hv, ← eV]; have := hv.2; field_simp; ring
+  have o1 := h.mono fun v hv => T.div 1 (d * v ^ 2 * c⁻¹) h1' hv.2.2.1 hv.2.1
+  have o2 := h.mono fun v hv => T.inv _ hv.2.1
+  obtain ⟨hV, hY, hU, hA⟩ := h.self_of_nhds
   have dV : HasDerivAt (fun v => c + d * v ^ 2) (2 * d * t) t :=
     ((((hasDerivAt_id' t).fun_pow 2).const_mul d).const_add c).congr_deriv (by simp; ring)
   have n1 := hV.ne R
   have n2 := hU.ne R
+  have n3 := hY.ne R
   have hVs := R.sq _ hV.1
+  have hYs := R.sq _ hY.1
   have rV : HasDerivAt (fun v => I.root (c + d * v ^ 2) 2)
       (2⁻¹ * (I.root (c + d * t ^ 2) 2)⁻¹ * (2 * d * t)) t := by
     have := (Rt _ hV.1 hV.2).comp t dV
@@ -404,24 +411,69 @@ theorem rule8_nondegenerate_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K 
   obtain ⟨g1, g2, g3⟩ := C.arcsinF (m := 2⁻¹) ((h.and o1).mono fun v hv => by
     rw [w1 v hv.1.1]; exact hv.2.1) ((h.and o2).mono fun v hv => by
     rw [w2 v hv.1.1]; exact hv.2.1) dw
-  refine ⟨⟨⟨(R.pos _ (S.mul _ _ (S.mul _ _ T.two_pos ha) hd)).1,
-    .inl ((RootOK.of_pos R (S.mul _ _ (S.mul _ _ T.two_pos ha) hd)).ne R)⟩,
-    ⟨⟨(R.pos _ h2d).1, h2, h.mono fun v hv => .inl (hv.1.ne R)⟩, g1⟩, g2⟩,
+  refine ⟨⟨⟨o2ad.1, .inl (o2ad.ne R)⟩,
+    ⟨⟨o2d.1, h2, h.mono fun v hv => .inl (hv.1.ne R)⟩, g1⟩, g2⟩,
     (g3.const_mul _).congr_deriv ?_⟩
-  rw [w1 t hV, w2 t hV, o1.self_of_nhds.2, o2.self_of_nhds.2, (T.inv _ hV).2, hA, e1, e2]
-  have n3 := (RootOK.of_pos R hac).ne R
+  rw [w1 t hV, w2 t hV, o1.self_of_nhds.2, o2.self_of_nhds.2, hA, e1]
+  have hYs' : I.root (1 + d * t ^ 2 * c⁻¹) 2 ^ 2 * c = I.root (c + d * t ^ 2) 2 ^ 2 := by
+    rw [hYs, hVs, ← eV]; field_simp
   generalize I.root (c + d * t ^ 2) 2 = X at *
-  generalize I.root (a * c⁻¹) 2 = k at *
+  generalize I.root (1 + d * t ^ 2 * c⁻¹) 2 = Y at *
+  generalize I.root (1 - d * t ^ 2 * c⁻¹) 2 = Z at *
+  generalize I.root (2 * d) 2 = q at *
+  generalize I.root a 2 = k at *
   field_simp
-  linear_combination hVs - qc
+  linear_combination Y ^ 2 * hVs + hYs'
 
-/-- RUBI 1.1.2.3 #25 for `c > 0`, over ℂ. -/
+theorem rule8_thin (E₀ : Ext ℂ) : CutThin (Interp.complex.withExt E₀) (PowerExt.complexWith E₀) "x"
+    rule8.conditions rule8.body rule8.offCutComplex := by
+  refine cutThin_mixed fun env hcs t hF e he => ?_
+  have K := PowerCalc.complexWith E₀
+  have b0 : env "b" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hcs (.ne (.var "b") (.int 0)) (by simp [rule8])
+  have c0 : env "c" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hcs (.ne (.var "c") (.int 0)) (by simp [rule8])
+  have d0 : env "d" ≠ 0 := by simpa [CondF, DefinedF, evalF] using hcs (.ne (.var "d") (.int 0)) (by simp [rule8])
+  simp only [rule8, List.mem_cons, List.not_mem_nil, or_false] at he
+  subst he
+  exact ⟨.of_forall fun v => by simp [DefinedF, evalF, c0], .inl (quadratic_varies (A := 1)
+    (mul_ne_zero d0 (inv_ne_zero c0)) fun v => by
+      simp [evalF, K.pow_two, K.pow_neg_one]; field_simp)⟩
+
+/-- RUBI 1.1.2.3 #25, over ℂ, off the cut of the elliptic integral. -/
+theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex := by
+  refine holdsFX_offCut_plain rfl rfl (by simp [rule8]) ellipticF_supported_complex
+    (fun E₀ _ => rule8_thin E₀) fun E₀ hE env hcs t hF hC => ?_
+  have K := PowerCalc.complexWith E₀
+  refine rule8_near K (EllipticRoot.complex E₀) (EllipticCalc.complex E₀) (PosCalc.complex E₀)
+    (SlitCalc.complex E₀) (ReadsF.complex hE) InvCalc.complex.root env t hcs hF (hC.mono fun v hv => ?_)
+  have hv := hv _ (by simp only [rule8]; exact List.mem_cons_self)
+  simp [evalF, K.pow_two, K.pow_neg_one] at hv
+  exact rootOK_complex.2 hv
+
+theorem rule8_implied (E₀ : Ext ℂ) (env : String → ℂ) (hcs : ∀ c ∈ rule8_nondegenerate.conditions,
+    CondF (Interp.complex.withExt E₀) (PowerExt.complexWith E₀) env c) :
+    ∀ c ∈ rule8.conditions, CondF (Interp.complex.withExt E₀) (PowerExt.complexWith E₀) env c := by
+  intro c hc
+  simp only [rule8, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl
+  case inr.inr.inr.inr.inr =>
+    have h := hcs (.ne (.app2 .root (.var "d") (.int 2)) (.int 0)) (by simp [rule8_nondegenerate])
+    simp [CondF, DefinedF, evalF] at h ⊢
+    rintro h0
+    exact h.2 (by simp [h0, Interp.withExt, Interp.complex, FnC.sqrt])
+  all_goals exact hcs _ (by simp [rule8_nondegenerate])
+
+/-- RUBI 1.1.2.3 #25, over ℂ: `ln c` has a value for every `c ≠ 0`. -/
 theorem rule8_nondegenerate_v2fractional_complex : CRule.HoldsFX rule8_nondegenerate.heads
-    rule8_nondegenerate .complex :=
-  ⟨ellipticF_supported_complex, fun E hE => rule8_nondegenerate_slit_holdsF
-    (PowerCalc.complexWith E)
-    (EllipticRoot.complex E) (EllipticCalc.complex E) (PosCalc.complex E) (SlitCalc.complex E)
-    (ReadsF.complex hE) InvCalc.complex.root⟩
+    rule8_nondegenerate .complex := by
+  refine holdsFX_offCut_plain rfl rfl (by simp [rule8_nondegenerate]) ellipticF_supported_complex
+    (fun E₀ _ => cutThin_of_implied (rule8_implied E₀) (rule8_thin E₀)) fun E₀ hE env hcs t hF hC => ?_
+  have K := PowerCalc.complexWith E₀
+  refine rule8_near K (EllipticRoot.complex E₀) (EllipticCalc.complex E₀) (PosCalc.complex E₀)
+    (SlitCalc.complex E₀) (ReadsF.complex hE) InvCalc.complex.root env t (rule8_implied E₀ env hcs) hF
+    (hC.mono fun v hv => ?_)
+  have hv := hv _ (by simp only [rule8_nondegenerate]; exact List.mem_cons_self)
+  simp [evalF, K.pow_two, K.pow_neg_one] at hv
+  exact rootOK_complex.2 hv
 
 /-- RUBI 1.1.2.3 #61, in any interpretation with these laws. -/
 theorem rule49_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I P) (R : EllipticRoot I P)
