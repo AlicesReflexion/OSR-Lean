@@ -450,6 +450,9 @@ _ARCTAN_BODIES = [
     ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi@{RELEASE}:{_537}.m:17", f"rubi:{_537}:21", f"rubi:{_537}:23"]),
     ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"],
      [f"rubi:{_537}:18", f"rubi@{RELEASE}:{_537}.m:22", f"rubi@{RELEASE}:{_537}.m:24"]),
+    ([_SQUARE], [*(f"rubi:{_534}:{n}" for n in (49, 53, 150)), *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (9, 41))]),
+    ([_SQUARE_INVERSE], [*(f"rubi:{_534}:{n}" for n in (20, 38, 50, 54, 86, 151)),
+                         *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (10, 43))]),
     ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi:{_537}:13"]),
     ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"], [f"rubi@{RELEASE}:{_537}.m:14"]),
     (["Add[1, Power[Add[a, Multiply[b, Power[x, n]]], 2]]"], [f"rubi:{_537}:1", f"rubi:{_537}:5"]),
@@ -476,6 +479,11 @@ _LN_ARCTAN_BODIES = [
         *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (157, 159)),
         *(f"rubi:{_534}:{n}" for n in (159, 161)),
     ]),
+    ([_LN_SQUARE, _SQUARE], [f"rubi:{_534}:{n}" for n in (134, 136, 142)]),
+    ([_LN_SQUARE, _SQUARE_INVERSE], [f"rubi@{RELEASE}:{_534}.m:{n}" for n in (147, 155, 161)]),
+    ([_LN_SQUARE, "Multiply[Power[c, 2], Power[x, 2]]", _SQUARE_INVERSE], [f"rubi:{_534}:137"]),
+    (["Add[f, Multiply[g, x]]", _SQUARE], [f"rubi@{RELEASE}:{_534}.m:127", f"rubi:{_534}:115"]),
+    (["Add[f, Multiply[g, x]]", _SQUARE_INVERSE], [f"rubi:{_534}:116"]),
 ]
 _SHIFTED = ("Multiply[2, c, Add[d, Multiply[e, x]], "
             "Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]")
@@ -1481,6 +1489,12 @@ BRANCH_CUTS = {
         ((3,), "Add[a, Multiply[b, Power[x, n]]]"), ((4,), "Power[Add[a, Multiply[b, Power[x, n]]], -1]"),
         ((7, 9), f"Add[a, Multiply[b, {_F_POWER}]]"), ((8, 10), f"Power[Add[a, Multiply[b, {_F_POWER}]], -1]"),
         ((71,), "Add[v0, Multiply[v1, x]]")) for n in ns},
+    **{f"rubi:{_534}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for n, z in (
+        (39, _CX), (40, _CX_INVERSE), (128, "Multiply[a, x]"), (129, "Power[Multiply[a, x], -1]"), (130, _CXN),
+        (131, f"Power[{_CXN}, -1]"))},
+    **{rule: ([], ["Add[2, Multiply[-2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]]", square], _ARCTAN_LN_CUT,
+              _LN_JUMP + _JUMPS_BY_PI)
+       for rule, square in ((f"rubi:{_534}:3", _SQUARE), (f"rubi@{RELEASE}:{_534}.m:4", _SQUARE_INVERSE))},
     f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:71": (
         [], ["Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]", "Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]"],
         "the integrand contains an arctangent that jumps, or the result has a power of i c (a + b x) where this is a negative real "
