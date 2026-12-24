@@ -370,22 +370,6 @@ conditions: {FreeQ[{a, c, d}, x], EqQ[Add[Multiply[a, c], Multiply[-1, d]], 0]}
 result:     Add[Multiply[1, Power[Multiply[Power[d, 2], x], -1]], Multiply[-1, Cos[Multiply[a, x]], Power[Multiply[a, d, x, Add[Multiply[d, x, Sin[Multiply[a, x]]], Multiply[c, Cos[Multiply[a, x]]]]], -1]]]
 ```
 
-## [C5.S5_3_4.Proofs2](units/C5.S5_3_4.Proofs2.md)
-
-### 5.3.4 #31 `rule31` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule31_real`, `rule31_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 5.3.4 #32, `OSR.Rubi.S5_3_4.rule32_v2fractional_real` in `OSR.Rubi.C5.S5_3_4.Proofs21` (similarity 0.95).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], Power[Power[Add[d_, Multiply[e., Power[x_, 2]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]]}
-result:     Add[Multiply[b, Power[Multiply[c, d, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]], Multiply[x, Add[a, Multiply[b, Atan[Multiply[c, x]]]], Power[Multiply[d, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]]]
-```
-
 ## [C4.S4_7_4.Proofs1](units/C4.S4_7_4.Proofs1.md)
 
 ### 4.7.4 #8 `rule8` (easy)
@@ -962,4 +946,20 @@ result:     Star[Power[-1, Multiply[n, Power[2, -1]]], Int[Multiply[u, Power[E, 
 pattern:    Int[Multiply[Power[x_, m.], Power[Multiply[a., Power[x_, n.]], p_]], x_symbol]
 conditions: {FreeQ[{a, m, n, p}, x]}
 result:     Star[Multiply[Power[Multiply[a, Power[x, n]], p], Power[Power[x, Multiply[n, p]], -1]], Int[Power[x, Add[m, Multiply[n, p]]], x]]
+```
+
+## [C1.S1_1_4_1.Proofs](units/C1.S1_1_4_1.Proofs.md)
+
+### 1.1.4.1 #1 `rule1` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule1_real`, `rule1_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: symbolic exponent (j, n, p): fully proved only under fractional_powers/1.
+- Closest proved rule: 1.2.2.2 #4, `OSR.Rubi.S1_2_2_2.rule4_fractional_real` in `OSR.Rubi.C1.S1_2_2_2.Proofs1` (similarity 0.83).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
+
+```
+pattern:    Int[Power[Add[Multiply[a., Power[x_, j.]], Multiply[b., Power[x_, n.]]], p_], x_symbol]
+conditions: {FreeQ[{a, b, j, n, p}, x], Not[IntegerQ[p]], NeQ[n, j], EqQ[Add[Multiply[j, p], Multiply[-1, n], j, 1], 0]}
+result:     Multiply[Power[Add[Multiply[a, Power[x, j]], Multiply[b, Power[x, n]]], Add[p, 1]], Power[Multiply[b, Add[n, Multiply[-1, j]], Add[p, 1], Power[x, Add[n, Multiply[-1, 1]]]], -1]]
 ```
