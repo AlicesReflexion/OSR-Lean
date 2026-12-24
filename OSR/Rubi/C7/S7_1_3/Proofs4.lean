@@ -1,6 +1,7 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Rubi.C7.S7_1_3.Proofs
 public import OSR.Rubi.C7.S7_1_3.Stated
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionTwoIntegrals
