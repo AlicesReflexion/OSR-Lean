@@ -34,6 +34,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BranchCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCuts.lean) | Rules that leave out branch cuts. |
 | [`CarriedIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CarriedIntegrand.lean) | Integrands carried through a substitution. |
 | [`ComplexSquareRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexSquareRoots.lean) | The complex square root at nonnegative real numbers and at small literals. |
+| [`ConstantAngle.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantAngle.lean) | Radicands with a constant angle. |
 | [`ConstantFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantFactor.lean) | A factor with one value in front of an integral. |
 | [`CosecantReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CosecantReduction.lean) | Reduction formulas with `a + b csc (e + f x)`. |
 | [`DefinedCondition.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/DefinedCondition.lean) | Linear combinations of integrals, with conditions that a value exists. |
@@ -74,6 +75,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Hypergeometric3F2Calc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Hypergeometric3F2Calc.lean) | `₃F₂(1, s, s; s + 1/2, s + 1; z)` in rules, over ℝ and ℂ. |
 | [`HypergeometricIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HypergeometricIntegrals.lean) | The entire `pFq` functions in RUBI's integrals. |
 | [`HypergeometricPFQ.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HypergeometricPFQ.lean) | `pFq(a; b; z)` with at most as many upper as lower parameters. |
+| [`ImaginaryVariable.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ImaginaryVariable.lean) | Rules with the imaginary unit. |
 | [`IncompleteGamma.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IncompleteGamma.lean) | The upper incomplete gamma function. |
 | [`IncompleteGammaPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IncompleteGammaPowers.lean) | The incomplete gamma function `Γ(s, w)` times a power of `w`: where it is defined, and `gammaPow_deriv`, the derivative of `N(x) w(x)^(-s) Γ(s, w(x))` for `N` proportional to `w^s`. |
 | [`IncompleteGammaSeries.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IncompleteGammaSeries.lean) | The upper incomplete gamma function as a series. |
@@ -113,6 +115,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`MiscellaneousTrigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MiscellaneousTrigonometric.lean) | Integer frequencies, exponential forms of trigonometric functions, and corrected rules. |
 | [`MonomialCarry.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialCarry.lean) | Integrands whose parts are monomials in two functions. |
 | [`MonomialPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialPower.lean) | Powers of products over ℝ. |
+| [`NoCommonDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoCommonDomain.lean) | Rules whose two sides never both have a real value. |
 | [`NoInstance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoInstance.lean) | Rules with no instance over ℝ. |
 | [`NoInstanceVariant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoInstanceVariant.lean) | Variants of rules with no instance. |
 | [`Nonconstant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Nonconstant.lean) | Functions that are not constant near any point. |

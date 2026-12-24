@@ -24,6 +24,8 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -213,66 +215,6 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.IntegrationNum1.Helpers (migrated)
 
-/-- integration.rubi_4_7_9_r28 with non-degeneracy conditions (numerically checked) -/
-def rule28_nondegenerate : CRule where
-  id := "integration.rubi_4_7_9_r28_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:28"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "b") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.var "I2")))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))))),
-    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0)]
-  priority := 10613
-  description := "RUBI 4.7.9 #28"
-  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:28" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#28"
-
-/-- integration.rubi_4_7_9_r29 with non-degeneracy conditions (numerically checked) -/
-def rule29_nondegenerate : CRule where
-  id := "integration.rubi_4_7_9_r29_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:29"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "a") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.var "I2")))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n")))),
-    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "a") (.int 0)]
-  priority := 10614
-  description := "RUBI 4.7.9 #29"
-  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:29" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#29"
-
-/-- integration.rubi_4_7_9_r31 with non-degeneracy conditions (numerically checked) -/
-def rule31_nondegenerate : CRule where
-  id := "integration.rubi_4_7_9_r31_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:31"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .csc (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "a") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.var "I2")))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .csc (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n")))),
-    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .csc (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "a") (.int 0)]
-  priority := 10615
-  description := "RUBI 4.7.9 #31"
-  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:31" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#31"
-
 /-- integration.rubi_4_7_9_r32 with non-degeneracy conditions (numerically checked) -/
 def rule32_nondegenerate : CRule where
   id := "integration.rubi_4_7_9_r32_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:32"
@@ -344,46 +286,6 @@ def rule26_nondegenerate : CRule where
   priority := 9015
   description := "rubi_4_7_9_r26 with NeQ[b, 0] (numerically checked)"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:26" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#26"
-
-/-- rubi_4_7_9_r30 with NeQ[a, 0] (numerically checked) -/
-def rule30_nondegenerate : CRule where
-  id := "integration.rubi_4_7_9_r30_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:30"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "a") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.var "I2")))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n")))),
-    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "a") (.int 0)]
-  priority := 9087
-  description := "rubi_4_7_9_r30 with NeQ[a, 0] (numerically checked)"
-  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:30" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#30"
-
-/-- rubi_4_7_9_r27 with NeQ[b, 0] (numerically checked) -/
-def rule27_nondegenerate : CRule where
-  id := "integration.rubi_4_7_9_r27_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:27"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "b") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.var "I2")))
-  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))))),
-    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
-  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0)]
-  priority := 9120
-  description := "rubi_4_7_9_r27 with NeQ[b, 0] (numerically checked)"
-  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:27" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#27"
 
 end
 
@@ -724,564 +626,6 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule28_nondegenerate.conditions rule28_nondegenerate.body
-    rule28_nondegenerate.result rule28_nondegenerate.integrals
-  intro env hc t hF
-  have hl : env "b" ≠ 0 := by
-    have h := hc (.ne (.var "b") (.int 0)) (by simp [rule28_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm] at h
-  rcases hkq : intValue? (env "p") with _ | q
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm, hkq] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk] at h
-  have hmpos : 0 < m := by
-    have h := hc (.gt (.var "m") (.int 0)) (by simp [rule28_nondegenerate])
-    have h' : (0 : ℝ) < env "m" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkm] at h'
-    exact_mod_cast h'
-  have hqpos : 0 < q := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule28_nondegenerate])
-    have h' : (0 : ℝ) < env "p" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkq] at h'
-    exact_mod_cast h'
-  have hkpos : 0 < k := by
-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule28_nondegenerate])
-    have h' : (0 : ℝ) < env "n" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkk] at h'
-    exact_mod_cast h'
-  have hm0 : ¬ m < 0 := by omega
-  have hq0 : ¬ q < 0 := by omega
-  have hk0 : ¬ k < 0 := by omega
-  have hq1 : ¬ q - 1 < 0 := by omega
-  have hk1 : ¬ k - 1 < 0 := by omega
-  have hq1' : ¬ q + 1 < 0 := by omega
-  have hk1' : ¬ k + 1 < 0 := by omega
-  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule28_nondegenerate.body →
-      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
-      Real.cos (env "c" + env "d" * w) ≠ 0 := by
-    intro w h
-    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk, hm0, hq0, hk0, Toolkit.intValue_real_neg_one] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;>
-    · filter_upwards [hF] with w hw
-      obtain ⟨hsw, hDw⟩ := hD w hw
-      simp [Defined, eval, Interp.real, hkm, ep1, en1, hm0, hk1, Toolkit.intValue_real_neg_one, hsw] at hDw ⊢
-      try tauto
-  · filter_upwards with w
-    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
-  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
-      forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
-        (Real.sin (env "c" + env "d" * t)) ^ (q - 1) *
-        (Real.cot (env "c" + env "d" * t)) ^ (k - 1)) t := by
-      convert hΦ1 using 1
-      simp [eval, Interp.real, hkm, ep1, en1]
-    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
-        (Real.sin (env "c" + env "d" * t)) ^ (q - 1) *
-        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) *
-        (env "a" + env "b" * Real.cos (env "c" + env "d" * t))⁻¹) t := by
-      convert hΦ2 using 1
-      simp [eval, Interp.real, hkm, ep1, en1, Toolkit.intValue_real_neg_one]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule28_nondegenerate.integrals.map (·.1)) Φ
-        "x" w) rule28_nondegenerate.result) = fun w => (env "b")⁻¹ * Φ "I1" w +
-            -(env "a" * (env "b")⁻¹) * Φ "I2" w := by
-      funext w
-      simp [rule28_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one]
-    have hEF : eval Interp.real (Function.update env "x" t) rule28_nondegenerate.body =
-        (env "e" + env "f" * t) ^ m * (Real.sin (env "c" + env "d" * t)) ^ q *
-        (Real.cot (env "c" + env "d" * t)) ^ k *
-        (env "a" + env "b" * Real.cos (env "c" + env "d" * t))⁻¹ := by
-      simp [rule28_nondegenerate, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one]
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    obtain ⟨hst, hDt⟩ := hD t hF.self_of_nhds
-    have eA : (Real.sin (env "c" + env "d" * t)) ^ (q) =
-        (Real.sin (env "c" + env "d" * t)) ^ (q - 1) * (Real.sin (env "c" + env "d" * t)) := by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Real.sin (env "c" + env "d" * t)) (q - 1) 1 (by omega)
-      rwa [show q - 1 + ((1 : ℕ) : ℤ) = q by push_cast; ring, pow_one] at this
-    have eB : (Real.cot (env "c" + env "d" * t)) ^ (k) =
-        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) * (Real.cot (env "c" + env "d" * t)) := by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Real.cot (env "c" + env "d" * t)) (k - 1) 1 (by omega)
-      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
-    rw [eA, eB]
-    generalize (env "e" + env "f" * t) ^ m = Q
-    generalize (Real.sin (env "c" + env "d" * t)) ^ (q - 1) = QA
-    generalize (Real.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
-    simp only [Real.cot_eq_cos_div_sin]
-    generalize hE : env "a" + env "b" * Real.cos (env "c" + env "d" * t) = Dz at hDt ⊢
-    field_simp
-    rw [← hE]
-    ring
-
-theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
-  show AntiderivRecHolds Interp.complex "x" rule28_nondegenerate.conditions rule28_nondegenerate.body
-    rule28_nondegenerate.result rule28_nondegenerate.integrals
-  intro env hc t hF
-  have hl : env "b" ≠ 0 := by
-    have h := hc (.ne (.var "b") (.int 0)) (by simp [rule28_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm] at h
-  rcases hkq : intValue? (env "p") with _ | q
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm, hkq] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk] at h
-  have hmpos : 0 < m := by
-    have h := hc (.gt (.var "m") (.int 0)) (by simp [rule28_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex] at h
-    have h' := h.2
-    rw [(intValue?_eq _ _).1 hkm] at h'
-    have h'' : (0 : ℝ) < m := by simpa using h'
-    exact_mod_cast h''
-  have hqpos : 0 < q := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule28_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex] at h
-    have h' := h.2
-    rw [(intValue?_eq _ _).1 hkq] at h'
-    have h'' : (0 : ℝ) < q := by simpa using h'
-    exact_mod_cast h''
-  have hkpos : 0 < k := by
-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule28_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex] at h
-    have h' := h.2
-    rw [(intValue?_eq _ _).1 hkk] at h'
-    have h'' : (0 : ℝ) < k := by simpa using h'
-    exact_mod_cast h''
-  have hm0 : ¬ m < 0 := by omega
-  have hq0 : ¬ q < 0 := by omega
-  have hk0 : ¬ k < 0 := by omega
-  have hq1 : ¬ q - 1 < 0 := by omega
-  have hk1 : ¬ k - 1 < 0 := by omega
-  have hq1' : ¬ q + 1 < 0 := by omega
-  have hk1' : ¬ k + 1 < 0 := by omega
-  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hD : ∀ w, Defined Interp.complex (Function.update env "x" w) rule28_nondegenerate.body →
-      Complex.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
-      Complex.cos (env "c" + env "d" * w) ≠ 0 := by
-    intro w h
-    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk, hm0, hq0, hk0,
-        Toolkit.intValue_complex_neg_one] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;>
-    · filter_upwards [hF] with w hw
-      obtain ⟨hsw, hDw⟩ := hD w hw
-      simp [Defined, eval, Interp.complex, hkm, ep1, en1, hm0, hk1, Toolkit.intValue_complex_neg_one, hsw] at hDw ⊢
-      try tauto
-  · filter_upwards with w
-    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hl]
-  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
-      forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
-        (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) *
-        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1)) t := by
-      convert hΦ1 using 1
-      simp [eval, Interp.complex, hkm, ep1, en1]
-    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
-        (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) *
-        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) *
-        (env "a" + env "b" * Complex.cos (env "c" + env "d" * t))⁻¹) t := by
-      convert hΦ2 using 1
-      simp [eval, Interp.complex, hkm, ep1, en1, Toolkit.intValue_complex_neg_one]
-    have hfun : (fun w => eval Interp.complex (recEnv env (rule28_nondegenerate.integrals.map (·.1)) Φ
-        "x" w) rule28_nondegenerate.result) = fun w => (env "b")⁻¹ * Φ "I1" w +
-            -(env "a" * (env "b")⁻¹) * Φ "I2" w := by
-      funext w
-      simp [rule28_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one]
-    have hEF : eval Interp.complex (Function.update env "x" t) rule28_nondegenerate.body =
-        (env "e" + env "f" * t) ^ m * (Complex.sin (env "c" + env "d" * t)) ^ q *
-        (Complex.cot (env "c" + env "d" * t)) ^ k *
-        (env "a" + env "b" * Complex.cos (env "c" + env "d" * t))⁻¹ := by
-      simp [rule28_nondegenerate, eval, Interp.complex, hkm, hkq, hkk, Toolkit.intValue_complex_neg_one]
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    obtain ⟨hst, hDt⟩ := hD t hF.self_of_nhds
-    have eA : (Complex.sin (env "c" + env "d" * t)) ^ (q) =
-        (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) * (Complex.sin (env "c" + env "d" * t)) :=
-        by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Complex.sin (env "c" + env "d" * t)) (q - 1) 1 (by omega)
-      rwa [show q - 1 + ((1 : ℕ) : ℤ) = q by push_cast; ring, pow_one] at this
-    have eB : (Complex.cot (env "c" + env "d" * t)) ^ (k) =
-        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) * (Complex.cot (env "c" + env "d" * t)) :=
-        by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Complex.cot (env "c" + env "d" * t)) (k - 1) 1 (by omega)
-      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
-    rw [eA, eB]
-    generalize (env "e" + env "f" * t) ^ m = Q
-    generalize (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) = QA
-    generalize (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
-    simp only [Complex.cot_eq_cos_div_sin]
-    generalize hE : env "a" + env "b" * Complex.cos (env "c" + env "d" * t) = Dz at hDt ⊢
-    field_simp
-    rw [← hE]
-    ring
-
-theorem rule29_nondegenerate_real : rule29_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule29_nondegenerate.conditions rule29_nondegenerate.body
-    rule29_nondegenerate.result rule29_nondegenerate.integrals
-  intro env hc t hF
-  have hl : env "a" ≠ 0 := by
-    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule29_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm] at h
-  rcases hkq : intValue? (env "p") with _ | q
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm, hkq] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk] at h
-  have hmpos : 0 < m := by
-    have h := hc (.gt (.var "m") (.int 0)) (by simp [rule29_nondegenerate])
-    have h' : (0 : ℝ) < env "m" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkm] at h'
-    exact_mod_cast h'
-  have hqpos : 0 < q := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule29_nondegenerate])
-    have h' : (0 : ℝ) < env "p" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkq] at h'
-    exact_mod_cast h'
-  have hkpos : 0 < k := by
-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule29_nondegenerate])
-    have h' : (0 : ℝ) < env "n" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkk] at h'
-    exact_mod_cast h'
-  have hm0 : ¬ m < 0 := by omega
-  have hq0 : ¬ q < 0 := by omega
-  have hk0 : ¬ k < 0 := by omega
-  have hq1 : ¬ q - 1 < 0 := by omega
-  have hk1 : ¬ k - 1 < 0 := by omega
-  have hq1' : ¬ q + 1 < 0 := by omega
-  have hk1' : ¬ k + 1 < 0 := by omega
-  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule29_nondegenerate.body →
-      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
-      Real.sin (env "c" + env "d" * w) ≠ 0 := by
-    intro w h
-    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk, hm0, hq0, hk0, Toolkit.intValue_real_neg_one] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;>
-    · filter_upwards [hF] with w hw
-      obtain ⟨hsw, hDw⟩ := hD w hw
-      simp [Defined, eval, Interp.real, hkm, hkq, hkk, en1, ep1', hm0, hq0, hk0, hk1, hq1', Toolkit.intValue_real_neg_one,
-          hsw] at hDw ⊢
-      try tauto
-  · filter_upwards with w
-    simp [rule29_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
-  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
-      forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
-        (Real.cos (env "c" + env "d" * t)) ^ q * (Real.cot (env "c" + env "d" * t)) ^ k) t := by
-      convert hΦ1 using 1
-      simp [eval, Interp.real, hkm, hkq, hkk]
-    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
-        (Real.cos (env "c" + env "d" * t)) ^ (q + 1) *
-        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) *
-        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹) t := by
-      convert hΦ2 using 1
-      simp [eval, Interp.real, hkm, en1, ep1', Toolkit.intValue_real_neg_one]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule29_nondegenerate.integrals.map (·.1)) Φ
-        "x" w) rule29_nondegenerate.result) = fun w => (env "a")⁻¹ * Φ "I1" w +
-            -(env "b" * (env "a")⁻¹) * Φ "I2" w := by
-      funext w
-      simp [rule29_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one]
-    have hEF : eval Interp.real (Function.update env "x" t) rule29_nondegenerate.body =
-        (env "e" + env "f" * t) ^ m * (Real.cos (env "c" + env "d" * t)) ^ q *
-        (Real.cot (env "c" + env "d" * t)) ^ k *
-        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹ := by
-      simp [rule29_nondegenerate, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one]
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    obtain ⟨hst, hDt⟩ := hD t hF.self_of_nhds
-    have eA : (Real.cos (env "c" + env "d" * t)) ^ (q + 1) =
-        (Real.cos (env "c" + env "d" * t)) ^ (q) * (Real.cos (env "c" + env "d" * t)) := by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Real.cos (env "c" + env "d" * t)) (q) 1 (by omega)
-      rwa [show q + ((1 : ℕ) : ℤ) = q + 1 by push_cast; ring, pow_one] at this
-    have eB : (Real.cot (env "c" + env "d" * t)) ^ (k) =
-        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) * (Real.cot (env "c" + env "d" * t)) := by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Real.cot (env "c" + env "d" * t)) (k - 1) 1 (by omega)
-      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
-    rw [eA, eB]
-    generalize (env "e" + env "f" * t) ^ m = Q
-    generalize (Real.cos (env "c" + env "d" * t)) ^ (q) = QA
-    generalize (Real.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
-    simp only [Real.cot_eq_cos_div_sin]
-    generalize hE : env "a" + env "b" * Real.sin (env "c" + env "d" * t) = Dz at hDt ⊢
-    field_simp
-    rw [← hE]
-    ring
-
-theorem rule29_nondegenerate_complex : rule29_nondegenerate.Holds .complex := by
-  show AntiderivRecHolds Interp.complex "x" rule29_nondegenerate.conditions rule29_nondegenerate.body
-    rule29_nondegenerate.result rule29_nondegenerate.integrals
-  intro env hc t hF
-  have hl : env "a" ≠ 0 := by
-    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule29_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm] at h
-  rcases hkq : intValue? (env "p") with _ | q
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm, hkq] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk] at h
-  have hmpos : 0 < m := by
-    have h := hc (.gt (.var "m") (.int 0)) (by simp [rule29_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex] at h
-    have h' := h.2
-    rw [(intValue?_eq _ _).1 hkm] at h'
-    have h'' : (0 : ℝ) < m := by simpa using h'
-    exact_mod_cast h''
-  have hqpos : 0 < q := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule29_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex] at h
-    have h' := h.2
-    rw [(intValue?_eq _ _).1 hkq] at h'
-    have h'' : (0 : ℝ) < q := by simpa using h'
-    exact_mod_cast h''
-  have hkpos : 0 < k := by
-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule29_nondegenerate])
-    simp [Cond.Holds, Defined, eval, Interp.complex] at h
-    have h' := h.2
-    rw [(intValue?_eq _ _).1 hkk] at h'
-    have h'' : (0 : ℝ) < k := by simpa using h'
-    exact_mod_cast h''
-  have hm0 : ¬ m < 0 := by omega
-  have hq0 : ¬ q < 0 := by omega
-  have hk0 : ¬ k < 0 := by omega
-  have hq1 : ¬ q - 1 < 0 := by omega
-  have hk1 : ¬ k - 1 < 0 := by omega
-  have hq1' : ¬ q + 1 < 0 := by omega
-  have hk1' : ¬ k + 1 < 0 := by omega
-  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hD : ∀ w, Defined Interp.complex (Function.update env "x" w) rule29_nondegenerate.body →
-      Complex.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
-      Complex.sin (env "c" + env "d" * w) ≠ 0 := by
-    intro w h
-    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk, hm0, hq0, hk0,
-        Toolkit.intValue_complex_neg_one] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;>
-    · filter_upwards [hF] with w hw
-      obtain ⟨hsw, hDw⟩ := hD w hw
-      simp [Defined, eval, Interp.complex, hkm, hkq, hkk, en1, ep1', hm0, hq0, hk0, hk1, hq1',
-          Toolkit.intValue_complex_neg_one, hsw] at hDw ⊢
-      try tauto
-  · filter_upwards with w
-    simp [rule29_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hl]
-  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
-      forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
-        (Complex.cos (env "c" + env "d" * t)) ^ q * (Complex.cot (env "c" + env "d" * t)) ^ k) t :=
-        by
-      convert hΦ1 using 1
-      simp [eval, Interp.complex, hkm, hkq, hkk]
-    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
-        (Complex.cos (env "c" + env "d" * t)) ^ (q + 1) *
-        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) *
-        (env "a" + env "b" * Complex.sin (env "c" + env "d" * t))⁻¹) t := by
-      convert hΦ2 using 1
-      simp [eval, Interp.complex, hkm, en1, ep1', Toolkit.intValue_complex_neg_one]
-    have hfun : (fun w => eval Interp.complex (recEnv env (rule29_nondegenerate.integrals.map (·.1)) Φ
-        "x" w) rule29_nondegenerate.result) = fun w => (env "a")⁻¹ * Φ "I1" w +
-            -(env "b" * (env "a")⁻¹) * Φ "I2" w := by
-      funext w
-      simp [rule29_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one]
-    have hEF : eval Interp.complex (Function.update env "x" t) rule29_nondegenerate.body =
-        (env "e" + env "f" * t) ^ m * (Complex.cos (env "c" + env "d" * t)) ^ q *
-        (Complex.cot (env "c" + env "d" * t)) ^ k *
-        (env "a" + env "b" * Complex.sin (env "c" + env "d" * t))⁻¹ := by
-      simp [rule29_nondegenerate, eval, Interp.complex, hkm, hkq, hkk, Toolkit.intValue_complex_neg_one]
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    obtain ⟨hst, hDt⟩ := hD t hF.self_of_nhds
-    have eA : (Complex.cos (env "c" + env "d" * t)) ^ (q + 1) =
-        (Complex.cos (env "c" + env "d" * t)) ^ (q) * (Complex.cos (env "c" + env "d" * t)) := by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Complex.cos (env "c" + env "d" * t)) (q) 1 (by omega)
-      rwa [show q + ((1 : ℕ) : ℤ) = q + 1 by push_cast; ring, pow_one] at this
-    have eB : (Complex.cot (env "c" + env "d" * t)) ^ (k) =
-        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) * (Complex.cot (env "c" + env "d" * t)) :=
-        by
-      have := Toolkit.zpow_add_natCast_of_nonneg (Complex.cot (env "c" + env "d" * t)) (k - 1) 1 (by omega)
-      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
-    rw [eA, eB]
-    generalize (env "e" + env "f" * t) ^ m = Q
-    generalize (Complex.cos (env "c" + env "d" * t)) ^ (q) = QA
-    generalize (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
-    simp only [Complex.cot_eq_cos_div_sin]
-    generalize hE : env "a" + env "b" * Complex.sin (env "c" + env "d" * t) = Dz at hDt ⊢
-    field_simp
-    rw [← hE]
-    ring
-
-theorem rule31_nondegenerate_real : rule31_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule31_nondegenerate.conditions rule31_nondegenerate.body
-    rule31_nondegenerate.result rule31_nondegenerate.integrals
-  intro env hc t hF
-  have hl : env "a" ≠ 0 := by
-    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule31_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule31_nondegenerate, Defined, eval, Interp.real, hkm] at h
-  rcases hkq : intValue? (env "p") with _ | q
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule31_nondegenerate, Defined, eval, Interp.real, hkm, hkq] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule31_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk] at h
-  have hmpos : 0 < m := by
-    have h := hc (.gt (.var "m") (.int 0)) (by simp [rule31_nondegenerate])
-    have h' : (0 : ℝ) < env "m" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkm] at h'
-    exact_mod_cast h'
-  have hqpos : 0 < q := by
-    have h := hc (.gt (.var "p") (.int 0)) (by simp [rule31_nondegenerate])
-    have h' : (0 : ℝ) < env "p" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkq] at h'
-    exact_mod_cast h'
-  have hkpos : 0 < k := by
-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule31_nondegenerate])
-    have h' : (0 : ℝ) < env "n" := by simpa [Cond.Holds, Defined, eval, Interp.real] using h
-    rw [(intValue?_eq _ _).1 hkk] at h'
-    exact_mod_cast h'
-  have hm0 : ¬ m < 0 := by omega
-  have hq0 : ¬ q < 0 := by omega
-  have hk0 : ¬ k < 0 := by omega
-  have hq1 : ¬ q - 1 < 0 := by omega
-  have hk1 : ¬ k - 1 < 0 := by omega
-  have hq1' : ¬ q + 1 < 0 := by omega
-  have hk1' : ¬ k + 1 < 0 := by omega
-  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
-  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule31_nondegenerate.body →
-      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
-      Real.sin (env "c" + env "d" * w) ≠ 0 := by
-    intro w h
-    simp [rule31_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk, hm0, hq0, hk0, Toolkit.intValue_real_neg_one, Fn.csc]
-        at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule31_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;>
-    · filter_upwards [hF] with w hw
-      obtain ⟨hsw, hDw⟩ := hD w hw
-      simp [Defined, eval, Interp.real, hkm, hkq, hkk, en1, hm0, hq0, Toolkit.intValue_real_neg_one, Fn.csc, hsw] at hDw ⊢
-      try tauto
-  · filter_upwards with w
-    simp [rule31_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
-  · simp only [rule31_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
-      forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
-        (Real.cos (env "c" + env "d" * t)) ^ q * ((Real.sin (env "c" + env "d" * t))⁻¹) ^ k) t := by
-      convert hΦ1 using 1
-      simp [eval, Interp.real, hkm, hkq, hkk, Fn.csc]
-    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
-        (Real.cos (env "c" + env "d" * t)) ^ q * ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k - 1) *
-        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹) t := by
-      convert hΦ2 using 1
-      simp [eval, Interp.real, hkm, hkq, en1, Toolkit.intValue_real_neg_one, Fn.csc]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule31_nondegenerate.integrals.map (·.1)) Φ
-        "x" w) rule31_nondegenerate.result) = fun w => (env "a")⁻¹ * Φ "I1" w +
-            -(env "b" * (env "a")⁻¹) * Φ "I2" w := by
-      funext w
-      simp [rule31_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one]
-    have hEF : eval Interp.real (Function.update env "x" t) rule31_nondegenerate.body =
-        (env "e" + env "f" * t) ^ m * (Real.cos (env "c" + env "d" * t)) ^ q *
-        ((Real.sin (env "c" + env "d" * t))⁻¹) ^ k *
-        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹ := by
-      simp [rule31_nondegenerate, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one, Fn.csc]
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    obtain ⟨hst, hDt⟩ := hD t hF.self_of_nhds
-    have eB : ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k) =
-        ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k - 1) *
-        ((Real.sin (env "c" + env "d" * t))⁻¹) := by
-      have := Toolkit.zpow_add_natCast_of_nonneg ((Real.sin (env "c" + env "d" * t))⁻¹) (k - 1) 1 (by omega)
-      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
-    rw [eB]
-    generalize (env "e" + env "f" * t) ^ m = Q
-    generalize (Real.cos (env "c" + env "d" * t)) ^ (q) = QA
-    generalize ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k - 1) = QB
-    generalize hE : env "a" + env "b" * Real.sin (env "c" + env "d" * t) = Dz at hDt ⊢
-    field_simp
-    rw [← hE]
-    ring
-
 theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
   show AntiderivRecHolds Interp.real "x" rule32_nondegenerate.conditions rule32_nondegenerate.body
     rule32_nondegenerate.result rule32_nondegenerate.integrals
@@ -1382,6 +726,88 @@ theorem rule32_nondegenerate_real : rule32_nondegenerate.Holds .real := by
     generalize (Real.sin (env "c" + env "d" * t)) ^ (q) = QA
     generalize ((Real.cos (env "c" + env "d" * t))⁻¹) ^ (k - 1) = QB
     generalize hE : env "a" + env "b" * Real.cos (env "c" + env "d" * t) = Dz at hDt ⊢
+    field_simp
+    rw [← hE]
+    ring
+
+theorem rule31_listRule31_real : rule31_listRule31.Holds .real := by
+  show AntiderivRecHolds Interp.real "x" rule31_listRule31.conditions rule31_listRule31.body
+    rule31_listRule31.result rule31_listRule31.integrals
+  intro env hc t hF
+  have hl : env "a" ≠ 0 := by
+    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule31_listRule31])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule31_listRule31, Defined, eval, Interp.real, hkm] at h
+  rcases hkq : intValue? (env "p") with _ | q
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule31_listRule31, Defined, eval, Interp.real, hkm, hkq] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule31_listRule31, Defined, eval, Interp.real, hkm, hkq, hkk] at h
+  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule31_listRule31.body →
+      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
+      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ (m < 0 → env "e" + env "f" * w ≠ 0) ∧
+      (q < 0 → Real.cos (env "c" + env "d" * w) ≠ 0) := by
+    intro w h
+    simp [rule31_listRule31, Defined, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one, Fn.csc]
+        at h ⊢
+    tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule31_listRule31, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl <;>
+    · filter_upwards [hF] with w hw
+      obtain ⟨hsw, hDw⟩ := hD w hw
+      simp [Defined, eval, Interp.real, hkm, hkq, hkk, en1, Toolkit.intValue_real_neg_one, Fn.csc, hsw] at hDw ⊢
+      try tauto
+  · filter_upwards with w
+    simp [rule31_listRule31, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
+  · simp only [rule31_listRule31, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
+        (Real.cos (env "c" + env "d" * t)) ^ q * ((Real.sin (env "c" + env "d" * t))⁻¹) ^ k) t := by
+      convert hΦ1 using 1
+      simp [eval, Interp.real, hkm, hkq, hkk, Fn.csc]
+    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
+        (Real.cos (env "c" + env "d" * t)) ^ q * ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k - 1) *
+        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹) t := by
+      convert hΦ2 using 1
+      simp [eval, Interp.real, hkm, hkq, en1, Toolkit.intValue_real_neg_one, Fn.csc]
+    have hfun : (fun w => eval Interp.real (recEnv env (rule31_listRule31.integrals.map (·.1)) Φ
+        "x" w) rule31_listRule31.result) = fun w => (env "a")⁻¹ * Φ "I1" w +
+            -(env "b" * (env "a")⁻¹) * Φ "I2" w := by
+      funext w
+      simp [rule31_listRule31, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one]
+    have hEF : eval Interp.real (Function.update env "x" t) rule31_listRule31.body =
+        (env "e" + env "f" * t) ^ m * (Real.cos (env "c" + env "d" * t)) ^ q *
+        ((Real.sin (env "c" + env "d" * t))⁻¹) ^ k *
+        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹ := by
+      simp [rule31_listRule31, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one, Fn.csc]
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    obtain ⟨hst, hDt, -⟩ := hD t hF.self_of_nhds
+    have eB : ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k) =
+        ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k - 1) *
+        ((Real.sin (env "c" + env "d" * t))⁻¹) := by
+      rw [← zpow_add_one₀ (inv_ne_zero hst), sub_add_cancel]
+    rw [eB]
+    generalize (env "e" + env "f" * t) ^ m = Q
+    generalize (Real.cos (env "c" + env "d" * t)) ^ (q) = QA
+    generalize ((Real.sin (env "c" + env "d" * t))⁻¹) ^ (k - 1) = QB
+    generalize hE : env "a" + env "b" * Real.sin (env "c" + env "d" * t) = Dz at hDt ⊢
     field_simp
     rw [← hE]
     ring
@@ -1498,232 +924,6 @@ theorem rule26_nondegenerate_complex : rule26_nondegenerate.Holds .complex :=
 end
 
 section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-/-- **4.7.9 #27** with `b ≠ 0`, `m, n, p > 0`: `cos tan = sin` splits `cos tan / (a + b sin)`.** -/
-theorem rubi479r27Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r)
-    (htan : ∀ u : 𝕜, I.tanDefined u → I.tan u * I.cos u = I.sin u) :
-    AntiderivRecHolds I "x" rule27_nondegenerate.conditions rule27_nondegenerate.body rule27_nondegenerate.result rule27_nondegenerate.integrals := by
-  intro env hc t hF
-  have hb0 : env "b" ≠ 0 := by
-    have h := hc (.ne (.var "b") (.int 0)) (by simp [rule27_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  have hg_m := hc (.gt (.var "m") (.int 0)) (by simp [rule27_nondegenerate])
-  rcases hk_m : I.toInt? (env "m") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule27_nondegenerate, Defined, eval, hk_m] at h
-  have h_m : env "m" = (k : 𝕜) := (I.toInt?_eq _ _).1 hk_m
-  have hp_m : 0 < k := by
-    simp only [Cond.Holds, Defined, eval, true_and] at hg_m
-    rw [h_m] at hg_m
-    have h' : I.lt ((((0 : ℤ)) : ℚ) : 𝕜) ((k : ℚ) : 𝕜) := by
-      rw [Rat.cast_intCast, Rat.cast_intCast]; simpa using hg_m
-    exact_mod_cast (hlt _ _).1 h'
-  have hg_n := hc (.gt (.var "n") (.int 0)) (by simp [rule27_nondegenerate])
-  rcases hk_n : I.toInt? (env "n") with _ | j
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n] at h
-  have h_n : env "n" = (j : 𝕜) := (I.toInt?_eq _ _).1 hk_n
-  have hp_n : 0 < j := by
-    simp only [Cond.Holds, Defined, eval, true_and] at hg_n
-    rw [h_n] at hg_n
-    have h' : I.lt ((((0 : ℤ)) : ℚ) : 𝕜) ((j : ℚ) : 𝕜) := by
-      rw [Rat.cast_intCast, Rat.cast_intCast]; simpa using hg_n
-    exact_mod_cast (hlt _ _).1 h'
-  have hg_p := hc (.gt (.var "p") (.int 0)) (by simp [rule27_nondegenerate])
-  rcases hk_p : I.toInt? (env "p") with _ | l
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p] at h
-  have h_p : env "p" = (l : 𝕜) := (I.toInt?_eq _ _).1 hk_p
-  have hp_p : 0 < l := by
-    simp only [Cond.Holds, Defined, eval, true_and] at hg_p
-    rw [h_p] at hg_p
-    have h' : I.lt ((((0 : ℤ)) : ℚ) : 𝕜) ((l : ℚ) : 𝕜) := by
-      rw [Rat.cast_intCast, Rat.cast_intCast]; simpa using hg_p
-    exact_mod_cast (hlt _ _).1 h'
-  have e1 : I.toInt? (env "n" + -1 * 1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
-  have e1' : I.toInt? (env "n" + -1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
-  have e2 : I.toInt? (env "p" + -1 * 1) = some (l + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have e2' : I.toInt? (env "p" + -1) = some (l + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have h0 := hF.self_of_nhds
-  simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at h0
-  have htd : I.tanDefined (env "c" + env "d" * t) := by tauto
-  have hA0 : (env "a" + env "b" * I.sin (env "c" + env "d" * t)) ≠ 0 := by tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl
-    all_goals
-      filter_upwards [hF] with w hw
-      simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at hw
-      simp [Defined, eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
-      first
-        | done
-        | exact hw.1
-        | exact ⟨⟨hw.1.1, hw.1.2.1, fun h => absurd h (by omega)⟩, hw.2⟩
-        | exact ⟨⟨hw.1.1.1, fun h => absurd h (by omega)⟩, hw.1.2.1, fun h => absurd h (by omega)⟩
-        | exact ⟨⟨⟨hw.1.1.1, fun h => absurd h (by omega)⟩, hw.1.2.1, fun h => absurd h (by omega)⟩, hw.2⟩
-  · exact Eventually.of_forall fun w => by simp [rule27_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, hb0]
-  · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((((env "e" + (env "f" * t)) ^ k * I.cos (env "c" + (env "d" * t)) ^ (l + ((-1) * 1))) * I.tan (env "c" + (env "d" * t)) ^ (j + ((-1) * 1)))) t := by
-      convert hΦ1 using 1
-      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
-    have hΦ2' : HasDerivAt (Φ "I2") (((((env "e" + (env "f" * t)) ^ k * I.cos (env "c" + (env "d" * t)) ^ (l + ((-1) * 1))) * I.tan (env "c" + (env "d" * t)) ^ (j + ((-1) * 1))) * (env "a" + (env "b" * I.sin (env "c" + (env "d" * t))))⁻¹)) t := by
-      convert hΦ2 using 1
-      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
-    have hEF : eval I (Function.update env "x" t) rule27_nondegenerate.body = ((((env "e" + (env "f" * t)) ^ k * I.cos (env "c" + (env "d" * t)) ^ l) * I.tan (env "c" + (env "d" * t)) ^ j) * (env "a" + (env "b" * I.sin (env "c" + (env "d" * t))))⁻¹) := by
-      simp [rule27_nondegenerate, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one]
-    have hfun : (fun w => eval I (recEnv env (rule27_nondegenerate.integrals.map (·.1)) Φ "x" w) rule27_nondegenerate.result) =
-        fun w => (((1 * (env "b")⁻¹) * Φ "I1" w) + ((((-1) * env "a") * (env "b")⁻¹) * Φ "I2" w)) := by
-      funext w
-      simp [rule27_nondegenerate, eval, recEnv, Toolkit.toInt_neg_one]
-      try first | ring1 | simp
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    have hs_j : I.tan (env "c" + env "d" * t) ^ j = I.tan (env "c" + env "d" * t) ^ (j - 1) * I.tan (env "c" + env "d" * t) := by
-      rw [← Toolkit.zpow_add_one_of _ _ (Or.inr (by omega)), sub_add_cancel]
-    have hs_l : I.cos (env "c" + env "d" * t) ^ l = I.cos (env "c" + env "d" * t) ^ (l - 1) * I.cos (env "c" + env "d" * t) := by
-      rw [← Toolkit.zpow_add_one_of _ _ (Or.inr (by omega)), sub_add_cancel]
-    rw [hs_j, hs_l, show j + -1 * 1 = j - 1 by ring, show l + -1 * 1 = l - 1 by ring]
-
-    have hts := htan _ htd
-    have hAA : (env "a" + env "b" * I.sin (env "c" + env "d" * t)) * (env "a" + env "b" * I.sin (env "c" + env "d" * t))⁻¹ = 1 := mul_inv_cancel₀ hA0
-    have haa : env "b" * (env "b")⁻¹ = 1 := mul_inv_cancel₀ hb0
-    generalize (env "e" + env "f" * t) ^ k = P
-    generalize I.tan (env "c" + env "d" * t) ^ (j - 1) = Tn1
-    generalize I.cos (env "c" + env "d" * t) ^ (l - 1) = Cp1
-    generalize (env "a" + env "b" * I.sin (env "c" + env "d" * t))⁻¹ = Ai at hAA ⊢
-    generalize (env "b")⁻¹ = ai at haa ⊢
-    linear_combination (P * Tn1 * Cp1) * ((-ai) * hAA + (I.sin (env "c" + env "d" * t) * Ai) * haa - Ai * hts)
-
-theorem rule27_nondegenerate_real : rule27_nondegenerate.Holds .real :=
-  rubi479r27Nondeg_holds Interp.real Interp.real_lt_rat (fun u hu => by
-    show Real.tan u * Real.cos u = Real.sin u
-    rw [Real.tan_eq_sin_div_cos]; exact div_mul_cancel₀ _ hu)
-
-theorem rule27_nondegenerate_complex : rule27_nondegenerate.Holds .complex :=
-  rubi479r27Nondeg_holds Interp.complex Interp.complex_lt_rat (fun u hu => by
-    show Complex.tan u * Complex.cos u = Complex.sin u
-    rw [Complex.tan]; exact div_mul_cancel₀ _ hu)
-
-/-- **4.7.9 #30** with `a ≠ 0`, `m, n, p > 0`: with `sin = tan cos`, `tan / (a + b cos) = tan/a - (b/a) sin / (a + b cos)`.** -/
-theorem rubi479r30Nondeg_holds (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r)
-    (htan : ∀ u : 𝕜, I.tanDefined u → I.tan u * I.cos u = I.sin u) :
-    AntiderivRecHolds I "x" rule30_nondegenerate.conditions rule30_nondegenerate.body rule30_nondegenerate.result rule30_nondegenerate.integrals := by
-  intro env hc t hF
-  have ha0 : env "a" ≠ 0 := by
-    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule30_nondegenerate])
-    simpa [Cond.Holds, Defined, eval] using h
-  have hg_m := hc (.gt (.var "m") (.int 0)) (by simp [rule30_nondegenerate])
-  rcases hk_m : I.toInt? (env "m") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule30_nondegenerate, Defined, eval, hk_m] at h
-  have h_m : env "m" = (k : 𝕜) := (I.toInt?_eq _ _).1 hk_m
-  have hp_m : 0 < k := by
-    simp only [Cond.Holds, Defined, eval, true_and] at hg_m
-    rw [h_m] at hg_m
-    have h' : I.lt ((((0 : ℤ)) : ℚ) : 𝕜) ((k : ℚ) : 𝕜) := by
-      rw [Rat.cast_intCast, Rat.cast_intCast]; simpa using hg_m
-    exact_mod_cast (hlt _ _).1 h'
-  have hg_n := hc (.gt (.var "n") (.int 0)) (by simp [rule30_nondegenerate])
-  rcases hk_n : I.toInt? (env "n") with _ | j
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n] at h
-  have h_n : env "n" = (j : 𝕜) := (I.toInt?_eq _ _).1 hk_n
-  have hp_n : 0 < j := by
-    simp only [Cond.Holds, Defined, eval, true_and] at hg_n
-    rw [h_n] at hg_n
-    have h' : I.lt ((((0 : ℤ)) : ℚ) : 𝕜) ((j : ℚ) : 𝕜) := by
-      rw [Rat.cast_intCast, Rat.cast_intCast]; simpa using hg_n
-    exact_mod_cast (hlt _ _).1 h'
-  have hg_p := hc (.gt (.var "p") (.int 0)) (by simp [rule30_nondegenerate])
-  rcases hk_p : I.toInt? (env "p") with _ | l
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p] at h
-  have h_p : env "p" = (l : 𝕜) := (I.toInt?_eq _ _).1 hk_p
-  have hp_p : 0 < l := by
-    simp only [Cond.Holds, Defined, eval, true_and] at hg_p
-    rw [h_p] at hg_p
-    have h' : I.lt ((((0 : ℤ)) : ℚ) : 𝕜) ((l : ℚ) : 𝕜) := by
-      rw [Rat.cast_intCast, Rat.cast_intCast]; simpa using hg_p
-    exact_mod_cast (hlt _ _).1 h'
-  have e1 : I.toInt? (env "n" + -1 * 1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
-  have e1' : I.toInt? (env "n" + -1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
-  have e2 : I.toInt? (env "p" + 1) = some (l + 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
-  have h0 := hF.self_of_nhds
-  simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at h0
-  have htd : I.tanDefined (env "c" + env "d" * t) := by tauto
-  have hA0 : (env "a" + env "b" * I.cos (env "c" + env "d" * t)) ≠ 0 := by tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule30_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl
-    all_goals
-      filter_upwards [hF] with w hw
-      simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at hw
-      simp [Defined, eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
-      first
-        | done
-        | exact hw.1
-        | exact ⟨⟨hw.1.1, hw.1.2.1, fun h => absurd h (by omega)⟩, hw.2⟩
-        | exact ⟨⟨hw.1.1.1, fun h => absurd h (by omega)⟩, hw.1.2.1, fun h => absurd h (by omega)⟩
-        | exact ⟨⟨⟨hw.1.1.1, fun h => absurd h (by omega)⟩, hw.1.2.1, fun h => absurd h (by omega)⟩, hw.2⟩
-  · exact Eventually.of_forall fun w => by simp [rule30_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, ha0]
-  · simp only [rule30_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") ((((env "e" + (env "f" * t)) ^ k * I.sin (env "c" + (env "d" * t)) ^ l) * I.tan (env "c" + (env "d" * t)) ^ j)) t := by
-      convert hΦ1 using 1
-      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
-    have hΦ2' : HasDerivAt (Φ "I2") (((((env "e" + (env "f" * t)) ^ k * I.sin (env "c" + (env "d" * t)) ^ (l + 1)) * I.tan (env "c" + (env "d" * t)) ^ (j + ((-1) * 1))) * (env "a" + (env "b" * I.cos (env "c" + (env "d" * t))))⁻¹)) t := by
-      convert hΦ2 using 1
-      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
-    have hEF : eval I (Function.update env "x" t) rule30_nondegenerate.body = ((((env "e" + (env "f" * t)) ^ k * I.sin (env "c" + (env "d" * t)) ^ l) * I.tan (env "c" + (env "d" * t)) ^ j) * (env "a" + (env "b" * I.cos (env "c" + (env "d" * t))))⁻¹) := by
-      simp [rule30_nondegenerate, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one]
-    have hfun : (fun w => eval I (recEnv env (rule30_nondegenerate.integrals.map (·.1)) Φ "x" w) rule30_nondegenerate.result) =
-        fun w => (((1 * (env "a")⁻¹) * Φ "I1" w) + ((((-1) * env "b") * (env "a")⁻¹) * Φ "I2" w)) := by
-      funext w
-      simp [rule30_nondegenerate, eval, recEnv, Toolkit.toInt_neg_one]
-      try first | ring1 | simp
-    rw [hfun, hEF]
-    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
-    have hs_j : I.tan (env "c" + env "d" * t) ^ j = I.tan (env "c" + env "d" * t) ^ (j - 1) * I.tan (env "c" + env "d" * t) := by
-      rw [← Toolkit.zpow_add_one_of _ _ (Or.inr (by omega)), sub_add_cancel]
-    have hs_l : I.sin (env "c" + env "d" * t) ^ (l + 1) = I.sin (env "c" + env "d" * t) ^ l * I.sin (env "c" + env "d" * t) := Toolkit.zpow_add_one_of _ _ (Or.inr (by omega))
-    rw [hs_j, hs_l, show j + -1 * 1 = j - 1 by ring]
-
-    have hts := htan _ htd
-    have hAA : (env "a" + env "b" * I.cos (env "c" + env "d" * t)) * (env "a" + env "b" * I.cos (env "c" + env "d" * t))⁻¹ = 1 := mul_inv_cancel₀ hA0
-    have haa : env "a" * (env "a")⁻¹ = 1 := mul_inv_cancel₀ ha0
-    generalize (env "e" + env "f" * t) ^ k = P
-    generalize I.tan (env "c" + env "d" * t) ^ (j - 1) = Tn1
-    generalize I.sin (env "c" + env "d" * t) ^ l = Sp
-    generalize (env "a" + env "b" * I.cos (env "c" + env "d" * t))⁻¹ = Ai at hAA ⊢
-    generalize (env "a")⁻¹ = ai at haa ⊢
-    linear_combination (P * Tn1 * Sp) * ((I.tan (env "c" + env "d" * t) * Ai) * haa - (I.tan (env "c" + env "d" * t) * ai) * hAA + (env "b" * ai * Ai) * hts)
-
-theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real :=
-  rubi479r30Nondeg_holds Interp.real Interp.real_lt_rat (fun u hu => by
-    show Real.tan u * Real.cos u = Real.sin u
-    rw [Real.tan_eq_sin_div_cos]; exact div_mul_cancel₀ _ hu)
-
-theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex :=
-  rubi479r30Nondeg_holds Interp.complex Interp.complex_lt_rat (fun u hu => by
-    show Complex.tan u * Complex.cos u = Complex.sin u
-    rw [Complex.tan]; exact div_mul_cancel₀ _ hu)
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
@@ -1782,6 +982,835 @@ theorem rule26_listRule26_fractional_complex : rule26_listRule26.HoldsF .complex
 
 end
 
+section
+open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 Filter Topology
+open OSR.IntegrationNum1.Helpers (migrated)
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-! ### The rules where a power with an integer exponent has its usual value at base 0 -/
+
+/-- integration.rubi_4_7_9_r28 with non-degeneracy conditions (numerically checked) -/
+def rule28_nondegenerate : CRule where
+  id := "integration.rubi_4_7_9_r28_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:28"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "b") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))))),
+    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
+  priority := 10613
+  description := "RUBI 4.7.9 #28"
+  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:28" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#28"
+
+theorem rule28_nondegenerate_real : rule28_nondegenerate.Holds .real := by
+  show AntiderivRecHolds Interp.real "x" rule28_nondegenerate.conditions rule28_nondegenerate.body
+    rule28_nondegenerate.result rule28_nondegenerate.integrals
+  intro env hc t hF
+  have hl : env "b" ≠ 0 := by
+    have h := hc (.ne (.var "b") (.int 0)) (by simp [rule28_nondegenerate])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm] at h
+  rcases hkq : intValue? (env "p") with _ | q
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm, hkq] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk] at h
+  have hqne : q ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "p") (.int 0)) (by simp [rule28_nondegenerate])
+    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkq, hz] at h
+  have hkne : k ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "n") (.int 0)) (by simp [rule28_nondegenerate])
+    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
+  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule28_nondegenerate.body →
+      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
+      Real.cos (env "c" + env "d" * w) ≠ 0 ∧
+      (m < 0 → env "e" + env "f" * w ≠ 0) ∧ (q < 0 → Real.sin (env "c" + env "d" * w) ≠ 0) ∧
+      (k < 0 → Real.cot (env "c" + env "d" * w) ≠ 0) := by
+    intro w h
+    simp [rule28_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one] at h ⊢
+    tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl <;>
+    · filter_upwards [hF] with w hw
+      obtain ⟨hsw, hDw⟩ := hD w hw
+      simp [Defined, eval, Interp.real, hkm, ep1, en1, Toolkit.intValue_real_neg_one, hsw] at hDw ⊢
+      try grind
+  · filter_upwards with w
+    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
+  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
+        (Real.sin (env "c" + env "d" * t)) ^ (q - 1) *
+        (Real.cot (env "c" + env "d" * t)) ^ (k - 1)) t := by
+      convert hΦ1 using 1
+      simp [eval, Interp.real, hkm, ep1, en1]
+    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
+        (Real.sin (env "c" + env "d" * t)) ^ (q - 1) *
+        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) *
+        (env "a" + env "b" * Real.cos (env "c" + env "d" * t))⁻¹) t := by
+      convert hΦ2 using 1
+      simp [eval, Interp.real, hkm, ep1, en1, Toolkit.intValue_real_neg_one]
+    have hfun : (fun w => eval Interp.real (recEnv env (rule28_nondegenerate.integrals.map (·.1)) Φ
+        "x" w) rule28_nondegenerate.result) = fun w => (env "b")⁻¹ * Φ "I1" w +
+            -(env "a" * (env "b")⁻¹) * Φ "I2" w := by
+      funext w
+      simp [rule28_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one]
+    have hEF : eval Interp.real (Function.update env "x" t) rule28_nondegenerate.body =
+        (env "e" + env "f" * t) ^ m * (Real.sin (env "c" + env "d" * t)) ^ q *
+        (Real.cot (env "c" + env "d" * t)) ^ k *
+        (env "a" + env "b" * Real.cos (env "c" + env "d" * t))⁻¹ := by
+      simp [rule28_nondegenerate, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one]
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    obtain ⟨hst, hDt, -, hqt, hkt⟩ := hD t hF.self_of_nhds
+    have eA : (Real.sin (env "c" + env "d" * t)) ^ (q) =
+        (Real.sin (env "c" + env "d" * t)) ^ (q - 1) * (Real.sin (env "c" + env "d" * t)) := by
+      have := Toolkit.zpow_add_natCast_of (Real.sin (env "c" + env "d" * t)) (q - 1) 1
+        (by by_cases h : q < 0; exacts [Or.inl (hqt h), Or.inr (by omega)])
+      rwa [show q - 1 + ((1 : ℕ) : ℤ) = q by push_cast; ring, pow_one] at this
+    have eB : (Real.cot (env "c" + env "d" * t)) ^ (k) =
+        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) * (Real.cot (env "c" + env "d" * t)) := by
+      have := Toolkit.zpow_add_natCast_of (Real.cot (env "c" + env "d" * t)) (k - 1) 1
+        (by by_cases h : k < 0; exacts [Or.inl (hkt h), Or.inr (by omega)])
+      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
+    rw [eA, eB]
+    generalize (env "e" + env "f" * t) ^ m = Q
+    generalize (Real.sin (env "c" + env "d" * t)) ^ (q - 1) = QA
+    generalize (Real.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
+    simp only [Real.cot_eq_cos_div_sin]
+    generalize hE : env "a" + env "b" * Real.cos (env "c" + env "d" * t) = Dz at hDt ⊢
+    field_simp
+    rw [← hE]
+    ring
+
+theorem rule28_nondegenerate_complex : rule28_nondegenerate.Holds .complex := by
+  show AntiderivRecHolds Interp.complex "x" rule28_nondegenerate.conditions rule28_nondegenerate.body
+    rule28_nondegenerate.result rule28_nondegenerate.integrals
+  intro env hc t hF
+  have hl : env "b" ≠ 0 := by
+    have h := hc (.ne (.var "b") (.int 0)) (by simp [rule28_nondegenerate])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm] at h
+  rcases hkq : intValue? (env "p") with _ | q
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm, hkq] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk] at h
+  have hqne : q ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "p") (.int 0)) (by simp [rule28_nondegenerate])
+    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkq, hz] at h
+  have hkne : k ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "n") (.int 0)) (by simp [rule28_nondegenerate])
+    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
+  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have hD : ∀ w, Defined Interp.complex (Function.update env "x" w) rule28_nondegenerate.body →
+      Complex.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
+      Complex.cos (env "c" + env "d" * w) ≠ 0 ∧
+      (m < 0 → env "e" + env "f" * w ≠ 0) ∧ (q < 0 → Complex.sin (env "c" + env "d" * w) ≠ 0) ∧
+      (k < 0 → Complex.cot (env "c" + env "d" * w) ≠ 0) := by
+    intro w h
+    simp [rule28_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk,
+        Toolkit.intValue_complex_neg_one] at h ⊢
+    tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl <;>
+    · filter_upwards [hF] with w hw
+      obtain ⟨hsw, hDw⟩ := hD w hw
+      simp [Defined, eval, Interp.complex, hkm, ep1, en1, Toolkit.intValue_complex_neg_one, hsw] at hDw ⊢
+      try grind
+  · filter_upwards with w
+    simp [rule28_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hl]
+  · simp only [rule28_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
+        (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) *
+        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1)) t := by
+      convert hΦ1 using 1
+      simp [eval, Interp.complex, hkm, ep1, en1]
+    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
+        (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) *
+        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) *
+        (env "a" + env "b" * Complex.cos (env "c" + env "d" * t))⁻¹) t := by
+      convert hΦ2 using 1
+      simp [eval, Interp.complex, hkm, ep1, en1, Toolkit.intValue_complex_neg_one]
+    have hfun : (fun w => eval Interp.complex (recEnv env (rule28_nondegenerate.integrals.map (·.1)) Φ
+        "x" w) rule28_nondegenerate.result) = fun w => (env "b")⁻¹ * Φ "I1" w +
+            -(env "a" * (env "b")⁻¹) * Φ "I2" w := by
+      funext w
+      simp [rule28_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one]
+    have hEF : eval Interp.complex (Function.update env "x" t) rule28_nondegenerate.body =
+        (env "e" + env "f" * t) ^ m * (Complex.sin (env "c" + env "d" * t)) ^ q *
+        (Complex.cot (env "c" + env "d" * t)) ^ k *
+        (env "a" + env "b" * Complex.cos (env "c" + env "d" * t))⁻¹ := by
+      simp [rule28_nondegenerate, eval, Interp.complex, hkm, hkq, hkk, Toolkit.intValue_complex_neg_one]
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    obtain ⟨hst, hDt, -, hqt, hkt⟩ := hD t hF.self_of_nhds
+    have eA : (Complex.sin (env "c" + env "d" * t)) ^ (q) =
+        (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) * (Complex.sin (env "c" + env "d" * t)) :=
+        by
+      have := Toolkit.zpow_add_natCast_of (Complex.sin (env "c" + env "d" * t)) (q - 1) 1
+        (by by_cases h : q < 0; exacts [Or.inl (hqt h), Or.inr (by omega)])
+      rwa [show q - 1 + ((1 : ℕ) : ℤ) = q by push_cast; ring, pow_one] at this
+    have eB : (Complex.cot (env "c" + env "d" * t)) ^ (k) =
+        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) * (Complex.cot (env "c" + env "d" * t)) :=
+        by
+      have := Toolkit.zpow_add_natCast_of (Complex.cot (env "c" + env "d" * t)) (k - 1) 1
+        (by by_cases h : k < 0; exacts [Or.inl (hkt h), Or.inr (by omega)])
+      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
+    rw [eA, eB]
+    generalize (env "e" + env "f" * t) ^ m = Q
+    generalize (Complex.sin (env "c" + env "d" * t)) ^ (q - 1) = QA
+    generalize (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
+    simp only [Complex.cot_eq_cos_div_sin]
+    generalize hE : env "a" + env "b" * Complex.cos (env "c" + env "d" * t) = Dz at hDt ⊢
+    field_simp
+    rw [← hE]
+    ring
+
+/-- integration.rubi_4_7_9_r29 with non-degeneracy conditions (numerically checked) -/
+def rule29_nondegenerate : CRule where
+  id := "integration.rubi_4_7_9_r29_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:29"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "a") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n")))),
+    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app1 .cot (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0)]
+  priority := 10614
+  description := "RUBI 4.7.9 #29"
+  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:29" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#29"
+
+theorem rule29_nondegenerate_real : rule29_nondegenerate.Holds .real := by
+  show AntiderivRecHolds Interp.real "x" rule29_nondegenerate.conditions rule29_nondegenerate.body
+    rule29_nondegenerate.result rule29_nondegenerate.integrals
+  intro env hc t hF
+  have hl : env "a" ≠ 0 := by
+    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule29_nondegenerate])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm] at h
+  rcases hkq : intValue? (env "p") with _ | q
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm, hkq] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk] at h
+  have hkne : k ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "n") (.int 0)) (by simp [rule29_nondegenerate])
+    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
+  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule29_nondegenerate.body →
+      Real.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
+      Real.sin (env "c" + env "d" * w) ≠ 0 ∧
+      (m < 0 → env "e" + env "f" * w ≠ 0) ∧ (q < 0 → Real.cos (env "c" + env "d" * w) ≠ 0) ∧
+      (k < 0 → Real.cot (env "c" + env "d" * w) ≠ 0) := by
+    intro w h
+    simp [rule29_nondegenerate, Defined, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one] at h ⊢
+    tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl <;>
+    · filter_upwards [hF] with w hw
+      obtain ⟨hsw, hDw⟩ := hD w hw
+      simp [Defined, eval, Interp.real, hkm, hkq, hkk, en1, ep1', Toolkit.intValue_real_neg_one,
+          hsw] at hDw ⊢
+      try grind
+  · filter_upwards with w
+    simp [rule29_nondegenerate, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one, hl]
+  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
+        (Real.cos (env "c" + env "d" * t)) ^ q * (Real.cot (env "c" + env "d" * t)) ^ k) t := by
+      convert hΦ1 using 1
+      simp [eval, Interp.real, hkm, hkq, hkk]
+    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
+        (Real.cos (env "c" + env "d" * t)) ^ (q + 1) *
+        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) *
+        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹) t := by
+      convert hΦ2 using 1
+      simp [eval, Interp.real, hkm, en1, ep1', Toolkit.intValue_real_neg_one]
+    have hfun : (fun w => eval Interp.real (recEnv env (rule29_nondegenerate.integrals.map (·.1)) Φ
+        "x" w) rule29_nondegenerate.result) = fun w => (env "a")⁻¹ * Φ "I1" w +
+            -(env "b" * (env "a")⁻¹) * Φ "I2" w := by
+      funext w
+      simp [rule29_nondegenerate, eval, recEnv, Interp.real, Toolkit.intValue_real_neg_one]
+    have hEF : eval Interp.real (Function.update env "x" t) rule29_nondegenerate.body =
+        (env "e" + env "f" * t) ^ m * (Real.cos (env "c" + env "d" * t)) ^ q *
+        (Real.cot (env "c" + env "d" * t)) ^ k *
+        (env "a" + env "b" * Real.sin (env "c" + env "d" * t))⁻¹ := by
+      simp [rule29_nondegenerate, eval, Interp.real, hkm, hkq, hkk, Toolkit.intValue_real_neg_one]
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    obtain ⟨hst, hDt, -, hqt, hkt⟩ := hD t hF.self_of_nhds
+    have eA : (Real.cos (env "c" + env "d" * t)) ^ (q + 1) =
+        (Real.cos (env "c" + env "d" * t)) ^ (q) * (Real.cos (env "c" + env "d" * t)) := by
+      have := Toolkit.zpow_add_natCast_of (Real.cos (env "c" + env "d" * t)) (q) 1
+        (by by_cases h : q < 0; exacts [Or.inl (hqt h), Or.inr (by omega)])
+      rwa [show q + ((1 : ℕ) : ℤ) = q + 1 by push_cast; ring, pow_one] at this
+    have eB : (Real.cot (env "c" + env "d" * t)) ^ (k) =
+        (Real.cot (env "c" + env "d" * t)) ^ (k - 1) * (Real.cot (env "c" + env "d" * t)) := by
+      have := Toolkit.zpow_add_natCast_of (Real.cot (env "c" + env "d" * t)) (k - 1) 1
+        (by by_cases h : k < 0; exacts [Or.inl (hkt h), Or.inr (by omega)])
+      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
+    rw [eA, eB]
+    generalize (env "e" + env "f" * t) ^ m = Q
+    generalize (Real.cos (env "c" + env "d" * t)) ^ (q) = QA
+    generalize (Real.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
+    simp only [Real.cot_eq_cos_div_sin]
+    generalize hE : env "a" + env "b" * Real.sin (env "c" + env "d" * t) = Dz at hDt ⊢
+    field_simp
+    rw [← hE]
+    ring
+
+theorem rule29_nondegenerate_complex : rule29_nondegenerate.Holds .complex := by
+  show AntiderivRecHolds Interp.complex "x" rule29_nondegenerate.conditions rule29_nondegenerate.body
+    rule29_nondegenerate.result rule29_nondegenerate.integrals
+  intro env hc t hF
+  have hl : env "a" ≠ 0 := by
+    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule29_nondegenerate])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm] at h
+  rcases hkq : intValue? (env "p") with _ | q
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm, hkq] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk] at h
+  have hkne : k ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "n") (.int 0)) (by simp [rule29_nondegenerate])
+    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkk, hz] at h
+  have ep1 : intValue? (env "p" + -1) = some (q - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have ep1' : intValue? (env "p" + 1) = some (q + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkq]; push_cast; ring)
+  have en1' : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
+  have hD : ∀ w, Defined Interp.complex (Function.update env "x" w) rule29_nondegenerate.body →
+      Complex.sin (env "c" + env "d" * w) ≠ 0 ∧ env "a" + env "b" *
+      Complex.sin (env "c" + env "d" * w) ≠ 0 ∧
+      (m < 0 → env "e" + env "f" * w ≠ 0) ∧ (q < 0 → Complex.cos (env "c" + env "d" * w) ≠ 0) ∧
+      (k < 0 → Complex.cot (env "c" + env "d" * w) ≠ 0) := by
+    intro w h
+    simp [rule29_nondegenerate, Defined, eval, Interp.complex, hkm, hkq, hkk,
+        Toolkit.intValue_complex_neg_one] at h ⊢
+    tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl <;>
+    · filter_upwards [hF] with w hw
+      obtain ⟨hsw, hDw⟩ := hD w hw
+      simp [Defined, eval, Interp.complex, hkm, hkq, hkk, en1, ep1',
+          Toolkit.intValue_complex_neg_one, hsw] at hDw ⊢
+      try grind
+  · filter_upwards with w
+    simp [rule29_nondegenerate, Defined, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one, hl]
+  · simp only [rule29_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ m *
+        (Complex.cos (env "c" + env "d" * t)) ^ q * (Complex.cot (env "c" + env "d" * t)) ^ k) t :=
+        by
+      convert hΦ1 using 1
+      simp [eval, Interp.complex, hkm, hkq, hkk]
+    have hΦ2' : HasDerivAt (Φ "I2") ((env "e" + env "f" * t) ^ m *
+        (Complex.cos (env "c" + env "d" * t)) ^ (q + 1) *
+        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) *
+        (env "a" + env "b" * Complex.sin (env "c" + env "d" * t))⁻¹) t := by
+      convert hΦ2 using 1
+      simp [eval, Interp.complex, hkm, en1, ep1', Toolkit.intValue_complex_neg_one]
+    have hfun : (fun w => eval Interp.complex (recEnv env (rule29_nondegenerate.integrals.map (·.1)) Φ
+        "x" w) rule29_nondegenerate.result) = fun w => (env "a")⁻¹ * Φ "I1" w +
+            -(env "b" * (env "a")⁻¹) * Φ "I2" w := by
+      funext w
+      simp [rule29_nondegenerate, eval, recEnv, Interp.complex, Toolkit.intValue_complex_neg_one]
+    have hEF : eval Interp.complex (Function.update env "x" t) rule29_nondegenerate.body =
+        (env "e" + env "f" * t) ^ m * (Complex.cos (env "c" + env "d" * t)) ^ q *
+        (Complex.cot (env "c" + env "d" * t)) ^ k *
+        (env "a" + env "b" * Complex.sin (env "c" + env "d" * t))⁻¹ := by
+      simp [rule29_nondegenerate, eval, Interp.complex, hkm, hkq, hkk, Toolkit.intValue_complex_neg_one]
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    obtain ⟨hst, hDt, -, hqt, hkt⟩ := hD t hF.self_of_nhds
+    have eA : (Complex.cos (env "c" + env "d" * t)) ^ (q + 1) =
+        (Complex.cos (env "c" + env "d" * t)) ^ (q) * (Complex.cos (env "c" + env "d" * t)) := by
+      have := Toolkit.zpow_add_natCast_of (Complex.cos (env "c" + env "d" * t)) (q) 1
+        (by by_cases h : q < 0; exacts [Or.inl (hqt h), Or.inr (by omega)])
+      rwa [show q + ((1 : ℕ) : ℤ) = q + 1 by push_cast; ring, pow_one] at this
+    have eB : (Complex.cot (env "c" + env "d" * t)) ^ (k) =
+        (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) * (Complex.cot (env "c" + env "d" * t)) :=
+        by
+      have := Toolkit.zpow_add_natCast_of (Complex.cot (env "c" + env "d" * t)) (k - 1) 1
+        (by by_cases h : k < 0; exacts [Or.inl (hkt h), Or.inr (by omega)])
+      rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring, pow_one] at this
+    rw [eA, eB]
+    generalize (env "e" + env "f" * t) ^ m = Q
+    generalize (Complex.cos (env "c" + env "d" * t)) ^ (q) = QA
+    generalize (Complex.cot (env "c" + env "d" * t)) ^ (k - 1) = QB
+    simp only [Complex.cot_eq_cos_div_sin]
+    generalize hE : env "a" + env "b" * Complex.sin (env "c" + env "d" * t) = Dz at hDt ⊢
+    field_simp
+    rw [← hE]
+    ring
+
+/-- rubi_4_7_9_r27 with NeQ[b, 0] (numerically checked) -/
+def rule27_nondegenerate : CRule where
+  id := "integration.rubi_4_7_9_r27_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:27"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "b") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "b") (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))))),
+    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
+  priority := 9120
+  description := "rubi_4_7_9_r27 with NeQ[b, 0] (numerically checked)"
+  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:27" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#27"
+
+/-- **4.7.9 #27** with `b ≠ 0`, `n ≠ 0`, `p ≠ 0`: `cos tan = sin` splits `cos tan / (a + b sin)`.** -/
+theorem rubi479r27Nondeg_holds (I : Interp 𝕜)
+    (htan : ∀ u : 𝕜, I.tanDefined u → I.tan u * I.cos u = I.sin u) :
+    AntiderivRecHolds I "x" rule27_nondegenerate.conditions rule27_nondegenerate.body rule27_nondegenerate.result rule27_nondegenerate.integrals := by
+  intro env hc t hF
+  have hb0 : env "b" ≠ 0 := by
+    have h := hc (.ne (.var "b") (.int 0)) (by simp [rule27_nondegenerate])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hk_m : I.toInt? (env "m") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule27_nondegenerate, Defined, eval, hk_m] at h
+  have h_m : env "m" = (k : 𝕜) := (I.toInt?_eq _ _).1 hk_m
+  rcases hk_n : I.toInt? (env "n") with _ | j
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n] at h
+  have h_n : env "n" = (j : 𝕜) := (I.toInt?_eq _ _).1 hk_n
+  have hp_n : j ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "n") (.int 0)) (by simp [rule27_nondegenerate])
+    simp [Cond.Holds, Defined, eval, h_n, hz] at h
+  rcases hk_p : I.toInt? (env "p") with _ | l
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p] at h
+  have h_p : env "p" = (l : 𝕜) := (I.toInt?_eq _ _).1 hk_p
+  have hp_p : l ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "p") (.int 0)) (by simp [rule27_nondegenerate])
+    simp [Cond.Holds, Defined, eval, h_p, hz] at h
+  have e1 : I.toInt? (env "n" + -1 * 1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
+  have e1' : I.toInt? (env "n" + -1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
+  have e2 : I.toInt? (env "p" + -1 * 1) = some (l + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
+  have e2' : I.toInt? (env "p" + -1) = some (l + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
+  have h0 := hF.self_of_nhds
+  simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at h0
+  have htd : I.tanDefined (env "c" + env "d" * t) := by tauto
+  have hA0 : (env "a" + env "b" * I.sin (env "c" + env "d" * t)) ≠ 0 := by tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl
+    all_goals
+      filter_upwards [hF] with w hw
+      simp [rule27_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at hw
+      simp [Defined, eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
+      first | done | grind
+  · exact Eventually.of_forall fun w => by simp [rule27_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, hb0]
+  · simp only [rule27_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((((env "e" + (env "f" * t)) ^ k * I.cos (env "c" + (env "d" * t)) ^ (l + ((-1) * 1))) * I.tan (env "c" + (env "d" * t)) ^ (j + ((-1) * 1)))) t := by
+      convert hΦ1 using 1
+      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
+    have hΦ2' : HasDerivAt (Φ "I2") (((((env "e" + (env "f" * t)) ^ k * I.cos (env "c" + (env "d" * t)) ^ (l + ((-1) * 1))) * I.tan (env "c" + (env "d" * t)) ^ (j + ((-1) * 1))) * (env "a" + (env "b" * I.sin (env "c" + (env "d" * t))))⁻¹)) t := by
+      convert hΦ2 using 1
+      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, e2', Toolkit.toInt_neg_one]
+    have hEF : eval I (Function.update env "x" t) rule27_nondegenerate.body = ((((env "e" + (env "f" * t)) ^ k * I.cos (env "c" + (env "d" * t)) ^ l) * I.tan (env "c" + (env "d" * t)) ^ j) * (env "a" + (env "b" * I.sin (env "c" + (env "d" * t))))⁻¹) := by
+      simp [rule27_nondegenerate, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one]
+    have hfun : (fun w => eval I (recEnv env (rule27_nondegenerate.integrals.map (·.1)) Φ "x" w) rule27_nondegenerate.result) =
+        fun w => (((1 * (env "b")⁻¹) * Φ "I1" w) + ((((-1) * env "a") * (env "b")⁻¹) * Φ "I2" w)) := by
+      funext w
+      simp [rule27_nondegenerate, eval, recEnv, Toolkit.toInt_neg_one]
+      try first | ring1 | simp
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    have hs_j : I.tan (env "c" + env "d" * t) ^ j = I.tan (env "c" + env "d" * t) ^ (j - 1) * I.tan (env "c" + env "d" * t) := by
+      rw [← Toolkit.zpow_add_one_of _ _ (by by_cases h : j < 0; exacts [Or.inl (by tauto), Or.inr (by omega)]), sub_add_cancel]
+    have hs_l : I.cos (env "c" + env "d" * t) ^ l = I.cos (env "c" + env "d" * t) ^ (l - 1) * I.cos (env "c" + env "d" * t) := by
+      rw [← Toolkit.zpow_add_one_of _ _ (by by_cases h : l < 0; exacts [Or.inl (by tauto), Or.inr (by omega)]), sub_add_cancel]
+    rw [hs_j, hs_l, show j + -1 * 1 = j - 1 by ring, show l + -1 * 1 = l - 1 by ring]
+
+    have hts := htan _ htd
+    have hAA : (env "a" + env "b" * I.sin (env "c" + env "d" * t)) * (env "a" + env "b" * I.sin (env "c" + env "d" * t))⁻¹ = 1 := mul_inv_cancel₀ hA0
+    have haa : env "b" * (env "b")⁻¹ = 1 := mul_inv_cancel₀ hb0
+    generalize (env "e" + env "f" * t) ^ k = P
+    generalize I.tan (env "c" + env "d" * t) ^ (j - 1) = Tn1
+    generalize I.cos (env "c" + env "d" * t) ^ (l - 1) = Cp1
+    generalize (env "a" + env "b" * I.sin (env "c" + env "d" * t))⁻¹ = Ai at hAA ⊢
+    generalize (env "b")⁻¹ = ai at haa ⊢
+    linear_combination (P * Tn1 * Cp1) * ((-ai) * hAA + (I.sin (env "c" + env "d" * t) * Ai) * haa - Ai * hts)
+
+theorem rule27_nondegenerate_real : rule27_nondegenerate.Holds .real :=
+  rubi479r27Nondeg_holds Interp.real (fun u hu => by
+    show Real.tan u * Real.cos u = Real.sin u
+    rw [Real.tan_eq_sin_div_cos]; exact div_mul_cancel₀ _ hu)
+
+theorem rule27_nondegenerate_complex : rule27_nondegenerate.Holds .complex :=
+  rubi479r27Nondeg_holds Interp.complex (fun u hu => by
+    show Complex.tan u * Complex.cos u = Complex.sin u
+    rw [Complex.tan]; exact div_mul_cancel₀ _ hu)
+
+/-- rubi_4_7_9_r30 with NeQ[a, 0] (numerically checked) -/
+def rule30_nondegenerate : CRule where
+  id := "integration.rubi_4_7_9_r30_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:30"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "a") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "a") (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "p"))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "n")))),
+    ("I2", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app1 .tan (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n", "p"]
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "n") (.int 0)]
+  priority := 9087
+  description := "rubi_4_7_9_r30 with NeQ[a, 0] (numerically checked)"
+  provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions:30" "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#30"
+
+/-- **4.7.9 #30** with `a ≠ 0`, `n ≠ 0`: with `sin = tan cos`, `tan / (a + b cos) = tan/a - (b/a) sin / (a + b cos)`.** -/
+theorem rubi479r30Nondeg_holds (I : Interp 𝕜)
+    (htan : ∀ u : 𝕜, I.tanDefined u → I.tan u * I.cos u = I.sin u) :
+    AntiderivRecHolds I "x" rule30_nondegenerate.conditions rule30_nondegenerate.body rule30_nondegenerate.result rule30_nondegenerate.integrals := by
+  intro env hc t hF
+  have ha0 : env "a" ≠ 0 := by
+    have h := hc (.ne (.var "a") (.int 0)) (by simp [rule30_nondegenerate])
+    simpa [Cond.Holds, Defined, eval] using h
+  rcases hk_m : I.toInt? (env "m") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule30_nondegenerate, Defined, eval, hk_m] at h
+  have h_m : env "m" = (k : 𝕜) := (I.toInt?_eq _ _).1 hk_m
+  rcases hk_n : I.toInt? (env "n") with _ | j
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n] at h
+  have h_n : env "n" = (j : 𝕜) := (I.toInt?_eq _ _).1 hk_n
+  have hp_n : j ≠ 0 := by
+    intro hz
+    have h := hc (.ne (.var "n") (.int 0)) (by simp [rule30_nondegenerate])
+    simp [Cond.Holds, Defined, eval, h_n, hz] at h
+  rcases hk_p : I.toInt? (env "p") with _ | l
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p] at h
+  have h_p : env "p" = (l : 𝕜) := (I.toInt?_eq _ _).1 hk_p
+  have e1 : I.toInt? (env "n" + -1 * 1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
+  have e1' : I.toInt? (env "n" + -1) = some (j + -1 * 1) := (I.toInt?_eq _ _).2 (by rw [h_n]; push_cast; ring)
+  have e2 : I.toInt? (env "p" + 1) = some (l + 1) := (I.toInt?_eq _ _).2 (by rw [h_p]; push_cast; ring)
+  have h0 := hF.self_of_nhds
+  simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at h0
+  have htd : I.tanDefined (env "c" + env "d" * t) := by tauto
+  have hA0 : (env "a" + env "b" * I.cos (env "c" + env "d" * t)) ≠ 0 := by tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rule30_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    rcases hi with rfl | rfl
+    all_goals
+      filter_upwards [hF] with w hw
+      simp [rule30_nondegenerate, Defined, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one] at hw
+      simp [Defined, eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
+      first | done | grind
+  · exact Eventually.of_forall fun w => by simp [rule30_nondegenerate, Defined, eval, recEnv, Toolkit.toInt_neg_one, ha0]
+  · simp only [rule30_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
+    obtain ⟨hΦ1, hΦ2⟩ := hΦ
+    have hΦ1' : HasDerivAt (Φ "I1") ((((env "e" + (env "f" * t)) ^ k * I.sin (env "c" + (env "d" * t)) ^ l) * I.tan (env "c" + (env "d" * t)) ^ j)) t := by
+      convert hΦ1 using 1
+      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
+    have hΦ2' : HasDerivAt (Φ "I2") (((((env "e" + (env "f" * t)) ^ k * I.sin (env "c" + (env "d" * t)) ^ (l + 1)) * I.tan (env "c" + (env "d" * t)) ^ (j + ((-1) * 1))) * (env "a" + (env "b" * I.cos (env "c" + (env "d" * t))))⁻¹)) t := by
+      convert hΦ2 using 1
+      simp [eval, hk_m, hk_n, hk_p, e1, e1', e2, Toolkit.toInt_neg_one]
+    have hEF : eval I (Function.update env "x" t) rule30_nondegenerate.body = ((((env "e" + (env "f" * t)) ^ k * I.sin (env "c" + (env "d" * t)) ^ l) * I.tan (env "c" + (env "d" * t)) ^ j) * (env "a" + (env "b" * I.cos (env "c" + (env "d" * t))))⁻¹) := by
+      simp [rule30_nondegenerate, eval, hk_m, hk_n, hk_p, Toolkit.toInt_neg_one]
+    have hfun : (fun w => eval I (recEnv env (rule30_nondegenerate.integrals.map (·.1)) Φ "x" w) rule30_nondegenerate.result) =
+        fun w => (((1 * (env "a")⁻¹) * Φ "I1" w) + ((((-1) * env "b") * (env "a")⁻¹) * Φ "I2" w)) := by
+      funext w
+      simp [rule30_nondegenerate, eval, recEnv, Toolkit.toInt_neg_one]
+      try first | ring1 | simp
+    rw [hfun, hEF]
+    refine ((hΦ1'.const_mul _).add (hΦ2'.const_mul _)).congr_deriv ?_
+    have hs_j : I.tan (env "c" + env "d" * t) ^ j = I.tan (env "c" + env "d" * t) ^ (j - 1) * I.tan (env "c" + env "d" * t) := by
+      rw [← Toolkit.zpow_add_one_of _ _ (by by_cases h : j < 0; exacts [Or.inl (by tauto), Or.inr (by omega)]), sub_add_cancel]
+    have hs_l : I.sin (env "c" + env "d" * t) ^ (l + 1) = I.sin (env "c" + env "d" * t) ^ l * I.sin (env "c" + env "d" * t) := Toolkit.zpow_add_one_of _ _ (by by_cases h : l < 0; exacts [Or.inl (by tauto), Or.inr (by omega)])
+    rw [hs_j, hs_l, show j + -1 * 1 = j - 1 by ring]
+
+    have hts := htan _ htd
+    have hAA : (env "a" + env "b" * I.cos (env "c" + env "d" * t)) * (env "a" + env "b" * I.cos (env "c" + env "d" * t))⁻¹ = 1 := mul_inv_cancel₀ hA0
+    have haa : env "a" * (env "a")⁻¹ = 1 := mul_inv_cancel₀ ha0
+    generalize (env "e" + env "f" * t) ^ k = P
+    generalize I.tan (env "c" + env "d" * t) ^ (j - 1) = Tn1
+    generalize I.sin (env "c" + env "d" * t) ^ l = Sp
+    generalize (env "a" + env "b" * I.cos (env "c" + env "d" * t))⁻¹ = Ai at hAA ⊢
+    generalize (env "a")⁻¹ = ai at haa ⊢
+    linear_combination (P * Tn1 * Sp) * ((I.tan (env "c" + env "d" * t) * Ai) * haa - (I.tan (env "c" + env "d" * t) * ai) * hAA + (env "b" * ai * Ai) * hts)
+
+theorem rule30_nondegenerate_real : rule30_nondegenerate.Holds .real :=
+  rubi479r30Nondeg_holds Interp.real (fun u hu => by
+    show Real.tan u * Real.cos u = Real.sin u
+    rw [Real.tan_eq_sin_div_cos]; exact div_mul_cancel₀ _ hu)
+
+theorem rule30_nondegenerate_complex : rule30_nondegenerate.Holds .complex :=
+  rubi479r30Nondeg_holds Interp.complex (fun u hu => by
+    show Complex.tan u * Complex.cos u = Complex.sin u
+    rw [Complex.tan]; exact div_mul_cancel₀ _ hu)
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule27_listRule27_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule27_listRule27.conditions rule27_listRule27.body rule27_listRule27.result rule27_listRule27.integrals := by
+  refine L.reduction (derivative% rule27_listRule27) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule27_listRule27, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a, env "b" = b at *
+  have H4 := hc
+  obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
+  have hp4 := L.shift (v := I.cos (c + d * x)) (e := p + -1 * 1) (r := P.pow (I.cos (c + d * x)) p * (I.cos (c + d * x))⁻¹) 1 (-1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := I.tan (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.tan (c + d * x)) n * (I.tan (c + d * x))⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H4, H4⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (I.cos (c + d * x)) p * P.pow (e + f * x) m * P.pow (I.tan (c + d * x)) n)) / (I.tan (c + d * x) * (a + b * I.sin (c + d * x)))) (L.fn.tan_eq (c + d * x)) ?_
+  have hx1 : I.cos (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H6)
+  have hx2 : I.tan (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H8)
+  generalize I.cos (c + d * x) = X1 at *
+  generalize I.tan (c + d * x) = X2 at *
+  generalize P.pow (e + f * x) m = X3 at *
+  generalize P.pow X1 p = X4 at *
+  generalize P.pow X2 n = X5 at *
+  generalize I.sin (c + d * x) = X6 at *
+  generalize eD1 : a + b * X6 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule27_listRule27_fractional_real : rule27_listRule27.HoldsF .real := rule27_listRule27_reduction Laws.real
+
+theorem rule27_listRule27_fractional_complex : rule27_listRule27.HoldsF .complex := rule27_listRule27_reduction Laws.complex
+
+theorem rule28_listRule28_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule28_listRule28.conditions rule28_listRule28.body rule28_listRule28.result rule28_listRule28.integrals := by
+  refine L.reduction (derivative% rule28_listRule28) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule28_listRule28, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a, env "b" = b at *
+  have H4 := hc
+  obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
+  have hp4 := L.shift (v := I.sin (c + d * x)) (e := p + -1 * 1) (r := P.pow (I.sin (c + d * x)) p * (I.sin (c + d * x))⁻¹) 1 (-1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := I.fn .cot (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .cot (c + d * x)) n * (I.fn .cot (c + d * x))⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H4, H4⟩, ?_⟩
+  refine eq_of_relation ((-(P.pow (I.fn .cot (c + d * x)) n * P.pow (e + f * x) m * P.pow (I.sin (c + d * x)) p)) / (I.fn .cot (c + d * x) * (a + b * I.cos (c + d * x)))) (L.fn.cot_eq (c + d * x)) ?_
+  have hx1 : I.fn .cot (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H8)
+  have hx2 : I.sin (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H6)
+  generalize I.sin (c + d * x) = X1 at *
+  generalize I.fn .cot (c + d * x) = X2 at *
+  generalize P.pow (e + f * x) m = X3 at *
+  generalize P.pow X1 p = X4 at *
+  generalize P.pow X2 n = X5 at *
+  generalize I.cos (c + d * x) = X6 at *
+  generalize eD1 : a + b * X6 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule28_listRule28_fractional_real : rule28_listRule28.HoldsF .real := rule28_listRule28_reduction Laws.real
+
+theorem rule28_listRule28_fractional_complex : rule28_listRule28.HoldsF .complex := rule28_listRule28_reduction Laws.complex
+
+theorem rule29_listRule29_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule29_listRule29.conditions rule29_listRule29.body rule29_listRule29.result rule29_listRule29.integrals := by
+  refine L.reduction (derivative% rule29_listRule29) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule29_listRule29, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a, env "b" = b at *
+  have H3 := hc
+  obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
+  have hp4 := L.shift (v := I.cos (c + d * x)) (e := p + 1) (r := P.pow (I.cos (c + d * x)) p * I.cos (c + d * x)) 1 (1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := I.fn .cot (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .cot (c + d * x)) n * (I.fn .cot (c + d * x))⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨⟨H5, H6⟩, H7, H8⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H3, H3⟩, ?_⟩
+  refine eq_of_relation ((P.pow (I.cos (c + d * x)) p * P.pow (I.fn .cot (c + d * x)) n * P.pow (e + f * x) m * b * I.sin (c + d * x)) / (a * I.fn .cot (c + d * x) * (a + b * I.sin (c + d * x)))) (L.fn.cot_eq (c + d * x)) ?_
+  have hx1 : I.fn .cot (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H8)
+  have hx2 : I.sin (c + d * x) ≠ 0 := (L.fn.cot_ne _ H7)
+  generalize I.cos (c + d * x) = X1 at *
+  generalize I.fn .cot (c + d * x) = X2 at *
+  generalize P.pow (e + f * x) m = X3 at *
+  generalize P.pow X1 p = X4 at *
+  generalize P.pow X2 n = X5 at *
+  generalize I.sin (c + d * x) = X6 at *
+  generalize eD1 : a + b * X6 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule29_listRule29_fractional_real : rule29_listRule29.HoldsF .real := rule29_listRule29_reduction Laws.real
+
+theorem rule29_listRule29_fractional_complex : rule29_listRule29.HoldsF .complex := rule29_listRule29_reduction Laws.complex
+
+theorem rule30_listRule30_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule30_listRule30.conditions rule30_listRule30.body rule30_listRule30.result rule30_listRule30.integrals := by
+  refine L.reduction (derivative% rule30_listRule30) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule30_listRule30, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a, env "b" = b at *
+  have H3 := hc
+  obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
+  have hp4 := L.shift (v := I.sin (c + d * x)) (e := p + 1) (r := P.pow (I.sin (c + d * x)) p * I.sin (c + d * x)) 1 (1) H6 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := I.tan (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.tan (c + d * x)) n * (I.tan (c + d * x))⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨⟨H5, H6⟩, H7, H8⟩, ⟨⟨H5, hp4.1⟩, H7, hp5.1⟩, H9⟩, ⟨H3, H3⟩, ?_⟩
+  refine eq_of_relation ((P.pow (e + f * x) m * P.pow (I.sin (c + d * x)) p * P.pow (I.tan (c + d * x)) n * b * I.cos (c + d * x)) / (a * I.tan (c + d * x) * (a + b * I.cos (c + d * x)))) (L.fn.tan_eq (c + d * x)) ?_
+  have hx1 : I.cos (c + d * x) ≠ 0 := (L.fn.tan_ne _ H7)
+  have hx2 : I.tan (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H8)
+  generalize I.sin (c + d * x) = X1 at *
+  generalize I.tan (c + d * x) = X2 at *
+  generalize P.pow (e + f * x) m = X3 at *
+  generalize P.pow X1 p = X4 at *
+  generalize P.pow X2 n = X5 at *
+  generalize I.cos (c + d * x) = X6 at *
+  generalize eD1 : a + b * X6 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule30_listRule30_fractional_real : rule30_listRule30.HoldsF .real := rule30_listRule30_reduction Laws.real
+
+theorem rule30_listRule30_fractional_complex : rule30_listRule30.HoldsF .complex := rule30_listRule30_reduction Laws.complex
+
+theorem rule31_listRule31_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule31_listRule31.conditions rule31_listRule31.body rule31_listRule31.result rule31_listRule31.integrals := by
+  refine L.reduction (derivative% rule31_listRule31) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule31_listRule31, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "m" = m, env "c" = c, env "d" = d, env "p" = p, env "n" = n, env "a" = a, env "b" = b at *
+  have H3 := hc
+  obtain ⟨⟨⟨H5, H6⟩, H7, H8⟩, H9⟩ := hF
+  have hp4 := L.shift (v := I.fn .csc (c + d * x)) (e := n + -1 * 1) (r := P.pow (I.fn .csc (c + d * x)) n * (I.fn .csc (c + d * x))⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp4.2, and_true]
+  refine ⟨⟨⟨⟨H5, H6⟩, H7, H8⟩, ⟨⟨H5, H6⟩, H7, hp4.1⟩, H9⟩, ⟨H3, H3⟩, ?_⟩
+  refine eq_of_relation ((P.pow (I.cos (c + d * x)) p * P.pow (I.fn .csc (c + d * x)) n * P.pow (e + f * x) m * b) / (a * (a + b * I.sin (c + d * x)))) (L.fn.sin_csc (c + d * x)) ?_
+  have hx1 : I.fn .csc (c + d * x) ≠ 0 := (L.pow.ne_zero _ _ H8)
+  generalize I.cos (c + d * x) = X1 at *
+  generalize I.fn .csc (c + d * x) = X2 at *
+  generalize P.pow (e + f * x) m = X3 at *
+  generalize P.pow X1 p = X4 at *
+  generalize P.pow X2 n = X5 at *
+  generalize I.sin (c + d * x) = X6 at *
+  generalize eD1 : a + b * X6 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rule31_listRule31_fractional_real : rule31_listRule31.HoldsF .real := rule31_listRule31_reduction Laws.real
+
+theorem rule31_listRule31_fractional_complex : rule31_listRule31.HoldsF .complex := rule31_listRule31_reduction Laws.complex
+
+end
+
 end OSR.Rubi.S4_7_9
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
@@ -1795,51 +1824,6 @@ theorem OSR.Rubi.S4_7_9.rule26_listRule26_real : OSR.Rubi.S4_7_9.rule26_listRule
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule26_nondegenerate) rfl []
     (by simp [OSR.Rubi.S4_7_9.rule26_listRule26, OSR.Rubi.S4_7_9.rule26_nondegenerate]) (by simp)
     OSR.Rubi.S4_7_9.rule26_nondegenerate_real
-
-theorem OSR.Rubi.S4_7_9.rule27_listRule27_complex : OSR.Rubi.S4_7_9.rule27_listRule27.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S4_7_9.rule27_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule27_listRule27, OSR.Rubi.S4_7_9.rule27_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule27_nondegenerate_complex
-
-theorem OSR.Rubi.S4_7_9.rule27_listRule27_real : OSR.Rubi.S4_7_9.rule27_listRule27.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule27_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule27_listRule27, OSR.Rubi.S4_7_9.rule27_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule27_nondegenerate_real
-
-theorem OSR.Rubi.S4_7_9.rule28_listRule28_complex : OSR.Rubi.S4_7_9.rule28_listRule28.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S4_7_9.rule28_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule28_listRule28, OSR.Rubi.S4_7_9.rule28_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule28_nondegenerate_complex
-
-theorem OSR.Rubi.S4_7_9.rule28_listRule28_real : OSR.Rubi.S4_7_9.rule28_listRule28.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule28_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule28_listRule28, OSR.Rubi.S4_7_9.rule28_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule28_nondegenerate_real
-
-theorem OSR.Rubi.S4_7_9.rule29_listRule29_complex : OSR.Rubi.S4_7_9.rule29_listRule29.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S4_7_9.rule29_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule29_listRule29, OSR.Rubi.S4_7_9.rule29_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule29_nondegenerate_complex
-
-theorem OSR.Rubi.S4_7_9.rule29_listRule29_real : OSR.Rubi.S4_7_9.rule29_listRule29.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule29_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule29_listRule29, OSR.Rubi.S4_7_9.rule29_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule29_nondegenerate_real
-
-theorem OSR.Rubi.S4_7_9.rule30_listRule30_complex : OSR.Rubi.S4_7_9.rule30_listRule30.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S4_7_9.rule30_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule30_listRule30, OSR.Rubi.S4_7_9.rule30_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule30_nondegenerate_complex
-
-theorem OSR.Rubi.S4_7_9.rule30_listRule30_real : OSR.Rubi.S4_7_9.rule30_listRule30.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule30_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule30_listRule30, OSR.Rubi.S4_7_9.rule30_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule30_nondegenerate_real
-
-theorem OSR.Rubi.S4_7_9.rule31_listRule31_real : OSR.Rubi.S4_7_9.rule31_listRule31.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule31_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_7_9.rule31_listRule31, OSR.Rubi.S4_7_9.rule31_nondegenerate]) (by simp)
-    OSR.Rubi.S4_7_9.rule31_nondegenerate_real
 
 theorem OSR.Rubi.S4_7_9.rule32_real : OSR.Rubi.S4_7_9.rule32.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_7_9.rule32_nondegenerate) rfl []

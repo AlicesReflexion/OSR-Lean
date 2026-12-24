@@ -27,6 +27,10 @@ public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.CosecantReduction
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ConstantAngle
 
 @[expose] public section
 noncomputable section
@@ -696,6 +700,54 @@ theorem rule79_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
 theorem rule79_fractional_real : rule79.HoldsF .real := rule79_reduction Laws.real .real
 
 theorem rule79_fractional_complex : rule79.HoldsF .complex := rule79_reduction Laws.complex .complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule77_source_reduction [CharZero 𝕜] (L : Laws I P) (W2 : CosecantEdge I) :
+    AntiderivRecHoldsF I P "x" rule77_source.conditions rule77_source.body rule77_source.result rule77_source.integrals := by
+  refine L.reduction_near (derivative% rule77_source) rfl (by decide) fun env hc x hF hN => ?_
+  simp only [rule77_source, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF hN ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "d" = d at *
+  obtain ⟨H1, H2, H4, H5⟩ := hc
+  obtain ⟨⟨⟨H6, H7⟩, H8, H9⟩, H10⟩ := hF
+  have hn2 : a - b ≠ 0 := fun h => H1 (by linear_combination (a + b) * h)
+  have hn3 : a + b ≠ 0 := fun h => H1 (by linear_combination (a - b) * h)
+  have hn4 : a ^ 2 - b ^ 2 ≠ 0 := by
+    rw [show a ^ 2 - b ^ 2 = (a - b) * (a + b) by ring]
+    exact mul_ne_zero (hn2) (hn3)
+  have hn5 : a + b * I.fn .csc (e + f * x) ≠ 0 := fun h => W2.ne_zero_or L.fn a b e f x H4 hn4 (L.fn.csc_ne _ H6)
+      (hN.mono fun v hv => Eq.mp (congrArg (I.rootDefined · 2) (by ring)) hv.1.1.2) (by linear_combination 1 * h)
+  have hn6 : a + b * I.fn .csc (e + f * x) ≠ 0 := fun h => hn5 (by linear_combination h)
+  refine ⟨⟨⟨⟨H8, H7⟩, ⟨H8, H9⟩, (L.root_ne H9 (mul_ne_zero (H5) ((L.fn.csc_ne_zero H6))))⟩, ⟨H8, H9⟩, ⟨H8, H7⟩, (L.root_ne H7 hn6)⟩, ⟨H2, mul_ne_zero (H2) (H5)⟩, ?_⟩
+  have hx1 : I.fn .csc (e + f * x) ≠ 0 := (L.fn.csc_ne_zero H6)
+  have hx2 : I.root (a + b * I.fn .csc (e + f * x)) 2 ≠ 0 := (L.root_ne H7 hn6)
+  have hx3 : I.root (d * I.fn .csc (e + f * x)) 2 ≠ 0 := (L.root_ne H9 (mul_ne_zero (H5) ((L.fn.csc_ne_zero H6))))
+  have hs1 := L.root_sq _ H7
+  have hs2 := L.root_sq _ H9
+  generalize I.fn .csc (e + f * x) = X1 at *
+  generalize I.root (a + b * X1) 2 = X2 at *
+  generalize I.root (d * X1) 2 = X3 at *
+  obtain rfl : a = -(b * X1) + X2 ^ 2 := by linear_combination -hs1
+  have hd_hs2 : X1 ≠ 0 := by simp only [ne_eq, mul_eq_zero, neg_eq_zero, OfNat.ofNat_ne_zero, one_ne_zero, pow_eq_zero_iff, not_false_eq_true, or_self, *]
+  obtain rfl : d = X3 ^ 2 / X1 := (eq_div_iff hd_hs2).2 (by linear_combination -hs2)
+  field_simp
+  ring
+
+theorem rule77_source_fractional_real : rule77_source.HoldsF .real := rule77_source_reduction Laws.real .real
+
+theorem rule77_source_fractional_complex : rule77_source.HoldsF .complex := rule77_source_reduction Laws.complex .complex
 
 end
 

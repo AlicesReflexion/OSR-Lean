@@ -541,6 +541,15 @@ def _double_zeros(section: str, function: str, argument: str, rules: tuple) -> d
         f"value where a + b {function.lower()}[w] = 0, although the integrand can have one.") for n in rules}
 
 
+def _split_roots(section: str, function: str, rule: int) -> dict:
+    """The rule for a product with the factor Sqrt[c + d sin[w]] (or csc), split into c and d terms."""
+    return {f"rubi:{section}:{rule}": (
+        [f"Add[c, Multiply[d, {function}[Add[e, Multiply[f, x]]]]]"],
+        f"RUBI writes Sqrt[c + d {function.lower()}[w]] as (c + d {function.lower()}[w])/Sqrt[c + d "
+        f"{function.lower()}[w]], so the new integrals have no value where c + d {function.lower()}[w] = 0, "
+        "although the integrand is 0 there.")}
+
+
 def _rewritten_sums(section: str, function: str, zero: str, rules: tuple) -> dict:
     """The rules u (A + B T[w]) -> u (B + A/T[w]) T[w], also with a square: T -> rules."""
     return {f"rubi:4 Trig functions/4.7 Miscellaneous/{section}:{n}": (
@@ -689,6 +698,8 @@ EXCLUDED_POINTS = {
                     "Add[e, Multiply[f, x]]", (4, 5)),
     **_double_zeros("4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec)", "Csc",
                     "Add[e, Multiply[f, x]]", (20,)),
+    **_split_roots("4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n", "Sin", 22),
+    **_split_roots("4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n", "Csc", 30),
     **_rewritten_sums("4.7.2 Tangent normalization rules", "Tan", "Cos", (7, 13, 15)),
     **_rewritten_sums("4.7.2 Tangent normalization rules", "Cot", "Sin", (8, 14, 16)),
     **_rewritten_sums("4.7.3 Secant normalization rules", "Sec", "Cos", (13, 19, 21)),

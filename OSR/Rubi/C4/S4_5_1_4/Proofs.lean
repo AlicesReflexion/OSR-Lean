@@ -37,6 +37,8 @@ public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
 public import OSRTest.Calculus
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -390,20 +392,6 @@ macro_rules
   | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 local macro "solve_linear" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | assumption | positivity | (solve_by_elim (maxDepth := 5) [And.left, And.right]) | (grind (splits := 3)) | ((repeat' rcases ‹_ ∧ _› with ⟨_, _⟩); field_simp [*] <;> first | ring | grobner | grind))
-
-def rule14_sourceNondegenerate : CRule :=
-  { rule14_source with
-    id := rule14_source.id ++ "_nondegenerate"
-    conditions := [(.ne (Toolkit.Statements.Helpers.integrationRecovered_add (Toolkit.Statements.Helpers.integrationRecovered_pow (Toolkit.Statements.Helpers.integrationRecovered_v "a") (Toolkit.Statements.Helpers.integrationRecovered_z 2)) (Toolkit.Statements.Helpers.integrationRecovered_mul (Toolkit.Statements.Helpers.integrationRecovered_z (-1)) (Toolkit.Statements.Helpers.integrationRecovered_pow (Toolkit.Statements.Helpers.integrationRecovered_v "b") (Toolkit.Statements.Helpers.integrationRecovered_z 2)))) (Toolkit.Statements.Helpers.integrationRecovered_z 0))] ++ [.ne (.var "a") (.int 0)] }
-
-theorem rule14_sourceNondegenerate_real : rule14_sourceNondegenerate.Holds .real := by
-  apply Toolkit.pointwise rule14_sourceNondegenerate.body (rule14_sourceNondegenerate.integrals[0]!).2 (rule14_sourceNondegenerate.integrals[1]!).2 (Toolkit.firstCoeff rule14_sourceNondegenerate.result) (Toolkit.secondCoeff rule14_sourceNondegenerate.result) (by decide) (by decide)
-  intro env guards w hw
-  have g0 := guards _ (show rule14_sourceNondegenerate.conditions[0]! ∈ rule14_sourceNondegenerate.conditions by simp [rule14_source, rule14_sourceNondegenerate])
-  have g1 := guards _ (show rule14_sourceNondegenerate.conditions[1]! ∈ rule14_sourceNondegenerate.conditions by simp [rule14_source, rule14_sourceNondegenerate])
-  normalise [rule14_source, rule14_sourceNondegenerate, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 g1 hw ⊢
-  have sq0 := Real.sq_sqrt (x := (env "e" * (Real.cot ((env "c" + (env "d" * w))))))
-  solve_linear
 
 end
 
@@ -1582,6 +1570,88 @@ theorem rule24_nondegenerate_fractional_real : rule24_nondegenerate.HoldsF .real
 
 end
 
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule14_source_reduction [CharZero 𝕜] (L : Laws I P) :
+    AntiderivRecHoldsF I P "x" rule14_source.conditions
+      rule14_source.body
+      rule14_source.result rule14_source.integrals := by
+  refine L.reduction (derivative% rule14_source) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule14_source, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "b" = b, env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
+  have H4 := hc
+  obtain ⟨⟨⟨H7, H8⟩, H9⟩, H10⟩ := hF
+  have H6 : b + a * I.sin (c + d * x) ≠ 0 := fun h => H10 (by
+    have hs := mul_inv_cancel₀ (L.fn.csc_ne_zero H9)
+    rw [L.fn.sin_csc] at h
+    rw [show a + b * I.fn .csc (c + d * x) = 0 by
+      linear_combination I.fn .csc (c + d * x) * h - a * hs, mul_zero])
+  have hn1 : I.root (e * I.fn .cot (c + d * x)) 2 ≠ 0 := fun h => H10 (by linear_combination (a + b * I.fn .csc (c + d * x)) * h)
+  have hn2 := L.of_root_ne H8 hn1
+  have H2 : e ≠ 0 := fun h => hn2 (by rw [h, zero_mul])
+  have hn3 : I.fn .cot (c + d * x) ≠ 0 := fun h => hn2 (by linear_combination e * h)
+  have hn5 : e * I.fn .cot (c + d * x) ≠ 0 := by
+    rw [show e * I.fn .cot (c + d * x) = I.fn .cot (c + d * x) * e by ring]
+    exact mul_ne_zero (hn3) (H2)
+  have hn7 : a * I.sin (c + d * x) + b ≠ 0 := fun h => H6 (by linear_combination h)
+  have hn8 : I.root (e * I.fn .cot (c + d * x)) 2 * (b + a * I.sin (c + d * x)) ≠ 0 := by
+    rw [show I.root (e * I.fn .cot (c + d * x)) 2 * (b + a * I.sin (c + d * x)) = I.root (e * I.fn .cot (c + d * x)) 2 * (a * I.sin (c + d * x) + b) by ring]
+    exact mul_ne_zero ((L.root_ne H8 hn5)) (hn7)
+  refine ⟨⟨⟨⟨H7, H8⟩, (L.root_ne H8 hn5)⟩, ⟨H7, H8⟩, hn8⟩, ⟨H4, H4⟩, ?_⟩
+  refine eq_of_relation ((b * I.fn .csc (c + d * x)) / (I.root (e * I.fn .cot (c + d * x)) 2 * (a + b * I.fn .csc (c + d * x)) * (a * I.sin (c + d * x) + b))) (L.fn.sin_csc (c + d * x)) ?_
+  have hx1 : I.fn .csc (c + d * x) ≠ 0 := (L.fn.csc_ne_zero H9)
+  have hx2 : I.root (e * I.fn .cot (c + d * x)) 2 ≠ 0 := (L.root_ne H8 hn5)
+  have hn9 : a + b * I.fn .csc (c + d * x) ≠ 0 := fun h => H10 (by linear_combination I.root (e * I.fn .cot (c + d * x)) 2 * h)
+  have hn10 : a + b * I.fn .csc (c + d * x) ≠ 0 := fun h => hn9 (by linear_combination h)
+  rw [show a * I.sin (c + d * x) + b = b + a * I.sin (c + d * x) by ring]
+  generalize I.fn .cot (c + d * x) = X1 at *
+  generalize I.sin (c + d * x) = X2 at *
+  generalize I.root (e * X1) 2 = X3 at *
+  generalize I.fn .csc (c + d * x) = X4 at *
+  generalize eD1 : b + a * X2 = D1 at *
+  generalize eD2 : a + b * X4 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rule14_source_fractional_real : rule14_source.HoldsF .real := rule14_source_reduction Laws.real
+
+theorem rule14_source_fractional_complex : rule14_source.HoldsF .complex :=
+  rule14_source_reduction Laws.complex
+
+end
+
+section
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_four _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero _root_.OSR.Toolkit.intValue_real_neg_four _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one
+open OSR OSR.Calculus Filter Topology
+set_option maxHeartbeats 300000
+open Lean.Parser.Tactic
+local syntax "normalise" simpArgs (location)? : tactic
+macro_rules
+  | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
+local macro "solve_linear" : tactic =>
+  `(tactic| (repeat' apply And.intro) <;> first | assumption | positivity | (solve_by_elim (maxDepth := 5) [And.left, And.right]) | (grind (splits := 3)) | ((repeat' rcases ‹_ ∧ _› with ⟨_, _⟩); field_simp [*] <;> first | ring | grobner | grind))
+
+theorem rule14_source_real : rule14_source.Holds .real := by
+  apply Toolkit.pointwise rule14_source.body (rule14_source.integrals[0]!).2 (rule14_source.integrals[1]!).2 (Toolkit.firstCoeff rule14_source.result) (Toolkit.secondCoeff rule14_source.result) (by decide) (by decide)
+  intro env guards w hw
+  have g0 := guards _ (show rule14_source.conditions[0]! ∈ rule14_source.conditions by simp [rule14_source, rule14_source])
+  normalise [rule14_source, rule14_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Cond.Holds, Defined, eval, Interp.real, Fn.sec, Fn.csc, Real.cot_eq_cos_div_sin] at g0 hw ⊢
+  have sq0 := Real.sq_sqrt (x := (env "e" * (Real.cot ((env "c" + (env "d" * w))))))
+  solve_linear
+
+
+
+end
+
 end OSR.Rubi.S4_5_1_4
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
@@ -1657,7 +1727,3 @@ theorem OSR.Rubi.S4_5_1_4.rule4_fractional_real : OSR.Rubi.S4_5_1_4.rule4.HoldsF
     (by simp [OSR.Rubi.S4_5_1_4.rule4, OSR.Rubi.S4_5_1_4.rule4_nondegenerate]) (by simp)
     OSR.Rubi.S4_5_1_4.rule4_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S4_5_1_4.rule14_source_real : OSR.Rubi.S4_5_1_4.rule14_source.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S4_5_1_4.rule14_sourceNondegenerate) rfl []
-    (by simp [OSR.Rubi.S4_5_1_4.rule14_source, OSR.Rubi.S4_5_1_4.rule14_sourceNondegenerate, OSR.Toolkit.Statements.Helpers.integrationRecovered_add, OSR.Toolkit.Statements.Helpers.integrationRecovered_pow, OSR.Toolkit.Statements.Helpers.integrationRecovered_v, OSR.Toolkit.Statements.Helpers.integrationRecovered_z, OSR.Toolkit.Statements.Helpers.integrationRecovered_mul]) (by simp)
-    OSR.Rubi.S4_5_1_4.rule14_sourceNondegenerate_real

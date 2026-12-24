@@ -10,6 +10,9 @@ public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.ImaginaryVariable
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
@@ -369,6 +372,71 @@ theorem rule72_v2fractional_real : CRule.HoldsFX rule72.heads rule72 .real :=
   ⟨by
       simp [Supported, rule72.heads], fun E _ => rule72_reduction (Laws.realWith E)
         (MonomialLaws.realWith E) (CoshCalc.realWith E)⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule73_reduction [CharZero 𝕜] (L : Laws I P) (H : EulerLaws I) :
+    AntiderivRecHoldsF I P "x" (rule73.imaginaryVar "ι").conditions (rule73.imaginaryVar "ι").body (rule73.imaginaryVar "ι").result (rule73.imaginaryVar "ι").integrals := by
+  refine L.reduction (derivative% (rule73.imaginaryVar "ι")) rfl (by decide) fun env hc x hF => ?_
+  simp only [CRule.imaginaryVar, imaginaryVar, imaginaryCond, and_self, rule73, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "ι" = ι at *
+  have hq1 := hc
+  have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
+  obtain ⟨H5, H6⟩ := hF
+  refine ⟨by tauto, ?_⟩
+  refine eq_of_relation ((P.pow (e * x) m * ι) / 2) (H.exp_neg hq1 (v := -1 * c * ι + -1 * d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
+  refine eq_of_relation ((-(P.pow (e * x) m * ι)) / 2) (H.exp hq1 (v := c * ι + d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
+  refine eq_of_relation (-(P.pow (e * x) m * I.sin (c + d * P.pow x n))) hq1 ?_
+  ring
+
+theorem rule73_v2fractional_complex : CRule.HoldsFX rule73.heads rule73 .complex :=
+  ⟨by simp [Supported, rule73.heads, Heads.imaginaryUnit], fun E hE =>
+    antiderivRecHoldsF_imaginary_complex (z := "ι") hE (by simp [rule73.heads]) rule73 (by decide) (by decide)
+      (rule73_reduction (Laws.complexWith E) (EulerLaws.complexWith E))⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule74_reduction [CharZero 𝕜] (L : Laws I P) (H : EulerLaws I) :
+    AntiderivRecHoldsF I P "x" (rule74.imaginaryVar "ι").conditions (rule74.imaginaryVar "ι").body (rule74.imaginaryVar "ι").result (rule74.imaginaryVar "ι").integrals := by
+  refine L.reduction (derivative% (rule74.imaginaryVar "ι")) rfl (by decide) fun env hc x hF => ?_
+  simp only [CRule.imaginaryVar, imaginaryVar, imaginaryCond, and_self, rule74, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "ι" = ι at *
+  have hq1 := hc
+  have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
+  obtain ⟨H5, H6⟩ := hF
+  refine ⟨by tauto, ?_⟩
+  refine eq_of_relation ((P.pow (e * x) m) / 2) (H.exp_neg hq1 (v := -1 * c * ι + -1 * d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
+  refine eq_of_relation ((P.pow (e * x) m) / 2) (H.exp hq1 (v := c * ι + d * ι * P.pow x n) (u := c + d * P.pow x n) (by ring)) ?_
+  ring
+
+theorem rule74_v2fractional_complex : CRule.HoldsFX rule74.heads rule74 .complex :=
+  ⟨by simp [Supported, rule74.heads, Heads.imaginaryUnit], fun E hE =>
+    antiderivRecHoldsF_imaginary_complex (z := "ι") hE (by simp [rule74.heads]) rule74 (by decide) (by decide)
+      (rule74_reduction (Laws.complexWith E) (EulerLaws.complexWith E))⟩
 
 end
 

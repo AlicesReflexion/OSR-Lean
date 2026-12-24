@@ -206,6 +206,11 @@ class Facts:
             return k != 0
         if any((t := ratio(p, q)) and (not t[0] or deep and self.monomial_nonzero(t[0])) for q in self.nonzero):
             return True
+        if len(p) == 2:  # a - b divides a² - b²
+            (m, u), (n, v) = p.items()
+            square = times(p, {m: u, n: -v})
+            if any((t := ratio(square, q)) and not t[0] for q in self.nonzero):
+                return True
         if len(p) == 1 and not deep:
             # A factor of a product that is not 0.
             ((m, _),) = p.items()

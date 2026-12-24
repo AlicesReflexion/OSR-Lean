@@ -16,7 +16,9 @@ This is a test with samples, not a proof.  It needs mpmath.
 
 Too few points x can make an exact range look sufficient only, so a sample that seems to hold outside
 the conditions is tested at more points.  Inside the conditions the few points are enough, since
-there the rule is proved.
+there the rule is proved.  Over ℝ it is also tested at the zeros of the radicands: √(1 + sin x) is 0
+at x = -π/2 and positive around it, so a result with 1/√(1 + sin x) has no value at a point where the
+integrand has one.
 
 The integrals that remain get random values that are not 0, new ones in each sample.  The result is
 linear in them, so a coefficient that contains x adds its derivative times such a value: a formula
@@ -272,6 +274,44 @@ def formula_once(d, env, points, I0, D: Domain) -> bool | None:
     return True if seen else None
 
 
+def radicands(e) -> list:
+    """What stands under the square roots of an expression or a list of them."""
+    if not isinstance(e, (tuple, list)):
+        return []
+    own = [e[2]] if isinstance(e, tuple) and e[:2] == ("app2", "root") else []
+    return own + [u for a in e for u in radicands(a)]
+
+
+def fails_at_a_zero(d, env, holes, D: Domain) -> bool:
+    """Whether the result or a new integrand has no value at a zero of a radicand where the integrand
+    has one, there and on both sides.  The zeros are searched between -8 and 8."""
+    x = d["x"]
+
+    def size(u, t):
+        try:
+            return abs(value(u, env | holes | {x: t}, D))
+        except (NoValue, ZeroDivisionError):
+            return mp.inf
+
+    step = mp.mpf(1) / 16
+    for u in {repr(u): u for u in radicands([d["body"], d["result"], [H for _, H in d["integrals"]]])}.values():
+        if x not in names(u, {}):
+            continue
+        at = [size(u, k * step) for k in range(-129, 130)]
+        for k in range(1, 258):
+            if not (at[k] < 1 and at[k] <= at[k - 1] and at[k] <= at[k + 1]):
+                continue
+            lo, hi = (k - 130) * step, (k - 128) * step
+            for _ in range(60):
+                s, t = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+                lo, hi = (lo, t) if size(u, s) <= size(u, t) else (s, hi)
+            t = (lo + hi) / 2
+            if size(u, t) < TOL and all(size(d["body"], t + h) < mp.inf for h in (0, step / 99, -step / 99)) and any(
+                    size(e, t) == mp.inf for e in [d["result"], *(H for _, H in d["integrals"])]):
+                return True
+    return False
+
+
 def names(e, out: dict) -> dict:
     if isinstance(e, tuple):
         if e[0] == "var":
@@ -466,7 +506,8 @@ def main() -> int:
                         inside = all(holds(c, env, D) for c in d["conditions"])
                 if ok and not inside and not must_fail:
                     with contextlib.suppress(NotComputed), time_limit(VALUE_SECONDS):
-                        ok = formula(d, env, more, values, D) is not False
+                        ok = formula(d, env, more, values, D) is not False and not (
+                            D.real and fails_at_a_zero(d, env, values, D))
                 count["ok" if inside else "outside"] += 1
                 if must_fail:
                     if inside and ok:
@@ -487,7 +528,8 @@ def main() -> int:
             elif claim == "exact" and count["outside"] < FEW:
                 print(f"  hardly tested: only {count['outside']} samples outside")
             for text, found in (("WRONG: fails inside", wrong),
-                                ("WRONG: this script accepts a false formula" if must_fail else "holds outside", wider)):
+                                ("WRONG: this script accepts a false formula" if must_fail else
+                                 "WRONG: holds outside" if claim == "exact" else "holds outside", wider)):
                 if found:
                     print(f"  {text} ({len(found)}): {found[0]}")
             bad += bool(wrong) + (claim in ("exact", "must fail") and bool(wider))
