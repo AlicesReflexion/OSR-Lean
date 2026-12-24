@@ -61,9 +61,6 @@ scope handle base="sharom/main":
 [positional-arguments]
 check-mine *options:
 	python3 scripts/check_mine.py "$@"
-# `just check-mine --plan` only counts them (scripts/check_mine.py).
-check-mine *options:
-	python3 scripts/check_mine.py {{options}}
 
 # Verify a change against `base` when it is merged: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay
