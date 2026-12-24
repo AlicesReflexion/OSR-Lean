@@ -1638,6 +1638,11 @@ BRANCH_CUTS = {
            [], ["x"],
            "the result and the new integral have powers of 1/x, which have no value where x is a negative real number, unless "
            "the exponent is an integer, although the integrand can have one there.", _NO_POWER) for n in (52, 53, 57, 59, 60)},
+    **{f"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/{n}": ([], ["x"], _LN_X) for n in (
+        "7.3.4 Miscellaneous inverse hyperbolic tangent:15", "7.3.4 Miscellaneous inverse hyperbolic tangent:16",
+        "7.3.7 Miscellaneous inverse hyperbolic tangent:15")},
+    "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:19": (
+        [], ["Atanh[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]]"], _LN_CUT),
     "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
         ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
@@ -4095,6 +4100,14 @@ def pred_heads(cs):
 NUMBER_TEST = re.compile(r"(EqQ|NeQ|GtQ|LtQ|GeQ|LeQ|IGtQ|ILtQ|IntegerQ|RationalQ)\[|Not\[(IntegerQ|RationalQ)\[")
 
 
+def two_sides(t: list) -> list:
+    """The sides of a comparison of condition-ranges.tsv.  LeQ[a, n, b] would lose b, so it is an error."""
+    if len(t) != 3:
+        raise ValueError(f"{RANGES_PATH.name}: {t[0]} with {len(t) - 1} arguments; a comparison has two: "
+                         "write LeQ[a, n, b] as LeQ[a, n]; LeQ[n, b]")
+    return t[1:]
+
+
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
@@ -4165,7 +4178,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("defined", conv(t[1], ctx, False))
         if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
-        a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
+        a, b = (conv(u, ctx, False) for u in two_sides(t))
         if t[0] == "AboveQ":  # a > b for terms that contain x
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),

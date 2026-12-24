@@ -513,5 +513,14 @@ class CheckMine(unittest.TestCase):
                          {"A": ["OSR.Rubi.S1.rule2"], "B": ["OSR.Rubi.S1.rule3"]})
 
 
+class ConditionRanges(unittest.TestCase):
+    def test_comparison_has_two_sides(self):
+        parse = state_rubi_rules.si.parse_full_form
+        self.assertEqual(state_rubi_rules.two_sides(parse("LeQ[a, n]")), ["a", "n"])
+        for t in ("LeQ[-2, n, 2]", "EqQ[a, b, c]", "GtQ[a]"):
+            with self.assertRaisesRegex(ValueError, "a comparison has two"):
+                state_rubi_rules.two_sides(parse(t))
+
+
 if __name__ == "__main__":
     unittest.main()
