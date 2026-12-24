@@ -1,5 +1,5 @@
 {
- "commit": "10816241",
+ "commit": "2094384d",
  "units": {
   "C1.S1_1_1_1.Proofs2": {
    "unit": "C1.S1_1_1_1.Proofs2",
@@ -103134,93 +103134,6 @@
    "counts": {
     "medium": 3,
     "hard": 1
-   }
-  },
-  "C9.S9_3.ProofsLocallyConstantFactor": {
-   "unit": "C9.S9_3.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/C9/S9_3/ProofsLocallyConstantFactor.lean",
-   "section": "9.3",
-   "title": "Miscellaneous integration rules",
-   "chapter": 9,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "9.3 #49",
-     "numbering": "release",
-     "id": "integration.rubi_9_4_r16",
-     "declaration": "OSR.Rubi.S9_3.rule49",
-     "theorems": [
-      "OSR.Rubi.S9_3.rule49_v2_real",
-      "OSR.Rubi.S9_3.rule49_v2fractional_real",
-      "OSR.Rubi.S9_3.rule49_v2_counterexample_real",
-      "OSR.Rubi.S9_3.rule49_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[u_, Power[Add[a., Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, n, p}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]], Not[AlgebraicFunctionQ[u, x]]}",
-     "result": "Star[Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]], -1]], Int[Multiply[u, Power[Add[b, Multiply[2, c, Power[x, n]]], Multiply[2, p]]], x]]",
-     "exponents": "symbolic exponent (n, n2, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where b + 2 c x^n is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 1.5,
-     "similar": {
-      "rule": "9.3 #49",
-      "theorem": "OSR.Rubi.S9_3.rule49_v2fractional_complex",
-      "module": "OSR.Rubi.C9.S9_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "9.3 #43",
-     "numbering": "release",
-     "id": "integration.rubi_9_4_r12",
-     "declaration": "OSR.Rubi.S9_3.rule43",
-     "theorems": [
-      "OSR.Rubi.S9_3.rule43_v2_real",
-      "OSR.Rubi.S9_3.rule43_v2fractional_real",
-      "OSR.Rubi.S9_3.rule43_v2_counterexample_real",
-      "OSR.Rubi.S9_3.rule43_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[u., Power[Add[a., Multiply[b., Power[x_, n_]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, p}, x], Not[IntegerQ[p]], ILtQ[n, 0], Not[RationalFunctionQ[u, x]], IntegerQ[Add[p, Multiply[1, Power[2, -1]]]]}",
-     "result": "Star[Multiply[Power[b, IntPart[p]], Power[Add[a, Multiply[b, Power[x, n]]], FracPart[p]], Power[Multiply[Power[x, Multiply[n, FracPart[p]]], Power[Add[1, Multiply[a, Power[x, Multiply[-1, n]], Power[b, -1]]], FracPart[p]]], -1]], Int[Multiply[u, Power[x, Multiply[n, p]], Power[Add[1, Multiply[a, Power[x, Multiply[-1, n]], Power[b, -1]]], p]], x]]",
-     "exponents": "symbolic exponent (p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where x is not 0 or a negative real number and 1 + a x^((-1) n) b^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.75,
-     "similar": {
-      "rule": "9.3 #43",
-      "theorem": "OSR.Rubi.S9_3.rule43_v2fractional_complex",
-      "module": "OSR.Rubi.C9.S9_3.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1,
-    "medium": 1
    }
   }
  },

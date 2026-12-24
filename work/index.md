@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `10816241`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `2094384d`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -577,4 +577,3 @@ Generated from the status at `10816241`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_5_2.Proofs2](units/C7.S7_5_2.Proofs2.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 5 | 1 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs3](units/C7.S7_5_2.Proofs3.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs4](units/C7.S7_5_2.Proofs4.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 3 / 1 | open |
-| [C9.S9_3.ProofsLocallyConstantFactor](units/C9.S9_3.ProofsLocallyConstantFactor.md) | 9.3 Miscellaneous integration rules | 2 | 1 / 1 / 0 | open |
