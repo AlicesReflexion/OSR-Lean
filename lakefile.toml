@@ -41,3 +41,10 @@ globs = ["CoreV2Proto.+"]
 [[lean_lib]]
 name = "OSRExport"
 globs = ["OSRExport.+"]
+
+# What the exporter does with every node of the JSON, in modules that import core Lean only.  They are
+# compiled to machine code (one C file each); scripts/export.py loads the result.
+[[lean_lib]]
+name = "OSRText"
+globs = ["OSRText.+"]
+precompileModules = true

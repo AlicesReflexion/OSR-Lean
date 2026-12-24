@@ -53,7 +53,7 @@ BUILD = ROOT / ".lake" / "build" / "lib" / "lean"
 CACHE = ROOT / ".lake" / "export-cache"
 ARTIFACTS = (".olean", ".olean.private", ".olean.server", ".ir")
 FORMAT = "osr-export-cache 2"
-KEEP = ("hashes.json", "request.json", "pairs")
+KEEP = ("hashes.json", "request.json")
 
 # The modules whose code the cached part of the exporter runs (with everything they import).
 # The exporter fails, naming the module, if its cached code uses an OSR module outside them.
@@ -217,8 +217,8 @@ def request(digest: str) -> dict:
 
     common = hashlib.sha256()
     common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
-    for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "OSRExport/SettledHeads.lean", "OSRExport/StandardForm.lean",
-              "scripts/export.py",
+    for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "OSRExport/SettledHeads.lean",
+              "OSRExport/RuleIndex.lean", "OSRExport/StandardForm.lean",              "scripts/export.py",
               "lean-toolchain", "lake-manifest.json", "lakefile.toml"):
         common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
     for m in ENGINE:

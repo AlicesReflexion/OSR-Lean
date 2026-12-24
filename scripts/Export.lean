@@ -1,5 +1,6 @@
 import OSR.Generated.All
 import OSRExport.Discovery
+import OSRExport.RuleIndex
 import OSRExport.StandardForm
 
 /-!
@@ -1516,11 +1517,8 @@ it compares exactly.  Before using the cache it checks the import graph against 
 environment's, and that every OSR constant the cached code uses lies in a module of the
 request's engine set.
 
-Conformance cases are cached per pair of sections (the rules of one, the seeds of another), in
-one file with the key of every section: `OSR.Calculus.rewrite` takes the first rule that
-applies, so a seed's result is that of the first section with a matching rule, and a pair's
-result is reused while both sections keep their keys.  Everything that spans sections
-(identifiers, symbols, counts) is recomputed every time.
+The rule that applies to a seed is looked up every time (`OSRExport/RuleIndex.lean`), as is everything else
+that spans sections (identifiers, symbols, counts).
 
 A cached text is the exact text `Json.pretty` writes for the element in the full file: an
 element of an array that is the value of a top-level key starts at the same column, and
@@ -1745,16 +1743,6 @@ unsafe def computeIntFrag (build : BuildInfo) (env : Environment)
              exportedSymbols e.rule (thin.contains e.rule.id)).flatten.eraseDups,
            rules, lastRule, rows := audited.map fun (e, vs) => calcRow e vs, cases }
 
-/-- The seeds (by index) to which one of `rules` applies, with their rendered cases. -/
-unsafe def computePairCases (rules : List Calculus.CRule) (seeds : Array (String × Calculus.CTerm)) :
-    MetaM (Array (Nat × String)) := do
-  let mut out := #[]
-  for h : i in [0:seeds.size] do
-    let (name, t) := seeds[i]
-    if let some res := Calculus.rewrite rules t then
-      out := out.push (i, ← liftRender (renderElement (calcCaseJson name t (some res)) .comma))
-  return out
-
 /-- A section of the fractional-power records, audited (except for the v1 check) and rendered. -/
 structure FracFrag where
   counts : Array Nat
@@ -1818,8 +1806,8 @@ unsafe def computeSection (build : BuildInfo) (rows : Array OSRExport.Discovery.
 
 /-- The functions whose results are cached: every OSR module they use must be in the engine set. -/
 def cachedCode : List Name :=
-  [``computeSection, ``computePairCases, ``renderElement, ``SecFrag.toFields,
-   ``SecFrag.ofFields, ``sectionSeeds, ``sectionRules]
+  [``computeSection, ``renderElement, ``SecFrag.toFields,
+   ``SecFrag.ofFields, ``sectionSeeds]
 
 /-- Counts of cache use, for the log. -/
 structure CacheStats where
@@ -1852,36 +1840,6 @@ def pruneCache (req : CacheRequest) (pre : String) (used : Array Name) : IO Unit
   for e in ← req.dir.readDir do
     if e.fileName.startsWith (pre ++ "-") && !keep.contains e.fileName then
       IO.FS.removeFile e.path
-
-/-- The cached conformance cases of pairs of sections (`pairs` in the cache directory): the key
-of each section when they were computed, and for each pair (the section of the rules, the
-section of the seeds) the seeds, by index, to which one of the rules applies, with their
-rendered cases.  A pair of sections with both keys that is not in `hits` has no such seed. -/
-structure PairCache where
-  keys : Std.HashMap String String := {}
-  hits : Std.HashMap (String × String) (Array (Nat × String)) := {}
-
-def PairCache.read (path : System.FilePath) : IO PairCache := do
-  let some fs ← readFields path | return {}
-  let parsed : Option PairCache := do
-    let hdr ← (Json.parse fs[0]!).toOption
-    let secs ← (hdr.getObjValAs? (Array (Array String)) "sections").toOption
-    let hits ← (hdr.getObjValAs? (Array (Array Nat)) "hits").toOption
-    guard (fs.size == hits.size + 1 && secs.all (·.size == 2) && hits.all (·.size == 3))
-    let mut out : PairCache := { keys := secs.foldl (fun m s => m.insert s[0]! s[1]!) {} }
-    for h : j in [0:hits.size] do
-      let key := ((← secs[hits[j][0]!]?)[0]!, (← secs[hits[j][1]!]?)[0]!)
-      out := { out with hits := out.hits.insert key ((out.hits.getD key #[]).push (hits[j][2]!, fs[j + 1]!)) }
-    return out
-  return parsed.getD {}
-
-/-- Write the pair cache: the sections with their keys, and the hits (section of the rules,
-section of the seeds, seed index, rendered case). -/
-def PairCache.write (path : System.FilePath) (secs : Array (String × String))
-    (hits : Array (Nat × Nat × Nat × String)) : IO Unit :=
-  let hdr := Json.mkObj [("sections", toJson (secs.map fun (n, k) => #[n, k])),
-    ("hits", toJson (hits.map fun (r, s, i, _) => #[r, s, i]))]
-  writeFields path (#[hdr.compress] ++ hits.map (·.2.2.2))
 
 /-- The rows of the layout grouped by stated module, in the order of first appearance. -/
 def layoutSections (rows : Array OSRExport.Discovery.Row) :
@@ -1930,59 +1888,34 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
   let pbuild := { build with sourceDigest := digestPlaceholder build.sourceDigest }
   let mut stats : CacheStats := {}
   let mut frags : Array SecFrag := #[]
-  let mut keys : Array String := #[]
   for (stated, rows) in secs do
     match req? with
     | some req =>
       let key ← sectionKey req stated rows
       let (f, s) ← cached req "sec" stated key stats SecFrag.ofFields SecFrag.toFields
         (computeSection pbuild rows)
-      frags := frags.push f; keys := keys.push key; stats := s
+      frags := frags.push f; stats := s
     | none =>
-      frags := frags.push (← computeSection pbuild rows); keys := keys.push ""
+      frags := frags.push (← computeSection pbuild rows)
   if let some req := req? then pruneCache req "sec" (secs.map (·.1))
-  -- Conformance cases: for each pair (rules of section `si`, seeds of section `ti`), the seeds
-  -- some rule of `si` applies to.
-  let names := secs.map (·.1.toString)
-  let old ← match req? with
-    | some req => PairCache.read (req.dir / "pairs")
-    | none => pure {}
-  let valid := (names.zip keys).map fun (n, k) => req?.isSome && old.keys.get? n == some k
-  -- For each section of seeds, the case of each seed some rule applies to (the first section
-  -- of rules with a matching rule wins).
-  let mut matched : Array (Std.HashMap Nat String) := #[]
-  let mut hits : Array (Nat × Nat × Nat × String) := #[]
-  let mut pstats : CacheStats := {}
-  for ht : ti in [0:located.size] do
-    let seeds := sectionSeeds located[ti].toList
-    let mut first : Std.HashMap Nat String := {}
-    for hs : si in [0:located.size] do
-      let rules := sectionRules located[si].toList
-      if rules.isEmpty || seeds.isEmpty then continue
-      let mut m := #[]
-      if valid[si]! && valid[ti]! then
-        pstats := { pstats with hits := pstats.hits + 1 }
-        m := old.hits.getD (names[si]!, names[ti]!) #[]
-      else
-        pstats := { pstats with misses := pstats.misses + 1 }
-        m ← computePairCases rules seeds
-      hits := hits ++ m.map fun (i, t) => (si, ti, i, t)
-      first := m.foldl (fun h (i, t) => if h.contains i then h else h.insert i t) first
-    matched := matched.push first
-  if let some req := req? then
-    if pstats.misses > 0 || old.keys.size != secs.size then
-      PairCache.write (req.dir / "pairs") (names.zip keys) hits
+  -- Conformance cases: the seeds of the rule patterns, then the renamed ones, each with the first rule
+  -- that applies to it.  A section's fragment has the case of a seed to which none applies.
+  let index := OSRExport.RuleIndex.ofRules (located.toList.map fun s => sectionRules s.toList).flatten
+  let seeds := located.map fun es => sectionSeeds es.toList
   let mut cases : Array String := #[]
   for phase in [0, 1] do
     for ht : ti in [0:located.size] do
       let n := located[ti].size
+      let mine := seeds[ti]!
       for i in [phase * n:phase * n + n] do
-        cases := cases.push ((matched[ti]!.get? i).getD frags[ti]!.int.cases[i]!)
-  let allRules := (located.toList.map fun s => sectionRules s.toList).flatten
+        let (name, t) := mine[i]!
+        cases := cases.push (← match index.rewrite t with
+          | some res => liftRender (renderElement (calcCaseJson name t (some res)) .comma)
+          | none => pure frags[ti]!.int.cases[i]!)
   for h : j in [0:intExtraSeeds.length] do
     let (name, t) := intExtraSeeds[j]
     let trail := if j + 1 == intExtraSeeds.length then Trail.closeEnd else .comma
-    cases := cases.push (← liftRender (renderElement (calcCaseJson name t (Calculus.rewrite allRules t)) trail))
+    cases := cases.push (← liftRender (renderElement (calcCaseJson name t (index.rewrite t)) trail))
   -- Assemble the Integration files.
   let token (d : String) := s!"\"sha256:{d}\""
   let ints := frags.map (·.int)
@@ -2023,7 +1956,7 @@ unsafe def exportIntegration (outDir : String) (build : BuildInfo) (req? : Optio
   IO.FS.writeFile (outDir ++ "/integration.fractional_powers.report.md")
     (fractionalMd build nf fc (fracs.toList.flatMap (·.rows.toList)))
   if req?.isSome then
-    logInfo m!"integration: {stats.hits} of {stats.hits + stats.misses} sections and {pstats.hits} of {pstats.hits + pstats.misses} section pairs from the cache"
+    logInfo m!"integration: {stats.hits} of {stats.hits + stats.misses} sections from the cache"
   return (all.length, nf)
 
 unsafe def runExport : MetaM Unit := do
