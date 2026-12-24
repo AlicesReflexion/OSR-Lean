@@ -1680,3 +1680,7 @@ integration.rubi_5_1_5_r49	GtQ[d, 0]	-	-	-	RUBI's test only chooses between rule
 integration.rubi_5_1_5_r50	GtQ[d, 0]	-	-	-	RUBI's test only chooses between rules. The proof is an integration by parts for every antiderivative I1 of the other factor, so it does not use d.
 integration.release4173_7_1_5_r12	GtQ[d, 0]	-	-	-	RUBI's test only chooses between rules. The proof is an integration by parts for every antiderivative I1 of the other factor, so it does not use d.
 integration.rubi_7_1_5_r25	GtQ[d, 0]	-	-	-	RUBI's test only chooses between rules. The proof is an integration by parts for every antiderivative I1 of the other factor, so it does not use d.
+integration.rubi_8_8_r1	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
+integration.rubi_8_8_r6	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
+integration.rubi_8_8_r10	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
+integration.rubi_8_8_r14	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.

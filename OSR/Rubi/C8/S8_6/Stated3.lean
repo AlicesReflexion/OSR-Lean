@@ -28,6 +28,7 @@ def rule2 : CRule where
   result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "x")) (.head ⟨"rubi1", "HypergeometricPFQ"⟩ (.args [(.int 3), (.int 1), (.int 1), (.int 1), (.int 2), (.int 2), (.int 2), (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "x"))]))) (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "gamma"⟩ (.args []))) (.app1 .ln (.var "x")))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))) (.pow (.app1 .ln (.app2 .mul (.var "b") (.var "x"))) (.int 2))))
   independent := ["b"]
   conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 207988
   description := "RUBI 8.6 #2"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:2" "8 Special functions/8.6 Gamma functions.m#2"
@@ -60,6 +61,7 @@ def rule6 : CRule where
   independent := ["n", "b"]
   conditions := [.nint (.var "n"),
     .ne (.var "b") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 207991
   description := "RUBI 8.6 #5"
   provenance := migrated "rubi:8 Special functions/8.6 Gamma functions:5" "8 Special functions/8.6 Gamma functions.m#5"

@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.C8.S8_5.Stated2
 public import OSR.FractionalPower.WithExt
 public import OSR.Toolkit.HypergeometricIntegrals
+public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.EllipticPiComplex
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
@@ -27,10 +29,28 @@ theorem rule3_holdsF (K : PowerCalc I P) (hc : PFQCalc I F)
     AntiderivHoldsUnderF I P "x" rule3.conditions rule3.body rule3.result := by
   intro env hcs t hF
   simp [rule3, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, oc.head, oc.dom, hc.head3, hc.dom3,
-    K.pow_neg_one, K.pow_two, two_ne] at hcs hF ⊢
+    K.pow_neg_one, two_ne] at hcs hF ⊢
   have ht : t ≠ 0 := K.ne_of_closed_neg_one hF.self_of_nhds
   have h := hc.odd_over_x 1 (env "b") ht
   rw [← oc.eq] at h
+  simpa using h
+
+/-- The rule where `x` is off the cut of `ln`, for every `b ≠ 0`. -/
+theorem rule4_near (K : PowerCalc I P) (hc : PFQCalc I F)
+    (ec : EvenIntegral I F ⟨"rubi1", "CoshIntegral"⟩ S 1 γ D)
+    (env : String → 𝕜) (t : 𝕜) (hcs : ∀ c ∈ rule4.conditions, CondF I P env c)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) rule4.body) (hD : ∀ᶠ v in 𝓝 t, v ∈ D) :
+    (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env "x" v) rule4.result) ∧
+      HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule4.result)
+        (evalF I P (Function.update env "x" t) rule4.body) t := by
+  simp [rule4, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, ec.head, ec.dom_iff, ec.gamma, ec.gamma_dom, hc.head3, hc.dom3,
+    K.pow_neg_one, K.pow_two, two_ne] at hcs hF ⊢
+  generalize env "b" = b at *
+  refine ⟨⟨hD.mono ec.dom, hF.1.mono fun v hv => ec.dom _ hv⟩, ?_⟩
+  have hbt := hF.1.self_of_nhds
+  have h := hc.even_over_x 1 b γ (ec.ne_zero _ hD.self_of_nhds) hcs
+    (ec.ln _ hD.self_of_nhds) (ec.ln _ hbt)
+  rw [← ec.eq _ hbt] at h
   simpa using h
 
 theorem rule4_nondegenerate_holdsF (K : PowerCalc I P) (hc : PFQCalc I F)
@@ -38,16 +58,14 @@ theorem rule4_nondegenerate_holdsF (K : PowerCalc I P) (hc : PFQCalc I F)
     AntiderivHoldsUnderF I P "x" rule4_nondegenerate.conditions rule4_nondegenerate.body
       rule4_nondegenerate.result := by
   intro env hcs t hF
-  simp [rule4_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, ec.head, ec.dom_iff, ec.gamma, ec.gamma_dom, hc.head3, hc.dom3,
-    K.pow_neg_one, K.pow_two, two_ne] at hcs hF ⊢
+  have hpos : I.lt 0 (env "b") := by
+    simpa [CondF, DefinedF, evalF] using hcs (.gt (.var "b") (.int 0)) (by simp [rule4_nondegenerate])
+  refine rule4_near K hc ec env t
+    (fun c hc => hcs c (by
+      simp only [rule4, rule4_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc ⊢; tauto)) hF ?_
+  simp [rule4_nondegenerate, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, ec.dom_iff] at hcs hF
   generalize env "b" = b at *
-  have hD := hF.1.mono fun v hv => (ec.pos b v hcs.2 hv).2
-  refine ⟨⟨hD.mono ec.dom, hF.1.mono fun v hv => ec.dom _ hv⟩, ?_⟩
-  have hbt := hF.1.self_of_nhds
-  have h := hc.even_over_x 1 b γ (ec.ne_zero _ hD.self_of_nhds) hcs.1
-    (ec.ln _ hD.self_of_nhds) (ec.ln _ hbt)
-  rw [← ec.eq _ hbt] at h
-  simpa using h
+  exact hF.1.mono fun v hv => (ec.pos _ v hpos hv).2
 
 theorem supported_real : Supported HeadSem.real rule3.heads ∧ Supported HeadSem.real rule4.heads := by
   simp [Supported, rule3.heads, rule4.heads, Heads.sinhIntegral, Heads.coshIntegral,
@@ -122,6 +140,14 @@ theorem rule4_nondegenerate_v2fractional_complex :
     CRule.HoldsFX rule4_nondegenerate.heads rule4_nondegenerate .complex :=
   ⟨supported_complex.2, fun E hE => rule4_nondegenerate_holdsF (PowerCalc.complexWith E)
     (.complex (.tail _ (.head _)) hE) (evenIntegral_complex hE)⟩
+
+/-- Over ℂ, off the cut of `ln x` in the result. -/
+theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex := by
+  refine holdsFX_offCut_plain rfl rfl (by simp [rule4]) supported_complex.2
+    (fun E _ => cutThin_of_moves (by decide)) fun E hE env hcs t hF hC => ?_
+  refine rule4_near (PowerCalc.complexWith E)
+    (.complex (.tail _ (.head _)) hE) (evenIntegral_complex hE) env t hcs hF (hC.mono fun v hv => ?_)
+  simpa [evalF, rule4] using hv (.var "x") (by simp [rule4])
 
 end
 
