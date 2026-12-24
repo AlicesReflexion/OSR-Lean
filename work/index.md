@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `96cf3fe7`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `54202ad7`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -579,7 +579,7 @@ Generated from the status at `96cf3fe7`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_5_2.Proofs4](units/C7.S7_5_2.Proofs4.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 3 / 1 | open |
 | [C9.S9_3.Proofs3](units/C9.S9_3.Proofs3.md) | 9.3 Miscellaneous integration rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_3.Proofs5](units/C9.S9_3.Proofs5.md) | 9.3 Miscellaneous integration rules | 2 | 0 / 2 / 0 | open |
-| [C9.S9_3.Proofs6](units/C9.S9_3.Proofs6.md) | 9.3 Miscellaneous integration rules | 25 | 5 / 13 / 7 | open |
-| [C9.S9_3.Proofs7](units/C9.S9_3.Proofs7.md) | 9.3 Miscellaneous integration rules | 13 | 1 / 10 / 2 | open |
+| [C9.S9_3.Proofs6](units/C9.S9_3.Proofs6.md) | 9.3 Miscellaneous integration rules | 2 | 0 / 2 / 0 | open |
+| [C9.S9_3.Proofs7](units/C9.S9_3.Proofs7.md) | 9.3 Miscellaneous integration rules | 9 | 1 / 8 / 0 | open |
 | [C9.S9_3.ProofsLocallyConstantFactor](units/C9.S9_3.ProofsLocallyConstantFactor.md) | 9.3 Miscellaneous integration rules | 2 | 1 / 1 / 0 | open |
 | [C9.S9_4.Proofs](units/C9.S9_4.Proofs.md) | 9.4 Miscellaneous integration rules | 2 | 0 / 2 / 0 | open |
