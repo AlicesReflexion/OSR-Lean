@@ -25,6 +25,10 @@ structure ExpForm (I : Interp 𝕜) (ι u X : 𝕜) : Prop where
   cos : ∀ v, v = u → I.cos v = (X + X⁻¹) * 2⁻¹
   sin : ∀ v, v = u → I.sin v = -ι * (X - X⁻¹) * 2⁻¹
 
+theorem ExpForm.exp_mul {ι u X : 𝕜} (h : ExpForm I ι u X) (L : Laws I P) (k : ℤ) (v w : 𝕜)
+    (hv : v + w = k * (ι * u)) : I.exp v * I.exp w = X ^ k := by
+  rw [← h.exp k _ hv, L.fn.exp_add]
+
 theorem Laws.expForm [CharZero 𝕜] (L : Laws I P) (H : EulerLaws I) {ι : 𝕜} (hι : ι ^ 2 = -1)
     (u : 𝕜) : ExpForm I ι u (I.exp (ι * u)) := by
   have h1 := H.exp hι (v := ι * u) (u := u) rfl
