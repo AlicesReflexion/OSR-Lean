@@ -22,6 +22,8 @@ structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : Pow
   one : I.lt 0 1
   pos : ∀ k p, I.lt 0 k → P.powDefined k p
   pos_inv : ∀ k, I.lt 0 k → I.lt 0 k⁻¹
+  /-- A positive constant times a base. -/
+  mul_pos : ∀ k u p, I.lt 0 k → P.powDefined u p → P.powDefined (k * u) p
   /-- A power of an inverse. -/
   inv : ∀ u p, P.powDefined u p → P.powDefined u⁻¹ (-p) ∧ P.pow u⁻¹ (-p) = P.pow u p
   /-- A power of a difference of two squares. -/
@@ -40,6 +42,9 @@ theorem PowerIdentities.realWith (E : Ext ℝ) :
   one := one_pos (α := ℝ)
   pos _ _ h := .inl h
   pos_inv _ h := inv_pos (G₀ := ℝ).2 h
+  mul_pos k u p hk h :=
+    have hk : 0 < k := hk
+    h.imp (_root_.mul_pos hk) fun h => ⟨mul_ne_zero hk.ne' h.1, h.2⟩
   inv u p h := by
     rcases h with h | ⟨h, k, rfl⟩
     · refine ⟨.inl (inv_pos.2 h), ?_⟩
@@ -51,7 +56,7 @@ theorem PowerIdentities.realWith (E : Ext ℝ) :
   conj a z p _ h1 h2 := by
     rcases h1 with h1 | ⟨h1, k, rfl⟩
     · rcases h2 with h2 | ⟨h2, k, rfl⟩
-      · exact ⟨.inl (mul_pos h1 h2), Real.mul_rpow h1.le h2.le⟩
+      · exact ⟨.inl (_root_.mul_pos h1 h2), Real.mul_rpow h1.le h2.le⟩
       · refine ⟨.inr ⟨mul_ne_zero h1.ne' h2, k, rfl⟩, ?_⟩
         change ((a + z) * (a - z)) ^ (k : ℝ) = (a + z) ^ (k : ℝ) * (a - z) ^ (k : ℝ)
         rw [Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, mul_zpow]
@@ -66,7 +71,7 @@ theorem PowerIdentities.realWith (E : Ext ℝ) :
   quot a u p ha h1 h2 := by
     rcases h1 with h1 | ⟨h1, k, rfl⟩
     · have h3 : 0 < a + u := add_pos ha h1
-      refine ⟨.inl (mul_pos h1 (inv_pos.2 h3)), ?_⟩
+      refine ⟨.inl (_root_.mul_pos h1 (inv_pos.2 h3)), ?_⟩
       change (u * (a + u)⁻¹) ^ p = u ^ p * ((a + u) ^ p)⁻¹
       rw [Real.mul_rpow h1.le (inv_pos.2 h3).le, Real.inv_rpow h3.le]
     · have h2 : a + u ≠ 0 := h2.elim (fun h => ne_of_gt h) fun h => h.1
@@ -133,6 +138,12 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
     refine ⟨Complex.zero_im, Complex.ofReal_im _, ?_⟩
     rw [Complex.zero_re, Complex.ofReal_re]
     exact inv_pos.2 hr
+  mul_pos k u p hk h := by
+    obtain ⟨r, hr, rfl⟩ := exists_real_of_pos hk
+    refine h.imp (fun h => ?_) fun h => ⟨mul_ne_zero (Complex.ofReal_ne_zero.2 hr.ne') h.1, h.2⟩
+    have h1 := Complex.arg_real_mul u hr
+    rw [Complex.mem_slitPlane_iff_arg] at h ⊢
+    exact ⟨h1 ▸ h.1, mul_ne_zero (Complex.ofReal_ne_zero.2 hr.ne') h.2⟩
   inv u p h := by
     rcases h with h | ⟨h, k, rfl⟩
     · have hs : u⁻¹ ∈ Complex.slitPlane := by
