@@ -1,5 +1,6 @@
 import OSRExport.Discovery
 import OSRTest.Discovery.Proofs
+import OSRTest.Discovery.Proofs2
 import OSRTest.Discovery.Elsewhere
 
 /-!
@@ -45,6 +46,9 @@ unsafe def tests : MetaM Unit := do
   let d ← discoverRow (row "test.good" `good)
   unless d.found.size == 1 && (d.find? .holdsX false .real).isSome do
     throwError "test.good: expected one HoldsX proof, found {repr d.found}"
+  let d ← discoverRow { row "test.good" `good with proofsModule := `OSRTest.Discovery.Proofs2 }
+  unless d.found.size == 1 do
+    throwError "test.good: a proof in an imported proofs module of the section was not accepted"
   let d ← discoverRow (row "test.bad" `bad)
   match d.find? .holdsX true .real with
   | some f =>
