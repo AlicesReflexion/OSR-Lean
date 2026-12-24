@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.PositiveFactor
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
@@ -190,5 +191,47 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
           Complex.inv_cpow _ _ (Complex.slitPlane_arg_ne_pi h2)]
       · exact hz k hk (Complex.slitPlane_ne_zero h1) h2
     · exact hz k hk h1 (h2.elim Complex.slitPlane_ne_zero fun h => h.1)
+
+section
+variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+/-- A constant `k` taken out of a power, if `k > 0` or the exponent is an integer. -/
+theorem Laws.scale (L : Laws I P) {U k D p : 𝕜} (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
+    (e : U = k * D) (hU : P.powDefined U p) (hD : P.powDefined D p) :
+    P.powDefined k p ∧ P.pow U p = P.pow k p * P.pow D p := by
+  subst e
+  exact L.alg.mul_base _ _ _ hk hU hD
+
+/-- A power of `k (a + z) (a - z)` for `a > 0`. -/
+theorem Laws.scale_conj (L : Laws I P) (J : PowerIdentities I P) {U k D E a z p : 𝕜}
+    (ha : I.lt 0 a) (h1 : D = a + z) (h2 : E = a - z) (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
+    (e : U = k * (D * E)) (hU : P.powDefined U p) (hD : P.powDefined D p)
+    (hE : P.powDefined E p) :
+    P.powDefined k p ∧ P.pow U p = P.pow k p * (P.pow D p * P.pow E p) := by
+  subst h1 h2
+  obtain ⟨m1, m2⟩ := J.conj a z p ha hD hE
+  rw [← m2]
+  exact L.scale hk e hU m1
+
+end
+
+/-- Over ℝ the two factors `D` and `E` with a positive sum are positive where a power of
+`k D E` with a non-integer exponent has a value. -/
+theorem defined_conj {E : Ext ℝ} {U k D F s p : ℝ} (hs : 0 < s) (hk : (∃ j : ℤ, p = j) ∨ 0 < k)
+    (h : D + F = s) (e : U = k * (D * F)) (hU : (PowerExt.realWith E).powDefined U p) :
+    (PowerExt.realWith E).powDefined D p ∧ (PowerExt.realWith E).powDefined F p := by
+  subst e
+  have hz : ∀ j : ℤ, p = j → k * (D * F) ≠ 0 →
+      (PowerExt.realWith E).powDefined D p ∧ (PowerExt.realWith E).powDefined F p := fun j hj h0 =>
+    have h0 := right_ne_zero_of_mul h0
+    ⟨.inr ⟨left_ne_zero_of_mul h0, j, hj⟩, .inr ⟨right_ne_zero_of_mul h0, j, hj⟩⟩
+  rcases hU with hU | ⟨hU, j, hj⟩
+  · rcases hk with ⟨j, hj⟩ | hk
+    · exact hz j hj hU.ne'
+    · have h0 := (mul_pos_iff_of_pos_left hk).1 hU
+      rcases mul_pos_iff.1 h0 with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · exact ⟨.inl h1, .inl h2⟩
+      · linarith
+  · exact hz j hj hU
 
 end OSR.Toolkit
