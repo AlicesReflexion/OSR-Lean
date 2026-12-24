@@ -444,6 +444,10 @@ a rule of a list that reuses the proof of its twin, for example. Give the reason
 `--accept-link`. `python3 scripts/lemma_index.py` writes the list of shared lemmas from the comment
 at the top of each file.
 
+It also stops if a changed condition excludes parameters that the old one allowed, unless the
+integrand or the result divides by zero there. `scripts/parameters_kept.py` tries small parameters,
+often 0, that satisfy the old conditions; it finds losses, but does not prove that there are none.
+
 ### Names (derived from the Rubi id, stable)
 
 | Kind | Convention | Example |

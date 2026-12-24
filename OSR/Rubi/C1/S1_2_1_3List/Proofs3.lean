@@ -40,22 +40,27 @@ noncomputable section
 namespace OSR.Rubi.S1_2_1_3List
 
 section
+
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationFindings
+
 open OSR.IntegrationNum1.Helpers (migrated)
 
 /-- integration.rubi_1_2_1_3_r59 with non-degeneracy conditions (numerically checked) -/
@@ -96,6 +101,7 @@ def listRule61_nondegenerate : CRule where
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -105,6 +111,7 @@ open OSR OSR.Calculus Filter Topology
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -114,6 +121,7 @@ open OSR OSR.Calculus Filter Topology
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -123,6 +131,7 @@ open OSR OSR.Calculus Filter Topology
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
 set_option maxHeartbeats 1000000 in
@@ -456,6 +465,7 @@ theorem listRule59_nondegenerate_complex : listRule59_nondegenerate.Holds .compl
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
 
 set_option maxHeartbeats 1000000 in
@@ -857,12 +867,15 @@ theorem listRule61_nondegenerate_complex : listRule61_nondegenerate.Holds .compl
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
 local macro "real_near" h:ident : tactic =>
   `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
              (repeat' apply And.intro) <;> first
@@ -874,8 +887,11 @@ local macro "real_near" h:ident : tactic =>
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
@@ -1303,13 +1319,17 @@ theorem listRule75_fractional_complex : listRule75.HoldsF .complex :=
 end
 
 section
+
 open OSR OSR.Calculus
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- 1.2.1.3 #71: lowering `m` by 1. -/
@@ -1368,13 +1388,17 @@ theorem listRule71_fractional_complex : listRule71.HoldsF
 end
 
 section
+
 open OSR OSR.Calculus
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- 1.2.1.3 #81: splitting into two integrals. -/
@@ -1423,13 +1447,17 @@ theorem listRule81_fractional_complex : listRule81.HoldsF
 end
 
 section
+
 open OSR OSR.Calculus
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- 1.2.1.3 #82: splitting into two integrals. -/
@@ -1477,13 +1505,17 @@ theorem listRule82_fractional_complex : listRule82.HoldsF
 end
 
 section
+
 open OSR OSR.Calculus
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- 1.2.1.3 #57: lowering `m` by 2 and raising `p` by 1. -/
@@ -1550,6 +1582,7 @@ theorem listRule57_fractional_complex : listRule57.HoldsF
 end
 
 section
+
 open OSR OSR.Calculus
 
 /-- `rubi1213r62` with the condition `c ≠ 0`. -/
@@ -1565,8 +1598,11 @@ def listRule62_nondegenerate : CRule :=
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
@@ -1621,6 +1657,7 @@ theorem listRule62_nondegenerate_fractional_complex : listRule62_nondegenerate.H
 end
 
 section
+
 open OSR OSR.Calculus
 
 /-- `rubi1213r63` with the condition `c ≠ 0`. -/
@@ -1635,8 +1672,11 @@ def listRule63_nondegenerate : CRule :=
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
@@ -1690,13 +1730,17 @@ theorem listRule63_nondegenerate_fractional_complex : listRule63_nondegenerate.H
 end
 
 section
+
 open OSR OSR.Calculus
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- 1.2.1.3 #70: lowering `m` by 1. -/
@@ -1758,8 +1802,11 @@ theorem listRule70_fractional_complex : listRule70.HoldsF
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- #59: raising the exponent of the quadratic, with a linear residual factor. -/
@@ -2015,16 +2062,6 @@ theorem OSR.Rubi.S1_2_1_3List.listRule62_fractional_real : OSR.Rubi.S1_2_1_3List
   OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_3List.listRule62_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_1_3List.listRule62, OSR.Rubi.S1_2_1_3List.listRule62_nondegenerate]) (by simp)
     OSR.Rubi.S1_2_1_3List.listRule62_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S1_2_1_3List.listRule63_fractional_complex : OSR.Rubi.S1_2_1_3List.listRule63.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_1_2_9.rule15_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_3List.listRule63, OSR.Rubi.S1_1_2_9.rule15_nondegenerate, OSR.Rubi.S1_1_2_9.rule15]) (by simp)
-    OSR.Rubi.S1_1_2_9.rule15_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_3List.listRule63_fractional_real : OSR.Rubi.S1_2_1_3List.listRule63.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_1_2_9.rule15_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_3List.listRule63, OSR.Rubi.S1_1_2_9.rule15_nondegenerate, OSR.Rubi.S1_1_2_9.rule15]) (by simp)
-    OSR.Rubi.S1_1_2_9.rule15_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S1_2_1_3List.listRule77_complex : OSR.Rubi.S1_2_1_3List.listRule77.Holds .complex :=
   OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_3.rule60) rfl []
