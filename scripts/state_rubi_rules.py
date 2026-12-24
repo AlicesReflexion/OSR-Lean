@@ -450,6 +450,9 @@ _ARCTAN_BODIES = [
     ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi@{RELEASE}:{_537}.m:17", f"rubi:{_537}:21", f"rubi:{_537}:23"]),
     ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"],
      [f"rubi:{_537}:18", f"rubi@{RELEASE}:{_537}.m:22", f"rubi@{RELEASE}:{_537}.m:24"]),
+    ([_SQUARE], [*(f"rubi:{_534}:{n}" for n in (49, 53, 150)), *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (9, 41))]),
+    ([_SQUARE_INVERSE], [*(f"rubi:{_534}:{n}" for n in (20, 38, 50, 54, 86, 151)),
+                         *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (10, 43))]),
     ([f"Add[1, Power[{_OVER_ROOT}, 2]]"], [f"rubi:{_537}:13"]),
     ([f"Add[1, Power[Power[{_OVER_ROOT}, -1], 2]]"], [f"rubi@{RELEASE}:{_537}.m:14"]),
     (["Add[1, Power[Add[a, Multiply[b, Power[x, n]]], 2]]"], [f"rubi:{_537}:1", f"rubi:{_537}:5"]),
@@ -476,6 +479,10 @@ _LN_ARCTAN_BODIES = [
         *(f"rubi@{RELEASE}:{_534}.m:{n}" for n in (157, 159)),
         *(f"rubi:{_534}:{n}" for n in (159, 161)),
     ]),
+    ([_LN_SQUARE, _SQUARE], [f"rubi:{_534}:{n}" for n in (134, 136, 142)]),
+    ([_LN_SQUARE, _SQUARE_INVERSE], [f"rubi@{RELEASE}:{_534}.m:{n}" for n in (147, 155, 161)]),
+    (["Add[f, Multiply[g, x]]", _SQUARE], [f"rubi@{RELEASE}:{_534}.m:127", f"rubi:{_534}:115"]),
+    (["Add[f, Multiply[g, x]]", _SQUARE_INVERSE], [f"rubi:{_534}:116"]),
 ]
 _SHIFTED = ("Multiply[2, c, Add[d, Multiply[e, x]], "
             "Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]")
@@ -514,7 +521,8 @@ _NO_ROOT = (" The integrand has a value there. The result has none, so for the f
 # Rules with a factor that RUBI takes as it is: core v2 states it as an unknown function of x.
 UNKNOWN_FACTORS = {*(f"rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:{n}"
                      for n in (87, 88, 89)), "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7",
-                   *(f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}" for n in (48, 63))}
+                   *(f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}" for n in (48, 63)),
+                   *(f"rubi:{_5_3}5.3.4 u (a+b arctan(c x))^p:{n}" for n in range(111, 115))}
 _1112 = "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
 _PI = ("the result contains EllipticPi[n, phi, m], and over ℂ it has no value where 1 - n sin(phi)^2 or 1 - m sin(phi)^2 is a "
        "negative real number or 0. ")
@@ -1481,6 +1489,12 @@ BRANCH_CUTS = {
         ((3,), "Add[a, Multiply[b, Power[x, n]]]"), ((4,), "Power[Add[a, Multiply[b, Power[x, n]]], -1]"),
         ((7, 9), f"Add[a, Multiply[b, {_F_POWER}]]"), ((8, 10), f"Power[Add[a, Multiply[b, {_F_POWER}]], -1]"),
         ((71,), "Add[v0, Multiply[v1, x]]")) for n in ns},
+    **{f"rubi:{_534}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for n, z in (
+        (39, _CX), (40, _CX_INVERSE), (128, "Multiply[a, x]"), (129, "Power[Multiply[a, x], -1]"), (130, _CXN),
+        (131, f"Power[{_CXN}, -1]"))},
+    **{rule: ([], ["Add[2, Multiply[-2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]]", square], _ARCTAN_LN_CUT,
+              _LN_JUMP + _JUMPS_BY_PI)
+       for rule, square in ((f"rubi:{_534}:3", _SQUARE), (f"rubi@{RELEASE}:{_534}.m:4", _SQUARE_INVERSE))},
     f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:71": (
         [], ["Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]", "Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]"],
         "the integrand contains an arctangent that jumps, or the result has a power of i c (a + b x) where this is a negative real "
@@ -1501,6 +1515,14 @@ BRANCH_CUTS = {
         "can have one there.", _NO_POWER) for r, n in (("rubi", ":33"), (f"rubi@{RELEASE}", ".m:35"))},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_ARCTAN_BODIES for rule in rules},
+    f"rubi:{_534}:137": (
+        [], [_LN_SQUARE, "Multiply[Power[c, 2], Power[x, 2]]", _SQUARE_INVERSE],
+        "ln(z) has a value where z is a negative real number, and arctan(z) where 1 + z^2 is one, but they are not continuous "
+        "there. The integrand contains ln(f + g x^2) and arctan(1/(c x)), and the second new integral ln(c^2 x^2).",
+        " On the first and the last cut the integrand itself jumps, and on the second one the second new integrand does "
+        "(checked numerically at 12 random points of each cut, not proved in Lean). Over ℂ, a function that is not continuous "
+        "at a point has no antiderivative near it (proved in Lean: no_antiderivative_of_not_continuousAt in "
+        "OSR/Toolkit/JumpNoAntiderivative.lean), so the exclusion is necessary for general parameters."),
     **{f"{r}:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p{m}:1":
        (*[["Add[1, Multiply[Multiply[b, Power[Power[F, Multiply[g, Add[e, Multiply[f, x]]]], n]], Power[a, -1]]]"]] * 2,
         "the result contains the logarithm of 1 + b (F^(g (e + f x)))^n/a, which has no value over R and is not continuous "
@@ -1842,8 +1864,29 @@ _A_MINUS_B_X = ("a - b x", "Add[a, Multiply[-1, b, x]]")
 
 _INVERSE_VARIABLE = "The new integral has a power of 1/x, so the result has no value at x = 0, although the integrand can have one."
 _NEW_DENOMINATOR = "The new integral divides by this term, so the result has no value at its zeros, although the integrand can have one."
+_ROOT_TRINOMIAL = "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]; at a double root of a + b x + c x^2 it has no value, although the integrand is 0 there."
+_ROOT_BINOMIAL = "RUBI's new integral has the denominator Sqrt[a + c x^2]; if a = 0, it has no value at x = 0, although the integrand is 0 there."
 EXCLUDED_POINTS = {
-    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:95": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]; at a double root of a + b x + c x^2 it has no value, although the integrand is 0 there."),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:96": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:97": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:156": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:160": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:72": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:74": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:75": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:71": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m:92": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:76": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:70": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:68": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
+    "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:161": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:73": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m:91": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:77": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:69": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:157": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m:90": (["Add[a, Multiply[c, Power[x, 2]]]"], _ROOT_BINOMIAL),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:95": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:47": (["Add[Power[c, 2], Multiply[Multiply[-1, Power[d, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
     "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:85": (["Add[Power[d, 2], Multiply[Multiply[-1, Power[e, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:95": (["Add[Power[d, 2], Multiply[Multiply[-1, Power[e, 2]], Power[x, Multiply[2, n]]]]"], _NEW_DENOMINATOR),
@@ -4082,6 +4125,15 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                           for c in [c[1] if c[0] == "Not" and c[1][0] == "MatchQ" else c]
                           if c[0] in ("InverseFunctionFreeQ", "MatchQ")
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
+                # EqQ[u^2 - (1 - 2 I/(I + c x))^2, 0] compares a function u of x with a term in x.
+                in_x, others = set(), set()
+                for c in si.parse_full_form(conditions)[1:]:
+                    names = set(re.findall(r"\b[A-Za-z]\w*\b", ff(c)))
+                    if c[0] == "EqQ" and "x" in names:
+                        in_x |= names
+                    elif c[0] != "FreeQ":
+                        others |= names
+                known |= in_x - others
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
                 conditions = ff(["List", *free, *shapes])

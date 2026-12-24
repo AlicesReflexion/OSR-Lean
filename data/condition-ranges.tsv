@@ -3486,7 +3486,7 @@ integration.release4173_1_1_2_9_r64	all	EqQ[Add[Multiply[c, Power[d, 2]], Multip
 integration.release4173_1_1_2_9_r64	added	NeQ[Add[p, 1], 0]	has no value	has no value	
 integration.release4173_1_1_2_9_r64	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
 integration.release4173_1_1_2_9_r64	*	-	sufficient	sufficient	
-integration.release4173_1_1_2_9_r72	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; EqQ[Add[Multiply[e, f, Add[p, 1]], Multiply[-1, d, g, Add[Multiply[2, n], p, 3]]], 0]; NeQ[Add[n, p, 2], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[a, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r72	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; EqQ[Add[Multiply[e, f, Add[p, 1]], Multiply[-1, d, g, Add[Multiply[2, n], p, 3]]], 0]; NeQ[Add[n, p, 2], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_1_2_9_r72	*	-	sufficient	sufficient	
 integration.rubi_1_1_3_8_r1	all	EqQ[q, Multiply[n, Power[4, -1]]]; EqQ[r, Multiply[3, n, Power[4, -1]]]; EqQ[Add[Multiply[4, m], Multiply[-1, n], 4], 0]; EqQ[Add[Multiply[c, e], Multiply[a, h]], 0]; NeQ[h, 0]; NeQ[n, 0]; NeQ[a, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_3_8_r1	*	-	sufficient	sufficient	
@@ -3506,7 +3506,7 @@ integration.rubi_1_2_1_4_r16	*	-	sufficient	sufficient
 integration.rubi_1_2_1_4_r17	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; EqQ[Add[m, Multiply[-1, n], -2], 0]; NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r17	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
 integration.rubi_1_2_1_4_r17	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r33	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; EqQ[Add[Multiply[e, f, Add[p, 1]], Multiply[-1, d, g, Add[Multiply[2, n], p, 3]]], 0]; NeQ[Add[n, p, 2], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[a, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r33	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; EqQ[Add[Multiply[e, f, Add[p, 1]], Multiply[-1, d, g, Add[Multiply[2, n], p, 3]]], 0]; NeQ[Add[n, p, 2], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r33	*	-	sufficient	sufficient	
 integration.release4173_1_2_2_2_r2	all	EqQ[Add[m, Multiply[2, p], -1], 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_2_2_r2	*	-	sufficient	sufficient	
@@ -3521,10 +3521,10 @@ integration.rubi_1_2_4_2_r6	*	-	sufficient	sufficient
 integration.release4173_1_1_1_2_r16	all	EqQ[Add[m, n, 2], 0]; NeQ[m, -1]; NeQ[Add[Multiply[a, d], Multiply[-1, b, c]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_1_1_2_r16	added	NeQ[Add[Multiply[a, d], Multiply[-1, b, c]], 0]	has no value	has no value	
 integration.release4173_1_1_1_2_r16	*	-	sufficient	sufficient	
-integration.rubi_1_1_2_9_r105	all	IntegerQ[Add[m, Power[2, -1]]]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r105	all	Not[IntegerQ[m]]	-	-	If m is not an integer, the integrand has a value only where √(d + e x) has one. For an integer m it can have a value where √(d + e x) has none.
 integration.rubi_1_1_2_9_r105	*	-	sufficient	sufficient	
-integration.release4173_1_1_2_9_r31	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[Multiply[c, e, f, Add[m, Multiply[2, p], 2]], Multiply[c, d, g, m]], 0]; NeQ[e, 0]; NeQ[m, 0]; NeQ[g, 0]; NeQ[a, 0]; NeQ[f, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
-integration.release4173_1_1_2_9_r31	follows	NeQ[f, 0]	yes	yes	If f = 0, then c d g m = 0 by the second equation, so c = 0 or d = 0, and the first equation gives a e² = 0, which the other conditions exclude.
+integration.release4173_1_1_2_9_r31	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[Multiply[c, e, f, Add[m, Multiply[2, p], 2]], Multiply[c, d, g, m]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r31	follows	NeQ[Add[m, Multiply[2, p], 2], 0]	yes	yes	If m + 2 p + 2 = 0, then c d g m = 0 by the second equation. RUBI's pattern has c, g, and m not 0, so d = 0. The first equation then gives a e² = 0, but the pattern has a and e not 0.
 integration.release4173_1_1_2_9_r31	*	-	sufficient	sufficient	
 integration.rubi_1_1_2_9_r176	all	IntegerQ[Add[n, Power[2, -1]]]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_2_9_r176	*	-	sufficient	sufficient	
@@ -3532,7 +3532,7 @@ integration.rubi_1_1_3_2_r73	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]
 integration.rubi_1_1_3_2_r73	*	-	sufficient	sufficient	
 integration.rubi_1_1_3_2_r77	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[n, 0]; NeQ[a2, 0]; NeQ[b2, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_3_2_r77	*	-	sufficient	sufficient	
-integration.release4173_1_2_1_2_r8	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[e, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r8	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_1_2_r8	added	NeQ[Add[p, 1], 0]	has no value	has no value	
 integration.release4173_1_2_1_2_r8	*	-	sufficient	sufficient	
 integration.release4173_1_2_1_2_r10	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[d, 2]]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
@@ -3545,16 +3545,15 @@ integration.release4173_1_2_1_2_r26	*	-	sufficient	sufficient
 integration.release4173_1_2_1_2_r27	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[e, 0]; NeQ[m, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_1_2_r27	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
 integration.release4173_1_2_1_2_r27	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_3_old_r46	all	EqQ[Add[m, Multiply[2, p], 3], 0]; EqQ[Add[Multiply[b, Add[Multiply[e, f], Multiply[d, g]]], Multiply[-2, Add[Multiply[c, d, f], Multiply[a, e, g]]]], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_old_r46	all	EqQ[Add[m, Multiply[2, p], 3], 0]; EqQ[Add[Multiply[b, Add[Multiply[e, f], Multiply[d, g]]], Multiply[-2, Add[Multiply[c, d, f], Multiply[a, e, g]]]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_old_r46	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	has no value	has no value	
 integration.rubi_1_2_1_3_old_r46	added	NeQ[Add[p, 1], 0]	has no value	has no value	
-integration.rubi_1_2_1_3_old_r46	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
-integration.rubi_1_2_1_3_old_r46	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
 integration.rubi_1_2_1_3_old_r46	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r61	all	IntegerQ[Add[m, Power[2, -1]]]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r61	all	Not[IntegerQ[m]]	-	-	If m is not an integer, the integrand has a value only where √(d + e x) has one. For an integer m it can have a value where √(d + e x) has none.
 integration.rubi_1_2_1_4_r61	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r62	all	IntegerQ[Add[m, Power[2, -1]]]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r62	all	Not[IntegerQ[m]]	-	-	If m is not an integer, the integrand has a value only where √(d + e x) has one. For an integer m it can have a value where √(d + e x) has none.
 integration.rubi_1_2_1_4_r62	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r102	all	IntegerQ[Add[n, Power[2, -1]]]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r102	all	Not[IntegerQ[n]]	-	-	If n is not an integer, the integrand has a value only where √(f + g x) has one. For an integer n it can have a value where √(f + g x) has none.
 integration.rubi_1_2_1_4_r102	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_4_r103	all	IntegerQ[Add[n, Power[2, -1]]]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r103	*	-	sufficient	sufficient	
@@ -3577,8 +3576,8 @@ integration.rubi_1_1_2_9_r120	all	NeQ[m, -1]; NeQ[e, 0]; NeQ[Add[m, Multiply[2, 
 integration.rubi_1_1_2_9_r120	*	-	sufficient	sufficient	
 integration.rubi_1_1_2_9_r121	all	NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_2_9_r121	*	-	sufficient	sufficient	
-integration.release4173_1_1_2_9_r90	all	NeQ[e, 0]; NeQ[g, 0]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
-integration.release4173_1_1_2_9_r90	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r90	all	NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r90	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
 integration.rubi_1_2_1_3_r50	all	NeQ[m, -1]; NeQ[e, 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_3_r50	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_3_r51	all	NeQ[m, -1]; NeQ[e, 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
@@ -3593,14 +3592,14 @@ integration.rubi_1_2_1_3_r119	all	NeQ[m, -1]; NeQ[e, 0]; NeQ[Add[m, Multiply[2, 
 integration.rubi_1_2_1_3_r119	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_3_r120	all	NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_3_r120	*	-	sufficient	sufficient	
-integration.release4173_1_2_1_3_r95	all	NeQ[e, 0]; NeQ[g, 0]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0, and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r95	all	NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0, and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
 integration.release4173_1_2_1_3_r95	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_4_old_r11	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_old_r11	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r71	all	NeQ[e, 0]; NeQ[g, 0]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r71	all	NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r71	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r76	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
-integration.rubi_1_2_1_4_r76	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r76	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0 and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r76	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
 integration.rubi_1_2_1_4_r84	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r84	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_4_r85	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
@@ -3609,10 +3608,10 @@ integration.rubi_1_2_1_4_r86	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]
 integration.rubi_1_2_1_4_r86	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_4_r87	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r87	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r92	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[g, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r92	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_4_r92	*	-	sufficient	sufficient	
-integration.rubi_1_2_1_4_r93	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[g, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
-integration.rubi_1_2_1_4_r93	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r93	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r93	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
 integration.rubi_1_2_2_3_r22	all	NeQ[Add[Multiply[4, p], 1], 0]; NeQ[Add[Multiply[4, p], 3], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_2_3_r22	*	-	sufficient	sufficient	
 integration.rubi_1_2_2_3_r80	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
@@ -3691,7 +3690,7 @@ integration.rubi_1_1_3_1_r7	added	NeQ[Add[Multiply[n, p], 1], 0]	has no value	ha
 integration.rubi_1_1_3_1_r7	*	-	sufficient	sufficient	
 integration.rubi_1_1_3_1_r11	all	NeQ[a, 0]; NeQ[n, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_3_1_r11	*	-	sufficient	sufficient	
-integration.rubi_1_1_3_1_r46	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[b2, 0]; NeQ[Add[Multiply[2, n, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_1_r46	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[Add[Multiply[2, n, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_3_1_r46	added	NeQ[Add[Multiply[2, n, p], 1], 0]	has no value	has no value	
 integration.rubi_1_1_3_1_r46	*	-	sufficient	sufficient	
 integration.rubi_1_1_3_1_r47	all	EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[n, 0]; NeQ[a2, 0]; NeQ[b2, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
@@ -3703,9 +3702,9 @@ integration.release4173_1_1_3_1_r35	*	-	sufficient	sufficient
 integration.release4173_1_2_1_3_r37	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[Multiply[c, e, f, Add[m, Multiply[2, p], 2]], Multiply[g, Add[Multiply[c, d, m], Multiply[-1, b, e, Add[m, p, 1]]]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 2], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_1_3_r37	added	NeQ[Add[m, Multiply[2, p], 2], 0]	has no value	has no value	
 integration.release4173_1_2_1_3_r37	*	-	sufficient	sufficient	
-integration.release4173_1_2_1_3_r43	all	EqQ[Add[Multiply[Power[b, 2], e, g, Add[p, 2]], Multiply[-2, a, c, e, g], Multiply[c, Add[Multiply[2, c, d, f], Multiply[-1, b, Add[Multiply[e, f], Multiply[d, g]]]], Add[Multiply[2, p], 3]]], 0]; NeQ[p, -1]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, p], 3], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r43	all	EqQ[Add[Multiply[Power[b, 2], e, g, Add[p, 2]], Multiply[-2, a, c, e, g], Multiply[c, Add[Multiply[2, c, d, f], Multiply[-1, b, Add[Multiply[e, f], Multiply[d, g]]]], Add[Multiply[2, p], 3]]], 0]; NeQ[p, -1]; NeQ[c, 0]; NeQ[Add[Multiply[2, p], 3], 0]	-	-	The formula needs only the equation and denominators that are not 0.
 integration.release4173_1_2_1_3_r43	added	NeQ[Add[Multiply[2, p], 3], 0]	has no value	has no value	
-integration.release4173_1_2_1_3_r43	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_3_r43	*	-	exact	exact	For the other parameters a denominator of the result is 0, or its derivative is not the integrand.
 integration.release4173_1_2_1_3_r69	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; EqQ[Add[Multiply[c, e, f], Multiply[c, d, g], Multiply[-1, b, e, g]], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_1_3_r69	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_4_r14	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; EqQ[Add[Multiply[c, e, f], Multiply[c, d, g], Multiply[-1, b, e, g]], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
@@ -4423,6 +4422,761 @@ integration.rubi_5_3_7_r10	*	-	-	sufficient
 integration.rubi_5_3_7_r71	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_7_r71	all	NeQ[v1, 0]	-	-	RUBI's tests only choose between rules. With v1 = 0 the argument of the arctangent is constant and can lie on the branch cut. The formula holds for all terms v, w, and a + b x, not only for proportional ones.
 integration.rubi_5_3_7_r71	*	-	-	sufficient	
+integration.rubi_1_1_2_9_r96	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r96	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r102	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r102	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r109	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; IntegerQ[n]; NeQ[e, 0]; NeQ[a, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r109	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r29	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[p, -1]; NeQ[e, 0]; NeQ[a, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r29	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r117	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r117	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r56	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[n, Multiply[2, p], 1], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r56	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r67	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r67	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r147	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r147	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r164	all	NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r164	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r177	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r177	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r14	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[e, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r14	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r20	all	IntegerQ[p]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r20	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r30	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r30	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r35	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r35	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r44	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r44	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r58	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r58	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r1	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[p]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r1	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r6	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r6	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r22	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r22	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r26	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r26	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r29	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r29	added	NeQ[Add[m, Multiply[2, p], 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_2_r29	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r35	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, p, 1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r35	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r41	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r41	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r56	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r56	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r71	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r71	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r82	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r82	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r85	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r85	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r94	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[Add[Multiply[2, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r94	*	-	sufficient	sufficient	
+integration.linear_quadratic_power_eq_reduction	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.linear_quadratic_power_eq_reduction	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r92	all	NeQ[c, 0]; NeQ[m, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r92	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r98	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r98	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r102	all	IntegerQ[p]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r102	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r136	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r136	*	-	sufficient, no sample outside	sufficient	
+integration.rubi_1_2_1_3_r145	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r145	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r154	all	NeQ[e, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r154	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r173	all	Not[IntegerQ[n]]	-	-	If n is not an integer, the integrand has a value only where √(f + g x) has one. For an integer n it can have a value where √(f + g x) has none.
+integration.rubi_1_2_1_3_r173	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r5	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r5	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r12	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r12	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_old_r18	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r18	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_old_r22	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r22	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r27	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r27	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r42	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r42	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r48	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r48	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r56	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r56	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r63	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r63	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r69	all	NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r69	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r73	all	Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[g, 0]; NeQ[Add[Multiply[2, m], 3], 0]	-	-	The formula needs only denominators that are not 0 and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r73	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r81	all	NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r81	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r94	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r94	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r97	all	IntegerQ[p]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r97	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r100	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r100	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r86	all	EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; IntegerQ[n]; NeQ[g, 0]	-	-	If g = 0 and e f = d g, the integrand or the result has no value. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r86	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r7	all	EqQ[m, n]; EqQ[Add[Multiply[d, e], Multiply[c, f]], 0]; NeQ[e, 0]; NeQ[f, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r7	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r97	all	NeQ[c, 0]; NeQ[m, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r97	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r103	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r103	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r29	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r29	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r114	all	NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r114	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r122	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r122	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r57	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r57	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r69	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r69	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r148	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r148	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r157	all	NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r157	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_1_2_9_r179	all	IntegerQ[n]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r179	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r24	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[p]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r24	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r31	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r31	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r37	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r37	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r47	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r47	*	-	sufficient	sufficient	
+integration.linear_quadratic_power_reduction	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.linear_quadratic_power_reduction	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r24	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[e, 0]; NeQ[m, 0]; NeQ[a, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r24	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r27	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r27	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r30	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r30	added	NeQ[Add[m, Multiply[2, p], 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_2_r30	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r37	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r37	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r43	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r43	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r59	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r59	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r69	all	IntegerQ[m]; NeQ[d, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r69	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r76	all	NeQ[c, 0]; NeQ[Add[m, -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r76	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.linear_power_over_quadratic	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.linear_power_over_quadratic	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r95	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r95	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r102	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r102	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r90	all	IntegerQ[p]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r90	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r96	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r96	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r100	all	Not[IntegerQ[m]]	-	-	If m is not an integer, the integrand has a value only where √(d + e x) has one. For an integer m it can have a value where √(d + e x) has none.
+integration.rubi_1_2_1_3_r100	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r6	all	EqQ[Add[Multiply[2, c, f], Multiply[-1, b, g]], 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r6	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_3_r73	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r73	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r147	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r147	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r163	all	NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r163	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r174	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r174	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r3	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[p]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r3	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_old_r6	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r6	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r13	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r13	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r20	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r20	*	-	sufficient, no sample outside	sufficient	
+integration.rubi_1_2_1_4_r23	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r23	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r39	all	Not[IntegerQ[p]]	-	-	If p is not an integer, the integrand has a value only where √(a + c x^2) has one. For an integer p it can have a value where √(a + c x^2) has none.
+integration.rubi_1_2_1_4_r39	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r49	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r49	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r57	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r57	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r64	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r64	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r70	all	Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[Add[Multiply[2, m], 5], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r70	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r77	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0 and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r77	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r88	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], 1], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r88	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r95	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r95	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r98	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r98	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r101	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r101	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r95	all	IntegerQ[p]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r95	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r101	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r101	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r106	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r106	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r32	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[a, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r32	*	-	sufficient, no sample outside	sufficient	
+integration.rubi_1_1_2_9_r115	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r115	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r48	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r48	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r137	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r137	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r145	all	Not[IntegerQ[p]]	-	-	If p is not an integer, the integrand has a value only where √(a + c x^2) has one. For an integer p it can have a value where √(a + c x^2) has none.
+integration.rubi_1_1_2_9_r145	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r153	all	IntegerQ[n]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r153	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r91	all	Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[g, 0]; NeQ[Add[Multiply[2, m], 3], 0]	-	-	The formula needs only denominators that are not 0 and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r91	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_1_2_9_r171	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], 1], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r171	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.release4173_1_2_1_2_r11	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r11	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r34	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, p, 1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r34	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r38	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r38	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r50	all	NeQ[c, 0]; NeQ[Add[m, -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r50	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r5	all	IntegerQ[p]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r5	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r21	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r21	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r25	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r25	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r32	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[a, 0]; NeQ[Add[m, p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r32	added	NeQ[Add[m, p, 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_2_r32	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r39	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r39	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r44	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r44	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r70	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r70	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r77	all	NeQ[c, 0]; NeQ[Add[m, -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r77	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r84	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r84	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r93	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[Add[Multiply[2, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r93	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r96	all	EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[m, 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r96	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_old_r79	all	EqQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; IntegerQ[n]; NeQ[g, 0]	-	-	If g = 0 and e f = d g, the integrand or the result has no value. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_old_r79	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r91	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r91	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r97	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r97	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r101	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r101	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_3_r35	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r35	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r121	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r121	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r125	all	NeQ[Add[m, Multiply[2, p], 2], 0]; NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r125	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r135	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r135	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r75	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r75	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r152	all	IntegerQ[n]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r152	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r168	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], 1], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r168	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_3_r176	all	IntegerQ[n]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r176	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_old_r7	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; NeQ[d, 0]; NeQ[e, 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r7	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r10	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r10	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_old_r21	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r21	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_old_r26	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[Add[m, Multiply[-1, n], -1], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r26	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r41	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r41	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r47	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r47	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r50	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r50	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r55	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r55	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r58	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r58	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r68	all	Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r68	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r72	all	Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[g, 0]; NeQ[Add[Multiply[2, m], 3], 0]	-	-	The formula needs only denominators that are not 0 and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r72	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r80	all	NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], -1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r80	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r89	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[c, 0]; NeQ[Add[Multiply[2, m], 1], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r89	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_2_1_4_r96	all	IntegerQ[p]; NeQ[Add[m, n, Multiply[2, p], 1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]	-	-	The formula needs only the integer exponent and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r96	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r99	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r99	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r6	all	EqQ[m, n]; EqQ[Add[Multiply[d, e], Multiply[c, f]], 0]; EqQ[Add[Multiply[b, c, e], Multiply[-1, a, d, f, Add[Multiply[2, m], 3]]], 0]; NeQ[c, 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r6	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r14	all	EqQ[Add[Multiply[a, e, g], Multiply[-1, c, d, f, Add[Multiply[2, p], 3]]], 0]; NeQ[p, -1]; NeQ[c, 0]; NeQ[Add[Multiply[2, p], 3], 0]	-	-	The formula needs only the equation and denominators that are not 0.
+integration.rubi_1_2_1_3_r14	follows	NeQ[Add[Multiply[2, p], 3], 0]	yes	yes	If 2 p + 3 = 0, the equation says a e g = 0, but RUBI's pattern matches only nonzero a, e, and g.
+integration.rubi_1_2_1_3_r14	*	-	exact	exact	For the other parameters a denominator of the result is 0, or its derivative is not the integrand.
+integration.rubi_1_1_2_9_r118	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r118	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r118	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r118	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r128	all	NeQ[m, -1]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r128	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r128	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r139	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r139	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r139	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r73	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r73	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.release4173_1_1_2_9_r73	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r92	all	Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r92	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r106	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r106	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r175	all	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r175	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r175	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r3	all	NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r3	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r3	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r28	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r28	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r28	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r33	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[Add[m, p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r33	added	NeQ[Add[m, p, 1], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r33	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r33	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r51	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r51	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r51	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r60	all	EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]; NeQ[Add[Multiply[2, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r60	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r60	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r64	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r64	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r64	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r67	all	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r67	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r67	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r55	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[p, -1]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r55	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r66	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[e, 0]; NeQ[b, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r66	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r7	all	EqQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r7	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r7	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r99	all	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]], Multiply[-1, b, f, g]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r99	added	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]], Multiply[-1, b, f, g]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r99	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r106	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; IntegerQ[n]; NeQ[e, 0]; NeQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0]; NeQ[c, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only denominators and bases of integer powers that are not 0.
+integration.rubi_1_2_1_3_r106	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r106	follows	NeQ[Add[Multiply[c, d], Multiply[-1, b, e]], 0]	yes	yes	The equation says d (c d - b e) = - a e^2, and RUBI's pattern matches only nonzero a and e.
+integration.rubi_1_2_1_3_r106	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_3_r38	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r38	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r38	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r41	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 2], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r41	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r116	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r116	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r116	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r122	all	NeQ[c, 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r122	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r122	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r57	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r57	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r57	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r134	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[p, 0]; NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r134	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r134	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r134	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r155	all	NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r155	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r155	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r97	all	NeQ[e, 0]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]	-	-	The formula needs only denominators that are not 0 and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r97	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r167	all	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r167	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r167	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r167	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r171	all	NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r171	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r171	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r1	all	EqQ[Add[Multiply[c, f, Add[m, 2]], Multiply[-1, b, g, Add[m, n, 3]]], 0]; NeQ[Add[m, n, 3], 0]; NeQ[g, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r1	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r28	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r28	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r28	*	-	sufficient, no sample outside	sufficient	
+integration.rubi_1_2_1_4_r36	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[n, p, 2], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r36	added	NeQ[Add[n, p, 2], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r36	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r60	all	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r60	added	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r60	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r74	all	Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r74	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r90	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r90	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r9	all	EqQ[Add[Multiply[d, e], Multiply[c, f]], 0]; Or[NeQ[c, 0], NeQ[d, 0]]; Or[NeQ[e, 0], NeQ[f, 0]]; NeQ[b, 0]	-	-	The formula needs only the equation, denominators that are not 0, and c + d x and e + f x that are not 0 everywhere.
+integration.release4173_1_1_2_9_r9	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r99	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r99	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r99	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r108	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; IntegerQ[n]; NeQ[e, 0]; NeQ[a, 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r108	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r108	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r49	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r49	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.release4173_1_1_2_9_r49	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r134	all	IntegerQ[n]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[a, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]; NeQ[Add[m, p, 1], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r134	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r134	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r70	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r70	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.release4173_1_1_2_9_r70	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r74	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, p, 2], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r74	added	NeQ[Add[n, p, 2], 0]	has no value	has no value	
+integration.release4173_1_1_2_9_r74	*	-	sufficient, no sample outside	sufficient	
+integration.rubi_1_1_2_9_r161	all	Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0 and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r161	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r161	*	-	exact	exact	For the other parameters a denominator of the result is 0, or the integrand is 0 everywhere.
+integration.rubi_1_1_2_9_r169	all	NeQ[Add[Multiply[c, f], Multiply[-1, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r169	added	NeQ[Add[Multiply[c, f], Multiply[-1, d, e]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r169	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r173	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r173	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r173	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r9	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[e, 0]; NeQ[b, 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[d, 2]]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r9	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[d, 2]]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r9	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r21	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[e, 0]; NeQ[b, 0]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[d, 2]]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r21	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[-1, c, Power[d, 2]]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r21	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r29	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; EqQ[Add[m, p], Multiply[-3, Power[2, -1]]]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r29	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r29	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r36	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r36	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r36	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r46	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r46	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r61	all	EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[m, 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r61	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r61	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r65	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r65	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r65	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r65	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r68	all	NeQ[p, -1]; NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r68	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r9	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r9	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r23	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 2], 0]; NeQ[e, 0]; NeQ[m, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r23	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r45	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, p, 1], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r45	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r103	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r103	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_2_r103	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r9	all	-	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r9	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r107	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; IntegerQ[n]; EqQ[Add[m, p], Multiply[-3, Power[2, -1]]]; NeQ[e, 0]; NeQ[d, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r107	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r107	added	NeQ[d, 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r107	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r110	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[p, -1]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r110	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r110	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r42	all	EqQ[Add[Multiply[2, c, f], Multiply[-1, b, g]], 0]; NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r42	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r117	all	EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r117	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r117	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r117	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r54	all	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r54	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r54	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r127	all	NeQ[m, -1]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r127	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r127	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r63	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[n, Multiply[2, p], 1], 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r63	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r63	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r138	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r138	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r138	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r79	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r79	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r79	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r156	all	NeQ[e, 0]; Or[NeQ[f, 0], NeQ[g, 0]]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]	-	-	The formula needs only denominators that are not 0, f + g x that is not 0 everywhere, and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r156	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r160	all	Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0 and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r160	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r160	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_3_r108	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r108	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r172	all	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r172	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r172	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_old_r24	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r24	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_old_r24	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r29	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r29	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r29	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r34	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r34	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r34	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r37	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, p, 2], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r37	added	NeQ[Add[n, p, 2], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r37	*	-	sufficient, no sample outside	sufficient	
+integration.rubi_1_2_1_4_r75	all	Or[NeQ[a, 0], NeQ[c, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and a + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r75	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_r91	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[e, 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r91	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r104	all	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r104	added	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r104	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_1_2_9_r35	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, Multiply[2, p], 2], 0]; NeQ[e, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r35	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r40	all	EqQ[Add[m, Multiply[2, p], 3], 0]; EqQ[Add[Multiply[c, d, f], Multiply[a, e, g]], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[a, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r40	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r40	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r40	*	-	sufficient	sufficient	
+integration.release4173_1_1_2_9_r51	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_2_9_r51	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.release4173_1_1_2_9_r51	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r135	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[p, 0]; NeQ[d, 0]; NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r135	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r135	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r156	all	NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r156	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r156	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r170	all	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r170	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r170	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r170	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_1_2_9_r174	all	NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r174	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r174	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r32	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r32	added	NeQ[Add[m, Multiply[2, p], 1], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r32	*	-	sufficient	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r39	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, p, 1], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r39	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r39	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_2_r49	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r49	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r49	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_2_r66	all	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r66	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.release4173_1_2_1_2_r66	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r7	all	NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r7	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r10	all	NeQ[a, 0]; NeQ[c, 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r10	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_2_r31	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[m, p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r31	added	NeQ[Add[m, p, 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_2_r31	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r54	all	NeQ[Add[Power[b, 2], Multiply[-4, a, c]], 0]; EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]; NeQ[d, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r54	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_2_r104	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r104	added	NeQ[Add[p, 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_2_r104	*	-	sufficient	sufficient	
+integration.release4173_1_2_1_3_r10	all	EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; Or[NeQ[d, 0], NeQ[e, 0]]; Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[c, 0]	-	-	The formula needs only the equation, denominators that are not 0, and d + e x and f + g x that are not 0 everywhere.
+integration.release4173_1_2_1_3_r10	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r94	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r94	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r94	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r105	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; IntegerQ[n]; NeQ[e, 0]; NeQ[c, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r105	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r105	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r105	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r108	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[m]; IntegerQ[n]; EqQ[Add[m, p], Multiply[-3, Power[2, -1]]]; NeQ[e, 0]; NeQ[d, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations, the integer exponent, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r108	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r108	added	NeQ[d, 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r108	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r111	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[Add[m, p, 1], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r111	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r111	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r114	all	NeQ[c, 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r114	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r114	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r118	all	NeQ[e, 0]; NeQ[Add[m, 1], 0]; NeQ[Add[m, 2], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r118	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r118	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r55	all	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]; NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r55	added	NeQ[Add[Multiply[-1, Power[b, 2]], Multiply[4, a, c]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r55	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r55	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r64	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]; NeQ[p, 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r64	added	NeQ[Add[Multiply[b, e], Multiply[-2, c, d]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r64	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r76	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r76	added	NeQ[Add[Multiply[b, e, g], Multiply[-1, c, d, g], Multiply[-1, c, e, f]], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r76	*	-	sufficient, no sample outside	sufficient	
+integration.release4173_1_2_1_3_r80	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[c, 0]; NeQ[Add[n, p, 2], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r80	added	NeQ[Add[n, p, 2], 0]	has no value	has no value	
+integration.release4173_1_2_1_3_r80	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_1_2_1_3_r96	all	NeQ[g, 0]; Or[NeQ[a, 0], NeQ[b, 0], NeQ[c, 0]]; NeQ[Add[Multiply[2, m], 3], 0]	-	-	The formula needs only denominators that are not 0 and a + b x + c x^2 that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_3_r96	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r166	all	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r166	added	NeQ[Add[Multiply[d, g], Multiply[-1, e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r166	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_3_r170	all	Or[NeQ[f, 0], NeQ[g, 0]]; NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	-	-	The formula needs only denominators that are not 0 and f + g x that is not 0 everywhere. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r170	added	NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]], Multiply[-1, b, d, e]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r170	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_4_old_r25	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p], 0]; NeQ[e, 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_old_r25	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_old_r25	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r35	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; EqQ[Add[m, p, -1], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	-	-	The formula needs only its equations and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r35	added	NeQ[Add[Multiply[d, g], Multiply[e, f]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r35	*	-	sufficient	sufficient, no sample outside	
+integration.rubi_1_2_1_4_r59	all	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]], Multiply[-1, b, f, g]], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r59	added	NeQ[Add[Multiply[a, Power[g, 2]], Multiply[c, Power[f, 2]], Multiply[-1, b, f, g]], 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r59	*	-	sufficient, no sample outside	sufficient, no sample outside	
+integration.release4173_5_3_4_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r1	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The relation between c, d, and e is not needed: the integrand is split by partial fractions.
+integration.release4173_5_3_4_r1	*	-	exact	exact	
+integration.rubi_5_3_4_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r1	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The relation between c, d, and e is not needed: the integrand is split by partial fractions.
+integration.rubi_5_3_4_r1	*	-	exact	exact	
+integration.release4173_5_3_4_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r2	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The relation between c, d, and e is not needed: the integrand is split by partial fractions.
+integration.release4173_5_3_4_r2	*	-	exact	exact	
+integration.release4173_5_3_4_r6	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r6	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The relation between c, d, and e is not needed: the integrand is split by partial fractions.
+integration.release4173_5_3_4_r6	*	-	exact	exact	
+integration.release4173_5_3_4_r9	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r9	all	-	-	-	RUBI's tests only choose between rules. They say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x)^q.
+integration.release4173_5_3_4_r9	*	-	exact	exact	
+integration.release4173_5_3_4_r10	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r10	all	-	-	-	RUBI's tests only choose between rules. They say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x)^q.
+integration.release4173_5_3_4_r10	*	-	exact	exact	
+integration.rubi_5_3_4_r150	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r150	all	-	-	-	RUBI's tests only choose between rules. They say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x)^q.
+integration.rubi_5_3_4_r150	*	-	exact	exact	
+integration.rubi_5_3_4_r151	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r151	all	-	-	-	RUBI's tests only choose between rules. They say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x)^q.
+integration.rubi_5_3_4_r151	*	-	exact	exact	
+integration.rubi_5_3_4_r3	all	NeQ[d, 0]; NeQ[e, 0]	-	-	The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.rubi_5_3_4_r3_real_form has its absolute value.
+integration.rubi_5_3_4_r3	*	-	-	sufficient, no sample outside	
+integration.release4173_5_3_4_r4	all	NeQ[d, 0]; NeQ[e, 0]	-	-	The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.release4173_5_3_4_r4_real_form has its absolute value.
+integration.release4173_5_3_4_r4	*	-	-	sufficient, no sample outside	
+integration.rubi_5_3_4_r19	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r19	all	EqQ[e, Multiply[Power[c, 2], d]]; GtQ[d, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number.
+integration.rubi_5_3_4_r19	*	-	-	sufficient	
+integration.rubi_5_3_4_r20	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r20	all	EqQ[e, Multiply[Power[c, 2], d]]	-	-	RUBI's tests only choose between rules. The sign of d does not matter, and the exponent p can be any number.
+integration.rubi_5_3_4_r20	*	-	-	sufficient	
+integration.rubi_5_3_4_r86	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r86	all	EqQ[e, Multiply[Power[c, 2], d]]	-	-	RUBI's tests only choose between rules. The sign of d does not matter, and the exponent p can be any number.
+integration.rubi_5_3_4_r86	*	-	-	sufficient	
+integration.release4173_5_3_4_r41	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r41	all	EqQ[e, Multiply[Power[c, 2], d]]; Or[IntegerQ[q], GtQ[d, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every q, and the exponent p can be any number.
+integration.release4173_5_3_4_r41	*	-	-	sufficient	
+integration.release4173_5_3_4_r43	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r43	all	EqQ[e, Multiply[Power[c, 2], d]]; IntegerQ[q]	-	-	RUBI's tests only choose between rules. The sign of q + 1 does not matter, and the exponent p can be any number.
+integration.release4173_5_3_4_r43	*	-	-	sufficient	
+integration.rubi_5_3_4_r38	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r38	all	EqQ[e, Multiply[Power[c, 2], d]]; IntegerQ[Add[q, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. The sign of q + 1 does not matter, and the exponent p can be any number.
+integration.rubi_5_3_4_r38	follows	IntegerQ[Add[q, Power[2, -1]]]	yes	yes	2 (q + 1) is an integer, and q is not.
+integration.rubi_5_3_4_r38	*	-	-	sufficient	
+integration.rubi_5_3_4_r39	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r39	all	-	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the other factor can be any function.
+integration.rubi_5_3_4_r39	*	-	-	exact	
+integration.rubi_5_3_4_r40	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r40	all	-	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the other factor can be any function.
+integration.rubi_5_3_4_r40	*	-	-	exact	
+integration.rubi_5_3_4_r128	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r128	all	-	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the other factor can be any function.
+integration.rubi_5_3_4_r128	*	-	-	exact	
+integration.rubi_5_3_4_r129	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r129	all	-	-	-	RUBI's tests only choose between rules. The rule writes the arctangent as two logarithms, and the other factor can be any function.
+integration.rubi_5_3_4_r129	*	-	-	exact	
+integration.rubi_5_3_4_r130	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r130	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, 2]], 0]]	-	-	RUBI's tests only choose between rules. With n = 0 the argument of the arctangent is constant, and the condition says that this constant is off the branch cut of the arctangent; it is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_4_r130	*	-	-	sufficient	
+integration.rubi_5_3_4_r131	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r131	all	Or[NeQ[n, 0], GtQ[Add[1, Power[c, -2]], 0]]	-	-	RUBI's tests only choose between rules. With n = 0 the argument of the arccotangent is constant, and the condition says that this constant is off the branch cut of the arctangent; it is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_4_r131	*	-	-	sufficient	
+integration.rubi_5_3_4_r49	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r49	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1.
+integration.rubi_5_3_4_r49	*	-	-	sufficient	
+integration.rubi_5_3_4_r50	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r50	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1.
+integration.rubi_5_3_4_r50	*	-	-	sufficient	
+integration.rubi_5_3_4_r53	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r53	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1.
+integration.rubi_5_3_4_r53	*	-	-	sufficient	
+integration.rubi_5_3_4_r54	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r54	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1.
+integration.rubi_5_3_4_r54	*	-	-	sufficient	
+integration.rubi_5_3_4_r111	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r111	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
+integration.rubi_5_3_4_r111	*	-	sufficient	sufficient	
+integration.rubi_5_3_4_r112	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r112	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
+integration.rubi_5_3_4_r112	*	-	sufficient	sufficient	
+integration.rubi_5_3_4_r113	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r113	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
+integration.rubi_5_3_4_r113	*	-	sufficient	sufficient	
+integration.rubi_5_3_4_r114	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r114	all	-	-	-	RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms. It holds for every function u, since the other factor and the relation of u to x are not used.
+integration.rubi_5_3_4_r114	*	-	sufficient	sufficient	
+integration.release4173_5_3_4_r127	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r127	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; NeQ[c, 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1. The relation between c, f, and g is not needed. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_4_r127	*	-	-	sufficient	
+integration.rubi_5_3_4_r115	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r115	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; NeQ[c, 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. The exponent p can be any number except -1. The relation between c, f, and g is not needed. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_4_r115	*	-	-	sufficient	
+integration.rubi_5_3_4_r116	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[Add[p, 1], 0]; NeQ[b, 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	The rule as RUBI prints it is false for general parameters, since its two terms have the wrong sign. The conditions are those that the variant integration.rubi_5_3_4_r116_corrected needs: RUBI's tests only choose between rules, and the relation between c, f, and g is not needed, so the variant has real cases.
+integration.rubi_5_3_4_r116	*	-	-	-	
+integration.rubi_5_3_4_r134	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r134	all	Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_4_r134	*	-	-	sufficient	
+integration.release4173_5_3_4_r147	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r147	all	Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_4_r147	*	-	-	sufficient	
+integration.rubi_5_3_4_r142	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r142	all	NeQ[Add[m, 1], 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for negative even integers. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_4_r142	*	-	-	sufficient	
+integration.release4173_5_3_4_r155	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r155	all	NeQ[Add[m, 1], 0]; Or[NeQ[g, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. The formula holds for every m ≠ -1, not only for negative even integers. With g = 0 the logarithm is constant, and the condition says that f is off its branch cut. Over ℝ it holds wherever the integrand has a value; over ℂ it is sufficient, since > holds only between real numbers.
+integration.release4173_5_3_4_r155	*	-	-	sufficient	
+integration.release4173_5_3_4_r161	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_4_r161	all	EqQ[g, Multiply[Power[c, 2], f]]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_5_3_4_r161	*	-	-	sufficient	
+integration.rubi_5_3_4_r136	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r136	all	EqQ[g, Multiply[Power[c, 2], f]]; Or[NeQ[c, 0], GtQ[f, 0]]	-	-	RUBI's tests only choose between rules. With c = 0 the logarithm ln(f + g x^2) is constant, and the condition says that f is off its branch cut; it is sufficient, since > holds only between real numbers.
+integration.rubi_5_3_4_r136	*	-	-	sufficient	
+integration.rubi_5_3_4_r137	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_4_r137	all	EqQ[g, Multiply[Power[c, 2], f]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_4_r137	*	-	-	sufficient	
 integration.release4173_7_2_5_r5	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.release4173_7_2_5_r5	all	-	-	-	RUBI's tests only choose between rules, and the formula holds wherever the integrand has a value off the branch cut. The formula holds for every function that has a value near x, not only for polynomials. Where arccosh(c x) has a value near x, c is not 0.
 integration.release4173_7_2_5_r5	*	-	-	sufficient	

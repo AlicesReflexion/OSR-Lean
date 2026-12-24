@@ -45,6 +45,7 @@ noncomputable section
 namespace OSR.Rubi.S1_2_1_2
 
 section
+
 open OSR OSR.Calculus
 
 def rule1_nondegenerate : CRule := {rule1 with
@@ -53,7 +54,9 @@ def rule1_nondegenerate : CRule := {rule1 with
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 attribute [local simp] _root_.OSR.FractionalPower.CondF _root_.OSR.FractionalPower.DefinedF _root_.OSR.FractionalPower.evalF _root_.OSR.FractionalPower.PowerExt.real _root_.OSR.FractionalPower.PowerExt.complex _root_.OSR.Interp.real
   _root_.OSR.Interp.complex Function.update _root_.OSR.Toolkit.Statements.trinomialWeight_coeff _root_.OSR.Toolkit.Statements.trinomialWeight_weight
   _root_.OSR.Toolkit.Statements.trinomial _root_.OSR.Toolkit.Statements.xn _root_.OSR.Toolkit.Statements.total _root_.OSR.Rubi.S1_2_1_2.rule1
@@ -92,7 +95,9 @@ theorem rule1_nondegenerate_fractional_counterexample_complex : ¬rule1_nondegen
 end
 
 section
+
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
 
 theorem oneFactor_holds (C : Calc I) : rule1_constant.HoldsIn I := by
@@ -108,8 +113,11 @@ theorem rule1_constant_complex : rule1_constant.Holds .complex :=
 end
 
 section
+
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+
 open Lean.Parser.Tactic
+
 local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
@@ -146,9 +154,13 @@ theorem rule1_nondegenerate_complex : rule1_nondegenerate.Holds .complex := scal
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -156,6 +168,7 @@ macro_rules
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
 
 def nonzeroC : Cond := .ne (.var "c") (.int 0)
@@ -169,7 +182,9 @@ def rule2_nondegenerate : CRule := {Toolkit.lp53RepeatedQuadratic_quadratic with
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
 omit [CharZero K] in
@@ -263,6 +278,7 @@ theorem rule2_nondegenerate_complex : rule2_nondegenerate.Holds .complex := chec
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -272,16 +288,19 @@ open OSR OSR.Calculus Filter Topology
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
@@ -291,114 +310,29 @@ open OSR OSR.Calculus Filter Topology
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-/-- RUBI 1.2.1.2 #20 with a non-degeneracy condition -/
-def rule23_nondegenerate : CRule where
-  id := "integration.rubi_1_2_1_2_r20_nondegenerate"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:20"
-  shape := .antiderivRec; x := "x"
-  body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "x")) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
-  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "e") (.var "p")) (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.var "p"))) (.pow (.app2 .add (.var "b") (.app2 .mul (.var "c") (.var "x"))) (.var "p"))))]
-  independent := ["b", "c", "e", "m", "p"]
-  conditions := [.int (.var "p"),
-    .ne (.pow (.var "e") (.var "p")) (.int 0)]
-  priority := 7320
-  description := "RUBI 1.2.1.2 #20 with a non-degeneracy condition"
-  provenance := Helpers.integrationRec47_migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:20" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#20"
 
 end
 
 section
+
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-/-- **1.2.1.2 #20** with `eᵖ ≠ 0`. -/
-theorem rubi1212r20Nondeg_holds (I : Interp 𝕜) :
-    AntiderivRecHolds I "x" rule23_nondegenerate.conditions rule23_nondegenerate.body rule23_nondegenerate.result rule23_nondegenerate.integrals := by
-  intro env hc t hF
-  rcases hkm : I.toInt? (env "m") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule23_nondegenerate, Defined, eval, hkm] at h
-  rcases hkp : I.toInt? (env "p") with _ | q
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule23_nondegenerate, Defined, eval, hkp] at h
-  have hm : env "m" = (k : 𝕜) := (I.toInt?_eq _ _).1 hkm
-  have hp : env "p" = (q : 𝕜) := (I.toInt?_eq _ _).1 hkp
-  have hkmp : I.toInt? (env "m" + env "p") = some (k + q) :=
-    (I.toInt?_eq _ _).2 (by rw [hm, hp]; push_cast; ring)
-  have hep : env "e" ^ q ≠ 0 := by
-    have h := hc (.ne (.pow (.var "e") (.var "p")) (.int 0)) (by simp [rule23_nondegenerate])
-    simp [Cond.Holds, Defined, eval, hkp] at h
-    exact h.2
-  have he0 : q ≠ 0 → env "e" ≠ 0 := fun hq he => hep (by rw [he, zero_zpow q hq])
-  have hD : ∀ w, Defined I (Function.update env "x" w) rule23_nondegenerate.body →
-      (k < 0 → env "e" * w ≠ 0) ∧ (q < 0 → env "b" * w + env "c" * w ^ 2 ≠ 0) := by
-    intro w h
-    simp [rule23_nondegenerate, Defined, eval, hkm, hkp, Toolkit.toInt_two] at h
-    exact ⟨fun hk => mul_ne_zero (h.1 hk).1 (h.1 hk).2, h.2⟩
-  have ht := hD t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule23_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    obtain ⟨h1, h2⟩ := hD w hw
-    simp [Defined, eval, hkmp, hkp]
-    refine ⟨fun hkq => ?_, fun hq hb => h2 hq (by
-      rw [show env "b" * w + env "c" * w ^ 2 = w * (env "b" + env "c" * w) by ring, hb, mul_zero])⟩
-    by_cases hq : q < 0
-    · have hw : w ≠ 0 := fun hw => h2 hq (by rw [hw]; ring)
-      exact ⟨he0 (by omega), hw⟩
-    · have := h1 (by omega)
-      exact ⟨left_ne_zero_of_mul this, right_ne_zero_of_mul this⟩
-  · exact Eventually.of_forall fun w => by
-      simp [rule23_nondegenerate, Defined, eval, recEnv, hkp, Toolkit.toInt_neg_one]
-      exact ⟨fun hq => he0 (by omega), hep⟩
-  · simp only [rule23_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hfun : (fun w => eval I (recEnv env (rule23_nondegenerate.integrals.map (·.1)) Φ "x" w) rule23_nondegenerate.result) =
-        fun w => 1 * (env "e" ^ q)⁻¹ * Φ "I1" w := by
-      funext w
-      simp [rule23_nondegenerate, eval, recEnv, hkp, Toolkit.toInt_neg_one]
-    rw [hfun]
-    refine (hΦ.const_mul _).congr_deriv ?_
-    simp [rule23_nondegenerate, eval, hkm, hkp, hkmp, Toolkit.toInt_two]
-    have hzp : env "e" * t ≠ 0 ∨ k + q ≠ 0 ∨ k = 0 ∧ q = 0 := by
-      by_cases het : env "e" * t = 0
-      · have hk : 0 ≤ k := by
-          by_contra hk
-          exact ht.1 (by omega) het
-        have hq : 0 ≤ q := by
-          by_contra hq
-          have hw : t ≠ 0 := fun hw => ht.2 (by omega) (by rw [hw]; ring)
-          exact mul_ne_zero (he0 (by omega)) hw het
-        by_cases hkq : k + q = 0
-        · exact Or.inr (Or.inr ⟨by omega, by omega⟩)
-        · exact Or.inr (Or.inl hkq)
-      · exact Or.inl het
-    rw [zpow_add' hzp, mul_zpow (env "e") t q,
-      show env "b" * t + env "c" * t ^ 2 = t * (env "b" + env "c" * t) by ring, mul_zpow t _ q,
-      inv_mul_eq_iff_eq_mul₀ hep]
-    ring
-
-theorem rule23_nondegenerate_real : rule23_nondegenerate.Holds .real :=
-  rubi1212r20Nondeg_holds Interp.real
-
-theorem rule23_nondegenerate_complex : rule23_nondegenerate.Holds .complex :=
-  rubi1212r20Nondeg_holds Interp.complex
-
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
 
 /-- 1.2.1.2 #19 fails over `ℝ` at `a = 0`, `e = 2`, `m = 1 / 2`, with `1` for every other
@@ -417,7 +351,9 @@ theorem rule19_fractional_counterexample_real : ¬rule19.HoldsF .real := by
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
 local macro "real_near" h:ident : tactic =>
   `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
              (repeat' apply And.intro) <;> first
@@ -429,7 +365,9 @@ local macro "real_near" h:ident : tactic =>
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
 local macro "real_near" h:ident : tactic =>
   `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
              (repeat' apply And.intro) <;> first
@@ -441,7 +379,9 @@ local macro "real_near" h:ident : tactic =>
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
+
 local macro "real_near" h:ident : tactic =>
   `(tactic| (obtain ⟨⟨_, _, _⟩, _, _, _, _⟩ := $h
              (repeat' apply And.intro) <;> first
@@ -453,6 +393,7 @@ local macro "real_near" h:ident : tactic =>
 end
 
 section
+
 open OSR OSR.Calculus
 
 /-- `r1212c22` with the condition `c ≠ 0`. -/
@@ -464,8 +405,11 @@ def rule22_nondegenerate : CRule :=
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
 
 /-- 1.2.1.2 #22: rewriting as another integral. -/
@@ -523,41 +467,12 @@ theorem rule22_nondegenerate_fractional_complex : rule22_nondegenerate.HoldsF .c
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 variable [CharZero 𝕜]
-
-omit [CharZero 𝕜] in
-/-- #20 (4.16.1): the quadratic factors as `(e x) (b + c x) / e`. -/
-theorem rubi1212r20Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
-    AntiderivRecHoldsF I P "x" rule23_nondegenerate.conditions
-      rule23_nondegenerate.body rule23_nondegenerate.result
-      rule23_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule23_nondegenerate, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "b" = b, env "c" = c, env "e" = e, env "m" = m, env "p" = p at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨hp, hep, hep0⟩ := hcs
-  obtain ⟨hD, hQ⟩ := hF
-  have he := K.ne_zero _ _ hep
-  obtain ⟨n, rfl⟩ := eq_intCast hp
-  have hfac : ∀ x : 𝕜, b * x + c * x ^ 2 = x * (b + c * x) := fun x => by ring
-  have hDp := hD.mono fun x hx => K.defined_add_int n hx
-  have hY : ∀ᶠ x in 𝓝 t, P.powDefined (b + c * x) n := hQ.mono fun x hx =>
-    K.int_defined _ n (right_ne_zero_of_mul (hfac x ▸ K.ne_zero _ _ hx))
-  refine ⟨⟨hDp, hY⟩, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
-  convert hΦ.const_mul (P.pow e n)⁻¹ using 1
-  rw [K.pow_add_int _ _ _ (K.ne_zero _ _ hD.self_of_nhds), hfac t]
-  simp only [K.pow_int] at hep0 ⊢
-  rw [mul_zpow, mul_zpow]
-  field_simp
-
-theorem rule23_nondegenerate_fractional_real : rule23_nondegenerate.HoldsF .real :=
-  rubi1212r20Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real
-
-theorem rule23_nondegenerate_fractional_complex :
-    rule23_nondegenerate.HoldsF .complex :=
-  rubi1212r20Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 omit [CharZero 𝕜] in
 /-- #1 with `c = 0`: the quadratic is the constant `a`. -/
@@ -684,33 +599,6 @@ theorem rule2_nondegenerate_fractional_real : rule2_nondegenerate.HoldsF .real :
 theorem rule2_nondegenerate_fractional_complex : rule2_nondegenerate.HoldsF .complex :=
   fixed_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
-theorem r1212c11_holdsF (I : Interp 𝕜) (P : PowerExt I) :
-    AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
-  intro env _ t hF
-  simp [rule11, DefinedF, evalF, recEnv] at hF ⊢
-  exact hF
-
-theorem rule11_fractional_real : rule11.HoldsF .real :=
-  r1212c11_holdsF Interp.real PowerExt.real
-
-theorem rule11_fractional_complex : rule11.HoldsF .complex :=
-  r1212c11_holdsF Interp.complex PowerExt.complex
-
-omit [CharZero 𝕜] in
-theorem r1212c11_holds (I : Interp 𝕜) :
-    AntiderivRecHolds I "x" rule11.conditions rule11.body rule11.result rule11.integrals :=
-      by
-  intro env _ t hF
-  simp [rule11, Defined, eval, recEnv] at hF ⊢
-  exact hF
-
-theorem rule11_real : rule11.Holds .real :=
-  r1212c11_holds Interp.real
-
-theorem rule11_complex : rule11.Holds .complex :=
-  r1212c11_holds Interp.complex
-
 /-- Lowering the exponent of the quadratic, keeping the linear factor. -/
 theorem r1212c13_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule13.conditions rule13.body
@@ -757,55 +645,6 @@ theorem rule13_fractional_real : rule13.HoldsF .real :=
 
 theorem rule13_fractional_complex : rule13.HoldsF .complex :=
   r1212c13_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-
-/-- `Toolkit.r1212c14` with the condition `b ≠ 0`. -/
-def rule14_nondegenerate : CRule :=
-  { Toolkit.r1212c14 with
-    id := Toolkit.r1212c14.id ++ "_nondegenerate"
-    conditions := Toolkit.r1212c14.conditions ++ [.ne (.var "b") (.int 0)] }
-
-/-- Lowering the exponent of a linear factor proportional to the derivative. -/
-theorem r1212c14Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-  (hlt : ¬ I.lt (-1) (-1)) :
-    AntiderivRecHoldsF I P "x" rule14_nondegenerate.conditions rule14_nondegenerate.body
-      rule14_nondegenerate.result rule14_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule14_nondegenerate, Toolkit.r1212c14, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
-    env "p" = p at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨h0, -, h3, -, -, hb⟩ := hcs
-  obtain ⟨hD, hQ⟩ := hF
-  have hp : p + 1 ≠ 0 := fun h => hlt (by rwa [eq_neg_of_add_eq_zero_left h] at h3)
-  have hD0 := hD.self_of_nhds; have hQ0 := hQ.self_of_nhds
-  have hDn := K.ne_zero _ _ hD0; have hQn := K.ne_zero _ _ hQ0
-  have hDm1 := hD.mono fun v hv => K.defined_add_neg_one hv
-  have hQ1 := hQ.mono fun v hv => K.defined_add_one hv
-  have hDm2 := hD.mono fun v hv => K.defined_add_neg_two hv
-  refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
-  have h := ((hasDerivAt_pair K (m' := m + -1) (p' := p + 1) (-1) (1) hD0 hQ0
-    (hasDerivAt_trinomial a b c t) (by simp) (by simp)).const_mul (d * (b * (p + 1))⁻¹)).add
-    (hΦ.const_mul (-(d * e * (m + -1) * (b * (p + 1))⁻¹)))
-  convert h using 1
-  · funext v; simp only [Pi.add_apply]; ring
-  simp only [K.pow_add_neg_two m hDn, K.pow_add_one p hQn]
-  have hk0 := mul_inv_cancel₀ (a := b * (p + 1)) (mul_ne_zero (hb) (hp))
-  generalize (b * (p + 1))⁻¹ = k0 at hk0 ⊢
-  have hDi := mul_inv_cancel₀ hDn
-  have hQi := mul_inv_cancel₀ hQn
-  simp only [zpow_one, shift_neg_one, inv_sq, div_inv]
-  generalize P.pow (d + e * t) m = U, P.pow (a + b * t + c * t ^ 2) p = W
-  generalize (d + e * t)⁻¹ = Di at hDi ⊢
-  generalize (a + b * t + c * t ^ 2)⁻¹ = Qi at hQi ⊢
-  clear * - hk0 hDi hQi h0
-  grind
-
-theorem rule14_nondegenerate_fractional_real : rule14_nondegenerate.HoldsF .real :=
-  r1212c14Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real (by norm_num [Interp.real])
-
-theorem rule14_nondegenerate_fractional_complex : rule14_nondegenerate.HoldsF .complex :=
-  r1212c14Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    (by norm_num [Interp.complex])
 
 /-- Raising the exponent of the quadratic, keeping the linear factor. -/
 theorem r1212c15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
@@ -854,64 +693,6 @@ theorem rule15_fractional_real : rule15.HoldsF .real :=
 theorem rule15_fractional_complex : rule15.HoldsF .complex :=
   r1212c15_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-/-- `rule21` with the conditions `d ≠ 0` and `b^2 - 4 a c ≠ 0`. -/
-def rule21_nondegenerate : CRule :=
-  { rule21 with
-    id := rule21.id ++ "_nondegenerate"
-    conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0),
-    .gt (.int (-1)) (.var "m"),
-    .or (.or (.int (.app2 .mul (.int 2) (.var "p"))) (.int (.var "m"))) (.int (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.pow (.int 2) (.int (-1))))),
-    .or (.or (.int (.app2 .mul (.int 2) (.var "p"))) (.rat (.var "p"))) (.int (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.pow (.int 2) (.int (-1)))))] ++ [.ne (.var "d") (.int 0), .ne
-      (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.int (-1))
-      (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c")))) (.int 0)] }
-
-/-- Raising the exponent of the linear factor by two. -/
-theorem r1212c21Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-  (hlt : ¬ I.lt (-1) (-1)) :
-    AntiderivRecHoldsF I P "x" rule21_nondegenerate.conditions rule21_nondegenerate.body
-      rule21_nondegenerate.result rule21_nondegenerate.integrals := by
-  intro env hcs t hF
-  simp [rule21_nondegenerate, rule21, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m,
-    env "p" = p at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨h0, -, h3, -, -, hd0, hd⟩ := hcs
-  obtain ⟨hD, hQ⟩ := hF
-  have hm1 : m + 1 ≠ 0 := fun h => hlt (by rwa [eq_neg_of_add_eq_zero_left h] at h3)
-  have hd2 := pow_ne_zero 2 hd0
-  have hD0 := hD.self_of_nhds; have hQ0 := hQ.self_of_nhds
-  have hDn := K.ne_zero _ _ hD0; have hQn := K.ne_zero _ _ hQ0
-  have hD1 := hD.mono fun v hv => K.defined_add_one hv
-  have hQ1 := hQ.mono fun v hv => K.defined_add_one hv
-  have hD2 := hD.mono fun v hv => K.defined_add_two hv
-  refine ⟨by tauto, fun Φ hΦ => ⟨by tauto, ?_⟩⟩
-  have h := ((hasDerivAt_pair K (m' := m + 1) (p' := p + 1) (1) (1) hD0 hQ0
-    (hasDerivAt_trinomial a b c t) (by simp) (by simp)).const_mul
-      (-(2 * b * d * (d ^ 2 * (m + 1) * (b ^ 2 + -(4 * a * c)))⁻¹))).add
-    (hΦ.const_mul (b ^ 2 * (m + 2 * p + 3) * (d ^ 2 * (m + 1) * (b ^ 2 + -(4 * a * c)))⁻¹))
-  convert h using 1
-  · funext v; simp only [Pi.add_apply]; ring
-  simp only [K.pow_add_two m hDn]
-  have hk0 := mul_inv_cancel₀ (a := d ^ 2 * (m + 1) * (b ^ 2 + -(4 * a * c)))
-    (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hd0) (hm1)) (hd))
-  generalize (d ^ 2 * (m + 1) * (b ^ 2 + -(4 * a * c)))⁻¹ = k0 at hk0 ⊢
-  have hDi := mul_inv_cancel₀ hDn
-  have hQi := mul_inv_cancel₀ hQn
-  simp only [zpow_one, div_inv]
-  generalize P.pow (d + e * t) m = U, P.pow (a + b * t + c * t ^ 2) p = W
-  generalize (d + e * t)⁻¹ = Di at hDi ⊢
-  generalize (a + b * t + c * t ^ 2)⁻¹ = Qi at hQi ⊢
-  clear * - hk0 hDi hQi h0
-  grind
-
-theorem rule21_nondegenerate_fractional_real : rule21_nondegenerate.HoldsF .real :=
-  r1212c21Nondeg_holdsF Interp.real PowerExt.real PowerCalc.real (by norm_num [Interp.real])
-
-theorem rule21_nondegenerate_fractional_complex : rule21_nondegenerate.HoldsF .complex :=
-  r1212c21Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
-    (by norm_num [Interp.complex])
-
 end
 
 end OSR.Rubi.S1_2_1_2
@@ -952,16 +733,6 @@ theorem OSR.Rubi.S1_2_1_2.rule1_real : OSR.Rubi.S1_2_1_2.rule1.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S1_2_1_2.rule1_nondegenerate_real
-
-theorem OSR.Rubi.S1_2_1_2.rule14_fractional_complex : OSR.Rubi.S1_2_1_2.rule14.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.rule14_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.rule14, OSR.Rubi.S1_2_1_2.rule14_nondegenerate, OSR.Toolkit.r1212c14]) (by simp)
-    OSR.Rubi.S1_2_1_2.rule14_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_2.rule14_fractional_real : OSR.Rubi.S1_2_1_2.rule14.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_2.rule14_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S1_2_1_2.rule14, OSR.Rubi.S1_2_1_2.rule14_nondegenerate, OSR.Toolkit.r1212c14]) (by simp)
-    OSR.Rubi.S1_2_1_2.rule14_nondegenerate_fractional_real
 
 theorem OSR.Rubi.S1_2_1_2.rule17_real : OSR.Rubi.S1_2_1_2.rule17.Holds .real :=
   OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_1_2.listRule62_nondegenerate) rfl [(.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)), (.ne (.app2 .mul (.pow (.var "d") (.int 2)) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int 0))]
@@ -1009,96 +780,6 @@ theorem OSR.Rubi.S1_2_1_2.rule22_fractional_real : OSR.Rubi.S1_2_1_2.rule22.Hold
     (by simp [OSR.Rubi.S1_2_1_2.rule22, OSR.Rubi.S1_2_1_2.rule22_nondegenerate]) (by simp)
     OSR.Rubi.S1_2_1_2.rule22_nondegenerate_fractional_real
 
-theorem OSR.Rubi.S1_2_1_2.rule23_complex : OSR.Rubi.S1_2_1_2.rule23.Holds .complex :=
-  OSR.Calculus.CRule.Holds.complex_of (r := OSR.Rubi.S1_2_1_2.rule23_nondegenerate) rfl [(.ne (.pow (.var "e") (.var "p")) (.int 0))]
-    (by simp [OSR.Rubi.S1_2_1_2.rule23, OSR.Rubi.S1_2_1_2.rule23_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "p")) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h1 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h2 := h (.ne (.var "p") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      obtain ⟨-, n0, h0⟩ := h0
-      replace h0 := (OSR.intValue?_eq _ _).1 h0
-      norm_num [OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.complex] at h0
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, OSR.Calculus.exists_intCast_add_one, OSR.Calculus.intValue?_ofNat_mul, OSR.Calculus.exists_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, h0, OSR.Interp.complex] at h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact zpow_ne_zero _ (by assumption)
-        | exact zpow_ne_zero _ (by norm_num)
-        | exact ⟨_, rfl⟩
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind
-        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    OSR.Rubi.S1_2_1_2.rule23_nondegenerate_complex
-
-theorem OSR.Rubi.S1_2_1_2.rule23_fractional_complex : OSR.Rubi.S1_2_1_2.rule23.HoldsF .complex :=
-  OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.rule23_nondegenerate) rfl [(.ne (.pow (.var "e") (.var "p")) (.int 0))]
-    (by simp [OSR.Rubi.S1_2_1_2.rule23, OSR.Rubi.S1_2_1_2.rule23_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "p")) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h1 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h2 := h (.ne (.var "p") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      obtain ⟨-, n0, h0⟩ := h0
-      replace h0 := (OSR.intValue?_eq _ _).1 h0
-      norm_num [OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.complex] at h0
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, OSR.Calculus.exists_intCast_add_one, OSR.Calculus.intValue?_ofNat_mul, OSR.Calculus.exists_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, h0, OSR.Interp.complex] at h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact zpow_ne_zero _ (by assumption)
-        | exact zpow_ne_zero _ (by norm_num)
-        | exact ⟨_, rfl⟩
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind
-        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
-    OSR.Rubi.S1_2_1_2.rule23_nondegenerate_fractional_complex
-
-theorem OSR.Rubi.S1_2_1_2.rule23_fractional_real : OSR.Rubi.S1_2_1_2.rule23.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S1_2_1_2.rule23_nondegenerate) rfl [(.ne (.pow (.var "e") (.var "p")) (.int 0))]
-    (by simp [OSR.Rubi.S1_2_1_2.rule23, OSR.Rubi.S1_2_1_2.rule23_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "p")) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h1 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h2 := h (.ne (.var "p") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      obtain ⟨-, n0, h0⟩ := h0
-      replace h0 := (OSR.intValue?_eq _ _).1 h0
-      norm_num [OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, OSR.Calculus.exists_intCast_add_one, OSR.Calculus.intValue?_ofNat_mul, OSR.Calculus.exists_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, h0, OSR.Interp.real] at h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact zpow_ne_zero _ (by assumption)
-        | exact zpow_ne_zero _ (by norm_num)
-        | exact ⟨_, rfl⟩
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S1_2_1_2.rule23_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S1_2_1_2.rule23_real : OSR.Rubi.S1_2_1_2.rule23.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S1_2_1_2.rule23_nondegenerate) rfl [(.ne (.pow (.var "e") (.var "p")) (.int 0))]
-    (by simp [OSR.Rubi.S1_2_1_2.rule23, OSR.Rubi.S1_2_1_2.rule23_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "p")) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h1 := h (.ne (.var "e") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      have h2 := h (.ne (.var "p") (.int 0)) (by simp [OSR.Rubi.S1_2_1_2.rule23])
-      obtain ⟨-, n0, h0⟩ := h0
-      replace h0 := (OSR.intValue?_eq _ _).1 h0
-      norm_num [OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, OSR.Calculus.exists_intCast_add_one, OSR.Calculus.intValue?_ofNat_mul, OSR.Calculus.exists_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, h0, OSR.Interp.real] at h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact zpow_ne_zero _ (by assumption)
-        | exact zpow_ne_zero _ (by norm_num)
-        | exact ⟨_, rfl⟩
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S1_2_1_2.rule23_nondegenerate_real
-
 theorem OSR.Rubi.S1_2_1_2.listRule67_fractional_complex : OSR.Rubi.S1_2_1_2.listRule67.HoldsF .complex :=
   OSR.Calculus.CRule.HoldsF.complex_of (r := OSR.Rubi.S1_2_1_2.rule22_nondegenerate) rfl []
     (by simp [OSR.Rubi.S1_2_1_2.listRule67, OSR.Rubi.S1_2_1_2.rule22_nondegenerate, OSR.Rubi.S1_2_1_2.rule22]) (by simp)
@@ -1124,176 +805,18 @@ theorem OSR.Rubi.S1_2_1_2.listRule67_complex : OSR.Rubi.S1_2_1_2.listRule67.Hold
 namespace OSR.Rubi.S1_2_1_2
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-theorem rule24_linear [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule24.conditions rule24.body rule24.result rule24.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule24, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
-    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
-  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
-      env "p" = p at *
-  obtain ⟨hq1, ⟨k1, rfl⟩, -, H1, H2, H3, H4, H5, H6⟩ := hc
-  have hn1 : e ^ 2 ≠ 0 := by
-    rw [show e ^ 2 = e ^ 2 by ring]
-    exact pow_ne_zero _ H2
-  obtain rfl : a = d * (b * e - c * d) / e ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
-  obtain ⟨H7, H8⟩ := hF
-  have hn2 : b * e - c * d + c * e * x ≠ 0 := fun h => (L.pow.ne_zero _ _ H8) (by
-    rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (b * e - c * d + c * e * x)
-        * ((d + e * x) / e ^ 2) by (field_simp; ring), h, zero_mul])
-  have hz1 : e ^ (-(2 * k1)) = ((e ^ k1) ^ 2)⁻¹ := zpow_shift (n := k1) H2 (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
-  have hp1 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 + b * x + c
-      * x ^ 2) (e := (k1 : 𝕜)) (r := (d + e * x) ^ k1 * (b * e - c * d + c * e * x) ^ k1
-      * ((e ^ k1) ^ 2)⁻¹) k1 (L.pow.ne_zero _ _ H8)
-      (by ring) (by
-      rw [show d * (b * e - c * d) / e ^ 2 + b * x + c * x ^ 2 = (d + e * x) * (b * e - c * d + c
-          * e * x) * e ^ (-2 : ℤ) by (field_simp; ring), mul_zpow, mul_zpow, ← zpow_mul e,
-          show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1])
-  have hb1 : (d + e * x) ^ k1 = (d + e * x) ^ k1 := rfl
-  have hp2 := L.shift (v := d + e * x) (e := m + (k1 : 𝕜)) (r := P.pow (d + e * x) m * (d + e
-      * x) ^ k1) 1 k1 H7 rfl
-      (by push_cast; ring) (by rw [hb1]; simp only [zpow_ofNat, pow_one])
-  have hn3 : d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x ≠ 0 := by
-    rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x = ((b * e - c * d + c * e
-        * x)) / (e ^ 2) by (field_simp)]
-    exact div_ne_zero (hn2) (pow_ne_zero _ H2)
-  have hp3 := L.int_pow (v := d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹
-      * x) (e := (k1 : 𝕜)) (r := (b * e - c * d + c * e * x) ^ k1 * ((e ^ k1) ^ 2)⁻¹) k1 (hn3)
-      (by ring) (by
-      rw [show d * (b * e - c * d) / e ^ 2 * d⁻¹ + c * e⁻¹ * x = (b * e - c * d + c * e * x)
-          * e ^ (-2 : ℤ) by (field_simp), mul_zpow, ← zpow_mul e,
-          show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1])
-  simp only [hp1.2, hp2.2, hp3.2]
-  refine ⟨⟨hp2.1, ⟨H1, H2⟩, hp3.1⟩, ?_⟩
-  ring
-
-theorem rule24_fractional_real : rule24.HoldsF .real := rule24_linear Laws.real
-
-theorem rule24_fractional_complex : rule24.HoldsF .complex := rule24_linear Laws.complex
-
-/-- Integrate the release rule as printed under its source conditions., with a e^2 - c d^2 ≠ 0. -/
-def rule9_nondegenerate : CRule where
-  id := "integration.release4173_1_2_1_2_r9_nondegenerate"
-  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:9"
-  x := "x"
-  shape := .antiderivRec
-  body := (.app2 .mul (.int (1)) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2)))))) (.int (-1))))
-  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-4)) (.var "b")) (.var "c")) (.pow (.app2 .mul (.var "d") (.app2 .add (.pow (.var "b") (.int (2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (4))) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int (2))) (.pow (.app2 .mul (.pow (.var "d") (.int (2))) (.app2 .add (.pow (.var "b") (.int (2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int (4))) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I2")))
-  integrals := [("I1", (.app2 .mul (.int (1)) (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.var "x"))) (.int (-1))))), ("I2", (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int (2))))) (.int (-1)))))]
-  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .mul (.int (2)) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.int (0)),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "d") (.int 2)))) (.int 0)]
-  independent := ["a", "b", "c", "d", "e"]
-  priority := 1142
-  description := "Integrate the release rule as printed under its source conditions."
-  provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#9", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
-
-theorem rule9_nondegenerate_linear [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule9_nondegenerate.conditions rule9_nondegenerate.body rule9_nondegenerate.result rule9_nondegenerate.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule9_nondegenerate, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
-    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
-    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
-    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
-    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
-    neg_eq_zero] at hc hF ⊢
-  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
-  obtain ⟨hq1, H1, H2, H3, H4, H5⟩ := hc
-  have hn1 : -e ≠ 0 := fun h => H2 (by linear_combination -h)
-  obtain rfl : b = (-1) * 2 * c * d / -e := (eq_div_iff (hn1)).2 (by linear_combination hq1)
-  have hn2 : d + e * x ≠ 0 := fun h => hF (by
-    rw [show (d + e * x) * (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) = (d + e * x) * ((a * e + 2 * c * d * x + c * e * x ^ 2) / e) by (field_simp <;> ring), h, zero_mul])
-  have hn3 : (-1) * 2 * c * d / -e + 2 * c * x ≠ 0 := by
-    rw [show (-1) * 2 * c * d / -e + 2 * c * x = (2 * c * (d + e * x)) / (e) by (field_simp <;> ring)]
-    exact div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn2)) (H2)
-  have hn4 : a * e + 2 * c * d * x + c * e * x ^ 2 ≠ 0 := fun h => hF (by
-    rw [show (d + e * x) * (a + (-1) * 2 * c * d / -e * x + c * x ^ 2) = (a * e + 2 * c * d * x + c * e * x ^ 2) * ((d + e * x) / e) by (field_simp <;> ring), h, zero_mul])
-  have hn5 : a + (-1) * 2 * c * d / -e * x + c * x ^ 2 ≠ 0 := by
-    rw [show a + (-1) * 2 * c * d / -e * x + c * x ^ 2 = ((a * e + 2 * c * d * x + c * e * x ^ 2)) / (e) by (field_simp <;> ring)]
-    exact div_ne_zero (hn4) (H2)
-  have hn6 : a * e ^ 2 - c * d ^ 2 ≠ 0 := fun h => H5 (by linear_combination h)
-  have hn7 : d * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) ≠ 0 := by
-    rw [show d * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) = ((-4) * c * d * (a * e ^ 2 - c * d ^ 2)) / (e ^ 2) by (field_simp <;> ring)]
-    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H1)) (hn6)) (pow_ne_zero _ H2)
-  have hn8 : d ^ 2 * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) ≠ 0 := by
-    rw [show d ^ 2 * (((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c) = ((-4) * c * d ^ 2 * (a * e ^ 2 - c * d ^ 2)) / (e ^ 2) by (field_simp <;> ring)]
-    exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (pow_ne_zero _ H1)) (hn6)) (pow_ne_zero _ H2)
-  refine ⟨⟨hn3, hn5⟩, ⟨hn7, hn8⟩, ?_⟩
-  have hn9 : ((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c ≠ 0 := by
-    rw [show ((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c = ((-4) * c * (a * e ^ 2 - c * d ^ 2)) / (e ^ 2) by (field_simp <;> ring)]
-    exact div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (hn6)) (pow_ne_zero _ H2)
-  have hn10 : d + e * x ≠ 0 := fun h => hn2 (by linear_combination h)
-  generalize eD1 : ((-1) * 2 * c * d / -e) ^ 2 + -1 * 4 * a * c = D1 at *
-  generalize eD2 : (-1) * 2 * c * d / -e + 2 * c * x = D2 at *
-  generalize eD3 : a + (-1) * 2 * c * d / -e * x + c * x ^ 2 = D3 at *
-  generalize eD4 : d + e * x = D4 at *
-  field_simp
-  subst eD1 eD2 eD3 eD4
-  field_simp
-  ring
-
-theorem rule9_nondegenerate_fractional_real : rule9_nondegenerate.HoldsF .real := rule9_nondegenerate_linear Laws.real
-
-theorem rule9_nondegenerate_fractional_complex : rule9_nondegenerate.HoldsF .complex := rule9_nondegenerate_linear Laws.complex
 
 end
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-
-/-- `rule3` where the denominators of the result are not zero. -/
-def rule3_nondegenerate : CRule := {rule3 with
-  id := rule3.id ++ "_nondegenerate"
-  conditions := rule3.conditions ++ [.ne (.app2 .add (.var "p") (.int 1)) (.int 0)]}
-
-theorem rule3_nondegenerate_reduction [CharZero 𝕜] (L : Laws I P) :
-    AntiderivRecHoldsF I P "x" rule3_nondegenerate.conditions rule3_nondegenerate.body
-        rule3_nondegenerate.result rule3_nondegenerate.integrals := by
-  refine L.reduction (derivative% rule3_nondegenerate) rfl (by decide) fun env hc x hF => ?_
-  simp only [rule3_nondegenerate, rule3, List.cons_append, List.nil_append, Conds, CondVal, Doms,
-    Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
-    Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
-    Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, IsEmpty.forall_iff, Smooth] at hc hF ⊢
-  generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
-  obtain ⟨hq1, H1, H2, H3, H4, H5, H6⟩ := hc
-  have hn1 : (-1) * 4 * c ≠ 0 := by
-    rw [show (-1) * 4 * c = (-4) * c by ring]
-    exact mul_ne_zero (by norm_num) (H4)
-  obtain rfl : a = -b ^ 2 / ((-1) * 4 * c) := (eq_div_iff (hn1)).2 (by linear_combination hq1)
-  have hp1 := L.shift (v := -b ^ 2 / ((-1) * 4 * c) + b * x + c
-      * x ^ 2) (e := p + 1) (r := P.pow (-b ^ 2 / ((-1) * 4 * c) + b * x + c * x ^ 2) p
-      * (-b ^ 2 / ((-1) * 4 * c) + b * x + c * x ^ 2)) 1 1 hF rfl
-      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
-  have hp2 := L.shift (v := -b ^ 2 / ((-1) * 4 * c) + b * x + c
-      * x ^ 2) (e := p + 1 + -1) (r := P.pow (-b ^ 2 / ((-1) * 4 * c) + b * x + c
-      * x ^ 2) p) 1 0 hF rfl
-      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
-  simp only [hp2.2]
-  refine ⟨hF, ⟨⟨hp1.1, mul_ne_zero (mul_ne_zero (by norm_num) (H4)) (H6)⟩,
-      mul_ne_zero (by norm_num) (H4)⟩, ?_⟩
-  generalize P.pow (-b ^ 2 / ((-1) * 4 * c) + b * x + c * x ^ 2) p = X1 at *
-  generalize eD1 : p + 1 = D1 at *
-  field_simp
-  subst eD1
-  ring
-
-theorem rule3_nondegenerate_fractional_real : rule3_nondegenerate.HoldsF .real :=
-    rule3_nondegenerate_reduction Laws.real
-
-theorem rule3_nondegenerate_fractional_complex : rule3_nondegenerate.HoldsF .complex :=
-    rule3_nondegenerate_reduction Laws.complex
 
 theorem rule25_linear [CharZero 𝕜] (L : LnLaws I P) :
     AntiderivRecHoldsF I P "x" rule25.conditions rule25.body rule25.result rule25.integrals := by
@@ -1357,7 +880,9 @@ end OSR.Rubi.S1_2_1_2
 namespace OSR.Rubi.S1_2_1_2
 
 section
+
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 /-- Lowering the exponent of the quadratic. -/

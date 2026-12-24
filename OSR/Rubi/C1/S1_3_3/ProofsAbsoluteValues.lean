@@ -13,8 +13,9 @@ namespace OSR.Rubi.S1_3_3
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-theorem rule21_corrected_fractional_real : rule21_corrected.HoldsF .real := by
-  refine (Laws.real).reduction_value (by decide) fun env hc t hT => ?_
+theorem rule21_corrected_v2fractional_real : CRule.HoldsFX rule21_corrected.heads rule21_corrected .real := by
+  refine ⟨by simp [Supported, rule21_corrected.heads], fun E _ => ?_⟩
+  refine (Laws.realWith E).reduction_value (by decide) fun env hc t hT => ?_
   simp only [rule21_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
@@ -22,8 +23,8 @@ theorem rule21_corrected_fractional_real : rule21_corrected.HoldsF .real := by
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
-  generalize env "a" = a, env "r" = r, env "b" = b, env "s" = s, env "p" = p, env "Fx" = Fx at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc hT ⊢
+  generalize env "a" = a, env "r" = r, env "b" = b, env "s" = s, env "p" = p at *
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
   have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, r = κ := by assumption
@@ -87,12 +88,13 @@ theorem rule21_corrected_fractional_real : rule21_corrected.HoldsF .real := by
       first | done | (congr 1; ring)
     rw [r0]
     first
-      | linear_combination (Fx * (s0)) * core
-      | (simp only [mul_inv] at core ⊢; linear_combination (Fx * (s0)) * core)
+      | linear_combination (((Interp.real.withExt E).ext.fn "Fx" [x]) * (s0)) * core
+      | (simp only [mul_inv] at core ⊢; linear_combination (((Interp.real.withExt E).ext.fn "Fx" [x]) * (s0)) * core)
       | (rw [← core]; ring)
 
-theorem rule22_corrected_fractional_real : rule22_corrected.HoldsF .real := by
-  refine (Laws.real).reduction_value (by decide) fun env hc x₀ hT => ?_
+theorem rule22_corrected_v2fractional_real : CRule.HoldsFX rule22_corrected.heads rule22_corrected .real := by
+  refine ⟨by simp [Supported, rule22_corrected.heads], fun E _ => ?_⟩
+  refine (Laws.realWith E).reduction_value (by decide) fun env hc x₀ hT => ?_
   simp only [rule22_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
@@ -100,8 +102,8 @@ theorem rule22_corrected_fractional_real : rule22_corrected.HoldsF .real := by
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
-  generalize env "a" = a, env "r" = r, env "b" = b, env "s" = s, env "c" = c, env "t" = t, env "p" = p, env "Fx" = Fx at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc hT ⊢
+  generalize env "a" = a, env "r" = r, env "b" = b, env "s" = s, env "c" = c, env "t" = t, env "p" = p at *
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
   have M0 : 0 < x₀ ∨ x₀ ≠ 0 ∧ ∃ κ : ℤ, t = κ := by assumption
@@ -170,12 +172,13 @@ theorem rule22_corrected_fractional_real : rule22_corrected.HoldsF .real := by
       first | done | (congr 1; ring)
     rw [r0]
     first
-      | linear_combination (Fx * (s0)) * core
-      | (simp only [mul_inv] at core ⊢; linear_combination (Fx * (s0)) * core)
+      | linear_combination (((Interp.real.withExt E).ext.fn "Fx" [x]) * (s0)) * core
+      | (simp only [mul_inv] at core ⊢; linear_combination (((Interp.real.withExt E).ext.fn "Fx" [x]) * (s0)) * core)
       | (rw [← core]; ring)
 
-theorem rule23_corrected_fractional_real : rule23_corrected.HoldsF .real := by
-  refine (Laws.real).reduction_value (by decide) fun env hc x₀ hT => ?_
+theorem rule23_corrected_v2fractional_real : CRule.HoldsFX rule23_corrected.heads rule23_corrected .real := by
+  refine ⟨by simp [Supported, rule23_corrected.heads], fun E _ => ?_⟩
+  refine (Laws.realWith E).reduction_value (by decide) fun env hc x₀ hT => ?_
   simp only [rule23_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
@@ -183,8 +186,8 @@ theorem rule23_corrected_fractional_real : rule23_corrected.HoldsF .real := by
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
     neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
-  generalize env "a" = a, env "r" = r, env "b" = b, env "s" = s, env "c" = c, env "t" = t, env "d" = d, env "q" = q, env "p" = p, env "Fx" = Fx at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc hT ⊢
+  generalize env "a" = a, env "r" = r, env "b" = b, env "s" = s, env "c" = c, env "t" = t, env "d" = d, env "q" = q, env "p" = p at *
+  simp only [realWith_pow_eq, realWith_powDefined_iff, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
   clear hc
   try casesm* _ ∧ _
   have M0 : 0 < x₀ ∨ x₀ ≠ 0 ∧ ∃ κ : ℤ, t = κ := by assumption
@@ -258,8 +261,8 @@ theorem rule23_corrected_fractional_real : rule23_corrected.HoldsF .real := by
       first | done | (congr 1; ring)
     rw [r0]
     first
-      | linear_combination (Fx * (s0)) * core
-      | (simp only [mul_inv] at core ⊢; linear_combination (Fx * (s0)) * core)
+      | linear_combination (((Interp.real.withExt E).ext.fn "Fx" [x]) * (s0)) * core
+      | (simp only [mul_inv] at core ⊢; linear_combination (((Interp.real.withExt E).ext.fn "Fx" [x]) * (s0)) * core)
       | (rw [← core]; ring)
 
 end OSR.Rubi.S1_3_3

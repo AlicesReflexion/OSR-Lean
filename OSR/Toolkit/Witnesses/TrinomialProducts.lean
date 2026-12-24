@@ -38,6 +38,7 @@ set_option linter.unusedTactic false
 namespace OSR.Toolkit
 
 section
+
 open OSR OSR.Calculus Filter Topology
 
 /-- rubi_1_2_1_2_r40 with the non-degeneracy conditions of its result -/
@@ -58,7 +59,9 @@ def rubi1212r40Nondeg : CRule where
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem rubi1212r40Nondeg_holds [CharZero 𝕜] (I : Interp 𝕜) (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r) :
@@ -158,7 +161,9 @@ theorem rubi1212r40Nondeg_complex : rubi1212r40Nondeg.Holds .complex := rubi1212
 end
 
 section
+
 open OSR OSR.Calculus
+
 variable {K : Type} [NontriviallyNormedField K]
 
 theorem r1221c3_necessary (I : Interp K) (env : String → K) :
@@ -167,6 +172,7 @@ theorem r1221c3_necessary (I : Interp K) (env : String → K) :
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
 
 theorem rubi1212r39_counterexample_real : ¬ Rubi.S1_2_1_2.listRule39_superseded.Holds .real := by
@@ -192,7 +198,9 @@ theorem rubi1212r39_counterexample_complex : ¬ Rubi.S1_2_1_2.listRule39_superse
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
 
 /-- Definedness of the original displayed coefficients already implies the appended guard. -/
@@ -222,7 +230,9 @@ theorem r1212c46_necessary (I : Interp K) (env : String → K) (ok : Defined I e
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+
 local macro "verifyPoint" "(" tac:tactic ")" : tactic =>
   `(tactic| ($tac <;> first | assumption | positivity | (repeat' apply And.intro <;> first | assumption | positivity)))
 
@@ -287,7 +297,9 @@ theorem rubi1212r67Nondeg_complex_admissible : ∃ env : String → ℂ, finalAl
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- **1.2.1.2 #39** with `e (p + 1) (b² - 4 a c) ≠ 0`, `m > 0` and `p < -1`: the derivative identity is `2 (b + 2 c x) (p + 1)` times the converted condition. -/
@@ -397,8 +409,11 @@ theorem rubi1212r39Nondeg_complex : Rubi.S1_2_1_2.listRule39_nondegenerate_super
 end
 
 section
+
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+
 variable [CharZero 𝕜]
 
 theorem rubi1235r3Nondeg_holds (I : Interp 𝕜) :
@@ -714,98 +729,10 @@ theorem rubi1235r9Nondeg_complex : Rubi.S1_2_3_5.rule8_nondegenerate.Holds .comp
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
+
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_neg_one
-
-theorem rubi1214r74Nondeg_real : Rubi.S1_2_1_4List.listRule74_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" Rubi.S1_2_1_4List.listRule74_nondegenerate.conditions Rubi.S1_2_1_4List.listRule74_nondegenerate.body Rubi.S1_2_1_4List.listRule74_nondegenerate.result Rubi.S1_2_1_4List.listRule74_nondegenerate.integrals
-  refine antiderivRec_lin2 Calc.real _ ((Rubi.S1_2_1_4List.listRule74_nondegenerate.integrals[0]!).2) ((Rubi.S1_2_1_4List.listRule74_nondegenerate.integrals[1]!).2) (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.pow (.pow (.var "e") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.pow (.var "e") (.int 2)) (.int (-1)))) (by decide) (by decide) ?_
-  intro env hcs t hF
-  have hc0 := hcs (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule74_nondegenerate])
-  simp [Cond.Holds, Defined, eval] at hc0
-  have hc1 := hcs (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule74_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc1
-  have hc2 := hcs (.ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule74_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc2
-  have hc3 := hcs (.ne (.pow (.var "e") (.int 2)) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule74_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc3
-  have h0 := hF.self_of_nhds
-  simp [Rubi.S1_2_1_4List.listRule74_nondegenerate, Defined, eval, Interp.real] at h0
-  have hp : 0 < env "a" + env "b" * t + env "c" * t ^ 2 := by
-    apply quadratic_radicand_pos (by convert hc1 using 1; ring)
-    filter_upwards [hF] with x hx
-    simp [Rubi.S1_2_1_4List.listRule74_nondegenerate, Defined, eval, Interp.real] at hx
-    tauto
-  repeat' casesm* _ ∧ _
-  have hs := Real.sq_sqrt hp.le
-  have hs0 := (Real.sqrt_pos.mpr hp).ne'
-  have hp2 : 0 < env "f" + env "g" * t := by grind
-  have hs2 := (Real.sqrt_pos.mpr hp2).ne'
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals simp [Rubi.S1_2_1_4List.listRule74_nondegenerate, Ok, Calc.real, Expr.varList, Defined, eval, Interp.real]
-  all_goals try solve | tauto | grind (splits := 0) (ematch := 0)
-  generalize Real.sqrt (env "a" + env "b" * t + env "c" * t ^ 2) = S at *
-  field_simp [*]
-  have hn : t * env "e" + env "d" ≠ 0 := by
-    simpa [add_comm, mul_comm] using (show env "d" + env "e" * t ≠ 0 by assumption)
-  ring_nf
-  simp only [hs]
-  field_simp [hn]
-  ring
-
-theorem rubi1214r90Nondeg_real : Rubi.S1_2_1_4List.listRule90_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" Rubi.S1_2_1_4List.listRule90_nondegenerate.conditions Rubi.S1_2_1_4List.listRule90_nondegenerate.body Rubi.S1_2_1_4List.listRule90_nondegenerate.result Rubi.S1_2_1_4List.listRule90_nondegenerate.integrals
-  refine antiderivRec_lin2 Calc.real _ ((Rubi.S1_2_1_4List.listRule90_nondegenerate.integrals[0]!).2) ((Rubi.S1_2_1_4List.listRule90_nondegenerate.integrals[1]!).2) (.app2 .mul (.var "g") (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.pow (.var "e") (.int (-1)))) (by decide) (by decide) ?_
-  intro env hcs t hF
-  have hc0 := hcs (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule90_nondegenerate])
-  simp [Cond.Holds, Defined, eval] at hc0
-  have hc1 := hcs (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule90_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc1
-  have hc2 := hcs (.ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule90_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc2
-  have hc3 := hcs (.ne (.var "e") (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule90_nondegenerate])
-  simp [Cond.Holds, Defined, eval] at hc3
-  have h0 := hF.self_of_nhds
-  simp [Rubi.S1_2_1_4List.listRule90_nondegenerate, Defined, eval, Interp.real] at h0
-  have hp : 0 < env "f" + env "g" * t := by
-    apply affine_radicand_pos (d := env "d") (e := env "e") (by convert hc0 using 1; ring)
-    filter_upwards [hF] with x hx
-    simp [Rubi.S1_2_1_4List.listRule90_nondegenerate, Defined, eval, Interp.real] at hx
-    tauto
-  repeat' casesm* _ ∧ _
-  have hs := Real.sq_sqrt hp.le
-  have hs0 := (Real.sqrt_pos.mpr hp).ne'
-  have hp2 : 0 < env "a" + env "b" * t + env "c" * t ^ 2 := by grind
-  have hs2 := (Real.sqrt_pos.mpr hp2).ne'
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals simp [Rubi.S1_2_1_4List.listRule90_nondegenerate, Ok, Calc.real, Expr.varList, Defined, eval, Interp.real]
-  all_goals first | tauto | grind (splits := 0) (ematch := 0)
-
-theorem rubi1214r91Nondeg_real : Rubi.S1_2_1_4List.listRule91_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" Rubi.S1_2_1_4List.listRule91_nondegenerate.conditions Rubi.S1_2_1_4List.listRule91_nondegenerate.body Rubi.S1_2_1_4List.listRule91_nondegenerate.result Rubi.S1_2_1_4List.listRule91_nondegenerate.integrals
-  refine antiderivRec_lin2 Calc.real _ ((Rubi.S1_2_1_4List.listRule91_nondegenerate.integrals[0]!).2) ((Rubi.S1_2_1_4List.listRule91_nondegenerate.integrals[1]!).2) (.app2 .mul (.var "g") (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.pow (.var "e") (.int (-1)))) (by decide) (by decide) ?_
-  intro env hcs t hF
-  have hc0 := hcs (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule91_nondegenerate])
-  simp [Cond.Holds, Defined, eval] at hc0
-  have hc1 := hcs (.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule91_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc1
-  have hc2 := hcs (.ne (.var "e") (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule91_nondegenerate])
-  simp [Cond.Holds, Defined, eval] at hc2
-  have h0 := hF.self_of_nhds
-  simp [Rubi.S1_2_1_4List.listRule91_nondegenerate, Defined, eval, Interp.real] at h0
-  have hp : 0 < env "f" + env "g" * t := by
-    apply affine_radicand_pos (d := env "d") (e := env "e") (by convert hc0 using 1; ring)
-    filter_upwards [hF] with x hx
-    simp [Rubi.S1_2_1_4List.listRule91_nondegenerate, Defined, eval, Interp.real] at hx
-    tauto
-  repeat' casesm* _ ∧ _
-  have hs := Real.sq_sqrt hp.le
-  have hs0 := (Real.sqrt_pos.mpr hp).ne'
-  have hp2 : 0 < env "a" + env "c"*t^2 := by grind
-  have hs2 := (Real.sqrt_pos.mpr hp2).ne'
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals simp [Rubi.S1_2_1_4List.listRule91_nondegenerate, Ok, Calc.real, Expr.varList, Defined, eval, Interp.real]
-  all_goals first | tauto | grind (splits := 0) (ematch := 0)
 
 theorem rubi1215r16Nondeg_real : Rubi.S1_2_1_4.rule33_nondegenerate.Holds .real := by
   show AntiderivRecHolds Interp.real "x" Rubi.S1_2_1_4.rule33_nondegenerate.conditions Rubi.S1_2_1_4.rule33_nondegenerate.body Rubi.S1_2_1_4.rule33_nondegenerate.result Rubi.S1_2_1_4.rule33_nondegenerate.integrals
@@ -894,9 +821,13 @@ theorem rubi1217r28Nondeg_real : Rubi.S1_2_1_7List.listRule28_nondegenerate.Hold
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -913,8 +844,11 @@ theorem r1212c1_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1212c1_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_2.rule1 := r1212c1_sample _
@@ -924,9 +858,13 @@ theorem r1212c1_complex_active : lp50AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -943,8 +881,11 @@ theorem r1212c1Nondeg_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1212c1Nondeg_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_2.rule1_nondegenerate := r1212c1Nondeg_sample _
@@ -954,9 +895,13 @@ theorem r1212c1Nondeg_complex_active : lp50AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -973,8 +918,11 @@ theorem r1213c4_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1213c4_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.rule4 := r1213c4_sample _
@@ -984,9 +932,13 @@ theorem r1213c4_complex_active : lp50AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1003,8 +955,11 @@ theorem r1213c4Nondeg_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1213c4Nondeg_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.rule4_nondegenerate := r1213c4Nondeg_sample _
@@ -1014,9 +969,13 @@ theorem r1213c4Nondeg_complex_active : lp50AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1033,8 +992,11 @@ theorem r1214c1_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1214c1_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_4.rule1 := r1214c1_sample _
@@ -1044,9 +1006,13 @@ theorem r1214c1_complex_active : lp50AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1063,8 +1029,11 @@ theorem r1214c1Nondeg_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1214c1Nondeg_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_4.rule1_nondegenerate := r1214c1Nondeg_sample _
@@ -1074,9 +1043,13 @@ theorem r1214c1Nondeg_complex_active : lp50AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1093,8 +1066,11 @@ theorem r1215c3_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1215c3_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_5.rule3 := r1215c3_sample _
@@ -1104,9 +1080,13 @@ theorem r1215c3_complex_active : lp50AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1123,8 +1103,11 @@ theorem r1215c3Nondeg_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1215c3Nondeg_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_5.rule3_nondegenerate := r1215c3Nondeg_sample _
@@ -1134,9 +1117,13 @@ theorem r1215c3Nondeg_complex_active : lp50AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1153,8 +1140,11 @@ theorem r1215c4_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1215c4_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_5.rule4 := r1215c4_sample _
@@ -1164,9 +1154,13 @@ theorem r1215c4_complex_active : lp50AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1183,8 +1177,11 @@ theorem r1215c4Nondeg_sample [CharZero K] (I : Interp K) : lp50AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1215c4Nondeg_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_5.rule4_nondegenerate := r1215c4Nondeg_sample _
@@ -1194,9 +1191,13 @@ theorem r1215c4Nondeg_complex_active : lp50AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1213,8 +1214,11 @@ theorem r1233c64_sample  : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_3_3
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1233c64_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_3_3.rule64 := r1233c64_sample
@@ -1222,9 +1226,13 @@ theorem r1233c64_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1241,8 +1249,11 @@ theorem r1234c115_sample  : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_3_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1234c115_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_3_4.rule115 := r1234c115_sample
@@ -1250,9 +1261,13 @@ theorem r1234c115_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1269,8 +1284,11 @@ theorem r1213c2_sample  : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1213c2_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.rule2 := r1213c2_sample
@@ -1278,9 +1296,13 @@ theorem r1213c2_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1297,8 +1319,11 @@ theorem r1213c66_sample  : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1213c66_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.rule66 := r1213c66_sample
@@ -1306,7 +1331,9 @@ theorem r1213c66_real_active : lp50AlgebraWitnesses_Active Interp.real Rubi.S1_2
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
 
 theorem r1224c95_sample  : lp45AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_4.rule95 := by
@@ -1341,9 +1368,13 @@ theorem r1224c95_necessary (I : Interp K) (env : String → K) (ok : Defined I e
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1360,8 +1391,11 @@ theorem r1223c62_sample  : lp46AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_3
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1223c62_real_active : lp46AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_3.rule62 := r1223c62_sample
@@ -1369,9 +1403,13 @@ theorem r1223c62_real_active : lp46AlgebraWitnesses_Active Interp.real Rubi.S1_2
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1388,8 +1426,11 @@ theorem r1223c63_sample  : lp46AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_3
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1223c63_real_active : lp46AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_3.rule63 := r1223c63_sample
@@ -1397,9 +1438,13 @@ theorem r1223c63_real_active : lp46AlgebraWitnesses_Active Interp.real Rubi.S1_2
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1416,8 +1461,11 @@ theorem r1211c1_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1211c1_real_active : lp48AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_1.rule1 := r1211c1_sample _
@@ -1427,9 +1475,13 @@ theorem r1211c1_complex_active : lp48AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1446,8 +1498,11 @@ theorem r1211c1Nondeg_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1211c1Nondeg_real_active : lp48AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_1.rule1_nondegenerate := r1211c1Nondeg_sample _
@@ -1457,9 +1512,13 @@ theorem r1211c1Nondeg_complex_active : lp48AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1476,8 +1535,11 @@ theorem r1221c3_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_Active
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1221c3_real_active : lp48AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_1.rule3 := r1221c3_sample _
@@ -1487,9 +1549,13 @@ theorem r1221c3_complex_active : lp48AlgebraWitnesses_Active Interp.complex Rubi
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1506,8 +1572,11 @@ theorem r1221c3Nondeg_sample [CharZero K] (I : Interp K) : lp48AlgebraWitnesses_
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
 
 theorem r1221c3Nondeg_real_active : lp48AlgebraWitnesses_Active Interp.real Rubi.S1_2_2_1.rule3_nondegenerate := r1221c3Nondeg_sample _
@@ -1517,8 +1586,11 @@ theorem r1221c3Nondeg_complex_active : lp48AlgebraWitnesses_Active Interp.comple
 end
 
 section
+
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+
 open Lean.Parser.Tactic
+
 local syntax "project" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
@@ -1548,23 +1620,29 @@ theorem r1213c35_necessary (env : String → ℝ)
 end
 
 section
+
 open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+
 open Lean.Parser.Tactic
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Filter Topology
 
 theorem r1221c10Nondeg_varying : Varying Rubi.S1_2_2_1.rule10_nondegenerate := varying Rubi.S1_2_2_1.rule10_nondegenerate Rubi.S1_2_2_1.r1221c10Nondeg_weighted
 
 theorem r1221c11Nondeg_varying : Varying Rubi.S1_2_2_1.rule11_nondegenerate := varying Rubi.S1_2_2_1.rule11_nondegenerate Rubi.S1_2_2_1.r1221c11Nondeg_weighted
 
-theorem r1213c35Nondeg_varying : Varying Rubi.S1_2_1_3.rule35_nondegenerate := varying Rubi.S1_2_1_3.rule35_nondegenerate Rubi.S1_2_1_3.r1213c35Nondeg_weighted
-
 end
 
 section
+
 open OSR OSR.Calculus Filter Topology
+
 variable {K : Type} [NontriviallyNormedField K]
+
 open Lean.Parser.Tactic
+
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
@@ -1609,18 +1687,12 @@ theorem r1213c35_real_active : lp51AlgebraWitnesses_Active Interp.real Rubi.S1_2
     projectNum [Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]; positivity
   · projectNum [Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
 
-theorem r1213c35Nondeg_real_active : lp51AlgebraWitnesses_Active Interp.real Rubi.S1_2_1_3.rule35_nondegenerate := by
-  let sample := fun s:String => if s="n2" then 2 else if s="d" then 2 else if s="c" then -1 else if s="b" then 0 else if s="a" then 4 else (1:ℝ)
-  refine ⟨sample,?_,?_,?_⟩
-  · projectNum [Rubi.S1_2_1_3.rule35_nondegenerate,Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-  · filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    projectNum [Rubi.S1_2_1_3.rule35_nondegenerate,Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]; positivity
-  · projectNum [Rubi.S1_2_1_3.rule35_nondegenerate,Rubi.S1_2_1_3.rule35,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four]
-
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
+
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_eq
@@ -1681,59 +1753,14 @@ theorem rubi1213r32Nondeg_real : Rubi.S1_2_1_3List.listRule32_nondegenerate.Hold
 end
 
 section
+
 open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
+
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two_add_neg_one
-
-set_option maxHeartbeats 1800000 in
-theorem rubi1214r70Nondeg_real : Rubi.S1_2_1_4List.listRule70_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" Rubi.S1_2_1_4List.listRule70_nondegenerate.conditions Rubi.S1_2_1_4List.listRule70_nondegenerate.body Rubi.S1_2_1_4List.listRule70_nondegenerate.result Rubi.S1_2_1_4List.listRule70_nondegenerate.integrals
-  refine antiderivRec_open Calc.real _ (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.app2 .root (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.int 2))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .mul (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 5))) (.int (-1)))) (Rubi.S1_2_1_4List.listRule70_nondegenerate.integrals.head!.2) (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 5))) (.int (-1)))) (by decide) (by decide) (by decide) ?_
-  intro env hcs t hF
-  rcases hm : intValue? (env "m") with _ | km
-  · have ht := hF.self_of_nhds
-    simp [Rubi.S1_2_1_4List.listRule70_nondegenerate, Defined, eval, Interp.real, hm] at ht
-  have hmcast : env "m" = (km : ℝ) := (intValue?_eq _ _).1 hm
-  have hc0 := hcs (.ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule70_nondegenerate])
-  simp [Cond.Holds, Defined, eval] at hc0
-  have hc1 := hcs (.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule70_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc1
-  have hc2 := hcs (.ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule70_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real] at hc2
-  have hc4 := hcs (.ge (.var "m") (.int (-1))) (by simp [Rubi.S1_2_1_4List.listRule70_nondegenerate])
-  simp [Cond.Holds, Defined, eval, Interp.real, hmcast] at hc4
-  have hc5 := hcs (.ne (.app2 .mul (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 5))) (.int 0)) (by simp [Rubi.S1_2_1_4List.listRule70_nondegenerate])
-  simp [Cond.Holds, Defined, eval, hmcast] at hc5
-  have ht := hF.self_of_nhds
-  simp [Rubi.S1_2_1_4List.listRule70_nondegenerate, Defined, eval, Interp.real, hmcast, intValue?_eq] at ht
-  repeat' casesm* _ ∧ _
-  have hP : 0 < env "f" + env "g"*t := by
-    apply affine_radicand_pos (d := env "d") (e := env "e") (by convert hc0 using 1; ring)
-    filter_upwards [hF] with w hw
-    simp [Rubi.S1_2_1_4List.listRule70_nondegenerate, Defined, eval, Interp.real, hmcast, intValue?_eq] at hw
-    tauto
-  have hQ : 0 < env "a" + env "b"*t + env "c"*t^2 := by
-    apply quadratic_radicand_pos (by convert hc1 using 1; ring)
-    filter_upwards [hF] with w hw
-    simp [Rubi.S1_2_1_4List.listRule70_nondegenerate, Defined, eval, Interp.real, hmcast, intValue?_eq] at hw
-    tauto
-  have hsP := Real.sq_sqrt hP.le
-  have hsQ := Real.sq_sqrt hQ.le
-  have hsPd := (Real.sqrt_pos.mpr hP).ne'
-  have hsQd := (Real.sqrt_pos.mpr hQ).ne'
-  have hkm : -1 ≤ km := by exact_mod_cast (show (-1 : ℝ) ≤ (km : ℝ) by grind)
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals simp [Rubi.S1_2_1_4List.listRule70_nondegenerate, Defined, eval, d, Ok, Calc.real, Interp.real, Expr.varList, hmcast, intValue?_eq]
-  all_goals try solve | tauto | grind (splits := 4) (ematch := 0)
-  rw [real_zpow_add_one_of (x := env "d" + env "e" * t) (m := km) (by assumption)]
-  generalize (env "d" + env "e" * t) ^ km = P
-  generalize Real.sqrt (env "a" + env "b" * t + env "c" * t^2) = S at *
-  generalize Real.sqrt (env "f"+env "g"*t) = T at *
-  field_simp (disch := first | positivity | assumption | grind (ematch := 0))
-  grind (splits := 0)
 
 end
 

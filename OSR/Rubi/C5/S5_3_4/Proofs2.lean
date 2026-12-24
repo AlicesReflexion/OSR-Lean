@@ -42,114 +42,9 @@ noncomputable section
 namespace OSR.Rubi.S5_3_4
 
 section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two
-open OSR OSR.Calculus Filter Topology
-set_option linter.unusedSimpArgs false
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
-open OSR OSR.Calculus Filter Topology
-set_option linter.unusedSimpArgs false
-
-theorem cotAngleSubst_square (y:ℝ) (hy:y≠0)  :
-    (Real.sin (Real.arctan y⁻¹))^2 = (1+y^2)⁻¹ := by
-  have pos : 0<1+(y⁻¹)^2 := by positivity
-  have nz : (1+y^2) ≠0 := by positivity
-  rw [Real.sin_arctan,div_pow,Real.sq_sqrt pos.le,inv_pow]
-  field_simp [hy,nz]
-  ring
-
-theorem rule43_real : rule43.Holds .real := by
-  change AntiderivSubstHolds Interp.real "x" rule43.conditions rule43.body rule43.result rule43.integrals rule43.substs
-  intro env gs t source
-  have g0 := gs _ (show rule43.conditions[0]! ∈ rule43.conditions by simp [rule43])
-  have g2 := gs _ (show rule43.conditions[2]! ∈ rule43.conditions by simp [rule43])
-  have g3 := gs _ (show rule43.conditions[3]! ∈ rule43.conditions by simp [rule43])
-  norm_num [rule43,Defined,eval,Interp.real,Cond.Holds] at g0 g2 g3
-  have EE : (env "e")=((env "c")^2*(env "d")) := by linarith
-  obtain ⟨q,hq⟩ := g3
-  have eq := (intValue?_eq _ _).1 hq
-  have bq : q < -1 := by exact_mod_cast (show (q:ℝ)< -1 by linarith)
-  have h2 : intValue? (2*(env "q"+1))=some (2*(q+1)) := (intValue?_eq _ _).2 (by rw [eq];push_cast;rfl)
-  rcases hp : intValue? (env "p") with _ | p
-  · have hs := source.self_of_nhds
-    simp [rule43,Defined,eval,Interp.real,hp,hq] at hs
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule43.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + ((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.arctan (y⁻¹*(env "c")⁻¹)) (-env "c"/(1 + ((env "c")^2*z^2))) z := by
-    norm_num [rule43,Defined,eval,Interp.real,hp,hq,h2] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have ang := S5_3.cot_deriv line ct
-    have denEq : 1+(env "c"*z)^2=1 + ((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at ang
-    exact ⟨hc,hz,by positivity,ang⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have hs := source.self_of_nhds
-  norm_num [rule43,Defined,eval,Interp.real,hp,hq] at hs
-  have base : ((env "d")+(env "e")*t^2)≠0 := by grind
-  have hd : (env "d")≠0 := by intro z;simp [EE,z] at base
-  have nzU : (1+(env "c"*t)^2)≠0 := by convert den using 1;ring
-  have sq := cotAngleSubst_square (env "c"*t) (mul_ne_zero hc ht)
-  simp only [mul_inv_rev] at sq
-  have strig : Real.sin (Real.arctan (t⁻¹*(env "c")⁻¹))≠0 := by intro z;apply inv_ne_zero nzU;rw [←sq,z];norm_num
-  have goodT : ∀ᶠ u in 𝓝 (Real.arctan (t⁻¹*(env "c")⁻¹)), Real.sin u ≠0 := Real.continuous_sin.continuousAt.eventually_ne strig
-  have goodP : ∀ᶠ u in 𝓝 (Real.arctan (t⁻¹*(env "c")⁻¹)), p<0 → env "a"+env "b"*u≠0 := by
-    by_cases h:p<0
-    · have hA : env "a"+env "b"*(Real.arctan (t⁻¹*(env "c")⁻¹))≠0 := by grind
-      have cont : Continuous (fun u:ℝ => env "a"+env "b"*u) := by fun_prop
-      filter_upwards [cont.continuousAt.eventually_ne hA] with z hz using fun _ => hz
-    · exact Eventually.of_forall (fun _ z => False.elim (h z))
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule43,List.mem_singleton] at hj
-    subst j
-    constructor
-    · filter_upwards [source] with z h
-      norm_num [rule43,Defined,eval,Interp.real,hp,hq] at h ⊢
-      tauto
-    · have atEq : substAt Interp.real env rule43.substs "x" "I1" t = Real.arctan (t⁻¹*(env "c")⁻¹) := by norm_num [rule43,substAt,eval,Interp.real]
-      rw [atEq]
-      filter_upwards [goodT,goodP] with z hz dz
-      norm_num [rule43,Defined,eval,Interp.real,hp,hq,h2,hz,dz]
-      exact ⟨dz,zpow_ne_zero _ hz⟩
-  · filter_upwards with z
-    norm_num [rule43,Defined,eval,Interp.real,substEnv,hp,hq,h2,hd,hc]
-  · have sr := slopes _ (show rule43.integrals[0]! ∈ rule43.integrals by simp [rule43])
-    norm_num [rule43,Defined,eval,Interp.real,substAt,substEnv,hq,hp,h2] at sr ⊢
-    have ans := (sr.comp t angle).const_mul (-(env "d")^q*(env "c")⁻¹)
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]
-      ring
-    · have hZ : (Real.sin (Real.arctan (t⁻¹*(env "c")⁻¹)))^(2*(q+1)) = ((1+(env "c"*t)^2)⁻¹)^(q+1) := by
-        rw [zpow_mul]
-        simp only [zpow_ofNat]
-        rw [sq]
-      rw [hZ,inv_zpow,inv_inv,zpow_add_one₀ nzU]
-      have eB : ((env "d")+(env "e")*t^2)=(env "d")*(1+(env "c"*t)^2) := by rw [EE];ring
-      rw [eB,mul_zpow]
-      have eD : 1+((env "c")^2*t^2) = (1+(env "c"*t)^2) := by ring
-      rw [eD]
-      field_simp [hc,nzU]
-
-end
-
-section
-attribute [local simp] _root_.OSR.Toolkit.notNegHalf _root_.OSR.Toolkit.intValue_real_neg_half_eq_none _root_.OSR.Toolkit.notHalf _root_.OSR.Toolkit.intValue_real_half_eq_none _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
-open OSR OSR.Calculus Filter Topology
-set_option linter.unusedSimpArgs false
-
-end
-
-section
 open OSR OSR.Calculus
 
-def rule41_nondegenerate : CRule := {rule41 with id := rule41.id ++ "_nondegenerate", conditions := [.eq (.var "e") (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "c") (.int (2))) (.var "d")), .int (Toolkit.Statements.lp50HyperRules_mul (.int (2)) (Toolkit.Statements.lp50HyperRules_add (.var "q") (.int (1)))), .gt (.int (0)) (Toolkit.Statements.lp50HyperRules_mul (.int (2)) (Toolkit.Statements.lp50HyperRules_add (.var "q") (.int (1)))), .or (.int (.var "q")) (.gt (.var "d") (.int (0)))] ++ [.ne (.var "c") (.int 0)]}
+def rule41_nondegenerate : CRule := {rule41 with id := rule41.id ++ "_nondegenerate", offCutComplex := [], conditions := [.eq (.var "e") (Toolkit.Statements.lp50HyperRules_mul (Toolkit.Statements.lp50HyperRules_pow (.var "c") (.int (2))) (.var "d")), .int (Toolkit.Statements.lp50HyperRules_mul (.int (2)) (Toolkit.Statements.lp50HyperRules_add (.var "q") (.int (1)))), .gt (.int (0)) (Toolkit.Statements.lp50HyperRules_mul (.int (2)) (Toolkit.Statements.lp50HyperRules_add (.var "q") (.int (1)))), .or (.int (.var "q")) (.gt (.var "d") (.int (0)))] ++ [.ne (.var "c") (.int 0)]}
 
 end
 
@@ -221,30 +116,6 @@ theorem rule41_nondegenerate_real : rule41_nondegenerate.Holds .real := by
       rw [eB,mul_zpow]
       generalize (1+(env "c"*t)^2)=W at pos ⊢
       field_simp [gc,pos.ne']
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
 
 end
 
@@ -492,15 +363,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem rubi534r41_holds (I : Interp 𝕜) :
@@ -523,15 +385,6 @@ theorem rubi534r41_holds (I : Interp 𝕜) :
 theorem rule47_real : rule47.Holds .real := rubi534r41_holds Interp.real
 
 theorem rule47_complex : rule47.Holds .complex := rubi534r41_holds Interp.complex
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -1503,116 +1356,6 @@ end
 /-! Substitutions with a factor that is constant over ℝ -/
 
 section
-
-open OSR OSR.Calculus OSR.FractionalPower
-
-theorem rule44_fractional_real : CRule.HoldsF rule44 .real :=
-  antiderivSubstHoldsF_sign (by decide) fun env H₀ => by
-    have hc : env "c" ≠ 0 := value_ne_zero (e := .var "c") (H₀ _ (List.mem_of_getElem? (i := 7)
-      rfl))
-    have hq : env "e" = env "c" ^ 2 * env "d" := by
-      simpa [CondF, evalF, DefinedF, RealRule.pow_eq] using (H₀ _ (List.mem_of_getElem? (i := 0)
-        rfl))
-    have hk : ∃ k : ℤ, 2 * (env "q" + 1) = k := by
-      simpa [evalF] using RealRule.int (H₀ _ (List.mem_of_getElem? (i := 1) rfl))
-    have hq₀ : ¬ ∃ k : ℤ, env "q" = k := RealRule.not_int (H₀ _ (List.mem_of_getElem? (i := 3) rfl))
-    refine ⟨-env "d" ^ env "q" * (|env "c"|)⁻¹, fun v => Real.arctan (env "c" * v)⁻¹, fun v hF =>
-      ?_⟩
-    dsimp only [rule44] at hF ⊢
-    simp (disch := first | decide | rfl) only [RealRule.def_var, RealRule.def_int, RealRule.def_bin,
-      RealRule.def_inv, RealRule.def_sq, RealRule.def_nat, RealRule.def_quarter, RealRule.def_root,
-      RealRule.def_funs, RealRule.def_ratios, RealRule.def_pow, evalF, RealRule.casts,
-      RealRule.pow_eq, RealRule.evals, RealRule.eval_ratios, Function.update_self,
-      Function.update_of_ne, true_and, and_true, one_mul, mul_one, ne_eq, OfNat.ofNat_ne_zero,
-      not_false_eq_true] at hF ⊢
-    have hF₀ := hF.self_of_nhds
-    obtain ⟨k₁, hcv, k⟩ := hF₀
-    have hd : 0 < env "d" := by
-      have := RealRule.pos_of_not_int hq₀ k₁
-      rw [hq] at this
-      by_contra h
-      nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 h)) (sq_nonneg (env "c" * v))]
-    have hv : v ≠ 0 := right_ne_zero_of_mul hcv
-    have hz : (env "c" * v)⁻¹ ≠ 0 := inv_ne_zero hcv
-    have hv' := abs_pos.2 hv
-    have hc' := abs_pos.2 hc
-    have hR : 0 < 1 + ((env "c" * v)⁻¹) ^ 2 := by positivity
-    have hr := Real.sqrt_pos.2 hR
-    have hr₂ := Real.sq_sqrt hR.le
-    have s := Real.sqrt_pos.2 hd
-    have e : 1 + (env "c" ^ 2 * v ^ 2)⁻¹ = 1 + ((env "c" * v)⁻¹) ^ 2 := by
-      rw [inv_pow, mul_pow]
-    have eU : env "d" + env "e" * v ^ 2 = env "d" * ((env "c" * v) ^ 2 * (1 + ((env "c" * v)⁻¹) ^
-      2)) := by
-      rw [hq]
-      field_simp
-      ring
-    have pU : 0 < env "d" + env "e" * v ^ 2 := by
-      rw [eU]
-      positivity
-    have e₁ : √(env "d" + env "e" * v ^ 2) = √(env "d") * (|env "c"| * |v| * √(1 + ((env "c" * v)⁻¹)
-      ^ 2)) := by
-      rw [eU, Real.sqrt_mul hd.le, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, abs_mul]
-    have hD : HasStrictDerivAt (fun w => Real.arctan (env "c" * w)⁻¹)
-        (-(env "c" * ((env "c" * v) ^ 2)⁻¹) * (1 + ((env "c" * v)⁻¹) ^ 2)⁻¹) v :=
-      ((Real.hasStrictDerivAt_arctan _).comp v ((hasStrictDerivAt_inv hcv).comp v
-        ((hasStrictDerivAt_id v).const_mul (env "c")))).congr_deriv (by
-          simp only [Function.comp_apply, id]
-          ring)
-    have hD₀ : -(env "c" * ((env "c" * v) ^ 2)⁻¹) * (1 + ((env "c" * v)⁻¹) ^ 2)⁻¹ ≠ 0 :=
-      mul_ne_zero (neg_ne_zero.2 (mul_ne_zero hc (inv_ne_zero (pow_ne_zero 2 hcv))))
-        (inv_ne_zero hR.ne')
-    have hz₂ : 0 < ((env "c" * v)⁻¹ / √(1 + ((env "c" * v)⁻¹) ^ 2)) ^ 2 := by positivity
-    have e₂ : (env "d" + env "e" * v ^ 2) ^ env "q" =
-        env "d" ^ env "q" * ((((env "c" * v)⁻¹ / √(1 + ((env "c" * v)⁻¹) ^ 2)) ^ 2) ^ env "q")⁻¹ :=
-          by
-      rw [← Real.inv_rpow hz₂.le, ← Real.mul_rpow hd.le (inv_pos.2 hz₂).le, eU, div_pow, hr₂]
-      congr 1
-      field_simp
-    have e₃ : √((1 + env "c" ^ 2 * v ^ 2) * (env "c" ^ 2 * v ^ 2)⁻¹) = √(1 + ((env "c" * v)⁻¹) ^ 2)
-      := by
-      congr 1
-      field_simp
-      ring
-    have p₁ := Real.rpow_pos_of_pos hd (env "q")
-    have p₂ := Real.rpow_pos_of_pos hz₂ (env "q")
-    rw [Real.sin_arctan, e₂, RealRule.rpow_odd (div_ne_zero hz hr.ne') hk hq₀]
-    have hz' := abs_pos.2 (div_ne_zero hz hr.ne')
-    refine ⟨hv, hcv, fun E hE hx => ?_, ⟨k, .inr ⟨div_ne_zero hz hr.ne', hk⟩,
-      mul_ne_zero p₂.ne' (mul_ne_zero (div_ne_zero hz hr.ne') hz'.ne')⟩, _, hD, hD₀, ?_⟩
-    · rw [hx, hE "c" (by decide) (by decide), hE "d" (by decide) (by decide), hE "e" (by decide) (by
-      decide), hE "q" (by decide) (by decide), e₃, e₁, Real.rpow_add hd, ← one_div (2 : ℝ), ←
-      Real.sqrt_eq_rpow]
-      refine ⟨⟨⟨.inl hd, mul_ne_zero (pow_ne_zero 2 hc) (pow_ne_zero 2 hv), by positivity⟩, pU.le,
-        by positivity⟩, ?_⟩
-      generalize env "d" ^ env "q" = Q at *
-      generalize Real.arctan (env "c" * v)⁻¹ = A at *
-      generalize √(1 + ((env "c" * v)⁻¹) ^ 2) = R at *
-      generalize √(env "d") = S at *
-      have a₁ := abs_mul_abs_self v
-      have a₂ := abs_mul_abs_self (env "c")
-      generalize |v| = a at *
-      generalize |env "c"| = b at *
-      field_simp
-      linear_combination a₁
-    · rw [abs_div, abs_of_pos hr, abs_inv, abs_mul]
-      generalize (((env "c" * v)⁻¹ / √(1 + ((env "c" * v)⁻¹) ^ 2)) ^ 2) ^ env "q" = B at *
-      generalize env "d" ^ env "q" = Q at *
-      generalize Real.arctan (env "c" * v)⁻¹ = A at *
-      generalize √(1 + ((env "c" * v)⁻¹) ^ 2) = R at *
-      generalize √(env "d") = S at *
-      have a₁ := abs_mul_abs_self v
-      have a₂ := abs_mul_abs_self (env "c")
-      generalize |v| = a at *
-      generalize |env "c"| = b at *
-      rw [← hr₂]
-      generalize (env "a" + env "b" * A) ^ env "p" = T
-      field_simp
-      linear_combination -T * a₁
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
@@ -1857,11 +1600,3 @@ theorem rule40_v2fractional_complex : CRule.HoldsFX rule40.heads rule40 .complex
 end
 
 end OSR.Rubi.S5_3_4
-
-/-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S5_3_4.rule41_real : OSR.Rubi.S5_3_4.rule41.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S5_3_4.rule41_nondegenerate) rfl []
-    (by simp [OSR.Rubi.S5_3_4.rule41, OSR.Rubi.S5_3_4.rule41_nondegenerate]) (by simp)
-    OSR.Rubi.S5_3_4.rule41_nondegenerate_real
-
