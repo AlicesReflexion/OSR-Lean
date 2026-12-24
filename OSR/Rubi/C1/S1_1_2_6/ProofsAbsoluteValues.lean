@@ -14,26 +14,28 @@ namespace OSR.Rubi.S1_1_2_6
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 theorem rule2_corrected_fractional_real : rule2_corrected.HoldsF .real := by
-  refine (Laws.real).reduction_value (by decide) fun env hc t _ => ?_
+  refine (Laws.real).reduction_value (by decide) fun env hc t hT => ?_
   simp only [rule2_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
-    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc ⊢
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
   generalize env "g" = g, env "m" = m, env "b" = b, env "p" = p, env "c" = c, env "d" = d, env "q" = q, env "e" = e, env "f" = f, env "r" = r at *
-  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc ⊢
-  have c0 := hc
-  refine ⟨Real.exp ((p) * Real.log (b)), .of_forall fun x hF => ?_⟩
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, real_abs, real_abs_defined, Toolkit.real_root_two_eq, Toolkit.real_rootDefined_two_iff, true_and, and_true] at hc hT ⊢
+  clear hc
   try casesm* _ ∧ _
-  have hQ0 : 0 < b * x ^ 2 :=
-    RealRule.pos_of_not_int (p := p) c0 (by assumption)
+  obtain ⟨s0, hs0⟩ := rpow_near (q := fun x => b * x ^ 2) (p := p) (t := t)
+    (continuousAt_const.mul (continuousAt_id.pow 2)) (by assumption)
+  refine ⟨s0 * Real.exp ((p) * Real.log (b)), ?_⟩
+  filter_upwards [hs0] with x ⟨hQ0, r0⟩ hF
+  try casesm* _ ∧ _
   have e0 : b * x ^ 2 = b * x ^ 2 := rfl
   have v0 : b ≠ 0 := by
-    intro h0; have h1 := hQ0.ne'; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
+    intro h0; have h1 := hQ0; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have v1 : x ≠ 0 := by
-    intro h0; have h1 := hQ0.ne'; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
+    intro h0; have h1 := hQ0; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (b * x ^ 2) = (Real.log (b) + (2 * Real.log (x))) := by
     rw [e0]
     exact ((Real.log_mul v0 (pow_ne_zero 2 v1)).trans (congrArg₂ (· + ·) rfl (log_pow_of (n := 2) (c := 2) (by norm_num) rfl)))
@@ -63,14 +65,21 @@ theorem rule2_corrected_fractional_real : rule2_corrected.HoldsF .real := by
       | (show _ ≠ (0 : ℝ); positivity)
       | (simp [*]; done)
       | (intro h0; simp only [h0, mul_zero, zero_mul, inv_zero, eq_self, not_true_eq_false] at *)
-  · simp only [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hQ0, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
-    first | done | (congr 1; ring)
-  · have core : Real.exp ((p) * Real.log (b)) * |x| ^ (2 * p) = (b * x ^ 2) ^ p := by
-      simp only [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hQ0, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
+  · have core : (|b * x ^ 2| ^ p * (|x| ^ (2 * p))⁻¹) = Real.exp ((p) * Real.log (b)) := by
+      simp only [Real.sqrt_eq_rpow, abs_rpow_eq_exp hQ0, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
       first | done | (congr 1; ring)
+    rw [r0]
     first
-      | linear_combination ((g * x) ^ m * (c + d * x ^ 2) ^ q * (e + f * x ^ 2) ^ r) * core
-      | (simp only [mul_inv] at core ⊢; linear_combination ((g * x) ^ m * (c + d * x ^ 2) ^ q * (e + f * x ^ 2) ^ r) * core)
+      | linear_combination (s0) * core
+      | (rw [← core]; ring)
+      | (rw [← core]; field_simp)
+  · have core : Real.exp ((p) * Real.log (b)) * |x| ^ (2 * p) = |b * x ^ 2| ^ p := by
+      simp only [Real.sqrt_eq_rpow, abs_rpow_eq_exp hQ0, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
+      first | done | (congr 1; ring)
+    rw [r0]
+    first
+      | linear_combination ((g * x) ^ m * (c + d * x ^ 2) ^ q * (e + f * x ^ 2) ^ r * (s0)) * core
+      | (simp only [mul_inv] at core ⊢; linear_combination ((g * x) ^ m * (c + d * x ^ 2) ^ q * (e + f * x ^ 2) ^ r * (s0)) * core)
       | (rw [← core]; ring)
 
 end OSR.Rubi.S1_1_2_6

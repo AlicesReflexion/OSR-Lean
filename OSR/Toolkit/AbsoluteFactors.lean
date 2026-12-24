@@ -104,6 +104,16 @@ theorem rpow_add_of_defined {x n m : ℝ} (h : 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ
 theorem abs_rpow_eq_exp {v : ℝ} (h : v ≠ 0) (y : ℝ) : |v| ^ y = Real.exp (Real.log v * y) := by
   rw [Real.rpow_def_of_pos (abs_pos.2 h), Real.log_abs]
 
+/-- Near a point where `q ^ p` has a value, it is `|q| ^ p` times a number: the number is not 1 only
+where `q` is negative and `p` is an odd integer. -/
+theorem rpow_near {q : ℝ → ℝ} {p t : ℝ} (hq : ContinuousAt q t) (h : 0 < q t ∨ q t ≠ 0 ∧ ∃ k : ℤ, p = k) :
+    ∃ s : ℝ, ∀ᶠ x in 𝓝 t, q x ≠ 0 ∧ q x ^ p = s * |q x| ^ p := by
+  rcases lt_or_gt_of_ne (h.elim (fun h => h.ne') fun h => h.1) with h0 | h0
+  · obtain ⟨-, k, rfl⟩ := h.resolve_left h0.not_gt
+    refine ⟨(-1) ^ k, (hq.eventually_lt_const h0).mono fun x hx => ⟨hx.ne, ?_⟩⟩
+    rw [Real.rpow_intCast, Real.rpow_intCast, abs_of_neg hx, ← mul_zpow, neg_one_mul, neg_neg]
+  · exact ⟨1, (hq.eventually_const_lt h0).mono fun x hx => ⟨hx.ne', by rw [abs_of_pos hx, one_mul]⟩⟩
+
 /-- `x ^ y` for an integer combination `y = i n + j m + k` of two exponents that have a value. -/
 theorem rpow_combination {x n m y : ℝ} (h : 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, n = k)
     (h' : 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, m = k) (i j k : ℤ) (hy : y = i * n + j * m + k) :

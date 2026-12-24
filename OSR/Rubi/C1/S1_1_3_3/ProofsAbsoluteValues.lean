@@ -15,20 +15,26 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 theorem rule73_corrected_v2fractional_real : CRule.HoldsFX rule73_corrected.heads rule73_corrected .real := by
   refine ⟨by simp [Supported, rule73_corrected.heads], fun E _ => ?_⟩
-  refine (Laws.realWith E).reduction_value (by decide) fun env hc t _ => ?_
+  refine (Laws.realWith E).reduction_value (by decide) fun env hc t hT => ?_
   simp only [rule73_corrected, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
-    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc ⊢
+    neg_eq_zero, Smooth, List.map_cons, List.map_nil] at hc hT ⊢
   generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "mn" = mn, env "q" = q at *
   generalize (Interp.real.withExt E).ext.fn "k" [q] = k at *
-  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc ⊢
-  obtain ⟨c0, c1, c2⟩ := hc
+  simp only [realWith_pow, realWith_powDefined, withExt_abs, withExt_abs_defined, Toolkit.sqrt_withExt, Toolkit.rootDefined_withExt, true_and, and_true] at hc hT ⊢
+  have c0 := hc
   subst c0
-  refine ⟨Real.exp (0), .of_forall fun x hF => ?_⟩
+  try casesm* _ ∧ _
+  have M0 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have M1 : 0 < t ∨ t ≠ 0 ∧ ∃ κ : ℤ, (-1) * n = κ := by assumption
+  obtain ⟨s0, hs0⟩ := rpow_near (q := fun x => c + d * x ^ ((-1) * n)) (p := q) (t := t)
+    (continuousAt_const.add (continuousAt_const.mul (Real.continuousAt_rpow_const t _ (.inl (ne_zero_of_defined M1))))) (by assumption)
+  refine ⟨s0 * Real.exp (0), ?_⟩
+  filter_upwards [hs0] with x ⟨hQ0, r0⟩ hF
   try casesm* _ ∧ _
   have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
   have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, (-1) * n = κ := by assumption
@@ -37,13 +43,11 @@ theorem rule73_corrected_v2fractional_real : CRule.HoldsFX rule73_corrected.head
   have hx : x ≠ 0 := ne_zero_of_defined m0
   obtain ⟨q0, q0e⟩ := rpow_combination (y := (-1) * n) m0 m0 (-1) (0) (0) (by push_cast; ring)
   simp only [zpow_zero, mul_one, zpow_one, zpow_neg, zpow_ofNat, Int.reduceNeg] at q0e
-  have hQ0 : 0 < c + d * x ^ ((-1) * n) :=
-    RealRule.pos_of_not_int (p := q) c2 (by assumption)
   have e0 : c + d * x ^ ((-1) * n) = x ^ ((-1) * n) * (d + c * x ^ n) := by
     simp only [q0e]
     first | (field_simp; done) | (field_simp; ring)
   have v1 : d + c * x ^ n ≠ 0 := by
-    intro h0; have h1 := hQ0.ne'; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
+    intro h0; have h1 := hQ0; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (c + d * x ^ ((-1) * n)) = ((((-1) * n) * Real.log (x)) + Real.log (d + c * x ^ n)) := by
     rw [e0]
     exact ((Real.log_mul (rpow_ne_zero_of_defined m1) v1).trans (congrArg₂ (· + ·) ((log_rpow_of_defined m1).trans (congrArg (((-1) * n) * ·) rfl)) rfl))
@@ -73,14 +77,21 @@ theorem rule73_corrected_v2fractional_real : CRule.HoldsFX rule73_corrected.head
       | (show _ ≠ (0 : ℝ); positivity)
       | (simp [*]; done)
       | (intro h0; simp only [h0, mul_zero, zero_mul, inv_zero, eq_self, not_true_eq_false] at *)
-  · simp only [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hQ0, abs_rpow_eq_exp hx, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
-    first | done | (congr 1; ring)
-  · have core : Real.exp (0) * (|x| ^ ((-1) * (n * q)) * |d + c * x ^ n| ^ q) = (c + d * x ^ ((-1) * n)) ^ q := by
-      simp only [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hQ0, abs_rpow_eq_exp hx, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
+  · have core : (|c + d * x ^ ((-1) * n)| ^ q * (|x| ^ ((-1) * (n * q)) * |d + c * x ^ n| ^ q)⁻¹) = Real.exp (0) := by
+      simp only [Real.sqrt_eq_rpow, abs_rpow_eq_exp hQ0, abs_rpow_eq_exp hx, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
       first | done | (congr 1; ring)
+    rw [r0]
     first
-      | linear_combination ((a + b * x ^ n) ^ p) * core
-      | (simp only [mul_inv] at core ⊢; linear_combination ((a + b * x ^ n) ^ p) * core)
+      | linear_combination (s0) * core
+      | (rw [← core]; ring)
+      | (rw [← core]; field_simp)
+  · have core : Real.exp (0) * (|x| ^ ((-1) * (n * q)) * |d + c * x ^ n| ^ q) = |c + d * x ^ ((-1) * n)| ^ q := by
+      simp only [Real.sqrt_eq_rpow, abs_rpow_eq_exp hQ0, abs_rpow_eq_exp hx, abs_rpow_eq_exp v1, ← Real.exp_neg, ← Real.exp_add, l0]
+      first | done | (congr 1; ring)
+    rw [r0]
+    first
+      | linear_combination ((a + b * x ^ n) ^ p * (s0)) * core
+      | (simp only [mul_inv] at core ⊢; linear_combination ((a + b * x ^ n) ^ p * (s0)) * core)
       | (rw [← core]; ring)
 
 theorem listRule57_corrected_v2fractional_real : CRule.HoldsFX listRule57_corrected.heads listRule57_corrected .real := by

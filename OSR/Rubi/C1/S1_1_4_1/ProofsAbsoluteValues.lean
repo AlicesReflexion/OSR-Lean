@@ -29,12 +29,12 @@ theorem rule14_corrected_v2fractional_real : CRule.HoldsFX rule14_corrected.head
   obtain ⟨c0, c1⟩ := hc
   refine ⟨Real.exp (0), .of_forall fun x hF => ?_⟩
   try casesm* _ ∧ _
-  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
-  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, j = κ := by assumption
-  have m0n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m0
-  have m1n : x ^ j ≠ 0 := rpow_ne_zero_of_defined m1
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, j = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  have m0n : x ^ j ≠ 0 := rpow_ne_zero_of_defined m0
+  have m1n : x ^ n ≠ 0 := rpow_ne_zero_of_defined m1
   have hx : x ≠ 0 := ne_zero_of_defined m0
-  obtain ⟨q0, q0e⟩ := rpow_combination (y := n + (-1) * j) m0 m1 (1) (-1) (0) (by push_cast; ring)
+  obtain ⟨q0, q0e⟩ := rpow_combination (y := n + (-1) * j) m0 m1 (-1) (1) (0) (by push_cast; ring)
   simp only [zpow_zero, mul_one, zpow_one, zpow_neg, zpow_ofNat, Int.reduceNeg] at q0e
   have hQ0 : 0 < a * x ^ j + b * x ^ n :=
     RealRule.pos_of_not_int (p := p) c1 (by assumption)
@@ -45,7 +45,7 @@ theorem rule14_corrected_v2fractional_real : CRule.HoldsFX rule14_corrected.head
     intro h0; have h1 := hQ0.ne'; rw [e0] at h1; first | (simp [h0] at h1; done) | (rw [h0] at h1; simp at h1)
   have l0 : Real.log (a * x ^ j + b * x ^ n) = ((j * Real.log (x)) + Real.log (a + b * x ^ (n + (-1) * j))) := by
     rw [e0]
-    exact ((Real.log_mul (rpow_ne_zero_of_defined m1) v1).trans (congrArg₂ (· + ·) ((log_rpow_of_defined m1).trans (congrArg ((j) * ·) rfl)) rfl))
+    exact ((Real.log_mul (rpow_ne_zero_of_defined m0) v1).trans (congrArg₂ (· + ·) ((log_rpow_of_defined m0).trans (congrArg ((j) * ·) rfl)) rfl))
   have ax : ∀ {v : ℝ}, v ≠ 0 → 0 < |v| := abs_pos.2
   refine ⟨?_, ?_, ?_, ?_⟩
   · repeat' apply And.intro
