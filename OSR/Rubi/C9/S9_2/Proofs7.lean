@@ -461,10 +461,10 @@ theorem rule8_positive_v2fractional_real : CRule.HoldsFX rule8_positive.heads ru
       (hE Heads.above (by simp [rule8_positive.heads]) _ rfl) fun r r0 => (by change 1 - r < 1; linarith)⟩
 
 noncomputable def rule8_negative.heads : List OSR.HeadSem := [OSR.Heads.hypergeometric2F1, OSR.Heads.derivative,
-    OSR.Heads.apart, OSR.Heads.piecewiseLinear, OSR.Heads.above]
+    OSR.Heads.piecewiseLinear, OSR.Heads.above]
 
 theorem rule8_negative_v2fractional_real : CRule.HoldsFX rule8_negative.heads rule8_negative .real :=
-  ⟨by simp [Supported, rule8_negative.heads, Heads.hypergeometric2F1, Heads.derivative, Heads.apart, Heads.piecewiseLinear, Heads.above], fun E hE env hcs t hF =>
+  ⟨by simp [Supported, rule8_negative.heads, Heads.hypergeometric2F1, Heads.derivative, Heads.piecewiseLinear, Heads.above], fun E hE env hcs t hF =>
     rule8_negative_near (.realWith E) (.real (by simp [rule8_negative.heads]) hE) (readsDerivative_real (by simp [rule8_negative.heads]) hE)
       (hE Heads.piecewiseLinear (by simp [rule8_negative.heads]) _ rfl)
       ((Laws.realWith E).conds hcs) (hF.mono fun v hv => ((Laws.realWith E).read _ _).2.1 hv)
