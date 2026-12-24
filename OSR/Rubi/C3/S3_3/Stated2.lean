@@ -54,13 +54,9 @@ def rule17 : CRule where
   conditions := [.eq (.app2 .add (.app2 .mul (.var "f2") (.var "g1")) (.app2 .mul (.var "f1") (.var "g2"))) (.int 0),
     .gt (.var "f1") (.int 0),
     .gt (.var "f2") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "g1") (.int 0),
-    .ne (.var "g2") (.int 0)]
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))]
   priority := 203631
   description := "RUBI 3.3 #53"
   provenance := migratedList "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:53" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#53"

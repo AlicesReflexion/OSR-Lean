@@ -2796,9 +2796,43 @@ integration.rubi_3_2_3_r9	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; N
 integration.rubi_3_2_3_r9	*	-	-	sufficient	
 integration.rubi_3_2_3_r13	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]	-	-	P and Q may be any functions of x: the difference of the logarithms is locally constant. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
 integration.rubi_3_2_3_r13	*	-	-	sufficient	
-integration.rubi_3_2_3_r11	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[C, 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula holds for every n and for b = 0. For e f - d g = 0 the result divides by 0.
+integration.rubi_3_2_3_r11	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[C, 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula holds for every n and for b = 0. For e f - d g = 0 the result divides by 0. RUBI's Int didn't reach this rule with such parameters in our tests.
 integration.rubi_3_2_3_r11	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
 integration.rubi_3_2_3_r11	*	-	sufficient	sufficient	
-integration.rubi_3_2_3_r12	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[f, 0]; NeQ[C, 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula holds for every n and for b = 0. For f = 0 the result divides by 0.
+integration.rubi_3_2_3_r12	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[f, 0]; NeQ[C, 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula holds for every n and for b = 0. For f = 0 the result divides by 0. RUBI's Int didn't reach this rule with such parameters in our tests.
 integration.rubi_3_2_3_r12	added	NeQ[f, 0]	has no value	has no value	
 integration.rubi_3_2_3_r12	*	-	sufficient	sufficient	
+integration.log_linear_over_x_split	all	GtQ[Multiply[c, d], 0]	-	-	The formula also holds for b = 0 and for e = 0.
+integration.log_linear_over_x_split	*	-	-	sufficient	
+integration.log_linear_over_linear	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.log_linear_over_linear	*	-	-	sufficient	
+integration.release4173_3_3_r6	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.release4173_3_3_r6	*	-	-	sufficient	
+integration.log_linear_power_over_linear	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.log_linear_power_over_linear	*	-	-	sufficient	
+integration.release4173_3_3_r8	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.release4173_3_3_r8	*	-	-	sufficient	
+integration.rubi_3_3_r9	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_3_r9	*	-	sufficient	sufficient	
+integration.rubi_3_3_r53	all	EqQ[Add[Multiply[f2, g1], Multiply[f1, g2]], 0]; GtQ[f1, 0]; GtQ[f2, 0]; NeQ[e, 0]; NeQ[n, 0]	-	-	The formula also holds for b = 0. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_3_r53	*	-	sufficient	sufficient	
+integration.rubi_3_3_r17	all	EqQ[Add[Multiply[f2, g1], Multiply[f1, g2]], 0]; NeQ[f1, 0]; NeQ[g1, 0]; NeQ[f2, 0]	-	-	The formula holds for every n and for b = 0. For g1 = 0 the two roots are constants.
+integration.rubi_3_3_r17	*	-	-	sufficient	
+integration.rubi_3_3_r18	all	-	-	-	The result is the integral of the same function, with its factors in another order. RUBI's tests only choose between rules.
+integration.rubi_3_3_r18	*	-	exact	exact	
+integration.rubi_3_3_r19	all	-	-	-	The result is the integral of the same function, with its factors in another order. RUBI's tests only choose between rules.
+integration.rubi_3_3_r19	*	-	exact	exact	
+integration.rubi_3_3_r23	all	-	-	-	The result is the integral of the same function, with its factors in another order. RUBI's tests only choose between rules.
+integration.rubi_3_3_r23	*	-	exact	exact	
+integration.rubi_3_4_r17	all	-	-	-	The result is the integral of the same function, with its factors in another order. RUBI's tests only choose between rules.
+integration.rubi_3_4_r17	*	-	exact	exact	
+integration.rubi_3_4_r23	all	-	-	-	The result is the integral of the same function, with its factors in another order. RUBI's tests only choose between rules.
+integration.rubi_3_4_r23	*	-	exact	exact	
+integration.two_log_linear_over_x	all	NeQ[e, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and e ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.two_log_linear_over_x	*	-	-	sufficient	
+integration.rubi_3_3_r40	all	EqQ[Add[Multiply[e, i], Multiply[-1, d, j]], 0]; NeQ[e, 0]; NeQ[n, 0]; NeQ[j, 0]; NeQ[m, 0]	-	-	RUBI's tests only choose between rules. The conditions keep the arguments of the logarithms from being constants, which could be negative numbers.
+integration.rubi_3_3_r40	*	-	-	sufficient	
+integration.rubi_3_3_r43	all	NeQ[j, 0]; NeQ[m, 0]	-	-	RUBI's tests only choose between rules. The conditions keep the arguments of the logarithms on the cuts from being constants, which could be negative numbers.
+integration.rubi_3_3_r43	*	-	-	sufficient	
+integration.rubi_3_4_r13	all	NeQ[e, 0]; NeQ[n, 0]; NeQ[p, 0]; NeQ[g, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every n, not only for rational numbers. The conditions e, n, p ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_4_r13	*	-	-	sufficient	

@@ -607,6 +607,11 @@ _W_SPLIT_POWERS = ("the result contains the logarithms of (a + b x)^(p r), of (c
 _C_SPLIT_POWERS = (" The result jumps on the cuts of the three logarithms and has no value on the cuts of the two powers "
                    "(checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is "
                    "necessary for general parameters.")
+_CDEX = "Multiply[c, Power[Add[d, Multiply[e, x]], n]]"
+_Y_FGX = f"Multiply[e, {_FGX}, Power[Add[Multiply[e, f], Multiply[-1, d, g]], -1]]"
+_LN_X_CUT = _W_LN_PARTS.format("x")
+_W_ROOT_FACTOR = ("the result contains the square root of 1 + g1 g2 x^2/(f1 f2), which has no value over C where that is a "
+                  "negative real number, although the integrand can have a value there.")
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -1340,6 +1345,16 @@ BRANCH_CUTS = {
     **{f"rubi:{_3_2_3}:{n}": ([], [f"Power[{_ABX}, Multiply[p, r]]", f"Power[{_CDX}, Multiply[q, r]]", _ABX, _CDX, _LOG_ARGUMENT],
                               _W_SPLIT_POWERS, _C_SPLIT_POWERS) for n in (5, 9)},
     f"rubi:{_3_2_3}:13": ([], [_ABX, _CDX, _LOG_ARGUMENT], _W_SPLIT_LOG),
+    f"rubi:{_3_3}:4": ([], ["x"], _LN_X_CUT),
+    **{r: ([], [_Y_FGX, _CDEX], _W_LN_PARTS.format("e (f + g x)/(e f - d g)")) for r in (
+        f"rubi:{_3_3}:6", f"rubi:{_3_3}:8", f"rubi@{RELEASE}:{_3_3}.m:6", f"rubi@{RELEASE}:{_3_3}.m:8")},
+    **{f"rubi:{_3_3}:{n}": ([], [_CDEX], _LN_CUT) for n in (9, 53)},
+    f"rubi:{_3_3}:17": ([], ["Add[1, Multiply[g1, g2, Power[Multiply[f1, f2], -1], Power[x, 2]]]"], _W_ROOT_FACTOR),
+    f"rubi:{_3_3}:38": ([], ["x", _CDEX], _LN_X_CUT),
+    f"rubi:{_3_3}:40": ([], ["x", _CDEX, "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"], _LN_X_CUT),
+    f"rubi:{_3_3}:43": ([], ["Add[i, Multiply[j, x]]", "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"],
+                        _W_LN_PARTS.format("i + j x")),
+    f"rubi:{_3_4}:13": ([], [_FGX, "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"], _W_LN_PARTS.format("f + g x")),
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
