@@ -2319,7 +2319,7 @@ theorem listRule43_v2fractional_complex : CRule.HoldsFX listRule43.heads listRul
       (by simp [listRule43]))
 
 /-- The integrand needs `b x > 0`, and the result has a root of `-b x`. -/
-theorem rule40_no_common_real_domain : rule40.NoCommonRealDomain [] := by
+theorem rule40_no_common_real_domain : rule40.NoCommonRealDomain rule40.heads := by
   refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, -⟩ := hO
   have hb : w "b" = env "b" := by rw [hw "b" (by simp [rule40])]; simp [rule40]
@@ -2331,7 +2331,7 @@ theorem rule40_no_common_real_domain : rule40.NoCommonRealDomain [] := by
   simp [h0] at hF
 
 /-- The integrand needs `b x > 0`, and the result has a root of `-b x`. -/
-theorem listRule37_no_common_real_domain : listRule37.NoCommonRealDomain [] := by
+theorem listRule37_no_common_real_domain : listRule37.NoCommonRealDomain listRule37.heads := by
   refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, -⟩ := hO
   have hb : w "b" = env "b" := by rw [hw "b" (by simp [listRule37])]; simp [listRule37]

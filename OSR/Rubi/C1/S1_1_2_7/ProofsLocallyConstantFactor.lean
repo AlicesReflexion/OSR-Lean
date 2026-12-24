@@ -610,7 +610,7 @@ theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex
       (bases_complex E _ _ _ _ _ (by simp [rule23]))
 
 /-- The integrand needs `a + b x² > 0`, and the result has an even root of `-a - b x²`. -/
-theorem rule51_no_common_real_domain : rule51.NoCommonRealDomain [] := by
+theorem rule51_no_common_real_domain : rule51.NoCommonRealDomain rule51.heads := by
   refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, -⟩ := hO
   have ha : w "a" = env "a" := by rw [hw "a" (by simp [rule51])]; simp [rule51]
