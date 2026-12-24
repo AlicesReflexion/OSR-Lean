@@ -3,6 +3,7 @@ module
 public import OSR.Toolkit.NoInstance
 public import OSR.Rubi.C4.S4_1_1_1.Stated2
 public import OSR.Rubi.C4.S4_1_2_1.Stated2
+public import OSR.Rubi.C4.S4_1_2_1.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_5.Proofs1
 public import OSR.Rubi.C4.S4_1_5.Stated
 public import OSR.Rubi.C4.S4_1_5.Stated3

@@ -56,12 +56,15 @@ public import OSR.Rubi.C3.S3_4.Proofs2
 public import OSR.Rubi.C3.S3_5.Proofs1
 public import OSR.Rubi.C3.S3_5.Proofs2
 public import OSR.Rubi.C4.S4_1_0_1.Stated
+public import OSR.Rubi.C4.S4_1_0_1.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_0_2.Stated
+public import OSR.Rubi.C4.S4_1_0_2.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_12.Proofs3
 public import OSR.Rubi.C4.S4_1_12.Proofs4
 public import OSR.Rubi.C4.S4_1_1_1.Stated
 public import OSR.Rubi.C4.S4_1_1_1.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_1_3.Proofs1
+public import OSR.Rubi.C4.S4_1_1_3.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_2_1.Proofs1
 public import OSR.Rubi.C4.S4_1_2_1.Proofs2
 public import OSR.Rubi.C4.S4_1_2_1.Proofs4

@@ -111,42 +111,6 @@ theorem rule16_nondegenerate_real : rule16_nondegenerate.Holds .real := scaled (
 
 theorem rule16_nondegenerate_complex : rule16_nondegenerate.Holds .complex := scaled (C:=_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff3) (by decide) (r141c16Nondeg_weighted _)
 
-theorem r141c18_weighted  :
-    WeightedStep Interp.real rule18.conditions rule18.body rule18.integrals[0].2 _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4 := by
-  intro env gs z w source
-  have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq _ _).2 (by simp)
-  have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq _ _).2 (by norm_num)
-  have i1 : intValue? (1:ℝ)=some (1:ℤ) := (intValue?_eq _ _).2 (by norm_num)
-  have doubled := gs rule18.conditions[0] (by exact List.getElem_mem ..)
-  project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,Cond.Holds] at doubled
-  have negated := gs rule18.conditions[1] (by exact List.getElem_mem ..)
-  project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,Cond.Holds] at negated
-  have rel := gs rule18.conditions[2] (by exact List.getElem_mem ..)
-  project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,Cond.Holds] at rel
-  have lt := gs rule18.conditions[4] (by exact List.getElem_mem ..)
-  project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,Cond.Holds] at lt
-  have nonzero := gs rule18.conditions[5] (by exact List.getElem_mem ..)
-  project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,Cond.Holds] at nonzero
-  rcases hn : intValue? (env "n") with _|jn
-  · project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,hn] at source
-  have vn := (intValue?_eq _ _).1 hn
-  rcases hm : intValue? (env "m") with _|jm
-  · project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,hn,hm] at source
-  have vm := (intValue?_eq _ _).1 hm
-  have dbl : intValue? (env "j")=some (2*jn) := (intValue?_eq _ _).2 (by rw [doubled,vn];push_cast;ring)
-  have vn2 : intValue? (env "p")=some (-jm) := (intValue?_eq _ _).2 (by push_cast; rw [negated,vm])
-  have vmneg : intValue? (-env "m")=some (-jm) := (intValue?_eq _ _).2 (by rw [vm];push_cast;rfl)
-  project [rule18,weightedEnv,Defined,eval,im,i2,i1,Interp.real,_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4,hn,hm,dbl,vn2,vmneg] at source ⊢
-  rw [twice z jn] at source ⊢
-  have hd : env "d"≠0 := by linarith
-  have hb : env "b"≠0 := by intro h; rw [h] at nonzero; norm_num at nonzero
-  have fac := conjugate_factor (env "a") (env "b") (env "c") (env "d") (z^jn) hb (by linear_combination rel)
-  have hL : -(env "b"^2)*(env "d")⁻¹≠0 := mul_ne_zero (neg_ne_zero.mpr (pow_ne_zero _ hb)) (inv_ne_zero hd)
-  obtain ⟨dom,val⟩ := conjugate_power (env "a"+env "b"*z^jn) (env "a"+ -(env "b"*z^jn)) (env "c"+env "d"*(z^jn)^2) (-(env "b"^2)*(env "d")⁻¹) jm fac (by grind) (by grind)
-  simp only [neg_mul,zpow_neg] at val
-  have weighted := congrArg (fun x : ℝ => w*x) val
-  grind
-
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
@@ -492,80 +456,6 @@ theorem rule16_nondegenerate_fractional_complex : rule16_nondegenerate.HoldsF .c
   r141c16Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 omit [CharZero 𝕜] in
-/-- #18: `(a + b x^n)^m (c + d x^(2 n))^(-m)` when `b^2 c + a^2 d = 0`, `a > 0` and `d < 0`. -/
-theorem r141c18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (combine : ∀ (u m n : 𝕜) (k : ℤ), P.powDefined u m → P.powDefined u n →
-      P.powDefined u (m + n * k) ∧ P.pow u (m + n * k) = P.pow u m * P.pow u n ^ k)
-    (product : ∀ e1 e2 f1 f2 y r : 𝕜, ((∃ k, I.toInt? r = some k) ∨ I.lt 0 e1) →
-      ((∃ k, I.toInt? r = some k) ∨ I.lt 0 e2) → e2 * f1 + e1 * f2 = 0 →
-      P.powDefined (e1 + f1 * y) r → P.powDefined (e2 + f2 * y) r →
-      P.powDefined ((e1 + f1 * y) * (e2 + f2 * y)) r ∧
-        P.pow ((e1 + f1 * y) * (e2 + f2 * y)) r = P.pow (e1 + f1 * y) r * P.pow (e2 + f2 * y) r)
-    (factors : ∀ a c z p : 𝕜, I.lt 0 a → I.lt 0 c →
-      P.powDefined (z * (a * (c ^ 2)⁻¹ * (2 * c - z))) p → I.lt 0 (a * c⁻¹) ∧
-        P.powDefined z p ∧ P.powDefined (a * (c ^ 2)⁻¹ * (2 * c - z)) p)
-    (posMul : ∀ r z p : 𝕜, I.lt 0 r → P.powDefined (r * z) p → P.powDefined z p ∧
-      P.pow (r * z) p = P.pow r p * P.pow z p ∧ P.powDefined r⁻¹ (-p) ∧
-        P.pow r⁻¹ (-p) = P.pow r p)
-    (signs : ∀ a d s : 𝕜, I.lt 0 a → I.lt d 0 → I.lt 0 s → I.lt 0 (a ^ 2) ∧ I.lt 0 (-(d * s⁻¹)) ∧
-      a ≠ 0 ∧ d ≠ 0 ∧ s ≠ 0) :
-    AntiderivRecHoldsF I P "x" rule18.conditions rule18.body
-      rule18.result rule18.integrals := by
-  intro env hcs t hF
-  simp [rule18, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "j" = j, env "m" = m, env
-    "n" = n, env "p" = p, env "u" = u at *
-  simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨rfl, rfl, hrel, ha, hd, hb⟩ := hcs
-  obtain ⟨⟨hN, hA⟩, -, hC⟩ := hF
-  obtain ⟨ha2, hr, ha0, hd0, hb2⟩ := signs a d (b ^ 2) ha hd hb
-  have hs (x : 𝕜) (hx : P.powDefined x n) : c + d * P.pow x (2 * n) =
-      -(d * (b ^ 2)⁻¹) * ((a + b * P.pow x n) * (a ^ 2 * (a ^ 2)⁻¹ * (2 * a -
-        (a + b * P.pow x n)))) := by
-    have key : c = -(a ^ 2 * d) * (b ^ 2)⁻¹ := by
-      rw [eq_mul_inv_iff_mul_eq₀ hb2]
-      linear_combination hrel
-    have h1 := mul_inv_cancel₀ hb2
-    rw [(Toolkit.pow_two_mul_eq_sq combine hx).2, mul_inv_cancel₀ (pow_ne_zero 2 ha0), key]
-    linear_combination -d * P.pow x n ^ 2 * h1
-  have he (y : 𝕜) : a ^ 2 * (a ^ 2)⁻¹ * (2 * a - (a + b * y)) = a + -b * y := by
-    rw [mul_inv_cancel₀ (pow_ne_zero 2 ha0)]
-    ring
-  have hm (x : 𝕜) (hx : P.powDefined x n) (hc : P.powDefined (c + d * P.pow x (2 * n)) (-m)) :
-      P.powDefined (a + -b * P.pow x n) (-m) ∧ P.pow (c + d * P.pow x (2 * n)) (-m) =
-        P.pow (-(d * (b ^ 2)⁻¹)) (-m) *
-          (P.pow (a + b * P.pow x n) (-m) * P.pow (a + -b * P.pow x n) (-m)) := by
-    rw [hs x hx] at hc ⊢
-    obtain ⟨h1, h2, -⟩ := posMul _ _ _ hr hc
-    obtain ⟨-, h3, h4⟩ := factors _ _ _ _ ha2 ha h1
-    rw [he] at h4
-    rw [h2, he, (product a a b (-b) _ (-m) (Or.inr ha) (Or.inr ha) (by ring) h3 h4).2]
-    exact ⟨h4, rfl⟩
-  have hB (y : 𝕜) : a + -(b * y) = a + -b * y := by ring
-  simp only [hB]
-  have hN0 := hN.self_of_nhds
-  have hA0 := hA.self_of_nhds
-  have hC0 := hC.self_of_nhds
-  have hz := K.ne_zero _ _ hA0
-  have hr1 : -(b ^ 2 * d⁻¹) = (-(d * (b ^ 2)⁻¹))⁻¹ := by
-    rw [inv_neg, mul_inv, inv_inv]
-    ring
-  obtain ⟨-, -, h5, h6⟩ := posMul _ _ _ hr (hs t hN0 ▸ hC0)
-  rw [neg_neg] at h5 h6
-  have hc1 := (combine (a + b * P.pow t n) ((0 : ℤ) : 𝕜) m (-1) (K.int_defined _ 0 hz) hA0).2
-  rw [K.pow_int, zpow_zero, one_mul, zpow_neg_one, Int.cast_zero, zero_add, Int.cast_neg,
-    Int.cast_one, mul_neg_one] at hc1
-  refine ⟨⟨hN, (hN.and hC).mono fun x h => (hm x h.1 h.2).1⟩, fun Φ h1 =>
-    ⟨⟨Or.inl hd0, hr1 ▸ h5⟩, ?_⟩⟩
-  convert h1.const_mul (P.pow (-(b ^ 2 * d⁻¹)) m) using 1
-  rw [(hm t hN0 hC0).2, hr1, h6, hc1]
-  have hU : P.pow (a + b * P.pow t n) m ≠ 0 := by
-    intro h0
-    have h1 := (combine (a + b * P.pow t n) m m (-1) hA0 hA0).2
-    rw [show m + m * ((-1 : ℤ) : 𝕜) = ((0 : ℤ) : 𝕜) by push_cast; ring, K.pow_int, h0] at h1
-    simp at h1
-  field_simp
-
 end OSR.Rubi.S1_4_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
