@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check the modules that a change adds or edits, and nothing else (`just check-mine`).
 
-    python3 scripts/check_mine.py [BASE] [--accept-recheck REASON] [--accept-link REASON] [--plan]
+    python3 scripts/check_mine.py [BASE] [--accept-recheck REASON] [--accept-link REASON]
+                                  [--accept-unproved REASON] [--plan]
 
 A new proof takes about a second to check.  What takes long is to check old proofs again: Lake
 rebuilds every module that imports a changed one.  This check therefore
@@ -22,7 +23,8 @@ rebuilds every module that imports a changed one.  This check therefore
 4. checks where the proofs of a rule are: the export finds a theorem of a rule only in the module that
    its row in data/layout-v2.tsv names, or in a module of the same section that this one imports,
    directly or not.  It stops if a rule whose row changed, or that a changed file proves, has a
-   theorem elsewhere;
+   theorem elsewhere.  It also stops if a rule that BASE proves (or refutes) still has its row, but no
+   theorem in that domain is left.  If that is right, say why with --accept-unproved;
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold;
@@ -155,6 +157,21 @@ def out_of_reach(rows: list[str], old_rows: set[str], proved: dict[str, set[str]
     return out
 
 
+def no_longer_proved(rows: list[str], old_rows: set[str], now: set[str], before: set[str]) -> list[tuple[str, str]]:
+    """The rules (rule, "ℝ" or "ℂ") that still have a layout row, but whose theorems in that domain
+    are all gone: `before` had one, `now` has none.  Rules that never had a proof are not listed."""
+    def theorems_of(lines) -> dict[str, list[str]]:
+        return {c[0]: c[5].split() for c in (r.split("\t") for r in lines) if len(c) > 5}
+
+    old, out = theorems_of(old_rows), []
+    for rule, names in theorems_of(rows).items():
+        for domain, suffix in (("ℝ", "_real"), ("ℂ", "_complex")):
+            if (any(t in before for t in old.get(rule, ()) if t.endswith(suffix))
+                    and not any(t in now for t in names if t.endswith(suffix))):
+                out.append((rule, domain))
+    return out
+
+
 def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[tuple[str, str, str]]:
     """The rules (rule, "ℝ" or "ℂ", condition) with a proof for all exponents in a domain where an
     `added` row of data/condition-ranges.tsv says "not examined".  The status page needs an outcome
@@ -271,6 +288,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("base", nargs="?")
     ap.add_argument("--accept-recheck", metavar="REASON", help="why old theorems have to be checked again")
     ap.add_argument("--accept-link", metavar="REASON", help="why a module needs the rules of another section")
+    ap.add_argument("--accept-unproved", metavar="REASON", help="why a rule loses its last theorem in a domain")
     ap.add_argument("--plan", action="store_true", help="only count what would be checked again")
     a = ap.parse_args(argv)
     base = resolve_base(a.base or "sharom/main", explicit=a.base is not None)
@@ -323,6 +341,20 @@ def main(argv: list[str]) -> int:
         print("FAILED: the export would not find these theorems. Import the module with the older proof in the one "
               f"that the row names, or change the row ({layout}).")
         return 1
+    # Files that did not change have the same theorems as before.
+    now, fresh = set().union(*proved.values()), {module(f) for f in lean}
+    old_proved = set().union(*(names for m, names in proved.items() if m not in fresh))
+    for f in before:
+        if f.startswith("OSR/Rubi/") and f.endswith(".lean") and (f in edited or not (ROOT / f).exists()):
+            old_proved |= theorems(git("show", f"{merge_base}:{f}"))
+    if missing := no_longer_proved(rows, old_rows, now, old_proved):
+        for rule, domain in missing:
+            print(f"  {rule} has a row in {layout}, but its theorems over {domain} are gone")
+        if not a.accept_unproved:
+            print("FAILED: put the theorems back, or remove the row, the definition, and the notes of a variant that "
+                  "its base rule now covers. If the rule is unproved on purpose, give the reason with --accept-unproved.")
+            return 1
+        print(f"accepted: {a.accept_unproved}")
     open_rows = not_examined((ROOT / "data/condition-ranges.tsv").read_text(encoding="utf-8").splitlines(),
                              (ROOT / layout).read_text(encoding="utf-8").splitlines(),
                              set().union(*proved.values()))

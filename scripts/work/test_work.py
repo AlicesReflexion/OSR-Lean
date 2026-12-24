@@ -391,6 +391,20 @@ class CheckMine(unittest.TestCase):
         around = {f"{sec}.Proofs8": ["OSR.Toolkit.A"], "OSR.Toolkit.A": [f"{sec}.Proofs6"]}
         self.assertEqual(check_mine.out_of_reach([row], set(), proved, around, set()), lost)
 
+    def test_row_without_its_theorems(self):
+        rows = ["# id", "id\tsection\tstated_module\tproofs_module\trule_declaration\ttheorems",
+                *("\t".join((i, "1.1", "S", "P", i, f"{i}_real {i}_complex {i}_fractional_real {i}_counterexample_complex"))
+                  for i in ("a", "b", "c", "never"))]
+        old = set(rows)
+        before = {"a_real", "a_complex", "b_real", "b_complex", "c_complex"}
+        lost = check_mine.no_longer_proved
+        self.assertEqual(lost(rows, old, before, before), [])
+        # b lost both, a has another theorem over ℝ, and c is refuted now over ℂ.
+        now = {"a_fractional_real", "a_complex", "c_counterexample_complex"}
+        self.assertEqual(lost(rows, old, now, before), [("b", "ℝ"), ("b", "ℂ")])
+        # A variant that is removed with its row is no error.
+        self.assertEqual(lost([r for r in rows if not r.startswith("b\t")], old, now, before), [])
+
     def test_rows_to_check(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{i}", f"OSR.R.{i}_real OSR.R.{i}_complex"))
                          for i, m in (("a", "P1"), ("b", "P1"), ("c", "P2"), ("d", "P3")))]
