@@ -92,6 +92,16 @@ unsafe def auditEntry (e : CatalogEntry) : MetaM (List Verification) := do
                        certified := false }]
   return out
 
+/-- Check that an obligation names a theorem with the standard axioms. -/
+def auditObligation (o : Obligation) : MetaM Unit := do
+  let some info := (← getEnv).find? o.theoremName
+    | throwError "registry: obligation {o.theoremName} does not exist"
+  unless info matches .thmInfo _ do
+    throwError "registry: obligation {o.theoremName} is not a theorem"
+  let forbidden := (← collectAxioms o.theoremName).toList.filter (· ∉ standardAxioms)
+  unless forbidden.isEmpty do
+    throwError "registry: obligation {o.theoremName} depends on {forbidden}"
+
 /-- Check the registry: unique entries, existing Lean constants and obligations. -/
 def auditRegistry : MetaM Unit := do
   let env ← getEnv
@@ -105,14 +115,7 @@ def auditRegistry : MetaM Unit := do
     for i in e.interpretations do
       unless env.contains i.leanConst do
         throwError "registry: {i.leanConst} does not exist"
-      for o in i.obligations do
-        let some info := env.find? o.theoremName
-          | throwError "registry: obligation {o.theoremName} does not exist"
-        unless info matches .thmInfo _ do
-          throwError "registry: obligation {o.theoremName} is not a theorem"
-        let forbidden := (← collectAxioms o.theoremName).toList.filter (· ∉ standardAxioms)
-        unless forbidden.isEmpty do
-          throwError "registry: obligation {o.theoremName} depends on {forbidden}"
+      i.obligations.forM auditObligation
       if i.assurance == .formallyRelated && i.obligations.isEmpty then
         throwError "registry: {e.symbol.uri} ({i.domain.key}) is formally_related without obligations"
 
@@ -1224,8 +1227,29 @@ def headDecls : MetaM (List (OMSymbol × Name)) := do
     let .lit (.strVal name) ← whnf (s.getArg! 1) | return none
     return some (⟨cd, name⟩, n)
 
+/-- Check the settled heads (`OSRExport/SettledHeads.lean`): each is a declared head with a meaning in
+its domains, has one entry, and its obligations are theorems.  Every other head has an open question. -/
+def auditSettledHeads : MetaM Unit := do
+  let heads ← headDecls
+  for h in OSRExport.settledHeads do
+    if (OSRExport.settledHeads.filter (·.symbol == h.symbol)).length != 1 then
+      throwError "settled heads: duplicate entry for {h.symbol.uri}"
+    let some decl := heads.lookup h.symbol | throwError "settled heads: {h.symbol.uri} is not a head"
+    for d in h.domains do
+      let field := if d == .real then ``HeadSem.real else ``HeadSem.complex
+      unless (← whnf (mkApp (mkConst field) (mkConst decl))).isAppOf ``Option.some do
+        throwError "settled heads: {h.symbol.uri} has no meaning ({d.key})"
+    h.obligations.forM auditObligation
+  for (s, decl) in heads do
+    for (d, field) in [(Domain.complex, ``HeadSem.complex), (.real, ``HeadSem.real)] do
+      if (← whnf (mkApp (mkConst field) (mkConst decl))).isAppOf ``Option.some then
+        if (OSRExport.settled? s d).isSome != (OSRExport.unresolved s d).isEmpty then
+          throwError "settled heads: {s.uri} ({d.key}) needs an entry in `settledHeads` or an open \
+            question, and not both"
+
 /-- The table entry of a head: its declaration, its documentation as the definition, and in each
-domain where it has a meaning the assurance `provisional` (`Discovered.assurance`). -/
+domain where it has a meaning the evidence for it (`OSRExport/SettledHeads.lean`), or the assurance
+`provisional`. -/
 def headEntry (s : OMSymbol) (decl : Name) (arity : Nat) : MetaM SymbolEntry := do
   let env ← getEnv
   let some mod := OSRExport.Discovery.moduleOf env decl | throwError "{decl} is not in a module"
@@ -1237,9 +1261,15 @@ def headEntry (s : OMSymbol) (decl : Name) (arity : Nat) : MetaM SymbolEntry := 
   for (dom, field) in [(Domain.complex, ``HeadSem.complex), (.real, ``HeadSem.real)] do
     let m ← whnf (mkApp (mkConst field) (mkConst decl))
     if m.isAppOf ``Option.some then
-      out := { domain := dom, leanConst := decl, assurance := .provisional,
+      let settled := OSRExport.settled? s dom
+      out := { domain := dom, leanConst := decl,
+               assurance := (settled.map (·.assurance)).getD .provisional,
                definedness := s!"the domain given in {decl} ({mod})",
-               justification := text } :: out
+               justification := match settled with
+                 | some h => h.text ++ "\n\n" ++ text
+                 | none => text,
+               obligations := (settled.map (·.obligations)).getD [],
+               unresolved := OSRExport.unresolved s dom } :: out
   return { symbol := s, arity,
            fragment := "a symbol with an OSR meaning of its own; the arity is the largest number \
              of arguments in this rule set", interpretations := out }
@@ -1994,6 +2024,7 @@ unsafe def runExport : MetaM Unit := do
   let build : BuildInfo :=
     { leanToolchain := toolchain, mathlibRevision := ← mathlibRevision, sourceDigest := digest }
   auditRegistry
+  auditSettledHeads
   IO.FS.createDirAll (outDir ++ "/conformance")
   let registry := Json.mkObj [
     ("osr_format", Json.str formatVersion),

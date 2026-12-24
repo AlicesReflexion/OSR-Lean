@@ -44,6 +44,7 @@ def rule4 : CRule where
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "b")) (.var "x")) (.head ⟨"rubi1", "HypergeometricPFQ"⟩ (.args [(.int 3), (.int 1), (.int 1), (.int 1), (.int 2), (.int 2), (.int 2), (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "b")) (.var "x"))]))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "b")) (.var "x")) (.head ⟨"rubi1", "HypergeometricPFQ"⟩ (.args [(.int 3), (.int 1), (.int 1), (.int 1), (.int 2), (.int 2), (.int 2), (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "b")) (.var "x"))])))) (.app2 .mul (.head ⟨"nums1", "gamma"⟩ (.args [])) (.app1 .ln (.var "x")))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.pow (.app1 .ln (.app2 .mul (.var "b") (.var "x"))) (.int 2))))
   independent := ["b"]
   conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.var "x")]
   priority := 207932
   description := "RUBI 8.4 #4"
   provenance := migrated "rubi:8 Special functions/8.4 Trig integral functions:4" "8 Special functions/8.4 Trig integral functions.m#4"

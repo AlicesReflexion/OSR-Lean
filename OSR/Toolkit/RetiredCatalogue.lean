@@ -54,6 +54,7 @@ public import OSR.Rubi.C4.S4_1_12.Proofs3
 public import OSR.Rubi.C4.S4_1_1_3.Proofs1
 public import OSR.Rubi.C4.S4_1_2_1.Proofs1
 public import OSR.Rubi.C4.S4_1_2_1.Proofs4
+public import OSR.Rubi.C4.S4_1_2_1.StatedConstantFactor
 public import OSR.Rubi.C4.S4_1_2_3.Proofs1
 public import OSR.Rubi.C4.S4_1_3_1.Proofs1
 public import OSR.Rubi.C4.S4_1_3_1.Proofs2

@@ -217,7 +217,7 @@ def request(digest: str) -> dict:
 
     common = hashlib.sha256()
     common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
-    for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "scripts/export.py",
+    for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "OSRExport/SettledHeads.lean", "scripts/export.py",
               "lean-toolchain", "lake-manifest.json", "lakefile.toml"):
         common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
     for m in ENGINE:

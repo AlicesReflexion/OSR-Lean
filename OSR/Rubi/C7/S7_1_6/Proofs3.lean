@@ -5,6 +5,7 @@ public import OSR.Expr
 public import OSR.Rubi.C7.S7_1_6.Stated3
 public import OSR.Toolkit.HalfAnglesImaginary
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SlitCoefficient
 
 @[expose] public section
 noncomputable section
@@ -80,6 +81,7 @@ theorem rule5_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P) (U : U
 
 /-- RUBI 7.1.6 #8 with the added condition, in any interpretation with these laws. -/
 theorem rule8_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
+    (S : RadicandCalc I P)
     (hE : IsErf I GE) (hEi : IsErfi I GEi) :
     AntiderivHoldsUnderF I P "x" rule8_nondegenerate.conditions rule8_nondegenerate.body
       rule8_nondegenerate.result := by
@@ -90,6 +92,7 @@ theorem rule8_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
     C.fn.cosh_def, C.fn.sinh_def, K.pow_neg_one, K.pow_two] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
   obtain ⟨hc, hb0, hc0, hd, hb⟩ := hcs
+  have hb : RootOK I b := ⟨hb.1, hb0⟩
   obtain ⟨⟨ha, hr⟩, hi⟩ := hF
   have ht : t ≠ 0 := by
     rintro rfl
@@ -104,8 +107,8 @@ theorem rule8_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
     have := C.inv.root_sq _ h1
     rw [h0] at this
     exact h2 (h0 ▸ (pow_eq_zero_iff two_ne_zero).1 this)
-  have c1 := C.root_pos _ hb
-  have c2 := C.root_pos _ (C.pos.mul _ _ C.two_pos hb)
+  have c1 := S.root hb
+  have c2 := S.root (S.mul C.two_pos hb).1
   have c3 := C.root_pos _ (C.pos.mul _ _ C.pi_pos (C.pos.inv _ C.two_pos))
   have k2 := C.inv.root_sq _ c1.1
   refine ⟨?_, ?_⟩
@@ -116,7 +119,7 @@ theorem rule8_nondegenerate_holdsF (K : PowerCalc I P) (C : HalfCalc I P)
       | (filter_upwards [hv, H.p_near, hr, hr1] with v h1 h2 h3 h4
          solve | simp_all)
   have hR := H.dR (a := a) (b := b) C hr.self_of_nhds hu.self_of_nhds
-  obtain ⟨e1, e2⟩ := C.erf_pair hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
+  obtain ⟨e1, e2⟩ := S.erf_pair C hE hEi hb hR (C.inv.root_sq _ hr.self_of_nhds)
   have e3 := ((e1.const_mul (c + 1)).fun_add (e2.const_mul (c + -1))).const_mul
     (-(c * d⁻¹) * (2⁻¹ * (I.root b 2)⁻¹))
   have h7 : (I.root b 2)⁻¹ * (I.root b 2)⁻¹ = b⁻¹ := by rw [← mul_inv, ← pow_two, k2]
@@ -234,7 +237,7 @@ theorem rule5_nondegenerate_v2fractional_complex : CRule.HoldsFX rule5_nondegene
 theorem rule8_nondegenerate_v2fractional_complex : CRule.HoldsFX rule8_nondegenerate.heads
     rule8_nondegenerate .complex :=
   ⟨by simp [Supported, rule8_nondegenerate.heads, rule8.heads, Heads.erf, Heads.erfi],
-    fun E hE => rule8_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E)
+    fun E hE => rule8_nondegenerate_holdsF (PowerCalc.complexWith E) (HalfCalc.complex E) (RadicandCalc.complex E)
       (IsErf.complex (by simp [rule8_nondegenerate.heads, rule8.heads]) hE)
       (IsErfi.complex (by simp [rule8_nondegenerate.heads, rule8.heads]) hE)⟩
 

@@ -193,7 +193,7 @@ The registry interprets `arith1#root` with index 2 over ℂ as the principal squ
 `power(root(a, 2), 2) = a` (`complex_root_cmp`) and the principal branch (`complex_root_arg`).
 The fragment defines it only off its branch cut, the negative reals (and at 0), where it is
 analytic: a statement says nothing at a point where a radicand is a negative real. The CD gives
-`root(-1, 2) = i`, and `transc1#ln` is defined on its cut, so the mapping is *provisional*.
+`root(-1, 2) = i`, so the fragment's root is the CD's with fewer points, and `transc1#ln` is defined on its cut.
 With a square root defined on the cut, a rule whose result contains `sqrt(u(x))` would be false
 over ℂ wherever `u(x)` crosses the negative reals; off the cut such rules can be proved.
 `SymDeriv.Calc.complex` differentiates the square root off the cut. 709 Integration rules contain
@@ -225,10 +225,10 @@ logarithm of a negative number, defined over ℂ) are left unproved.
 
 ## Order conditions over ℂ
 
-ℂ is not ordered. The registry now maps `relation1#gt` and `relation1#geq` over ℂ provisionally,
-between real values only: `a > b` holds when both values are real and `a > b`
+ℂ is not ordered. The registry now maps `relation1#gt` and `relation1#geq` over ℂ by a convention of
+OSR, between real values only: `a > b` holds when both values are real and `a > b`
 (`Semantics.complexGt`, which is the order `Interp.complex.lt` used by `Cond.Holds`), and `a ≥ b`
-holds when `a > b` in that sense or `a = b` (`Semantics.complexGeq`). A condition such as `a > 0`
+holds when `a > b` in that sense or `a = b` (`Semantics.complexGeq`), so equal values need not be real. A condition such as `a > 0`
 thus restricts a parameter to the positive reals in a complex statement. Before, a rule with such
 a condition was unsupported over ℂ; 2,165 Integration rules contain one, 1,507 of them with no other
 symbol lacking a complex interpretation. The exporter now reports a domain without proof or
@@ -242,7 +242,7 @@ counterexample as unproved whenever the registry interprets every symbol of the 
 equals `1 / tanh z` everywhere (`complex_coth_cmp`). `transc1#arctanh` is interpreted as the
 principal value `(log (1 + z) - log (1 - z)) / 2` (`OSR.FnC.arctanh`), which agrees with the real
 inverse hyperbolic tangent on `(-1, 1)`; as for the square root, the fragment leaves it undefined
-on its branch cuts `(-∞, -1]` and `[1, ∞)`, where it is not analytic (provisional mapping). The
+on its branch cuts `(-∞, -1]` and `[1, ∞)`, where it is not analytic. The
 symbolic derivative has two new fields, `Calc.coth` and `Calc.arctanh`; the real calculus keeps
 them out (`fnOk` is false), the complex one proves `coth' = -1/sinh²` and `arctanh' = 1/(1 - z²)`
 off the cuts. 470 Integration rules contain `arctanh` and 67 contain `coth`.
@@ -253,7 +253,7 @@ off the cuts. 470 Integration rules contain `arctanh` and 67 contain `coth`.
 values: `arcsin z = -i log (i z + sqrt (1 - z²))`, `arccos z = π/2 - arcsin z` and
 `arcsinh z = log (z + sqrt (z² + 1))` (the CMP of `arcsinh`), with the principal logarithm and square
 root. The fragment uses them off their branch cuts, where `1 - z²` (respectively `z² + 1`) is off
-the negative reals (provisional mapping). There the principal square root `s` has a positive real
+the negative reals. There the principal square root `s` has a positive real
 part (`FnC.sqrt_re_pos`); since `(i z + s)(-i z + s) = 1` (respectively `(z + s)(-z + s) = 1`), the
 argument of the logarithm has a positive real part too, so the logarithm is differentiable, and the
 derivatives are `1/sqrt (1 - z²)`, `-1/sqrt (1 - z²)` and `1/sqrt (z² + 1)`

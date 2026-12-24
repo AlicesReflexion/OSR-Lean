@@ -26,8 +26,7 @@ def rule2 : CRule where
   result := (.app2 .add (.app2 .mul (.var "x") (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "n"), (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "p"))) (.var "q")))]))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "p")) (.var "q")) (.var "I1")))
   integrals := [("I1", (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "p"))) (.var "q")))])))]
   independent := ["n", "a", "b", "p", "q"]
-  conditions := [.gt (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
+  conditions := [.ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "p") (.int 0),
     .ne (.var "q") (.int 0)]
@@ -123,7 +122,6 @@ def rule7 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "a") (.pow (.app2 .mul (.var "b") (.pow (.var "x") (.var "p"))) (.var "q")))]))))]
   independent := ["d", "m", "n", "a", "b", "p", "q"]
   conditions := [.ne (.var "m") (.int (-1)),
-    .gt (.var "n") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "m") (.int 0),
     .ne (.var "a") (.int 0),
@@ -211,8 +209,7 @@ def rule11 : CRule where
   integrals := [("I1", (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))]))),
     ("I2", (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1)))))]
   independent := ["n", "c", "a", "b", "p"]
-  conditions := [.gt (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
+  conditions := [.ne (.var "c") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "p") (.int 0)]
   priority := 208025
@@ -290,8 +287,7 @@ def rule16 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.pow (.var "a") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "x") (.app2 .add (.var "m") (.int 1)))))) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "n"), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))]))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "p") (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "b") (.var "m"))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))])) (.app2 .mul (.app2 .add (.pow (.var "a") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "x") (.app2 .add (.var "m") (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1))))))]
   independent := ["m", "n", "c", "a", "b", "p"]
-  conditions := [.gt (.var "n") (.int 0),
-    .int (.var "m"),
+  conditions := [.int (.var "m"),
     .ne (.var "m") (.int (-1)),
     .ne (.var "m") (.int 0),
     .ne (.var "c") (.int 0),
@@ -312,8 +308,7 @@ def rule16_nondegenerate : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.pow (.var "a") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "x") (.app2 .add (.var "m") (.int 1)))))) (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.var "n"), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))]))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "p") (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "b") (.var "m"))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "PolyLog"⟩ (.args [(.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))), (.app2 .mul (.var "c") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))])) (.app2 .mul (.app2 .add (.pow (.var "a") (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "x") (.app2 .add (.var "m") (.int 1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int (-1))))))]
   independent := ["m", "n", "c", "a", "b", "p"]
-  conditions := [.gt (.var "n") (.int 0),
-    .int (.var "m"),
+  conditions := [.int (.var "m"),
     .ne (.var "m") (.int (-1)),
     .ne (.var "m") (.int 0),
     .ne (.var "c") (.int 0),

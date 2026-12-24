@@ -131,8 +131,7 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
   simp [rule19, CondF, DefinedF, evalF, evalArgsF, K.pow_neg_one, p3] at hcs' hF'
   simp only [rule19, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hC
   simp [evalF, evalArgsF, K.pow_two, K.pow_neg_one] at hC
-  have ha := hcs'.2.2.1
-  have a0 : env "a" ≠ 0 := fun h => by rw [h] at ha; exact lt_irrefl (0 : ℝ) ha.2.2
+  have a0 : env "a" ≠ 0 := hcs'.2.2.1
   refine rule19_near K (ReadsF.complex hE) (EllipticCalc.complex E₀) (EllipticRoot.complex E₀) rfl rfl Q
     InvCalc.complex.root env t a0 hcs ?_
   filter_upwards [hF'.1, hF'.2, hC.1, hC.2] with v h1 h2 h3 h4
@@ -208,7 +207,7 @@ theorem rule22_v2fractional_real : CRule.HoldsFX rule22.heads rule22 .real := by
   have hF' := hF
   simp [rule22, CondF, DefinedF, evalF, evalArgsF, K.pow_neg_one, p3] at hcs' hF'
   obtain ⟨⟨-, s0⟩, ⟨-, -, hb⟩, ha, b0⟩ := hcs'
-  have ha' : env "a" < 0 := ha
+  have ha' : env "a" < 0 := neg_pos.1 ha
   refine rule22_near K (ReadsF.real hE) (EllipticCalc.real E₀) (EllipticRoot.real E₀) rfl rfl Q
     InvCalc.real.root env t ha'.ne hcs ?_
   filter_upwards [hF'.1, hF'.2] with v h1 h2
@@ -254,8 +253,7 @@ theorem rule22_v2fractional_complex : CRule.HoldsFX rule22.heads rule22 .complex
   simp [rule22, CondF, DefinedF, evalF, evalArgsF, K.pow_neg_one, p3] at hcs' hF'
   simp only [rule22, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hC
   simp [evalF, evalArgsF, K.pow_two, K.pow_neg_one] at hC
-  have ha := hcs'.2.2.1
-  have a0 : env "a" ≠ 0 := fun h => by rw [h] at ha; exact lt_irrefl (0 : ℝ) ha.2.2
+  have a0 : env "a" ≠ 0 := fun h => hcs'.2.2.1 (by simp [h])
   refine rule22_near K (ReadsF.complex hE) (EllipticCalc.complex E₀) (EllipticRoot.complex E₀) rfl rfl Q
     InvCalc.complex.root env t a0 hcs ?_
   filter_upwards [hF'.1, hF'.2, hC.1, hC.2] with v h1 h2 h3 h4

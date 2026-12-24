@@ -238,8 +238,8 @@ parts against powers of `d + e x` or `d + e x²`: 7.3.1 #17, #18, #29, #47,
 statement (7.3.3 #9 and #10, 7.3.4 #9, #27, #49, #53, #59, #103 and #104).
 `OSR.IntegrationRec215.hasDerivAt_artanh_mul` and `hasDerivAt_artanh_inv` give
 both arguments the derivative `c / (1 - c² x²)`. When these proofs were
-written, `transc1#arctanh` had no complex interpretation; it now has a
-provisional one (the principal value off its branch cuts), and the complex
+written, `transc1#arctanh` had no complex interpretation; it now has
+one (the principal value off its branch cuts), and the complex
 statements stay open unless a later proof or counterexample is recorded.
 `OSR/IntegrationRec216.lean` proves the `artanh(1/(c x))` companions 7.3.1
 #70, #74 and #80 (with 7.3.4 #50, #54 and #60) on `|c x| > 1`.
