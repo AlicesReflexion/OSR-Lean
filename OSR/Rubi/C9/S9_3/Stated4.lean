@@ -597,10 +597,6 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.fn "v" (.args [(.var "x")])) (.app2 .mul (.var "m") (.var "p")))) (.pow (.fn "w" (.args [(.var "x")])) (.app2 .mul (.var "n") (.var "p")))) (.pow (.fn "z" (.args [(.var "x")])) (.app2 .mul (.var "p") (.var "q")))))]
   independent := ["a", "m", "n", "q", "p"]
   conditions := [.nint (.var "p"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208177
   description := "RUBI 9.4 #9"
@@ -618,9 +614,6 @@ def rule41 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.fn "v" (.args [(.var "x")])) (.app2 .mul (.var "m") (.var "p")))) (.pow (.fn "w" (.args [(.var "x")])) (.app2 .mul (.var "n") (.var "p")))))]
   independent := ["a", "m", "n", "p"]
   conditions := [.nint (.var "p"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208178
   description := "RUBI 9.4 #10"
@@ -638,9 +631,6 @@ def rule42 : CRule where
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.fn "v" (.args [(.var "x")])) (.app2 .mul (.var "m") (.var "p")))))]
   independent := ["a", "m", "p"]
   conditions := [.nint (.var "p"),
-    .or (.ne (.var "a") (.int 1)) (.ne (.var "m") (.int 1)),
-    .ne (.var "a") (.int 0),
-    .ne (.var "m") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208179
   description := "RUBI 9.4 #11"

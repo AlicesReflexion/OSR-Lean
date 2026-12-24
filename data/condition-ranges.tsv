@@ -2720,3 +2720,12 @@ integration.rubi_9_4_r1	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	ha
 integration.rubi_9_4_r1	*	-	sufficient	sufficient	
 integration.rubi_9_4_r2	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	Then the quotient of the square roots is constant, and the result divides by 0.
 integration.rubi_9_4_r2	*	-	sufficient	sufficient	
+integration.rubi_9_4_r22	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r9	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r10	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r11	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r11	Not[And[EqQ[a, 1], EqQ[m, 1]]]	-	-	-	The test only chooses between rules.
+integration.rubi_9_4_r13	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r13	ILtQ[n, 0]	-	-	-	The exponent n can be any number.
+integration.rubi_9_4_r14	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r14	ILtQ[n, 0]	-	-	-	The exponent n can be any number.
