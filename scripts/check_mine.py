@@ -25,7 +25,8 @@ rebuilds every module that imports a changed one.  This check therefore
    directly or not.  It stops if a rule whose row changed, or that a changed file proves, has a
    theorem elsewhere.  It also stops if a rule that BASE proves (or refutes) still has its row, but no
    theorem in that domain is left.  If that is right, say why with --accept-unproved.  And it stops if
-   a file of OSR, OSRExport, or OSRTest still names a theorem or a rule that the change removes or renames;
+   a file of OSR, OSRExport, or OSRTest still names a theorem or a rule that the change removes or renames, or
+   if two files of OSR declare the same full name, one of them in this change;
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
@@ -69,6 +70,10 @@ NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instan
 WORD = re.compile(r"[\w'?!]+")
 NAMESPACE = re.compile(r"^namespace (\S+)", re.M)
 OPEN = re.compile(r"^open (?!scoped)([^\n(]+)", re.M)
+DECLARATION = re.compile(
+    r"^(?:(namespace) (\S+)|(?:@\[expose\] )?(?:(?:public|noncomputable) )*(section|mutual)\b|(end)\b[ \t]*(\S*)"
+    r"|(?:@\[[^\]]*\]\s*)?((?:(?:private|protected|public|noncomputable|scoped|local|meta|partial|unsafe|nonrec)\s+)*)"
+    r"(?:theorem|lemma|def|abbrev|structure|inductive|class|opaque|axiom|instance)\s+([^\s:({\[]+))", re.M)
 RULE = re.compile(r"^(?:noncomputable )?def (\w+) : CRule\b", re.M)
 THEOREM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|public)\s+)*(?:theorem|lemma)\s", re.M)
 
@@ -145,6 +150,41 @@ def declared(text: str) -> set[str]:
     return theorems(text) | rules(text).keys()
 
 
+def declarations(text: str) -> dict[str, int]:
+    """The full names of what a file declares, private names left out, and their lines.  This follows
+    `namespace`, `section`, and `end`."""
+    out, opened = {}, []  # opened: the name of each open namespace, "" for a section
+    for m in DECLARATION.finditer(text):
+        if m[1]:
+            opened.append(m[2])
+        elif m[3]:
+            opened.append("")
+        elif m[4]:
+            if m[5] in opened:  # it also closes the sections without an `end` of their own
+                while opened.pop() != m[5]:
+                    pass
+            elif opened and not opened[-1]:
+                opened.pop()
+        elif "private" not in m[6].split() and m[7] != ":=":
+            name = m[7]
+            full = name[7:] if name.startswith("_root_.") else ".".join([*filter(None, opened), name])
+            out.setdefault(full, text.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def declared_twice(texts: dict[str, str], files: set[str]) -> list[tuple[str, str, int, str, int]]:
+    """The names (name, file, line, other file, line) that a file of `files` declares and another file of
+    `texts` (path -> text) too: Lean refuses to import both."""
+    where, out = defaultdict(list), []
+    for path, text in texts.items():
+        for name, line in declarations(text).items():
+            where[name].append((path, line))
+    for name, places in where.items():
+        if len(places) > 1 and (mine := next((p for p in places if p[0] in files), None)):
+            out += [(name, *mine, *other) for other in places if other != mine]
+    return sorted(out)
+
+
 def within_section(imports: dict[str, list[str]], start: str) -> set[str]:
     """`start` and the modules of its section that it imports, directly or through others."""
     seen, todo = {start}, [start]
@@ -195,7 +235,8 @@ def no_longer_proved(rows: list[str], old_rows: set[str], now: set[str], before:
 
 def still_named(removed: set[str], texts: dict[str, str]) -> list[tuple[str, int, str]]:
     """The places (file, line, name) in `texts` (path -> text) that name a theorem or rule of `removed` (full
-    names): with its namespace, or without it in a file that opens or continues that namespace."""
+    names): with its namespace, or without it in a file that opens or continues that namespace.  A name without
+    its namespace is another one if the namespace at that place declares it."""
     by_name, out = defaultdict(list), []
     for full in removed:
         by_name[full.rpartition(".")[2]].append(full)
@@ -203,10 +244,13 @@ def still_named(removed: set[str], texts: dict[str, str]) -> list[tuple[str, int
         found = by_name.keys() & set(WORD.findall(text))
         if not found:
             continue
+        own = declared(text)
         spaces = set(NAMESPACE.findall(text)) | {s for l in OPEN.findall(text) for s in l.split()}
         for name in found:
             for m in re.finditer(rf"(?<![\w'?!]){re.escape(name)}(?![\w'?!])", text):
                 before = re.search(r"[\w.'?!]*$", text[max(0, m.start() - 200):m.start()])[0].rstrip(".")
+                if not before and f"{last_namespace(text, m.start())}.{name}" in own:
+                    continue
                 for full in by_name[name]:
                     space = full.rpartition(".")[0]
                     if before.rpartition(".")[2] == space.rpartition(".")[2] or not before and any(
@@ -409,6 +453,11 @@ def main(argv: list[str]) -> int:
                 print(f"  {path}:{n} names {name}, which this change removes")
             print("FAILED: put these names back, or change the places that name them.")
             return 1
+    if twice := declared_twice({f: t for f, t in texts.items() if f.startswith("OSR/")}, set(lean)):
+        for name, f, n, other, k in twice:
+            print(f"  {f}:{n} declares {name}, which {other}:{k} declares too")
+        print("FAILED: Lean can't import two files that declare the same name. Rename one, or use the other one.")
+        return 1
     layout = "data/layout-v2.tsv"
     proved = {m: theorems((ROOT / f"{m.replace('.', '/')}.lean").read_text(encoding="utf-8"))
               for m in imports if m.startswith("OSR.Rubi.")}

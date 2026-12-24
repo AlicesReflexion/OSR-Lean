@@ -2,7 +2,7 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_1_3.Stated
-public import OSR.Toolkit.ConjugatePowers
+public import OSR.Toolkit.RealSumPowers
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReciprocalQuadratic
@@ -23,7 +23,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
 noncomputable def rule16.heads : List OSR.HeadSem := []
 
-theorem rule16_linear (L : NearLaws I P) (R : ConjugatePowers I P) :
+theorem rule16_linear (L : NearLaws I P) (R : RealSumPowers I P) :
     AntiderivRecHoldsF I P "x" rule16.conditions rule16.body rule16.result rule16.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule16, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
