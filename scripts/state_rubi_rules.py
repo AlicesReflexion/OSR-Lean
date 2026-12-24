@@ -416,11 +416,11 @@ _ARCTAN_BODIES = [
                          *(f"rubi:{_534}:{n}" for n in (16, 24, 34, 46, 48, 52, 56, 60, 62, 66, 72, 74, 76, 98, 104, 155)),
                          f"rubi@{RELEASE}:{_534}.m:114"]),
     (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
-                                                             for n in (55, *range(56, 62))]),
+                                                             for n in (*range(42, 45), 46, 50, 51, 53, 55, *range(56, 62), *range(65, 69))]),
     (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
                                                 for n in (*range(1, 7), *range(11, 16), *range(19, 25), 28)]),
     (["Add[1, Power[Multiply[c, Add[a, Multiply[b, x]]], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
-                                                                for n in (35, 37)]),
+                                                                for n in (35, 36, 37)]),
     (["Add[1, Power[Add[a, Multiply[b, x]], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:38"]),
     *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:{n}"])
       for f, n in (("Tanh", 47), ("Coth", 49))),
@@ -1460,6 +1460,16 @@ BRANCH_CUTS = {
         "the result and the new integral contain powers of a + b x^(s - r), which have no value where this term is a "
         "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
+    f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:71": (
+        [], ["Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]", "Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]"],
+        "the integrand contains an arctangent that jumps, or the result has a power of i c (a + b x) where this is a negative real "
+        "number. The power has no value there, unless the exponent is an integer, although the integrand has one.", _NO_POWER),
+    f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:74": (
+        [], ["Add[1, Power[Power[Add[a, Multiply[b, x]], -1], 2]]", "Add[1, Multiply[-1, ImaginaryI, Add[a, Multiply[b, x]]]]",
+             "Add[-1, Multiply[ImaginaryI, Add[a, Multiply[b, x]]]]"],
+        "the integrand contains an arctangent that jumps, or the result has powers of 1 - i (a + b x) and -1 + i (a + b x) where one of "
+        "them is a negative real number. The power has no value there, unless the exponent is an integer, although the integrand can "
+        "have one.", _NO_POWER),
     **{f"{r}:{_5_3}5.3.6 Exponentials of inverse tangent{n}": ([], [cut], _CONJUGATE_BODY.format(w),
                                                               _NO_POWER) for r, n, cut, w in (
         ("rubi", ":29", "Add[1, Power[Multiply[a, x], 2]]", "1 + (a x)^2"),
