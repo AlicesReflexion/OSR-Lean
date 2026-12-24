@@ -710,16 +710,21 @@ BRANCH_CUTS = {
     **{f"{path}:{n}": ([], cuts, _TAKEN_OUT, extent) for path, extent, rules in (
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p", _NO_POWER, (
             (92, ["Add[Multiply[c, e], Multiply[Multiply[d, f], Power[x, 2]]]"]),
+            (154, ["Add[d, Multiply[e, x]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], x]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p", _NO_POWER, (
+            (19, ["Add[Multiply[b, Power[2, -1]], Multiply[c, x]]"]),
             (86, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p", _NO_POWER, (
+            (8, ["Add[Multiply[b, Power[2, -1]], Multiply[c, x]]"]),
             (47, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p", _NO_POWER, (
+            (84, ["Add[Multiply[b, Power[2, -1]], Multiply[c, x]]"]),
             (87, ["Add[Multiply[d, f], Multiply[Multiply[e, g], Power[x, 2]]]"]),
             (104, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
+            (153, ["Add[d, Multiply[e, x]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], x]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p", _FIXED_POWER, (
             (21, ["Add[1, Multiply[a, Power[Multiply[b, Power[x, 4]], -1]]]"]),
@@ -727,12 +732,19 @@ BRANCH_CUTS = {
             (82, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p", _FIXED_POWER, (
+            (5, ["Add[d, Multiply[e, Power[x, 2]]]"]),
+            (6, ["Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, 2]]]"]),
+            (9, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
+            (10, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
             (47, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]"]),
             (48, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[c, Multiply[a, Power[Power[x, 4], -1]]]"]),
             (51, ["Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]", "Add[e, Multiply[d, Power[Power[x, 2], -1]]]"]),
             (52, ["Add[c, Multiply[a, Power[Power[x, 4], -1]]]", "Add[e, Multiply[d, Power[Power[x, 2], -1]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p", _FIXED_POWER, (
+            (8, ["Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, 2]]]"]),
+            (13, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
+            (14, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
             (71, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[Add[c, Multiply[b, Power[Power[x, 2], -1]]], Multiply[a, Power[Power[x, 4], -1]]]"]),
             (72, ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]", "Add[c, Multiply[a, Power[Power[x, 4], -1]]]"]),
         )),
@@ -769,14 +781,27 @@ BRANCH_CUTS = {
             (36, ["Add[Multiply[e1, e2], Multiply[Multiply[f1, f2], Power[x, n]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p", _NO_POWER, (
+            (2, ["Add[Multiply[b, Power[2, -1]], Multiply[c, x]]"]),
+            (45, ["Add[d, Multiply[e, x]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], x]]"]),
+            (46, ["Add[d, Multiply[e, x]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], x]]"]),
             (53, ["Add[Multiply[d, f], Multiply[Multiply[e, g], Power[x, 2]]]"]),
             (54, ["Add[Multiply[d, f], Multiply[Multiply[e, g], Power[x, 2]]]"]),
             (67, ["Add[Multiply[a, d], Multiply[Multiply[c, e], Power[x, 3]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (1, ["Add[d, Multiply[e, Power[x, n]]]"]),
+            (2, ["Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, n]]]"]),
+            (13, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
+            (14, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
+            (49, ["Add[b, Multiply[Multiply[2, c], Power[x, n]]]"]),
+            (52, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
+            (53, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
             (55, ["Add[Multiply[d1, d2], Multiply[Multiply[e1, e2], Power[x, n]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (12, ["Add[Multiply[b, Power[2, -1]], Multiply[c, Power[x, n]]]"]),
+            (19, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
+            (20, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
             (104, ["Add[Multiply[d1, d2], Multiply[Multiply[e1, e2], Power[x, n]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q", _NO_POWER, (
@@ -785,6 +810,75 @@ BRANCH_CUTS = {
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r", _NO_POWER, (
             (45, ["Add[Multiply[e1, e2], Multiply[Multiply[f1, f2], Power[x, n]]]"]),
+        )),
+        ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m", _NO_POWER, (
+            (5, ["Add[Multiply[b, Power[2, -1]], Multiply[c, x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (a+b x+c x^2)^p (d+e x+f x^2)^q", _NO_POWER, (
+            (3, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (4, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q", _NO_POWER, (
+            (26, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (27, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q", _NO_POWER, (
+            (3, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (4, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.7 (a+b x+c x^2)^p (d+e x+f x^2)^q (A+B x+C x^2)", _NO_POWER, (
+            (5, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (6, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (7, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (8, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+        )),
+        ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m", _NO_POWER, (
+            (6, ["Add[d, Multiply[e, Power[x, n]]]"]),
+            (8, ["Add[1, Multiply[Multiply[Multiply[2, c], Power[x, n]], Power[b, -1]]]"]),
+            (19, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
+            (20, ["Add[d, Multiply[e, Power[x, n]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p", _NO_POWER, (
+            (7, ["Add[1, Multiply[Multiply[Multiply[2, c], Power[x, 2]], Power[b, -1]]]"]),
+        )),
+        ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m", _NO_POWER, (
+            (3, ["Add[Multiply[b, Power[2, -1]], Multiply[c, x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p", _NO_POWER, (
+            (2, ["Add[1, Multiply[Multiply[Multiply[2, c], Power[x, 2]], Power[b, -1]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (5, ["Add[1, Multiply[Multiply[Multiply[2, c], Power[x, n]], Power[b, -1]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.8 P(x) (a+b x+c x^2)^p", _NO_POWER, (
+            (3, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.9 P(x) (d+e x)^m (a+b x+c x^2)^p", _NO_POWER, (
+            (5, ["Add[b, Multiply[Multiply[2, c], x]]"]),
+            (13, ["Add[d, Multiply[e, x]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], x]]"]),
+            (14, ["Add[d, Multiply[e, x]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.5 P(x) (a+b x^2+c x^4)^p", _NO_POWER, (
+            (4, ["Add[b, Multiply[Multiply[2, c], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p", _NO_POWER, (
+            (4, ["Add[b, Multiply[Multiply[2, c], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (4, ["Add[b, Multiply[Multiply[2, c], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (5, ["Add[b, Multiply[Multiply[2, c], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p", _NO_POWER, (
+            (5, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
+            (6, ["Add[d, Multiply[e, Power[x, 2]]]", "Add[Multiply[a, Power[d, -1]], Multiply[Multiply[c, Power[e, -1]], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.1 (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (3, ["Add[b, Multiply[Multiply[2, c], Power[x, n]]]"]),
+        )),
+        ("rubi:9 Miscellaneous/9.4 Miscellaneous integration rules", _NO_POWER, (
+            (16, ["Add[b, Multiply[Multiply[2, c], Power[x, n]]]"]),
         )),
     ) for n, cuts in rules},
     # end of the locally constant factors
