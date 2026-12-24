@@ -41,17 +41,4 @@ theorem ordinary (ρ : String → ℝ) (t:ℝ)
 
 end
 
-section
-set_option linter.unnecessarySeqFocus false
-set_option linter.unreachableTactic false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-open OSR OSR.Calculus
-
-def weightedCothTanNondeg := lp41HyperRules_corrected Rubi.S7_3_7.rule48
-
-def weightedCothCotNondeg := lp41HyperRules_corrected Rubi.S7_3_7.rule50
-
-end
-
 end OSR.Toolkit

@@ -139,6 +139,7 @@ public import OSR.Rubi.C7.S7_3_6.Proofs2
 public import OSR.Rubi.C7.S7_3_6.Stated4
 public import OSR.Rubi.C7.S7_3_6.Proofs4
 public import OSR.Rubi.C7.S7_3_7.Proofs2
+public import OSR.Rubi.C7.S7_3_7.Proofs8
 public import OSR.Toolkit.Witnesses.Exponential
 
 @[expose] public section
@@ -3994,22 +3995,22 @@ def evidence0 : List integrationLp37_Evidence := [
     proofs := [],
     findings := ["vacuous: the original guard imposes d ≤ 0 and the real domain of artanh requires −1 < ct < 1, so 1 − (ct)² is strictly positive. The source divides by the square root of d(1 − (ct)²), which is undefined or zero."]},
   { id := "integration.source_7_3_7_r25",
-    proofs := [(.real, ``Rubi.S7_3_7.rule27_source_real)],
+    proofs := [(.real, ``Rubi.S7_3_7.rule27_source_v2fractional_real)],
     findings := ["real: The real artanh domain and (c−d)²=1 force the residual denominator to be nonzero. The exponentiated formula for tanh supplies the derivative identity."]},
   { id := "integration.source_7_3_7_r27",
-    proofs := [(.real, ``Rubi.S7_3_7.rule29_source_real)],
+    proofs := [(.real, ``Rubi.S7_3_7.rule29_source_v2fractional_real)],
     findings := ["real: The real artanh domain and (c−d)²=1 force the residual denominator to be nonzero. The exponentiated formula for coth supplies the derivative identity."]},
   { id := "integration.source_7_3_7_r29",
-    proofs := [(.real, ``Rubi.S7_3_7.rule31_source_real)],
+    proofs := [(.real, ``Rubi.S7_3_7.rule31_source_v2fractional_real)],
     findings := ["real: The two residual denominators are nonzero on the artanh domain. Differentiating the exponential quotient and combining the two residual terms proves the identity. The source guard (c−d)² ≠ 1 selects this two-residual form; the analytic argument derives its two nonzero denominators directly from the source neighbourhood."]},
   { id := "integration.source_7_3_7_r31",
-    proofs := [(.real, ``Rubi.S7_3_7.rule33_source_real)],
+    proofs := [(.real, ``Rubi.S7_3_7.rule33_source_v2fractional_real)],
     findings := ["real: The two residual denominators are nonzero on the artanh domain. Differentiating the exponential quotient and combining the two residual terms proves the identity. The source guard (c−d)² ≠ 1 selects this two-residual form; the analytic argument derives its two nonzero denominators directly from the source neighbourhood."]},
   { id := "integration.source_7_3_7_r35",
     counterexamples := [],
     findings := ["counterexample: f = 0 leaves a source defined throughout ℝ, while the result divides by f(m+1). The source guard m > 0 holds at m = 1."]},
   { id := "integration.source_7_3_7_r43",
-    proofs := [(.real, ``Rubi.S7_3_7.rule45_source_real)],
+    proofs := [(.real, ``Rubi.S7_3_7.rule45_source_v2fractional_real)],
     findings := ["real: The real domain |cot(a + bt)| < 1 implies cos(2a + 2bt) is nonzero. Differentiating artanh(cot(a + bt)) gives b·sec(2a + 2bt)."]},
   { id := "integration.source_7_3_7_r47",
     counterexamples := [],
@@ -6606,18 +6607,6 @@ def integrationLp37_variants : List CEntry := [
     unproved := [.complex],
     findings := [
       "strengthened: A stationary phase and a nonzero cosine keep the residual coefficient constant and its cotangent denominator nonzero on the source neighbourhood.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S7_3_7.rule37_sourceNondegenerate, ruleDecl := ``Rubi.S7_3_7.rule37_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S7_3_7.rule37_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: The single guard f ≠ 0 ensures the power primitive coefficient is defined. The real artanh and coth domains supply the remaining nonzero denominator.",
-      "domain: proved over ℝ only; the complex domain is unproved."] },
-  { rule := Rubi.S7_3_7.rule49_sourceNondegenerate, ruleDecl := ``Rubi.S7_3_7.rule49_sourceNondegenerate,
-    proofs := [(.real, ``Rubi.S7_3_7.rule49_sourceNondegenerate_real)],
-    unproved := [.complex],
-    findings := [
-      "strengthened: The appended guard f ≠ 0 ensures division by f(m+1) is defined. The integration-by-parts identity uses the secant derivative on the original artanh domain.",
       "domain: proved over ℝ only; the complex domain is unproved."] }]
 
 end
