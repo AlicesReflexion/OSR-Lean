@@ -1,5 +1,5 @@
 {
- "commit": "5a70168c",
+ "commit": "166a0390",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -117990,56 +117990,6 @@
     "easy": 1,
     "medium": 8,
     "hard": 4
-   }
-  },
-  "C9.S9_2.Proofs3": {
-   "unit": "C9.S9_2.Proofs3",
-   "path": "OSR/Rubi/C9/S9_2/Proofs3.lean",
-   "section": "9.2",
-   "title": "Piecewise linear functions",
-   "chapter": 9,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "9.2 #6",
-     "numbering": "release",
-     "id": "integration.rubi_9_2_piec_r6",
-     "declaration": "OSR.Rubi.S9_2.rule6",
-     "theorems": [
-      "OSR.Rubi.S9_2.rule6_v2_real",
-      "OSR.Rubi.S9_2.rule6_v2fractional_real",
-      "OSR.Rubi.S9_2.rule6_v2_counterexample_real",
-      "OSR.Rubi.S9_2.rule6_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Multiply[u_, Sqrt[v_]], -1]], x_symbol]",
-     "conditions": "{PiecewiseLinearQ[u, v, x]}",
-     "result": "With[{Set[a, Simplify[D[u, x]]], Set[b, Simplify[D[v, x]]]}, Condition[Multiply[-2, Atanh[Multiply[Sqrt[v], Power[Rt[Multiply[-1, Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]], 2], -1]]], Power[Multiply[a, Rt[Multiply[-1, Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]], 2]], -1]], And[NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0], NegQ[Multiply[Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]]]]]]",
-     "exponents": "no symbolic exponent: a `_v2_` proof is complete",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where diff(x ↦ v(x); x) u(x) (diff(x ↦ v(x); x) u(x) + (-1) diff(x ↦ u(x); x) v(x))^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "easy",
-     "score": 1.25,
-     "similar": {
-      "rule": "9.2 #6",
-      "theorem": "OSR.Rubi.S9_2.rule6_v2fractional_complex",
-      "module": "OSR.Rubi.C9.S9_2.Proofs3",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1
    }
   },
   "C9.S9_2List.Proofs": {

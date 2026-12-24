@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `5a70168c`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -609,7 +609,6 @@ Generated from the status at `5a70168c`. One row per unit of work (a `Proofs<k>`
 | [C9.S9_1.Proofs](units/C9.S9_1.Proofs.md) | 9.1 Derivative integration rules | 5 | 3 / 1 / 1 | open |
 | [C9.S9_1List.Proofs](units/C9.S9_1List.Proofs.md) | 9.1 Integrand simplification rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_2.Proofs](units/C9.S9_2.Proofs.md) | 9.2 Piecewise linear functions | 13 | 1 / 8 / 4 | open |
-| [C9.S9_2.Proofs3](units/C9.S9_2.Proofs3.md) | 9.2 Piecewise linear functions | 1 | 1 / 0 / 0 | open |
 | [C9.S9_2List.Proofs](units/C9.S9_2List.Proofs.md) | 9.2 Derivative integration rules | 14 | 3 / 8 / 3 | open |
 | [C9.S9_3.Proofs3](units/C9.S9_3.Proofs3.md) | 9.3 Miscellaneous integration rules | 2 | 1 / 1 / 0 | open |
 | [C9.S9_3.Proofs4](units/C9.S9_3.Proofs4.md) | 9.3 Miscellaneous integration rules | 1 | 1 / 0 / 0 | open |
