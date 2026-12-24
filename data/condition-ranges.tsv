@@ -2547,3 +2547,10 @@ integration.rubi_7_3_3_r70	all	EqQ[Add[Multiply[Power[a, 2], c], d], 0]; NeQ[a, 
 integration.rubi_7_3_3_r70	*	-	-	sufficient	
 integration.rubi_7_3_3_r54	all	EqQ[Add[Multiply[Power[a, 2], Power[c, 2]], Multiply[-1, Power[d, 2]]], 0]; NeQ[d, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_7_3_3_r54	*	-	-	sufficient	
+integration.rubi_7_3_3_r77	all	NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r77	*	-	-	sufficient	
+integration.rubi_7_3_3_r79	all	NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r79	*	-	-	sufficient	
+integration.rubi_7_3_3_r80	all	EqQ[Add[Multiply[b, d], Multiply[-1, 2, a, e]], 0]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[e, Add[1, Multiply[-1, Power[a, 2]]]]], 0]; Or[IntegerQ[p], GtQ[Multiply[c, Power[Add[1, Multiply[-1, Power[a, 2]]], -1]], 0]]; NeQ[Multiply[c, Power[Add[1, Multiply[-1, Power[a, 2]]], -1]], 0]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_7_3_3_r80	added	NeQ[Multiply[c, Power[Add[1, Multiply[-1, Power[a, 2]]], -1]], 0]	has no value	has no value	Otherwise the result divides by 0.
+integration.rubi_7_3_3_r80	*	-	-	sufficient	

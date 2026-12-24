@@ -1119,6 +1119,9 @@ BRANCH_CUTS = {
             (38, ["x", "Add[1, Multiply[Multiply[c, Power[x, 2]], Power[d, -1]]]"]),
             (54, ["x", "Add[1, Multiply[c, Power[Multiply[d, x], -1]]]"]),
             (70, ["x", "Add[1, Multiply[Multiply[-1, 1], Power[Multiply[Power[a, 2], Power[x, 2]], -1]]]"]),
+            (77, ["Add[Add[-1, Multiply[a, c]], Multiply[Multiply[b, c], x]]"]),
+            (79, ["Add[Add[-1, Multiply[a, c]], Multiply[Multiply[b, c], x]]"]),
+            (80, ["Add[Add[-1, a], Multiply[b, x]]", "Add[Add[1, Multiply[-1, a]], Multiply[Multiply[-1, b], x]]"]),
         )),
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m", _NO_POWER, (
             (39, ["x", "Add[1, Multiply[Multiply[-1, Power[a, 2]], Power[x, 2]]]"]),
