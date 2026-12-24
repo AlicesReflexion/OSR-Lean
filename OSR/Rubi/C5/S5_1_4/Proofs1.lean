@@ -1014,6 +1014,9 @@ macro_rules
 def rule6_sourceNondegenerate : CRule :=
   { rule6_source with
     id := rule6_source.id ++ "_nondegenerate"
+    result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "d") (.int (-1)))) (.var "osrIntegral1"))
+    integrals := [("osrIntegral1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app2 .mul (.app1 .cos (.var "x")) (.app1 .sin (.var "x"))) (.int (-1)))))]
+    substs := [("osrIntegral1", (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))]
     conditions := [(.eq (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_z 2)) (Toolkit.Statements.Helpers.integrationBounds_v "d")) (Toolkit.Statements.Helpers.integrationBounds_v "e")) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n")
     (Toolkit.Statements.Helpers.integrationBounds_z 0))] ++ [.ne (.var "c") (.int 0)] }
 
