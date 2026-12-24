@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `62bdb17d`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `961e0a4e`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -595,16 +595,6 @@ Generated from the status at `62bdb17d`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_5_2.Proofs2](units/C7.S7_5_2.Proofs2.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 5 | 1 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs3](units/C7.S7_5_2.Proofs3.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs4](units/C7.S7_5_2.Proofs4.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 3 / 1 | open |
-| [C8.S8_1.Proofs5](units/C8.S8_1.Proofs5.md) | 8.1 Error functions | 1 | 1 / 0 / 0 | open |
-| [C8.S8_2.Proofs5](units/C8.S8_2.Proofs5.md) | 8.2 Fresnel integral functions | 1 | 1 / 0 / 0 | open |
-| [C8.S8_3.Proofs](units/C8.S8_3.Proofs.md) | 8.3 Exponential integral functions | 2 | 0 / 1 / 1 | open |
-| [C8.S8_4.Proofs5](units/C8.S8_4.Proofs5.md) | 8.4 Trig integral functions | 1 | 1 / 0 / 0 | open |
-| [C8.S8_5.Proofs5](units/C8.S8_5.Proofs5.md) | 8.5 Hyperbolic integral functions | 1 | 1 / 0 / 0 | open |
-| [C8.S8_6.Proofs](units/C8.S8_6.Proofs.md) | 8.6 Gamma functions | 1 | 0 / 1 / 0 | open |
-| [C8.S8_8.Proofs](units/C8.S8_8.Proofs.md) | 8.8 Polylogarithm function | 1 | 0 / 0 / 1 | open |
-| [C8.S8_9.Proofs2](units/C8.S8_9.Proofs2.md) | 8.9 Product logarithm function | 1 | 1 / 0 / 0 | open |
-| [C8.S8_9.Proofs4](units/C8.S8_9.Proofs4.md) | 8.9 Product logarithm function | 3 | 0 / 1 / 2 | open |
-| [C8.S8_9.Proofs6](units/C8.S8_9.Proofs6.md) | 8.9 Product logarithm function | 3 | 0 / 3 / 0 | open |
 | [C9.S9_1.Proofs](units/C9.S9_1.Proofs.md) | 9.1 Derivative integration rules | 5 | 3 / 1 / 1 | open |
 | [C9.S9_1List.Proofs](units/C9.S9_1List.Proofs.md) | 9.1 Integrand simplification rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_2.Proofs](units/C9.S9_2.Proofs.md) | 9.2 Piecewise linear functions | 13 | 1 / 8 / 4 | open |
