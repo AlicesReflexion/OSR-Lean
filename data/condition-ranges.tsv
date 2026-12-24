@@ -764,8 +764,6 @@ integration.release4173_1_1_3_2_r97_nondegenerate	added	Or[Or[Or[IntegerQ[Multip
 integration.release4173_1_1_3_2_r97_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[b, 0]]	can have no value	not examined	
 integration.rubi_1_2_2_3_r98	all	NeQ[Rt[Multiply[-1, c, Power[a, -1]], 2], 0]; GtQ[a, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the condition says the same as c/a < 0. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_2_2_3_r98	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are left out.
-integration.rubi_7_2_4_r23	all	NeQ[Add[p, 1], 0]; EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[Multiply[-1, c], d2]]	-	-	RUBI's tests only choose between rules.
-integration.rubi_7_2_4_r23	*	-	exact	exact	
 integration.rubi_1_2_2_1_r6	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_2_2_1_r6	*	-	exact	exact	
 integration.rubi_1_2_2_1_r7	all	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
@@ -3895,3 +3893,120 @@ integration.rubi_7_1_3_r13	follows	IntegerQ[Add[p, Multiply[-1, q]]]	yes	yes	p a
 integration.rubi_7_1_4_r27	follows	IntegerQ[Add[p, Multiply[-1, q]]]	yes	yes	p and q are half-integers, so their difference is an integer.
 integration.rubi_7_1_3_r12	follows	GtQ[Power[d, 2], 0]	-	yes	The square of a positive number is positive.
 integration.rubi_7_1_4_r26	follows	GtQ[Power[d, 2], 0]	-	yes	The square of a positive number is positive.
+integration.rubi_7_2_3_r6	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r6	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r6	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r7	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r7	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[d1, 0]; NeQ[d2, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r7	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r8	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r8	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[Multiply[2, p], 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r8	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r9	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r9	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[Multiply[2, p], 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r9	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r10	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r10	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]	-	-	RUBI's tests only choose between rules. The formula holds for every n. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r10	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r11	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]	-	-	RUBI's tests only choose between rules. The formula holds for every n. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r11	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r12	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r12	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r12	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r13	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r13	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r13	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r15	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r15	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_3_r15	*	-	sufficient	sufficient	
+integration.rubi_7_2_3_r16	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_3_r16	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; IntegerQ[Add[p, Power[2, -1]]]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0. p + 1/2 has to be an integer: the new integrand has the power of a product, which over ℂ is not the product of the powers for another exponent.
+integration.rubi_7_2_3_r16	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r3	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r3	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r3	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r4	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r4	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r6	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r6	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r6	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r7	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r7	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; EqQ[Add[m, Multiply[2, p], 3], 0]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r7	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r9	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r9	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; IntegerQ[p]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r9	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r11	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[m, 1], 0]; NeQ[d1, 0]; NeQ[d2, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r11	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r12	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r12	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[m, 2], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r12	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r13	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r13	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[m, 2], 0]; NeQ[d1, 0]; NeQ[d2, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r13	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r14	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r14	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r15	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r15	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r15	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r16	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r16	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r16	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r17	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r17	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r17	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r18	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r18	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r18	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r19	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r19	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r19	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r20	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r20	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r20	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r21	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r21	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r21	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r22	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r22	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r22	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r23	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r23	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[p, 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r23	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r24	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r24	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r24	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r25	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r25	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[m, Multiply[2, p], 1], 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r25	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r26	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r26	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; EqQ[Add[m, Multiply[2, p], 1], 0]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r26	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r27	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r27	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; EqQ[Add[m, Multiply[2, p], 1], 0]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r27	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r28	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r28	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r28	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r29	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r29	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; IntegerQ[Add[p, Power[2, -1]]]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0. p + 1/2 has to be an integer: the new integrand has the power of a product, which over ℂ is not the product of the powers for another exponent.
+integration.rubi_7_2_4_r29	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r30	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r30	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[m, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r30	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r31	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r31	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[m, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r31	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r36	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r36	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r37	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_2_4_r37	all	EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[-1, c, d2]]; NeQ[Add[n, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value. Where arccosh(c x) has a value near x, c is not 0.
+integration.rubi_7_2_4_r37	*	-	sufficient	sufficient	
+integration.rubi_7_2_4_r12	added	NeQ[Add[m, 2], 0]	has no value	has no value	For n = 1 RUBI's tests allow m = -2, and the result divides by m + 2.
+integration.rubi_7_2_4_r13	added	NeQ[Add[m, 2], 0]	has no value	has no value	For n = 1 RUBI's tests allow m = -2, and the result divides by m + 2.
+integration.rubi_7_2_4_r7	follows	NeQ[Add[m, 1], 0]	yes	yes	m + 2 p + 3 = 0, so m = -1 would mean p = -1, which RUBI's test excludes.
