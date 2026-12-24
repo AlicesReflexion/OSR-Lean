@@ -110,9 +110,7 @@ def rule18 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b"]
-  conditions := [.ge (.int 0) (.var "a"),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := [.ne (.var "a") (.int 0)]
   priority := 19652
   description := "RUBI 1.1.3.1 #21"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:21" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p.m#21"
