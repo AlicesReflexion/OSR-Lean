@@ -10,6 +10,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 
 | File | About |
 |---|---|
+| [`AddedTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AddedTerm.lean) | A rule for `0 D + F` gives one for `F`: the term `D` carries what a cut leaves out. |
 | [`AffineSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSubstitution.lean) | The substitution `y = a + b x`. |
 | [`Algebraic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Algebraic.lean) | Powers of sums, products, and conjugates. |
 | [`AmplitudeIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AmplitudeIntegral.lean) | Integrals in an amplitude. |
@@ -101,6 +102,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocalFactor.lean) | Substitutions with a factor that is constant only near each point. |
 | [`LogAbs.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogAbs.lean) | `ln\|v\|` over ℝ. |
 | [`LogIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogIntegral.lean) | Lemmas for the rules with `LogIntegral`. |
+| [`LogarithmDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmDerivatives.lean) | Derivatives over ℝ of `ln \|u\|` for the rules with inverse functions. |
 | [`LogarithmProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmProducts.lean) | Products with logarithms of linear and quadratic functions, and corrected rules. |
 | [`Logarithmic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Logarithmic.lean) | Splitting logarithms, and constant factors of their arguments. |
 | [`MathlibImports.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MathlibImports.lean) | The Mathlib modules proofs and lemmas import (see scripts/rename_v2/apply.py). |
@@ -138,6 +140,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReadsDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReadsDerivative.lean) | The predicates "agree" and "differentiable", and the derivative of an unknown function of `x`: what a rule with these heads means in an interpretation. |
 | [`RealDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealDerivatives.lean) | Strict derivatives of real functions used by the symbolic derivative. |
 | [`RealPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPowers.lean) | Real powers of powers with arbitrary bases. |
+| [`RealRootSigns.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRootSigns.lean) | Square roots and powers over ℝ where the sign of a constant factor matters. |
 | [`RealRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRule.lean) | Substitution rules over ℝ, one point at a time. |
 | [`RealTrigRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealTrigRule.lean) | Substitutions with a factor `√(cos² w) / cos w`, over ℝ. |
 | [`ReciprocalSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalSubstitution.lean) | The substitution `y = 1/x`. |
@@ -175,6 +178,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`TrinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialProducts.lean) | Products of powers of `a + b x + c x²` and `a + b x² + c x⁴`: domains, signs, and corrected rules. |
 | [`TrinomialSupport.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialSupport.lean) | Support for the trinomial proofs of section 1.2.3, with their global `simp` lemmas. |
 | [`WeakerConditions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeakerConditions.lean) | A rule follows from a rule with the same statement and weaker conditions. |
+| [`WeightedPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeightedPower.lean) | Derivatives of `(d + e x²) ^ p (a + b arcsin (c x)) ^ n` and its relatives. |
 
 ## Lemmas of a section or a chapter
 
