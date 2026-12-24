@@ -48,6 +48,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Elliptic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Elliptic.lean) | Lemmas for the rules with `EllipticF` and `EllipticE`. |
 | [`EllipticArc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticArc.lean) | `EllipticF` and `EllipticE` at the amplitudes `arcsin (w x)` and `arctan (w x)`. |
 | [`EllipticPi.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPi.lean) | `EllipticPi` in proofs of rules, over ℝ. |
+| [`EllipticPiComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiComplex.lean) | `EllipticPi` in proofs of rules, over ℂ. |
 | [`EllipticPiReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiReal.lean) | Sums of an arctangent and an elliptic integral of the third kind, over ℝ. |
 | [`EllipticRatio.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticRatio.lean) | The amplitude `arcsin √((c + d)(a + b k)/((a + b)(c + d k)))`, over ℝ. |
 | [`EllipticReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticReal.lean) | Elliptic integrals over ℝ at a differentiable amplitude. |
