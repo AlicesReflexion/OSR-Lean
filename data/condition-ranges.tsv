@@ -2965,12 +2965,10 @@ integration.rubi_1_2_1_3_r87	*	-	-	sufficient
 integration.rubi_1_2_1_2_r86	all	EqQ[Add[Multiply[b, d], Multiply[a, e]], 0]; EqQ[Add[Multiply[c, d], Multiply[b, e]], 0]; IntegerQ[Add[m, Multiply[-1, p], 1]]; NeQ[e, 0]; NeQ[a, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_2_r86	*	-	-	sufficient	
 integration.rubi_1_1_3_2_r24	all	Defined[Log[b]]; NeQ[b, 0]; NeQ[c, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_1_3_2_r24	follows	Defined[Log[b]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
-integration.rubi_1_1_3_2_r24	added	Defined[Log[b]]	has no value	-	
+integration.rubi_1_1_3_2_r24	follows	Defined[Log[b]]	yes	yes	b/a > 0, together with a value of (a + b x^2)^(5/4) over ℝ, gives b > 0. Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_1_3_2_r24	*	-	-	sufficient	
 integration.rubi_1_1_3_2_r21	all	Defined[Log[b]]; NeQ[b, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_1_3_2_r21	follows	Defined[Log[b]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
-integration.rubi_1_1_3_2_r21	added	Defined[Log[b]]	has no value	-	
+integration.rubi_1_1_3_2_r21	follows	Defined[Log[b]]	yes	yes	b/a > 0, together with a value of (a + b x^4)^(5/4) over ℝ, gives b > 0. Over ℂ, ln has a value at every number that is not 0.
 integration.rubi_1_1_3_2_r21	*	-	-	sufficient	
 integration.rubi_1_2_2_3_r47	all	NeQ[d, 0]; NeQ[e, 0]; NeQ[a, 0]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_2_2_3_r47	*	-	-	sufficient	

@@ -234,14 +234,6 @@ macro_rules
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
-open Lean.Parser.Tactic
-local syntax "project" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-variable {K : Type} [NontriviallyNormedField K] [CharZero K]
-
-section
 open OSR OSR.Calculus
 
 def rule10_nondegenerate : CRule := {rule10 with

@@ -111,6 +111,8 @@ theorem rule16_nondegenerate_real : rule16_nondegenerate.Holds .real := scaled (
 
 theorem rule16_nondegenerate_complex : rule16_nondegenerate.Holds .complex := scaled (C:=_root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff3) (by decide) (r141c16Nondeg_weighted _)
 
+end
+
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
@@ -455,7 +457,8 @@ theorem rule16_nondegenerate_fractional_real : rule16_nondegenerate.HoldsF .real
 theorem rule16_nondegenerate_fractional_complex : rule16_nondegenerate.HoldsF .complex :=
   r141c16Nondeg_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
-omit [CharZero 𝕜] in
+end
+
 end OSR.Rubi.S1_4_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
