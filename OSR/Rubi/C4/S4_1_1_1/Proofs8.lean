@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C4.S4_1_1_1.Proofs1
+public import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

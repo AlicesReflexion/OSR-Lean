@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C3.S3_5.Proofs2
+public import OSR.Toolkit.BasePowers
 
 @[expose] public section
 noncomputable section

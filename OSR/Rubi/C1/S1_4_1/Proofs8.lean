@@ -2,6 +2,12 @@ module
 
 public import OSR.Rubi.C1.S1_4_1.Proofs1
 public import OSR.Rubi.C1.S1_4_1.Proofs2
+public import OSR.Toolkit.BranchCutResult
+public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.OpenSubstitution
+public import OSR.Toolkit.OppositeArguments
+public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

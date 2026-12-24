@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.C3.S3_2_3.Proofs
+public import OSR.Toolkit.InverseFunctionPowers
+public import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.C3.S3_1_2.Proofs
+public import OSR.Toolkit.FactorReduction
+public import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

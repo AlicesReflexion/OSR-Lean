@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_2.Proofs2
+public import OSR.Toolkit.OpenSubstitution
 
 @[expose] public section
 noncomputable section
