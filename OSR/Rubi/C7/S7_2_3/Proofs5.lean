@@ -409,7 +409,7 @@ theorem rule12_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (hc : Co
   read_rule at hq hF ht ⊢
   have he := hq
   have hN : ∀ᶠ v in 𝓝 t, I.fnDefined .arccosh (env "c" * v) := hF.mono fun v hv => by tauto
-  have hh := fun n : ℤ => three_halves_ne_int (𝕜 := 𝕜) n
+  have hh := fun n : ℤ => three_halves_ne_cast (𝕜 := 𝕜) n
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccosh (env "c" * t)) (env "n") := by tauto
   have hz1 : P.powDefined (env "d" + env "e" * t ^ 2) (3 * 2⁻¹) := by tauto
   clear hh
@@ -498,7 +498,7 @@ theorem rule13_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (hc : Co
   read_rule at hq hF ht ⊢
   obtain ⟨h₁, h₂⟩ := hq
   have hN : ∀ᶠ v in 𝓝 t, I.fnDefined .arccosh (env "c" * v) := hF.mono fun v hv => by tauto
-  have hh := fun n : ℤ => three_halves_ne_int (𝕜 := 𝕜) n
+  have hh := fun n : ℤ => three_halves_ne_cast (𝕜 := 𝕜) n
   have hw : P.powDefined (env "a" + env "b" * I.fn .arccosh (env "c" * t)) (env "n") := by tauto
   have hz1 : P.powDefined (env "d1" + env "e1" * t) (3 * 2⁻¹) := by tauto
   have hz2 : P.powDefined (env "d2" + env "e2" * t) (3 * 2⁻¹) := by tauto

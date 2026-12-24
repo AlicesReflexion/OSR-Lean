@@ -175,7 +175,7 @@ theorem cube_of_sq {A x : 𝕜} (h : A ^ 2 = x) : A ^ 3 = A * x := by rw [← h]
 /-- A fourth power, from the square. -/
 theorem fourth_of_sq {A x : 𝕜} (h : A ^ 2 = x) : A ^ 4 = x ^ 2 := by rw [← h]; ring
 
-private theorem root_comp (ic : InvCalc I) {f : 𝕜 → 𝕜} {f' : 𝕜} (hf : HasDerivAt f f' t) (h : I.rootDefined (f t) 2)
+theorem root_comp (ic : InvCalc I) {f : 𝕜 → 𝕜} {f' : 𝕜} (hf : HasDerivAt f f' t) (h : I.rootDefined (f t) 2)
     (h0 : f t ≠ 0) : HasDerivAt (fun v => I.root (f v) 2) (2⁻¹ * (I.root (f t) 2)⁻¹ * f') t :=
   (ic.root (f t) h h0).comp t hf
 

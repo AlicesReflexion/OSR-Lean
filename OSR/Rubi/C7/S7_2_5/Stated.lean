@@ -35,7 +35,11 @@ def rule20 : CRule where
   integrals := [("I1",(Toolkit.Statements.lp46HyperRules_mul (Toolkit.Statements.lp46HyperRules_pow (Toolkit.Statements.lp46HyperRules_add (.var "a") (Toolkit.Statements.lp46HyperRules_mul (.var "b") (.var "x"))) (.var "n")) (Toolkit.Statements.lp46HyperRules_pow (Toolkit.Statements.lp46HyperRules_add (Toolkit.Statements.lp46HyperRules_mul (.var "c") (.var "f")) (Toolkit.Statements.lp46HyperRules_mul (.var "g") (cosh (.var "x")))) (.var "m"))))]
   substs := [("I1",(acosh (Toolkit.Statements.lp46HyperRules_mul (.var "c") (.var "x"))))]
   independent := ["a", "b", "c", "d1", "d2", "e1", "e2", "f", "g", "m", "n"]
-  conditions := [.eq (Toolkit.Statements.lp46HyperRules_add (.var "e1") (Toolkit.Statements.lp46HyperRules_mul (Toolkit.Statements.lp46HyperRules_mul (.int (-1)) (.var "c")) (.var "d1"))) (.int (0)), .eq (Toolkit.Statements.lp46HyperRules_add (.var "e2") (Toolkit.Statements.lp46HyperRules_mul (.var "c") (.var "d2"))) (.int (0)), .int (.var "m"), .gt (.var "d1") (.int (0)), .gt (.int (0)) (.var "d2"), .or (.gt (.var "m") (.int (0))) (.int (.var "n")), .or (.gt (.var "m") (.int (0))) (.gt (.var "n") (.int (0)))]
+  conditions := [.eq (.app2 .add (.var "e1") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d1"))) (.int 0),
+    .eq (.app2 .add (.var "e2") (.app2 .mul (.var "c") (.var "d2"))) (.int 0),
+    .gt (.var "d1") (.int 0),
+    .gt (.int 0) (.var "d2"),
+    .or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 6486
   description := "Rubi 7.2.5 cell 20 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp46HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#20", license := some "MIT"}]}
@@ -58,7 +62,7 @@ def rule1_source : CRule where
     "x"))) (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "d")) (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "e") (.app1 .cosh (Toolkit.Statements.Helpers.integrationBounds_v "x")))) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))))]
   substs := [("osrIntegral1", (.app1 .arccosh (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
   independent := ["a", "b", "c", "d", "e", "n"]
-  conditions := [(Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0))]
+  conditions := []
   priority := 106320
   description := "RUBI 7.2.5, source rule 1 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationBounds_source "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:1"
@@ -200,8 +204,7 @@ def rule4 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .sinh (.var "x"))) (.pow (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.var "e") (.app1 .cosh (.var "x")))) (.var "m"))))]
   substs := [("I1", (.app1 .arccosh (.app2 .mul (.var "c") (.var "x"))))]
   independent := ["d", "e", "m", "a", "b", "c", "n"]
-  conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0)]
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 207201
   description := "RUBI 7.2.5 #4"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:4" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#4"
@@ -239,15 +242,7 @@ def rule17 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.var "x"))) (.int 2)) (.app2 .root (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.var "x"))) (.int 2))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))))))]
   independent := ["f", "g", "m", "d1", "e1", "p", "d2", "e2", "a", "b", "c", "n"]
-  conditions := [.eq (.app2 .add (.var "e1") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d1"))) (.int 0),
-    .eq (.app2 .add (.var "e2") (.app2 .mul (.var "c") (.var "d2"))) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .gt (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))) (.int 0),
-    .gt (.var "d1") (.int 0),
-    .gt (.int 0) (.var "d2"),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0)]
+  conditions := [.nint (.var "p")]
   priority := 207213
   description := "RUBI 7.2.5 #11"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:11" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n.m#11"

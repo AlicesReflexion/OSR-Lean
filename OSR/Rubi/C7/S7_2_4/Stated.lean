@@ -73,8 +73,7 @@ def rule2_source : CRule where
     "x"))))]
   substs := [("osrIntegral1", (.app1 .arccosh (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
   independent := ["a", "b", "c", "d", "e", "n"]
-  conditions := [(.eq (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_z 2)) (Toolkit.Statements.Helpers.integrationBounds_v "d")) (Toolkit.Statements.Helpers.integrationBounds_v "e")) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n")
-    (Toolkit.Statements.Helpers.integrationBounds_z 0))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)]
   priority := 106271
   description := "RUBI 7.2.4, source rule 2 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationBounds_source "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:2"
@@ -93,8 +92,7 @@ def rule5_source : CRule where
     (Toolkit.Statements.Helpers.integrationBounds_v "x")) (.app1 .sinh (Toolkit.Statements.Helpers.integrationBounds_v "x"))) (Toolkit.Statements.Helpers.integrationBounds_z (-1)))))]
   substs := [("osrIntegral1", (.app1 .arccosh (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
   independent := ["a", "b", "c", "d", "e", "n"]
-  conditions := [(.eq (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_z 2)) (Toolkit.Statements.Helpers.integrationBounds_v "d")) (Toolkit.Statements.Helpers.integrationBounds_v "e")) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n")
-    (Toolkit.Statements.Helpers.integrationBounds_z 0))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)]
   priority := 106274
   description := "RUBI 7.2.4, source rule 5 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationBounds_source "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:5"
@@ -115,8 +113,8 @@ def rule39_source : CRule where
     "x")) (Toolkit.Statements.Helpers.integrationBounds_v "m"))))]
   substs := [("osrIntegral1", (.app1 .arccosh (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
   independent := ["a", "b", "c", "d", "e", "m", "n"]
-  conditions := [(.eq (Toolkit.Statements.Helpers.integrationBounds_add (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_pow (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_z 2)) (Toolkit.Statements.Helpers.integrationBounds_v "d")) (Toolkit.Statements.Helpers.integrationBounds_v "e")) (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n")
-    (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m"))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
+    .or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 106304
   description := "RUBI 7.2.4, source rule 32 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationBounds_source "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:32"
@@ -139,8 +137,9 @@ def rule40_source : CRule where
     "x")) (Toolkit.Statements.Helpers.integrationBounds_v "m"))))]
   substs := [("osrIntegral1", (.app1 .arccosh (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "x"))))]
   independent := ["a", "b", "c", "d1", "d2", "e1", "e2", "m", "n"]
-  conditions := [(.eq (Toolkit.Statements.Helpers.integrationBounds_v "e1") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_v "c") (Toolkit.Statements.Helpers.integrationBounds_v "d1"))), (.eq (Toolkit.Statements.Helpers.integrationBounds_v "e2") (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_mul (Toolkit.Statements.Helpers.integrationBounds_z (-1)) (Toolkit.Statements.Helpers.integrationBounds_v "c")) (Toolkit.Statements.Helpers.integrationBounds_v "d2"))),
-    (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "n")), (.gt (Toolkit.Statements.Helpers.integrationBounds_v "n") (Toolkit.Statements.Helpers.integrationBounds_z 0)), (Cond.int (Toolkit.Statements.Helpers.integrationBounds_v "m"))]
+  conditions := [.eq (.var "e1") (.app2 .mul (.var "c") (.var "d1")),
+    .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
+    .or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 106305
   description := "RUBI 7.2.4, source rule 33 (OSR legacy ID)"
   provenance := Toolkit.Statements.Helpers.integrationBounds_source "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:33"
@@ -482,16 +481,8 @@ def rule45 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["a", "b", "c", "d", "e", "n", "m", "p"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 2)),
-    .gt (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 2)) (.int 0),
-    .int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .or (.int (.var "m")) (.gt (.var "c") (.int 0)),
+    .ne (.var "b") (.int 0)]
   priority := 19387
   description := "RUBI 7.2.4 #38"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:38" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#38"
@@ -755,18 +746,8 @@ def rule46 : CRule where
   independent := ["m", "d1", "e1", "p", "d2", "e2", "a", "b", "c", "n"]
   conditions := [.eq (.var "e1") (.app2 .mul (.var "c") (.var "d1")),
     .eq (.var "e2") (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d2")),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))),
-    .gt (.app2 .add (.var "p") (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))) (.int 0),
-    .int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .ne (.var "d1") (.int 0),
-    .ne (.var "e1") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "d2") (.int 0),
-    .ne (.var "e2") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .or (.int (.var "m")) (.gt (.var "c") (.int 0)),
+    .ne (.var "b") (.int 0)]
   priority := 207185
   description := "RUBI 7.2.4 #39"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n:39" "7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.4 (f x)^m (d+e x^2)^p (a+b arccosh(c x))^n.m#39"
