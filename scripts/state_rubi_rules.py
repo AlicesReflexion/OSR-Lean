@@ -562,6 +562,14 @@ _TAKEN_OUT = ("the new integral has a power of the listed expression, which has 
               "negative real number, unless the exponent is an integer, although the integrand can have one there.")
 _NO_POWER = " So the exclusion is necessary when the exponent is not an integer; for an integer exponent it is not."
 _FIXED_POWER = " The exponent is not an integer, so the exclusion is necessary."
+_W_NO_VALUE = " The result has no value there, so the exclusion is necessary."
+_LN_JUMPS = " It jumps by 2 pi i there, so the exclusion is necessary."
+_W_EI = ("the result contains ExpIntegralEi[{0}] with W = {1}, which has no value over C where its argument is a "
+         "negative real number, although the integrand has a value there.")
+_W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
+            "negative real number (unless s is a positive integer), although the integrand has a value there.")
+_W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
+         "ProductLog[a x^n] is a negative real number, although the integrand has a value there.")
 BRANCH_CUTS = {
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
@@ -936,6 +944,27 @@ BRANCH_CUTS = {
         "the result contains the logarithm of ProductLog[a x], which has no value over R where "
         "a x < 0 and is not continuous over C where ProductLog[a x] is a negative real number, "
         "although the integrand has a value there."),
+    **{f"rubi:8 Special functions/8.9 Product logarithm function:{n}": ([], [e], why, _LN_JUMPS if n == 33 else _W_NO_VALUE) for n, e, why in (
+        (14, "ProductLog[Add[a, Multiply[b, x]]]", _W_EI.format("W", "ProductLog[a + b x]")),
+        (18, "Multiply[-1, ProductLog[Add[a, Multiply[b, x]]]]", _W_GAMMA.format("-ProductLog[a + b x]")),
+        (23, "Multiply[-1, p, ProductLog[Multiply[a, Power[x, n]]]]", _W_EI.format("-p W", "ProductLog[a x^n]")),
+        (32, "Multiply[-1, Add[m, 1], ProductLog[Multiply[a, x]]]", _W_GAMMA.format("-(m + 1) ProductLog[a x]")),
+        (33, "ProductLog[Multiply[a, Power[x, n]]]", _W_LN),
+        (37, "Multiply[-1, p, ProductLog[Multiply[a, Power[x, n]]]]", _W_EI.format("-p W", "ProductLog[a x^n]")),
+        (42, "Multiply[-1, Add[m, 1], ProductLog[Multiply[a, x]]]", _W_GAMMA.format("-(m + 1) ProductLog[a x]")))},
+    "rubi:8 Special functions/8.3 Exponential integral functions:11": (
+        [], ["x", "Multiply[-1, b, x]"],
+        "the result contains ln(x), which is not continuous over C on the negative real axis, and ExpIntegralE[1, -b x], "
+        "which has no value where -b x is a negative real number, although the integrand has a value there.",
+        " On the first cut the result jumps by a constant that is not 0 (ln(x) jumps by 2 pi i, and its factor "
+        "ExpIntegralEi[b x] + ExpIntegralE[1, -b x] is pi i or -pi i), and on the second the integral that remains has no "
+        "value, so both exclusions are necessary."),
+    "rubi:8 Special functions/8.8 Polylogarithm function:12": (
+        [], ["Add[d, Multiply[e, x]]"],
+        "the result contains ln(d + e x), which is not continuous over C where d + e x is a negative real number, "
+        "although the integrand has a value there.",
+        " The logarithm jumps by 2 pi i there, and no other term of the result makes up for it, so the exclusion "
+        "is necessary."),
 }
 
 # Rules that hold except at isolated points (`CRule.excluded`):
@@ -1180,7 +1209,7 @@ EXCLUDED_POINTS = {
         "integral; it has no value here where a + b x = 0, although Gamma[n, a + b x] has one there "
         "for n = 1, 2, …."),
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}": _BY_PARTS_LINEAR
-       for n in (11, 13, 15, 18, 23, 24)},
+       for n in (11, 12, 13, 15, 18, 23, 24)},
     "rubi:8 Special functions/8.6 Gamma functions:18": (
         [_LOGARITHM],
         "RUBI integrates Gamma[p, u] by parts, which leaves u^(p - 1) in the residual integral; it "

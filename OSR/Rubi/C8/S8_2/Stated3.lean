@@ -19,11 +19,9 @@ open OSR OSR.Calculus OSR.Rubi.Stated.Common
 /-- RUBI 8.2 #53 -/
 def rule53 : CRule where
   id := "integration.rubi_8_2_r53"; legacyId := some "rubi:8 Special functions/8.2 Fresnel integral functions:53"
-  shape := .antiderivSubst; x := "x"
+  shape := .antideriv; x := "x"
   body := (.app2 .mul (.fn "F" (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))])) (.pow (.var "x") (.int (-1))))
-  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "I1"))
-  integrals := [("I1", (.fn "F" (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))])))]
-  substs := [("I1", (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))]
+  result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.fn "F" (.args [(.app2 .mul (.var "d") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))])))
   independent := ["d", "a", "b", "c", "n"]
   conditions := [.ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0),

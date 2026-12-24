@@ -28,6 +28,7 @@ def rule14 : CRule where
   independent := ["a", "b", "d"]
   conditions := [.ne (.var "b") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]))]
   priority := 208055
   description := "RUBI 8.9 #14"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:14" "8 Special functions/8.9 Product logarithm function.m#14"
@@ -46,6 +47,7 @@ def rule18 : CRule where
     .ne (.var "b") (.int 0),
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .mul (.int (-1)) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))])))]
   priority := 208059
   description := "RUBI 8.9 #18"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:18" "8 Special functions/8.9 Product logarithm function.m#18"
@@ -86,6 +88,7 @@ def rule23 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.int (-1)) (.var "p")) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))]
   priority := 208064
   description := "RUBI 8.9 #23"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:23" "8 Special functions/8.9 Product logarithm function.m#23"
@@ -103,6 +106,7 @@ def rule32 : CRule where
   conditions := [.nint (.var "m"),
     .ne (.var "d") (.int 0),
     .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))]
   priority := 208073
   description := "RUBI 8.9 #32"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:32" "8 Special functions/8.9 Product logarithm function.m#32"
@@ -142,6 +146,7 @@ def rule37 : CRule where
     .ne (.var "n") (.int 0),
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.int (-1)) (.var "p")) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))])))]
   priority := 208078
   description := "RUBI 8.9 #37"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:37" "8 Special functions/8.9 Product logarithm function.m#37"
@@ -162,6 +167,7 @@ def rule42 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.int 1))) (.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.var "x"))])))]
   priority := 208083
   description := "RUBI 8.9 #42"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:42" "8 Special functions/8.9 Product logarithm function.m#42"
