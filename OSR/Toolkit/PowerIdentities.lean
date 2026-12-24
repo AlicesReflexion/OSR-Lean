@@ -20,6 +20,8 @@ open OSR OSR.Calculus OSR.FractionalPower
 /-- Identities of powers that hold wherever the powers have a value. -/
 structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
   one : I.lt 0 1
+  pos : ∀ k p, I.lt 0 k → P.powDefined k p
+  pos_inv : ∀ k, I.lt 0 k → I.lt 0 k⁻¹
   /-- A power of an inverse. -/
   inv : ∀ u p, P.powDefined u p → P.powDefined u⁻¹ (-p) ∧ P.pow u⁻¹ (-p) = P.pow u p
   /-- A power of a difference of two squares. -/
@@ -36,6 +38,8 @@ structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : Pow
 theorem PowerIdentities.realWith (E : Ext ℝ) :
     PowerIdentities (Interp.real.withExt E) (PowerExt.realWith E) where
   one := one_pos (α := ℝ)
+  pos _ _ h := .inl h
+  pos_inv _ h := inv_pos (G₀ := ℝ).2 h
   inv u p h := by
     rcases h with h | ⟨h, k, rfl⟩
     · refine ⟨.inl (inv_pos.2 h), ?_⟩
@@ -120,11 +124,20 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
     refine ⟨Complex.zero_im, Complex.one_im, ?_⟩
     rw [Complex.zero_re, Complex.one_re]
     exact one_pos
+  pos k p h := by
+    obtain ⟨r, hr, rfl⟩ := exists_real_of_pos h
+    exact .inl (Complex.ofReal_mem_slitPlane.2 hr)
+  pos_inv k h := by
+    obtain ⟨r, hr, rfl⟩ := exists_real_of_pos h
+    rw [← Complex.ofReal_inv]
+    refine ⟨Complex.zero_im, Complex.ofReal_im _, ?_⟩
+    rw [Complex.zero_re, Complex.ofReal_re]
+    exact inv_pos.2 hr
   inv u p h := by
     rcases h with h | ⟨h, k, rfl⟩
     · have hs : u⁻¹ ∈ Complex.slitPlane := by
         rw [Complex.mem_slitPlane_iff_arg, Complex.arg_inv,
-          if_neg (Complex.slitPlane_arg_ne_pi h)]
+          ite_eq_right (Complex.slitPlane_arg_ne_pi h)]
         exact ⟨fun e => by linarith [Complex.neg_pi_lt_arg u],
           inv_ne_zero (Complex.slitPlane_ne_zero h)⟩
       refine ⟨.inl hs, ?_⟩
@@ -178,7 +191,7 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
         have n1 := Complex.slitPlane_ne_zero h1
         have n2 := Complex.slitPlane_ne_zero h2
         have e := Complex.arg_inv ((r : ℂ) + u)
-        rw [if_neg (Complex.slitPlane_arg_ne_pi h2)] at e
+        rw [ite_eq_right (Complex.slitPlane_arg_ne_pi h2)] at e
         rw [← e] at h
         have hs : u * ((r : ℂ) + u)⁻¹ ∈ Complex.slitPlane := by
           rw [Complex.mem_slitPlane_iff_arg]
