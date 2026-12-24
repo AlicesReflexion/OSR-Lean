@@ -71,6 +71,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExponentialRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRoot.lean) | The substitution `y = F ^ (e (c + d x) / k)`. |
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
 | [`FactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorReduction.lean) | A factor with derivative zero in front of an integral. |
+| [`FactorSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorSlope.lean) | Locally constant factors of unknown functions. |
 | [`FreeFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FreeFactor.lean) | Rules with a free factor `ff[e, f]`, over ℝ. |
 | [`General.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/General.lean) | Lemmas used by several chapters: domains, derivatives, changes of variable, and integrand rewrites. |
 | [`GeneralRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/GeneralRoot.lean) | The substitution `y = u ^ (1/k)` for any base `u`. |
@@ -198,6 +199,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReductionFormula.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionFormula.lean) | Results with boundary terms and integrals. |
 | [`ReductionScale.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionScale.lean) | Constant factors and endpoints in reduction formulas. |
 | [`RootLeaves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootLeaves.lean) | More subexpressions for the substitution `y = u ^ (1/k)`. |
+| [`RootOfUnitySums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootOfUnitySums.lean) | Partial fractions of `1 / (1 - y^N)` over the roots of unity. |
 | [`RootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootSubstitution.lean) | The substitution `y = u ^ (1/k)`. |
 | [`RootsOfRealSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfRealSum.lean) | The product of two square roots whose arguments have a real sum. |
 | [`ScaledRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRoot.lean) | Powers of `x` in terms of a root of `c x`, over ℝ. |
@@ -215,6 +217,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`SquareRootCalc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRootCalc.lean) | Square roots, for both domains. |
 | [`Statements.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Statements.lean) | Expression abbreviations and source records used in rule statements. |
 | [`SubstitutionDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionDomain.lean) | Substitution rules whose substitution may have the derivative 0. |
+| [`SubstitutionOpenMap.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionOpenMap.lean) | Substitutions with an open map. |
 | [`SubstitutionPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionPowers.lean) | Substitutions `y = y(x)` in powers of an unknown function. |
 | [`SubstitutionRange.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRange.lean) | The exact range of a rule that substitutes `y = x ^ n / (a + b x ^ n)`. |
 | [`SubstitutionRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRule.lean) | Substitution rules, proved pointwise. |

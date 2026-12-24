@@ -43,11 +43,8 @@ def rule44 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.var "n") (.var "p")))) (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p"))))]
   independent := ["a", "b", "v0", "v1", "vn", "n", "p"]
   conditions := [.nint (.var "p"),
-    .int (.var "n"),
-    .gt (.int 0) (.var "n"),
     .ne (.var "v1") (.int 0),
     .ne (.var "vn") (.int 0),
-    .ne (.var "b") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208181
   description := "RUBI 9.4 #13"
@@ -65,12 +62,8 @@ def rule45 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.var "n") (.var "p")))) (.pow (.app2 .add (.app2 .mul (.var "b") (.pow (.var "x") (.var "m"))) (.app2 .mul (.var "a") (.pow (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.pow (.var "x") (.var "vn")))) (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p"))))]
   independent := ["a", "b", "m", "v0", "v1", "vn", "n", "p"]
   conditions := [.nint (.var "p"),
-    .int (.var "n"),
-    .gt (.int 0) (.var "n"),
     .ne (.var "v1") (.int 0),
     .ne (.var "vn") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "m") (.int 0),
     .int (.fn "k" (.args [(.var "p")]))]
   priority := 208182
   description := "RUBI 9.4 #14"

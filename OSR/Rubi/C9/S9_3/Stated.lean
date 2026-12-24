@@ -126,14 +126,7 @@ def rule65 : CRule where
   conditions := [.eq (.app2 .add (.var "a") (.var "d")) (.int 0),
     .eq (.app2 .add (.var "b") (.var "c")) (.int 0),
     .eq (.app2 .add (.var "m") (.var "n")) (.int 0),
-    .eq (.app2 .add (.var "p") (.var "q")) (.int 0),
-    .ne (.var "u") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0)]
+    .eq (.app2 .add (.var "p") (.var "q")) (.int 0)]
   priority := 208202
   description := "RUBI 9.4 #22"
   provenance := migrated "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:22" "9 Miscellaneous/9.4 Miscellaneous integration rules.m#22"

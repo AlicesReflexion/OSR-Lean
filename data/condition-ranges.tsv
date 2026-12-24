@@ -2700,6 +2700,29 @@ integration.rubi_9_3_r25	pattern	Defined[Rt[F, 2]]	-	-	The formula also holds fo
 integration.rubi_9_3_r25	added	Defined[Rt[F, 2]]	has no value	has no value	For a negative real F, F^v has a value where v is a constant integer, but F^y has values at integers y only, so the integral on the right has no value.
 integration.rubi_9_3_r8	pattern	-	-	-	The formula also holds for m = 0.
 integration.rubi_9_3_r9	pattern	-	-	-	The formula also holds for m = 0 and for n = 0.
+integration.rubi_9_4_r1	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]; NeQ[C, 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The exponent n can be any number.
+integration.rubi_9_4_r1	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	Then the quotient of the square roots is constant, and the result divides by 0.
+integration.rubi_9_4_r1	*	-	sufficient	sufficient	
+integration.rubi_9_4_r2	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[C, 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	-	-	The exponent n can be any number.
+integration.rubi_9_4_r2	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	Then the quotient of the square roots is constant, and the result divides by 0.
+integration.rubi_9_4_r2	*	-	sufficient	sufficient	
+integration.rubi_9_4_r22	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r9	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r10	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r11	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r11	Not[And[EqQ[a, 1], EqQ[m, 1]]]	-	-	-	The test only chooses between rules.
+integration.rubi_9_4_r13	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r13	ILtQ[n, 0]	-	-	-	The exponent n can be any number.
+integration.rubi_9_4_r14	pattern	-	-	-	The formula also holds where a parameter is 0.
+integration.rubi_9_4_r14	ILtQ[n, 0]	-	-	-	The exponent n can be any number.
+integration.rubi_9_3_r56	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_3_r56	IGtQ[Multiply[n, Power[2, -1]], 1]	IntegerQ[Multiply[n, Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI takes this rule for an even n > 2. The formula holds for n = 2 too.
+integration.rubi_9_4_r19	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_4_r19	IGtQ[Multiply[n, Power[2, -1]], 1]	IntegerQ[Multiply[n, Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI takes this rule for an even n > 2. The formula holds for n = 2 too.
+integration.rubi_9_3_r57	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_3_r57	IGtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]	IntegerQ[n]; GtQ[n, 0]	-	-	RUBI takes this rule for an odd n > 1. The formula holds for every positive integer n.
+integration.rubi_9_4_r20	pattern	-	-	-	The other conditions make a, b, and n different from 0.
+integration.rubi_9_4_r20	IGtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]	IntegerQ[n]; GtQ[n, 0]	-	-	RUBI takes this rule for an odd n > 1. The formula holds for every positive integer n.
 integration.release4173_1_1_1_3_r41	all	Defined[Log[c]]; NeQ[c, 0]; Defined[Log[e]]; NeQ[e, 0]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
 integration.release4173_1_1_1_3_r41	follows	Defined[Log[e]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.release4173_1_1_1_3_r41	added	Defined[Log[e]]	has no value	-	
