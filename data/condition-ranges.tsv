@@ -2723,6 +2723,71 @@ integration.rubi_9_3_r57	pattern	-	-	-	The other conditions make a, b, and n dif
 integration.rubi_9_3_r57	IGtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]	IntegerQ[n]; GtQ[n, 0]	-	-	RUBI takes this rule for an odd n > 1. The formula holds for every positive integer n.
 integration.rubi_9_4_r20	pattern	-	-	-	The other conditions make a, b, and n different from 0.
 integration.rubi_9_4_r20	IGtQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]], 0]	IntegerQ[n]; GtQ[n, 0]	-	-	RUBI takes this rule for an odd n > 1. The formula holds for every positive integer n.
+integration.rubi_3_2_1_r7	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_1_r7	*	-	-	sufficient	
+integration.rubi_3_2_1_r8	all	EqQ[Add[n, mn], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_1_r8	*	-	-	sufficient	
+integration.rubi_3_2_1_r9	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[d, f], Multiply[-1, c, g]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_1_r9	*	-	-	sufficient	
+integration.rubi_3_2_1_r10	all	EqQ[Add[n, mn], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[d, f], Multiply[-1, c, g]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_1_r10	*	-	-	sufficient	
+integration.log_ratio_over_linear	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[g, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.log_ratio_over_linear	*	-	-	sufficient	
+integration.release4173_3_2_1_r12	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[g, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.release4173_3_2_1_r12	*	-	-	sufficient	
+integration.rubi_3_2_1_r12	all	EqQ[Add[n, mn], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[g, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_1_r12	*	-	-	sufficient	
+integration.release4173_3_2_1_r13	all	EqQ[Add[n, mn], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[g, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.release4173_3_2_1_r13	*	-	-	sufficient	
+integration.rubi_3_2_1_r16	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n.
+integration.rubi_3_2_1_r16	*	-	sufficient	sufficient	
+integration.rubi_3_2_1_r18	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; EqQ[Add[Multiply[d, f], Multiply[-1, c, g]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n.
+integration.rubi_3_2_1_r18	*	-	sufficient	sufficient	
+integration.rubi_3_2_1_r19	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers.
+integration.rubi_3_2_1_r19	*	-	sufficient	sufficient	
+integration.rubi_3_2_1_r20	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n.
+integration.rubi_3_2_1_r20	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r2	all	EqQ[Add[n, mn], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; NeQ[m, -2]; NeQ[b, 0]; NeQ[d, 0]; NeQ[g, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every m except -2, and for every n except 0. n ≠ 0 and b c - a d ≠ 0 keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_2_r2	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r4	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; IntegerQ[m]; IntegerQ[q]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n.
+integration.rubi_3_2_2_r4	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r5	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; EqQ[Add[m, q, 2], 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. The factor in front of the new integral is locally constant.
+integration.rubi_3_2_2_r5	*	-	-	sufficient	
+integration.rubi_3_2_2_r6	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; EqQ[Add[m, q, 2], 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n. The factor in front of the new integral is locally constant.
+integration.rubi_3_2_2_r6	*	-	-	sufficient	
+integration.rubi_3_2_2_r8	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[n, 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; IntegerQ[q]; EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n.
+integration.rubi_3_2_2_r8	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r9	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; IntegerQ[q]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers.
+integration.rubi_3_2_2_r9	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r10	all	EqQ[Add[n, mn], 0]; IntegerQ[n]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; IntegerQ[m]; IntegerQ[q]	-	-	RUBI's tests only choose between rules. The formula holds for every p, not only for integers. n is an integer, so that u^n/v^n is (u/v)^n.
+integration.rubi_3_2_2_r10	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r18	IGtQ[p, 0]	FreeQ[p, x]	-	-	The formula holds for every p, not only for positive integers.
+integration.rubi_3_2_2_r18	pattern	-	-	-	The formula also holds for B = 0, for m = 0, and for n = 0.
+integration.rubi_3_2_2_r18	*	-	sufficient	sufficient	
+integration.rubi_3_2_2_r19	IGtQ[p, 0]	FreeQ[p, x]	-	-	The formula holds for every p, not only for positive integers.
+integration.rubi_3_2_2_r19	IGtQ[n, 0]	IntegerQ[n]	-	-	The formula also holds for n ≤ 0.
+integration.rubi_3_2_2_r19	pattern	-	-	-	The formula also holds for B = 0 and for m = 0.
+integration.rubi_3_2_2_r19	*	-	sufficient	sufficient	
+integration.log_product_over_linear	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]; NeQ[h, 0]	-	-	RUBI's tests only choose between rules. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.log_product_over_linear	*	-	-	sufficient	
+integration.release4173_3_2_3_r3	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]; NeQ[h, 0]	-	-	RUBI's tests only choose between rules. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.release4173_3_2_3_r3	*	-	-	sufficient	
+integration.log_square_product_over_linear	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]; NeQ[h, 0]	-	-	RUBI's tests only choose between rules. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.log_square_product_over_linear	*	-	-	sufficient	
+integration.release4173_3_2_3_r7	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]; NeQ[h, 0]	-	-	RUBI's tests only choose between rules. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.release4173_3_2_3_r7	*	-	-	sufficient	
+integration.rubi_3_2_3_r5	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]	-	-	The formula does not need b g - a h = 0: the difference of the logarithms is locally constant. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_3_r5	*	-	-	sufficient	
+integration.rubi_3_2_3_r9	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]	-	-	RUBI's tests only choose between rules. The difference of the logarithms is locally constant. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_3_r9	*	-	-	sufficient	
+integration.rubi_3_2_3_r13	all	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[p, 0]; NeQ[q, 0]; NeQ[r, 0]	-	-	P and Q may be any functions of x: the difference of the logarithms is locally constant. The conditions keep the argument of the logarithm from being a constant, which could be a negative number.
+integration.rubi_3_2_3_r13	*	-	-	sufficient	
+integration.rubi_3_2_3_r11	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[B, e, g], Multiply[-1, C, Add[Multiply[e, f], Multiply[d, g]]]], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; NeQ[C, 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula holds for every n and for b = 0. For e f - d g = 0 the result divides by 0.
+integration.rubi_3_2_3_r11	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
+integration.rubi_3_2_3_r11	*	-	sufficient	sufficient	
+integration.rubi_3_2_3_r12	all	EqQ[Add[Multiply[C, d, f], Multiply[-1, A, e, g]], 0]; EqQ[Add[Multiply[e, f], Multiply[d, g]], 0]; NeQ[f, 0]; NeQ[C, 0]; NeQ[e, 0]; NeQ[g, 0]	-	-	The formula holds for every n and for b = 0. For f = 0 the result divides by 0.
+integration.rubi_3_2_3_r12	added	NeQ[f, 0]	has no value	has no value	
+integration.rubi_3_2_3_r12	*	-	sufficient	sufficient	
 integration.release4173_1_1_1_3_r41	all	Defined[Log[c]]; NeQ[c, 0]; Defined[Log[e]]; NeQ[e, 0]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's other tests only choose between rules.
 integration.release4173_1_1_1_3_r41	follows	Defined[Log[e]]	-	yes	Over ℂ, ln has a value at every number that is not 0.
 integration.release4173_1_1_1_3_r41	added	Defined[Log[e]]	has no value	-	

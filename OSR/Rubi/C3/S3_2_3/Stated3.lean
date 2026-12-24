@@ -120,21 +120,18 @@ def rule17 : CRule where
     ("I3", (.app2 .mul (.fn "P" (.args [(.var "x")])) (.pow (.fn "Q" (.args [(.var "x")])) (.int (-1)))))]
   independent := ["e", "f", "a", "b", "p", "c", "d", "q", "r"]
   conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P" (.args [(.var "x")]))]) (.args []),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Q" (.args [(.var "x")]))]) (.args []),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
     .ne (.var "d") (.int 0),
+    .ne (.var "p") (.int 0),
     .ne (.var "q") (.int 0),
     .ne (.var "r") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))), (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))), (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (.var "r")))]
   priority := 203610
   description := "RUBI 3.2.3 #13"
   provenance := migrated "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:13" "3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m#13"
 
 /-- The heads `rule17` uses, with their registered meanings. -/
-noncomputable def rule17.heads : List OSR.HeadSem := [OSR.Heads.polyQ]
+noncomputable def rule17.heads : List OSR.HeadSem := []
 
 /-- RUBI 3.2.3 #20 -/
 def rule19 : CRule where
