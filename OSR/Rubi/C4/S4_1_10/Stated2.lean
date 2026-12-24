@@ -160,17 +160,13 @@ def rule24 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int 2) (.var "a")) (.fn "k" (.args [(.var "n")]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "n")])))))) (.pow (.pow (.app1 .sin (.app2 .add (.app2 .add (.app2 .mul (.var "e") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "b")) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "f") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "n")])))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app1 .sin (.app2 .add (.app2 .add (.app2 .mul (.var "e") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.const .pi)) (.pow (.app2 .mul (.int 4) (.var "b")) (.int (-1))))) (.app2 .mul (.app2 .mul (.var "f") (.var "x")) (.pow (.int 2) (.int (-1)))))) (.app2 .mul (.int 2) (.var "n")))))]
   independent := ["c", "d", "m", "a", "b", "e", "f", "n"]
-  conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
+  conditions := [.int (.fn "k" (.args [(.var "n")])),
+    .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
     .int (.app2 .add (.var "n") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.gt (.var "n") (.int 0)) (.int (.var "m")),
-    .or (.gt (.var "n") (.int 0)) (.gt (.var "m") (.int 0)),
-    .int (.fn "k" (.args [(.var "n")])),
     .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "f") (.int 0)]
   priority := 204527
   description := "RUBI 4.1.10 #24"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n:24" "4 Trig functions/4.1 Sine/4.1.10 (c+d x)^m (a+b sin)^n.m#24"

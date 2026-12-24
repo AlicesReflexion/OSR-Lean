@@ -35,8 +35,15 @@ theorem rule4_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((4 * c)) * ((a + (b * x)) + (c * (x) ^ 2)) = ((b + ((2 * c) * x))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -81,8 +88,15 @@ theorem rule5_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((4 * c)) * ((a + (b * x)) + (c * (x) ^ 2)) = ((b + ((2 * c) * x))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -134,8 +148,15 @@ theorem rule3_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : ((a + (b * x)) + (c * (x) ^ 2)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have c0 : a ≠ 0 := by simp_all
   have c1 : d ≠ 0 := by simp_all

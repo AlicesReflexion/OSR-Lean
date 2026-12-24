@@ -637,23 +637,12 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem r141c18_sample  : lp49AlgebraWitnesses_Active Interp.real Rubi.S1_4_1.rule18 := by
-  let sample := fun s:String => if s="d" ∨ s="p" then -1 else if s="c" then 4 else if s="a" then 2 else if s="b" then 1 else if s="j" ∨ s="n" then 0 else (1:ℝ)
-  refine ⟨sample,?_,?_,?_⟩
-  · projectNum [Rubi.S1_4_1.rule18,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero']
-  ·
-    filter_upwards [eventually_gt_nhds (zero_lt_one : (0:ℝ)<1)] with z hz
-    projectNum [Rubi.S1_4_1.rule18,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero'] at *
-  · projectNum [Rubi.S1_4_1.rule18,Defined,eval,Cond.Holds,sample,Interp.real,intValue_real_neg_one,intValue_real_zero,intValue_real_one,intValue_real_two,intValue_real_three,intValue_real_four,Real.sqrt_eq_zero']
-
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 open Lean.Parser.Tactic
-
-theorem r141c18_real_active : lp49AlgebraWitnesses_Active Interp.real Rubi.S1_4_1.rule18 := r141c18_sample
 
 end
 

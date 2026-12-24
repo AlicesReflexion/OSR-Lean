@@ -93,7 +93,7 @@ theorem rule9_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.c
   simp only [rule9, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨.of_forall fun v => by slope_values [rule9], (varies_exp t (-1) (2 * env "d")
-      (one_ne_zero) (mul_ne_zero (two_ne_zero) hc'.2.2.2.1)).congr fun v => by
+      (one_ne_zero) (mul_ne_zero (two_ne_zero) hc'.2.2.1)).congr fun v => by
         slope_values [rule9]
         rw [one_mul]; exact congrArg (fun y => -1 + Complex.exp y) (by ring)⟩
 
@@ -179,7 +179,7 @@ theorem rule10_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule10, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨.of_forall fun v => by slope_values [rule10], (varies_exp t (1) (2 * env "d")
-      (one_ne_zero) (mul_ne_zero (two_ne_zero) hc'.2.2.2.1)).congr fun v => by
+      (one_ne_zero) (mul_ne_zero (two_ne_zero) hc'.2.2.1)).congr fun v => by
         slope_values [rule10]
         rw [one_mul]; exact congrArg (fun y => 1 + Complex.exp y) (by ring)⟩
 
@@ -272,7 +272,7 @@ theorem rule23_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule23, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨.of_forall fun v => by slope_values [rule23], (varies_exp t (1) (2 * env "d")
-      (one_ne_zero) (mul_ne_zero (two_ne_zero) hc'.2.2.2.1)).congr fun v => by
+      (one_ne_zero) (mul_ne_zero (two_ne_zero) hc'.2.2.1)).congr fun v => by
         slope_values [rule23]
         rw [one_mul]; exact congrArg (fun y => 1 + Complex.exp y) (by ring)⟩
 
@@ -371,7 +371,7 @@ theorem rule24_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   simp only [rule24, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨.of_forall fun v => by slope_values [rule24], (varies_exp t (1) (-2 * env "d")
-      (neg_ne_zero.2 one_ne_zero) (mul_ne_zero (neg_ne_zero.2 two_ne_zero) hc'.2.2.2.1)).congr fun v
+      (neg_ne_zero.2 one_ne_zero) (mul_ne_zero (neg_ne_zero.2 two_ne_zero) hc'.2.2.1)).congr fun v
         => by
         slope_values [rule24]
         exact congrArg (fun y => 1 + -1 * Complex.exp y) (by ring)⟩
@@ -423,7 +423,7 @@ theorem rule29_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     rw [s]
     generalize I.fn .cosh (d * 2⁻¹ + e * x * 2⁻¹) = C at *
     generalize I.fn .sinh (d * 2⁻¹ + e * x * 2⁻¹) = S at *
-    have f0 := hc.2.2.2.1
+    have f0 := hc.2.2.1
     rw [show f + f * (2 * C ^ 2 - 1) = 2 * f * C ^ 2 by ring]
     field_simp
     ring
@@ -451,7 +451,7 @@ theorem rule29_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   exact ⟨.of_forall fun v => by
       slope_values [rule29]
       trivial, (varies_cosh t (env "d" * 2⁻¹)
-      (mul_ne_zero hc'.2.2.2.2.2.2.1 (inv_ne_zero two_ne_zero))).congr fun v => by
+      (mul_ne_zero hc'.2.2.2.2.1 (inv_ne_zero two_ne_zero))).congr fun v => by
         slope_values [rule29]
         exact congrArg Complex.cosh (by ring)⟩
 

@@ -25,7 +25,7 @@ theorem rule24_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" =
       m, env "n" = n at *
   generalize I.ext.fn "k" [n] = K at *
-  obtain ⟨q1, ⟨i, hi⟩, _, _, ⟨_, j, hj⟩, hc⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, q1, ⟨i, hi⟩, hc⟩ := hc
   obtain ⟨h0, h1⟩ := hF
   have hb : b ≠ 0 := by grind
   have ha : a ≠ 0 := by grind

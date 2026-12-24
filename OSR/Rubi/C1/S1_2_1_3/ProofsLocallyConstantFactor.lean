@@ -33,7 +33,7 @@ theorem rule11_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" =
       g, env "m" = m, env "n" = n, env "p" = p at *
   generalize I.ext.fn "k" [m] = K at *
-  obtain ⟨hm, q, _, ⟨_, j, hj⟩, hc⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, hm, q, hc⟩ := hc
   subst hm
   obtain ⟨⟨h1, h2⟩, h3⟩ := hF
   have e0 : d * f + e * g * x ^ 2 = (d + e * x) * (f + g * x) := by grind
@@ -51,7 +51,7 @@ theorem rule11_v2fractional_real : CRule.HoldsFX rule11.heads rule11 .real := by
   slope_values [rule11] at hc hx ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" =
       g, env "m" = m, env "n" = n, env "p" = p at *
-  obtain ⟨hm, q, -⟩ := hc
+  obtain ⟨-, hm, q, -⟩ := hc
   obtain ⟨⟨h1, h2⟩, -⟩ := hx
   subst hm
   exact defined_of_eq_product h1 h2 (by linear_combination (-x) * q)
@@ -138,8 +138,15 @@ theorem rule7_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   obtain ⟨⟨_, j, hj⟩, q1, q2⟩ := hc
   have hz0 := hz
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (c) * ((a + (b * x)) + (c * (x) ^ 2)) = (((b * (2)⁻¹) + (c * x))) ^ 2 := by grind
   obtain ⟨u0, w0, d1, d2, d3, d4, h5⟩ := L.square_over (K := K) hj h1 hz0 (by grind) e0
@@ -188,8 +195,15 @@ theorem rule91_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have o0 : ((a * (d)⁻¹) + ((c * (e)⁻¹) * x)) = ((a * (d)⁻¹) + ((c * x) * (e)⁻¹)) := by ring
   simp only [o0] at hz0 hz1 ⊢
   have h1 : P.powDefined ((a + (b * x)) + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : ((a + (b * x)) + (c * (x) ^ 2)) = (1) * (((d + (e * x))) *
       (((a * (d)⁻¹) + ((c * x) * (e)⁻¹)))) := by grind
@@ -250,8 +264,15 @@ theorem rule3_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (d + (e * x)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined (d + (e * x)) m := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have a0 := L.alg.ne_zero _ _ h1
   have b0 := L.alg.ne_zero _ _ hz0
@@ -327,8 +348,15 @@ theorem rule61_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (e * x) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have ru : I.rootDefined ((e * x)) 2 := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have rv := L.root_of_half _ _ 1 hz0 (by norm_num)
   have ru0 := L.root_ne ru u0
@@ -342,9 +370,9 @@ theorem rule61_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   · first
       | linear_combination ((f + (g * x))) * (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5
       | linear_combination (norm := (ring_nf; done)) ((f + (g * x))) *
-        (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5
+            (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5
       | (simp only [mul_inv]; linear_combination ((f + (g * x))) *
-        (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5)
+            (I.root (((a + (b * x)) + (c * (x) ^ 2))) 2)⁻¹ * h5)
 
 theorem rule61_v2fractional_real : CRule.HoldsFX rule61.heads rule61 .real := by
   refine ⟨by simp [Supported, rule61.heads], fun E _ => rule61_holdsF (Laws.realWith E)

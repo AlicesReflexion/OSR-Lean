@@ -22,18 +22,14 @@ def rule10 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")])))))) (.pow (.pow (.app2 .add (.app2 .mul (.var "c") (.var "e")) (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.pow (.var "x") (.int 2)))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .mul (.var "c") (.var "e")) (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.pow (.var "x") (.int 2)))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   independent := ["c", "d", "m", "e", "f", "n", "a", "b", "p"]
-  conditions := [.eq (.var "m") (.var "n"),
+  conditions := [.int (.fn "k" (.args [(.var "m")])),
+    .eq (.var "m") (.var "n"),
     .eq (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.var "c") (.var "f"))) (.int 0),
-    .or (.ne (.var "p") (.int 2)) (.ge (.var "m") (.int (-1))),
-    .int (.fn "k" (.args [(.var "m")])),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "f") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .ne (.var "b") (.int 0)]
   offCutComplex := [(.app2 .add (.app2 .mul (.var "c") (.var "e")) (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.pow (.var "x") (.int 2))))]
   priority := 200832
   description := "RUBI 1.1.2.9 #92"

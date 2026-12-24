@@ -24,7 +24,7 @@ theorem rule90_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       g, env "h" = h, env "m" = m, env "n" = n, env "p" = p at *
   generalize I.ext.fn "k" [m] = K at *
   have s := L.fn.sq (e + f * x)
-  obtain ⟨q1, q2, _, ⟨n1, hn⟩, ⟨n2, hn2⟩, _, ⟨_, j, hj⟩, hc⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, q1, q2, _, ⟨n1, hn⟩, ⟨n2, hn2⟩, hc⟩ := hc
   obtain ⟨⟨hp, h1⟩, h2'⟩ := hF
   have h2 : P.powDefined (c + d * I.sin (e + f * x)) m := by
     have := L.pow.shift_defined _ _ (-n2) h2'
@@ -65,7 +65,7 @@ theorem rule91_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       g, env "h" = h, env "m" = m, env "n" = n, env "p" = p at *
   generalize I.ext.fn "k" [m] = K at *
   have s := L.fn.sq (e + f * x)
-  obtain ⟨q1, q2, _, ⟨n1, hn⟩, ⟨n2, hn2⟩, _, ⟨_, j, hj⟩, hc⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, q1, q2, _, ⟨n1, hn⟩, ⟨n2, hn2⟩, hc⟩ := hc
   obtain ⟨⟨hp, h1⟩, h2'⟩ := hF
   have h2 : P.powDefined (c + d * I.cos (e + f * x)) m := by
     have := L.pow.shift_defined _ _ (-n2) h2'
