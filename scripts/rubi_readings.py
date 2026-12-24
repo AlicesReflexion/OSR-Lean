@@ -16,10 +16,14 @@ from rubi_shapes import (DROPPED, DROPPED_NEGATIVE, Shapes, heads, infix, name, 
 HEADS = {
     f"osr1#{s}": (f"OSR.Heads.{s}", "OSR.Heads.Comparison", ("real", "complex"))
     for s in ("agree", "apart", "above", "differentiable", "piecewiseLinear")}
+HEADS["osr1#interior"] = ("OSR.Heads.interior", "OSR.Heads.Interior", ("real", "complex"))
+HEADS["osr1#open"] = ("OSR.Heads.openDomain", "OSR.Heads.Interior", ("real", "complex"))
+HEADS["osr1#nonconstant"] = ("OSR.Heads.nonconstant", "OSR.Heads.Nonconstant", ("real", "complex"))
 HEADS["combinat1#binomial"] = ("OSR.Heads.binomial", "OSR.Heads.Binomial", ("real", "complex"))
 # The conditions on functions of x that become predicate heads.
 PREDICATES = {"AgreeQ": "osr1#agree", "ApartQ": "osr1#apart", "AboveQ": "osr1#above", "StatedAboveQ": "osr1#above",
-              "DifferentiableQ": "osr1#differentiable", "PiecewiseLinearQ": "osr1#piecewiseLinear"}
+              "DifferentiableQ": "osr1#differentiable", "PiecewiseLinearQ": "osr1#piecewiseLinear",
+              "InteriorQ": "osr1#interior", "OpenQ": "osr1#open", "NonconstantQ": "osr1#nonconstant"}
 
 # Tests that the identity of a rule does not need.
 TESTS = {"PerfectSquareQ", "AtomQ", "ProductQ", "FractionalPowerFactorQ", "MonomialQ", "QuadraticProductQ",

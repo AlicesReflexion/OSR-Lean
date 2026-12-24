@@ -115,6 +115,12 @@ def _text(x: dict) -> tuple[str, int]:
         u, where = split_domain(args[0])
         what = "is differentiable" if h == "differentiable" else "is not constant near any point"
         return f"{text(u)} {what}" + (f" where {text(where)} has a value" if where else ""), SUM
+    if h == "open":
+        return f"{text(args[0])} has a value near every x where it has one", SUM
+    if h == "interior":
+        u, g = (a.get("object", a) if a.get("kind") == "OMBIND" else a for a in args)
+        name = text(u).split("(")[0]
+        return (f"{name}(y) has a value for every y near {text(g)} where {name}({text(g)}) has a value near x"), SUM
     if h == "plus":
         out = text(args[0], SUM)
         for a in args[1:]:

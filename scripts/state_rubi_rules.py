@@ -1338,6 +1338,7 @@ BRANCH_CUTS = {
         ("8.5 Hyperbolic integral functions", (4,)), ("8.6 Gamma functions", (2, 5))) for n in ns},
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
+    **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [_ABX], _LN_CUT) for n in (18, 19)},
     **{f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:{n}": (
         [_SHIFTED], [_SHIFTED], _SHIFTED_WHY, _SHIFTED_JUMP.format(p=p)) for n, p in ((13, 2), (15, 3))},
     **{f"rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:{n}": (
@@ -3686,10 +3687,22 @@ def without_conditions(e):
     return type(e)(without_conditions(a) for a in e)
 
 
+def pred_heads(cs):
+    """The predicate heads of conditions, also inside `or`."""
+    for c in cs:
+        if c[0] == "or":
+            yield from pred_heads(c[1:])
+        elif c[0] == "pred":
+            yield c[1]
+
+
+NUMBER_TEST = re.compile(r"(EqQ|NeQ|GtQ|LtQ|GeQ|LeQ|IGtQ|ILtQ|IntegerQ|RationalQ)\[|Not\[(IntegerQ|RationalQ)\[")
+
+
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
-    added, marked, whole_pattern = [], [], False
+    added, marked, whole_pattern, dropped = [], [], False, set()
     for test, stated, *_ in RANGES[rule]:
         new = [] if stated == "-" else stated.split("; ")
         if test == "*":
@@ -3715,8 +3728,13 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
             conditions, result = (t.replace(test, new) for t in (conditions, result))
+            dropped |= set(re.findall(r"\b[a-z]\b", test)) if NUMBER_TEST.match(test) else set()
         else:
             raise ValueError(f"{RANGES_PATH.name}: {rule} has no test {test}")
+    # A parameter that only a dropped test names as a number is free of x.
+    dropped &= set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
+    if dropped := sorted(dropped - set(re.findall(r"\b[A-Za-z]\w*\b", conditions))):
+        conditions = conditions[:-1] + f", FreeQ[{{{', '.join(dropped)}}}, x]}}"
     d = translate_rule((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in RANGES[rule]))
     ctx = Ctx("x")
     ctx.v2, ctx.funcs = True, function_names(d["body"])
@@ -3732,6 +3750,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("nint", conv(t[1][1], ctx, False))
         if t[0] == "Defined":
             return ("defined", conv(t[1], ctx, False))
+        if t[0] in ("InteriorQ", "OpenQ", "NonconstantQ", "ApartQ"):
+            return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
         a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
         if t[0] == "AboveQ":  # a > b for terms that contain x
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
@@ -3743,6 +3763,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
+    used = set(d["heads"]) | set(pred_heads(d["ranged"]))
+    d["heads"] = sorted(used, key=list(HEADS).index)
     if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
         d["v2"], d["heads"] = True, []
     return d
@@ -3784,7 +3806,11 @@ def open_math(t) -> dict:
         return om("defined", args[0])
     if h == "D":
         return {"kind": "OMV", "name": f"{t[1]}'"}
-    return om({"NeQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
+    if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
+        return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
+    if h in ("InteriorQ", "OpenQ", "NonconstantQ"):
+        return om(h[:-1].lower(), *args)
+    return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
                "Log": "ln", "Sinh": "sinh"}[h], *args)
 
