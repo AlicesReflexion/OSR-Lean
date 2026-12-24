@@ -148,11 +148,8 @@ just verify-changed [base]  # build what changed since base (default
 just export       # audit rule and termination proofs, write generated/
                   #   <set>.osr.json, <set>.report.{json,md}, registry.json,
                   #   conformance/<set>.cases.json for set in trigonometry,
-                  #   algebra, logic, calculus, integration; Rubi sections
-                  #   unchanged
-                  #   since the last export come from a cache
-                  #   (.lake/export-cache); --full exports everything anew
-just determinism  # export in full and from the cache, require identical bytes
+                  #   algebra, logic, calculus, integration
+just determinism  # export twice (compiled and interpreted), require identical bytes
 just validate     # validate against schemas/ruleset.schema.json
 ```
 

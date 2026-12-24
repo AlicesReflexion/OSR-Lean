@@ -341,8 +341,8 @@ def checkPlace (row : Row) (thm : Name) : MetaM Unit := do
   | none =>
     throwError "{row.id}: {thm} is not declared in an imported module; it must be in {row.proofsModule}"
 
-/-- The checks of an existing candidate that need no type comparison and no axiom traversal
-(cheap: the incremental export runs them on every row every time): it is a theorem, not a v1
+/-- The checks of an existing candidate that need no type comparison and no axiom traversal:
+it is a theorem, not a v1
 statement of a rule that is not v1, in the row's proofs module, and a counterexample has a
 docstring.  Returns the found theorem with no axioms yet. -/
 def locateCandidate (row : Row) (isV1 : Bool) (c : Claim) (thm : Name) : MetaM Found := do

@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `p`), as v1 faithfulness requires.
 
 ### Changed
+- An export audits and writes everything every time, in less than a third of the processor time it took before: the
+  rule for a conformance case is found by an index (`OSRExport/RuleIndex.lean`), and the text of the JSON is written by
+  compiled code (`OSRText`). The export cache, `just export --full`, and `just verify-changed --full-export` are gone.
 - Settle the meaning of 6 symbols of the registry over ℂ (`arith1#root`, `arcsin`, `arccos`, `arcsinh`, `arccosh`, and
   `arctanh`) and of the head symbols (`OSRExport/SettledHeads.lean`): each entry names its source, has proved properties
   (`OSR/MappingEvidence/`), and, for functions, was compared with mpmath and Wolfram Engine at random points

@@ -51,11 +51,7 @@ proofs module is a record of the extension ([CONTRIBUTING.md](../CONTRIBUTING.md
 `just export` audits every record (each theorem has type exactly
 `OSR.Calculus.CRule.HoldsF <rule> <domain>` and uses only the standard axioms)
 and writes `integration.fractional_powers.json` and its report beside the v1
-files.  `just export` audits only the Rubi sections whose inputs changed since the last export and
-takes the others from a cache keyed on the compiled modules each section
-depends on; `just export
---full` audits everything, and `just determinism` requires both to write the
-same bytes (see the section "Incremental export" of `scripts/Export.lean`).
+files.
 Each verification carries `"extension": "fractional_powers/1"`, and the file's
 `extension` object states the semantics above.  A record is certified when it
 is proved and the mapping of every symbol of the rule other than
