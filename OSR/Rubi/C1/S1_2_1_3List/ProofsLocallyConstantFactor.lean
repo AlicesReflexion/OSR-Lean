@@ -60,13 +60,13 @@ theorem listRule47_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Power
   slope_values [listRule47] at hc'
   simp only [listRule47, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [listRule47]; simp_all)
+  exact varies_moves _ hc (by decide) (.of_forall fun v => by slope_values [listRule47])
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem listRule47_v2fractional_complex : CRule.HoldsFX listRule47.heads listRule47 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, listRule47.heads]) listRule47_cut
       (.inl rfl)
-    fun E => listRule47_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => listRule47_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _
+      (by simp [listRule47]))
 
 end OSR.Rubi.S1_2_1_3List

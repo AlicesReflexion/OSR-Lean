@@ -100,7 +100,7 @@ theorem rule9_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.c
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule9.heads]) rule9_cut (.inl rfl)
-    fun E => rule9_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule9_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule9]))
 
 theorem rule10_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}
@@ -186,7 +186,7 @@ theorem rule10_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule10.heads]) rule10_cut (.inl rfl)
-    fun E => rule10_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule10_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule10]))
 
 theorem rule23_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}
@@ -260,7 +260,7 @@ theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real := by
       ?_
   rw [c'] at v0
   rw [L.fn.sech_eq, c', e2]
-  generalize (Interp.real.withExt E).exp (d + e * x) = E at *
+  generalize (Interp.real.withExt E).exp (d + e * x) = E' at *
   field_simp
   ring
 
@@ -279,7 +279,7 @@ theorem rule23_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule23.heads]) rule23_cut (.inl rfl)
-    fun E => rule23_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule23_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule23]))
 
 theorem rule24_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}
@@ -358,7 +358,8 @@ theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real := by
       (by positivity) ?_
   rw [s] at v0
   rw [L.fn.csch_eq, s, e2]
-  generalize (Interp.real.withExt E).exp (d + e * x) = E at *
+  generalize (Interp.real.withExt E).exp (d + e * x) = E' at *
+  have v1 : E' ^ 2 - 1 ≠ 0 := fun h => v0 (by field_simp; linear_combination h)
   field_simp
   ring
 
@@ -378,7 +379,7 @@ theorem rule24_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule24.heads]) rule24_cut (.inl rfl)
-    fun E => rule24_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule24_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule24]))
 
 theorem rule29_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}
@@ -447,7 +448,9 @@ theorem rule29_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule29] at hc'
   simp only [rule29, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact ⟨.of_forall fun v => by slope_values [rule29]; trivial, (varies_cosh t (env "d" * 2⁻¹)
+  exact ⟨.of_forall fun v => by
+      slope_values [rule29]
+      trivial, (varies_cosh t (env "d" * 2⁻¹)
       (mul_ne_zero hc'.2.2.2.2.2.2.1 (inv_ne_zero two_ne_zero))).congr fun v => by
         slope_values [rule29]
         exact congrArg Complex.cosh (by ring)⟩
@@ -455,6 +458,6 @@ theorem rule29_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule29_v2fractional_complex : CRule.HoldsFX rule29.heads rule29 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule29.heads]) rule29_cut (.inl rfl)
-    fun E => rule29_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule29_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule29]))
 
 end OSR.Rubi.S6_7_7

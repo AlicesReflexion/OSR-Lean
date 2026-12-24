@@ -60,13 +60,12 @@ theorem rule11_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule11] at hc'
   simp only [rule11, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule11]; simp_all)
+  exact varies_moves _ hc (by decide) (.of_forall fun v => by slope_values [rule11])
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule11_v2fractional_complex : CRule.HoldsFX rule11.heads rule11 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule11.heads]) rule11_cut (.inl rfl)
-    fun E => rule11_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule11_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule11]))
 
 theorem rule30_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}
@@ -112,12 +111,11 @@ theorem rule30_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule30] at hc'
   simp only [rule30, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule30]; simp_all)
+  exact varies_moves _ hc (by decide) (.of_forall fun v => by slope_values [rule30])
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule30_v2fractional_complex : CRule.HoldsFX rule30.heads rule30 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule30.heads]) rule30_cut (.inl rfl)
-    fun E => rule30_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule30_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule30]))
 
 end OSR.Rubi.S1_2_1_3

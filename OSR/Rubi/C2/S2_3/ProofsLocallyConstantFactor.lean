@@ -20,7 +20,6 @@ namespace OSR.Rubi.S2_3
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rule54_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    (N : NearLaws I P)
     (B : ExpBase I P) :
     AntiderivRecHoldsF I P "x" rule54.conditions rule54.body rule54.result rule54.integrals := by
   refine L.slope_rule _ (by rfl) (by decide) fun env hc x hN => ?_
@@ -157,7 +156,7 @@ theorem rule103_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
     · slope_values [rule103]
       rw [(B1.2 _).2]
       refine congrArg (fun y => env "a" + env "b" * Complex.exp y) ?_
-      change _ = Complex.log (env "F") * _
+      change Complex.log (env "F") * _ = _
       ring
   · slope_values [rule103] at hc hn
     simp only [rule103, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -168,13 +167,22 @@ theorem rule103_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
     have B2 := B.of_deriv (q := fun v => env "w0" + env "w1" * v) (t := t) (q' := env "w1")
       ((((hasDerivAt_id' t).const_mul (env "w1")).const_add (env "w0")).congr_deriv (by simp))
       hc.2.2.1 (hF.mono fun v hv => by slope_values [rule103] at hv; exact hv.1.2)
-    trace_state
-    sorry
+    have L := Laws.complexWith E
+    have ic := hc.2.2.2.2.2.2
+    have h := (L.read _ _).2.1 (ic.resolve_left hn)
+    slope_values [rule103] at h
+    have hn' := not_not.1 hn
+    have hs := h.2.resolve_right fun h => hc.1 h.2
+    refine ⟨by slope_values [rule103]; exact (B1.2 _).1, ?_⟩
+    slope_values [rule103]
+    convert hs using 4
+    linear_combination v * hn'
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule103_v2fractional_complex : CRule.HoldsFX rule103.heads rule103 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule103.heads]) rule103_cut (.inl rfl)
-    fun E => rule103_holdsF (Laws.complexWith E) (.complex E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule103_holdsF (Laws.complexWith E) (.complex E)
+      (bases_complex E _ _ _ _ _ (by simp [rule103]))
 
 theorem rule104_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     (B : ExpBase I P) {F' : Expr}
@@ -282,12 +290,12 @@ theorem rule104_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
     refine ⟨.of_forall fun v => ?_, (varies_exp t (env "a")
       (Complex.log (env "G") * env "w0" + -1 * Complex.log (env "F") * env "v0")
       hc.2.2.2.2.1 (b := Complex.log (env "G") * env "w1" + -1 * Complex.log (env "F") * env "v1")
-        h1).congr fun v => ?_⟩
+        h1.2).congr fun v => ?_⟩
     · slope_values [rule104]
       exact ⟨B2.1, B1.1⟩
     · slope_values [rule104]
       refine congrArg (fun y => env "a" + env "b" * Complex.exp y) ?_
-      change _ = Complex.log (env "G") * _ + -1 * Complex.log (env "F") * _
+      change Complex.log (env "G") * _ + -1 * Complex.log (env "F") * _ = _
       ring
   · slope_values [rule104] at hc hn
     simp only [rule104, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -298,12 +306,22 @@ theorem rule104_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
     have B2 := B.of_deriv (q := fun v => env "w0" + env "w1" * v) (t := t) (q' := env "w1")
       ((((hasDerivAt_id' t).const_mul (env "w1")).const_add (env "w0")).congr_deriv (by simp))
       hc.2.2.1 (hF.mono fun v hv => by slope_values [rule104] at hv; exact hv.1.2)
-    trace_state
-    sorry
+    have L := Laws.complexWith E
+    have ic := hc.2.2.2.2.2.2.2
+    have h := (L.read _ _).2.1 (ic.resolve_left hn)
+    slope_values [rule104] at h
+    have hn' := not_and_not_right.1 hn ⟨B2.1, B1.1⟩
+    have hs := h.2.resolve_right fun h => hc.1 h.2
+    refine ⟨by slope_values [rule104]; exact ⟨B2.1, B1.1⟩, ?_⟩
+    slope_values [rule104]
+    rw [(B1.2 _).2, (B2.2 _).2, ← L.fn.exp_neg, ← L.fn.exp_add] at hs
+    convert hs using 4
+    linear_combination v * hn'
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule104_v2fractional_complex : CRule.HoldsFX rule104.heads rule104 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule104.heads]) rule104_cut (.inl rfl)
-    fun E => rule104_holdsF (Laws.complexWith E) (.complex E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule104_holdsF (Laws.complexWith E) (.complex E)
+      (bases_complex E _ _ _ _ _ (by simp [rule104]))
 
 end OSR.Rubi.S2_3

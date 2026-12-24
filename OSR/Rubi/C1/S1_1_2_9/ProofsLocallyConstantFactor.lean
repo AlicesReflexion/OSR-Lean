@@ -60,12 +60,11 @@ theorem rule10_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule10] at hc'
   simp only [rule10, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule10]; simp_all)
+  exact varies_moves _ hc (by decide) (.of_forall fun v => by slope_values [rule10])
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule10.heads]) rule10_cut (.inl rfl)
-    fun E => rule10_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule10_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule10]))
 
 end OSR.Rubi.S1_1_2_9

@@ -100,7 +100,7 @@ theorem rule59_v2fractional_real : CRule.HoldsFX rule59.heads rule59 .real := by
       p at *
   obtain ⟨q, q2, ⟨i, hi⟩, -⟩ := hc
   have h1 := L.pow.shift_defined _ _ (1 - i) hx.1
-  rw [show m + ((1 - i : ℤ) : ℝ) = p by push_cast; linear_combination -hi] at h1
+  rw [show m + ((1 - i : ℤ) : ℝ) = p by push_cast; linear_combination hi] at h1
   exact defined_of_eq_product h1 hx.2 (by linear_combination (-x) * q - x ^ 2 * q2)
 
 theorem rule59_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
@@ -110,12 +110,11 @@ theorem rule59_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule59] at hc'
   simp only [rule59, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule59]; simp_all)
+  exact varies_moves _ hc (by decide) (.of_forall fun v => by slope_values [rule59])
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule59_v2fractional_complex : CRule.HoldsFX rule59.heads rule59 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule59.heads]) rule59_cut (.inl rfl)
-    fun E => rule59_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule59_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule59]))
 
 end OSR.Rubi.S1_2_1_2

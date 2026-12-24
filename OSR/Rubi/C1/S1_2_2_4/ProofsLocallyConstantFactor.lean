@@ -91,16 +91,19 @@ theorem rule101_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
   slope_values [rule101] at hc'
   simp only [rule101, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl
-  · exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule101]; simp_all)
-  · exact ⟨((eventually_ne_nhds t0).mono fun v hv => by slope_values [rule101]; simp_all),
-      (varies_inv_quadratic (env "c") t0 (by simp_all)).congr fun v => by
+  · exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by
+      slope_values [rule101]
+      simp_all)
+  · exact ⟨((eventually_ne_nhds t0).mono fun v hv => by
+      slope_values [rule101]
+      simp_all), (varies_inv_quadratic (a := env "a") (b := env "b") (env "c") t0
+      (by simp_all)).congr fun v => by
       slope_values [rule101]⟩
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem rule101_v2fractional_complex : CRule.HoldsFX rule101.heads rule101 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule101.heads]) rule101_cut (.inl rfl)
-    fun E => rule101_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule101_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule101]))
 
 theorem rule102_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {F' :
     Expr}
@@ -175,14 +178,16 @@ theorem rule102_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
   slope_values [rule102] at hc'
   simp only [rule102, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl
-  · exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule102]; simp_all)
-  · exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule102]; simp_all)
+  · exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by
+      slope_values [rule102]
+      simp_all)
+  · exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by
+      slope_values [rule102]
+      simp_all)
 
 /-- Off the branch cuts of the new bases, over ℂ. -/
 theorem rule102_v2fractional_complex : CRule.HoldsFX rule102.heads rule102 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule102.heads]) rule102_cut (.inl rfl)
-    fun E => rule102_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule102_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule102]))
 
 end OSR.Rubi.S1_2_2_4

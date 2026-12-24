@@ -84,12 +84,13 @@ theorem rule23_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   slope_values [rule23] at hc'
   simp only [rule23, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
-  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by slope_values
-      [rule23]; simp_all)
+  exact varies_moves _ hc (by decide) ((eventually_ne_nhds t0).mono fun v hv => by
+      slope_values [rule23]
+      simp_all)
 
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rule23_v2fractional_complex : CRule.HoldsFX rule23.heads rule23 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule23.heads]) rule23_cut (.inr rfl)
-    fun E => rule23_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp))
+    fun E => rule23_holdsF (Laws.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule23]))
 
 end OSR.Rubi.S1_1_3_2

@@ -17,7 +17,6 @@ namespace OSR.Rubi.S2_2
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 theorem rule4_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    (N : NearLaws I P)
     (B : ExpBase I P) :
     AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
   refine L.slope_rule _ (by rfl) (by decide) fun env hc x hN => ?_
