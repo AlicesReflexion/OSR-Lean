@@ -26,7 +26,11 @@ rebuilds every module that imports a changed one.  This check therefore
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold;
-6. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
+6. checks the rules whose row changed, or that a changed file proves, as the export does
+   (`OSRExport.Discovery.discoverRow`): the type of each theorem, its axioms, that the head list
+   `<decl>.heads` is the one of the statement, and that a rule with open heads is not stated with
+   `Holds` or `HoldsF`;
+7. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
    files that `just export` writes to `generated/`; without them the landing runs it.
 
 `just verify-changed` builds the dependents too and audits the export.  It runs once, when
@@ -151,6 +155,48 @@ def out_of_reach(rows: list[str], old_rows: set[str], proved: dict[str, set[str]
     return out
 
 
+def rows_to_check(rows: list[str], old_rows: set[str], proved: dict[str, set[str]], built: set[str]
+                  ) -> list[tuple[str, str, str]]:
+    """The layout rows (id, stated module, proofs module) that the export will read anew and whose proofs
+    module is `built`: those not in `old_rows`, and those with a theorem of a built module."""
+    names = {t for m in built for t in proved.get(m, ())}
+    out = []
+    for row in rows:
+        fields = row.split("\t")
+        if row.startswith(("#", "id\t")) or len(fields) < 6 or fields[3] not in built:
+            continue
+        if row not in old_rows or names & set(fields[5].split()):
+            out.append((fields[0], fields[2], fields[3]))
+    return out
+
+
+# Runs the export's checks on some rows; {imports} and {ids} are filled in.
+ROW_CHECK = """import OSRExport.Discovery
+{imports}
+open Lean OSRExport.Discovery
+
+unsafe def checkRows : MetaM Unit := do
+  let ids := [{ids}]
+  let marked (path : System.FilePath) := do
+    IO.ofExcept <| (parseNoInstance (← IO.FS.readFile path)).mapError IO.userError
+  let rows ← readLayout "data/layout-v2.tsv"
+  let rows ← IO.ofExcept <| ((attachNoInstance rows (← marked "data/no-instance.tsv")).bind
+    (attachNoCommonDomain · (← marked "data/no-common-domain.tsv"))).mapError IO.userError
+  for row in rows do
+    if ids.contains row.id then
+      try discard <| discoverRow row catch e => logError e.toMessageData
+
+#eval checkRows
+"""
+
+
+def row_check(rows: list[tuple[str, str, str]]) -> str:
+    """The Lean file that checks `rows` as the export does."""
+    modules = sorted({m for _, *used in rows for m in used})
+    return (ROW_CHECK.replace("{imports}", "\n".join(f"import {m}" for m in modules))
+            .replace("{ids}", ", ".join(f'"{i}"' for i, *_ in rows)))
+
+
 def rules(text: str) -> dict[str, str]:
     """The rules that a `Stated` module defines: full name -> the text of the definition."""
     return {f"{last_namespace(text, m.start())}.{m[1]}": re.split(r"\n\s*\n", text[m.start():], maxsplit=1)[0]
@@ -251,9 +297,9 @@ def main(argv: list[str]) -> int:
     layout = "data/layout-v2.tsv"
     proved = {m: theorems((ROOT / f"{m.replace('.', '/')}.lean").read_text(encoding="utf-8"))
               for m in imports if m.startswith("OSR.Rubi.")}
-    lost = out_of_reach((ROOT / layout).read_text(encoding="utf-8").splitlines(),
-                        set(git("show", f"{merge_base}:{layout}").splitlines()), proved, imports,
-                        {module(f) for f in lean})
+    rows = (ROOT / layout).read_text(encoding="utf-8").splitlines()
+    old_rows = set(git("show", f"{merge_base}:{layout}").splitlines())
+    lost = out_of_reach(rows, old_rows, proved, imports, {module(f) for f in lean})
     if lost:
         for t, m, row in lost:
             print(f"  {t} is in {m}, and {row}, which the row of the rule names, does not import that")
@@ -302,6 +348,15 @@ def main(argv: list[str]) -> int:
             print("If the error is in a NoInstance file: a rule with a changed statement may have instances now. Then "
                   "remove its theorem there, and its row in data/no-instance.tsv if it has one.")
         return 1
+
+    if anew := rows_to_check(rows, old_rows, proved, set(build)):
+        step(f"the export's checks of {len(anew)} rules")
+        path = ROOT / ".lake" / "build" / "check_rows.lean"
+        path.write_text(row_check(anew), encoding="utf-8")
+        if (run([*launcher, "lake", "build", "--log-level=error", "OSRExport.Discovery"]).returncode != 0
+                or run([*launcher, "lake", "env", "lean", str(path)]).returncode != 0):
+            print("FAILED: the export would refuse these rules")
+            return 1
 
     if any(f.startswith(("data/", "scripts/")) or "/Stated" in f for f in files):
         step("statements agree with the rule data")

@@ -384,6 +384,16 @@ class CheckMine(unittest.TestCase):
         around = {f"{sec}.Proofs8": ["OSR.Toolkit.A"], "OSR.Toolkit.A": [f"{sec}.Proofs6"]}
         self.assertEqual(check_mine.out_of_reach([row], set(), proved, around, set()), lost)
 
+    def test_rows_to_check(self):
+        rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{i}", f"OSR.R.{i}_real OSR.R.{i}_complex"))
+                         for i, m in (("a", "P1"), ("b", "P1"), ("c", "P2"), ("d", "P3")))]
+        proved = {"P1": {"OSR.R.a_real"}, "P2": {"OSR.R.c_real"}, "P3": {"OSR.R.d_real"}}
+        found = check_mine.rows_to_check(rows, {rows[1], rows[2], rows[4]}, proved, {"P1", "P2"})
+        self.assertEqual([i for i, *_ in found], ["a", "c"])
+        text = check_mine.row_check(found)
+        self.assertIn("import P1\nimport P2\nimport Stated\n", text)
+        self.assertIn('let ids := ["a", "c"]', text)
+
     def test_theorem_lines(self):
         text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"
         self.assertEqual(len(check_mine.THEOREM.findall(text)), 3)
