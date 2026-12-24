@@ -17,7 +17,9 @@ rebuilds every module that imports a changed one.  This check therefore
    If the link is right (a list rule that reuses the proof of its twin, say, in a module that
    nothing else imports), say why with --accept-link;
 3. scans the added lines for `sorry`, `axiom`, `native_decide` and the like;
-4. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents;
+4. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
+   except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
+   statement of such a rule changes, that file is built too, for the proof may no longer hold;
 5. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
    files that `just export` writes to `generated/`; without them the landing runs it.
 
@@ -43,6 +45,9 @@ IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
 RULE_MODULE = re.compile(r"OSR\.Rubi\.C\d+\.S\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
 # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
 RECORDS = re.compile(r"OSR\.Toolkit\.(?:Witnesses\.\w+|Retired\w+)|OSR\.Rubi\.C\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
+NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
+NAMESPACE = re.compile(r"^namespace (\S+)", re.M)
+RULE = re.compile(r"^(?:noncomputable )?def (\w+) : CRule\b", re.M)
 THEOREM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|public)\s+)*(?:theorem|lemma)\s", re.M)
 
 
@@ -92,6 +97,33 @@ def rechecked(imports: dict[str, list[str]], old_theorems: dict[str, int], edite
     return sum(old_theorems.get(x, 0) for x in everything), sorted(single, reverse=True)
 
 
+def last_namespace(text: str, at: int) -> str:
+    names = NAMESPACE.findall(text, 0, at)
+    return names[-1] if names else ""
+
+
+def rules(text: str) -> dict[str, str]:
+    """The rules that a `Stated` module defines: full name -> the text of the definition."""
+    return {f"{last_namespace(text, m.start())}.{m[1]}": re.split(r"\n\s*\n", text[m.start():], maxsplit=1)[0]
+            for m in RULE.finditer(text)}
+
+
+def changed_rules(old: str, new: str) -> set[str]:
+    """The rules of the old text that the new one states differently, or not at all."""
+    after = rules(new)
+    return {name for name, body in rules(old).items() if after.get(name) != body}
+
+
+def without_instance(texts: dict[str, str], changed: set[str]) -> dict[str, list[str]]:
+    """The modules of `texts` that prove that one of the `changed` rules has no instance, with these rules."""
+    out = {}
+    for m, text in texts.items():
+        names = {f"{t[1] or last_namespace(text, t.start())}.{t[2]}" for t in NO_INSTANCE.finditer(text)}
+        if found := sorted(names & changed):
+            out[m] = found
+    return out
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("base", nargs="?")
@@ -137,6 +169,15 @@ def main(argv: list[str]) -> int:
                   "(docs/core-v2.md, section 8), or give the reason with --accept-link.")
             return 1
         print(f"accepted: {a.accept_link}")
+    changed = set()
+    for f in before:
+        if re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
+            now = (ROOT / f).read_text(encoding="utf-8") if f in edited else ""
+            changed |= changed_rules(git("show", f"{merge_base}:{f}"), now)
+    records = without_instance({module(str(p.relative_to(ROOT))): p.read_text(encoding="utf-8")
+                                for p in (ROOT / "OSR" / "Rubi").glob("C*/NoInstance.lean")}, changed)
+    for m, names in sorted(records.items()):
+        print(f"{m} proves that rules have no instance whose statements change; it is built too: {', '.join(names)}")
     if a.plan:
         return 0
 
@@ -148,13 +189,17 @@ def main(argv: list[str]) -> int:
         print("FAILED: forbidden tokens")
         return 1
 
-    step(f"build {len(lean)} modules")
+    build = list(dict.fromkeys([*map(module, lean), *sorted(records)]))
+    step(f"build {len(build)} modules")
     if run([sys.executable, "scripts/aggregate.py"]).returncode != 0:
         print("FAILED: scripts/aggregate.py")
         return 1
     launcher = [found] if (found := shutil.which("one-lean")) else []
-    if lean and run([*launcher, "lake", "build", "--log-level=error", *map(module, lean)]).returncode != 0:
+    if build and run([*launcher, "lake", "build", "--log-level=error", *build]).returncode != 0:
         print("FAILED: build")
+        if records:
+            print("If the error is in a NoInstance file: a rule with a changed statement may have instances now. Then "
+                  "remove its theorem there, and its row in data/no-instance.tsv if it has one.")
         return 1
 
     if any(f.startswith(("data/", "scripts/")) or "/Stated" in f for f in files):
