@@ -242,22 +242,6 @@ conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[2, c, d], Multiply[-1, 
 result:     Multiply[e, Log[Sin[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], Power[Multiply[2, c], -1]]
 ```
 
-## [C7.S7_1_3.Proofs](units/C7.S7_1_3.Proofs.md)
-
-### 7.1.3 #2 `rule2` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule2_real`, `rule2_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 7.1.3 #3, `OSR.Rubi.S7_1_3.rule3_fractional_real` in `OSR.Rubi.C7.S7_1_3.Proofs` (similarity 0.89).
-- Finding: conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], Add[a., Multiply[b., Asinh[Multiply[c., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]]}
-result:     Multiply[1, Power[Multiply[b, c], -1], Simp[Multiply[Sqrt[Add[1, Multiply[Power[c, 2], Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]]], Log[Add[a, Multiply[b, Asinh[Multiply[c, x]]]]]]
-```
-
 ## [C4.S4_3_12.Proofs](units/C4.S4_3_12.Proofs.md)
 
 ### 4.3.12 #3 `rule3` (easy)
@@ -304,22 +288,6 @@ result:     Multiply[d, Log[RemoveContent[Add[a, Multiply[b, x], Multiply[c, Pow
 pattern:    Int[tan[Add[c., Multiply[d., x_]]], x_symbol]
 conditions: {FreeQ[{c, d}, x]}
 result:     Multiply[-1, Log[RemoveContent[Cos[Add[c, Multiply[d, x]]], x]], Power[d, -1]]
-```
-
-## [C7.S7_2_3.Proofs](units/C7.S7_2_3.Proofs.md)
-
-### 7.2.3 #3 `rule3` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule3_real`, `rule3_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 7.2.3 #5, `OSR.Rubi.S7_2_3.rule5_fractional_real` in `OSR.Rubi.C7.S7_2_3.Proofs` (similarity 0.89).
-- Finding: complex: not proved; the proof was written before transc1#arccosh had a complex interpretation.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], Add[a., Multiply[b., Acosh[Multiply[c., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0]}
-result:     Multiply[1, Power[Multiply[b, c], -1], Simp[Multiply[Sqrt[Add[1, Multiply[c, x]]], Sqrt[Add[-1, Multiply[c, x]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]]], Log[Add[a, Multiply[b, Acosh[Multiply[c, x]]]]]]
 ```
 
 ## [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md)
@@ -400,22 +368,6 @@ result:     Multiply[2, a, c, Cot[Add[e, Multiply[f, x]]], Power[Add[a, Multiply
 pattern:    Int[Multiply[Power[Multiply[e., cos[Add[a., Multiply[b., x_]]]], m.], Power[Multiply[f., sin[Add[a., Multiply[b., x_]]]], n.], Power[Multiply[g., sin[Add[c., Multiply[d., x_]]]], p_]], x_symbol]
 conditions: {FreeQ[{a, b, c, d, e, f, g, m, n, p}, x], EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], EqQ[Multiply[d, Power[b, -1]], 2], Not[IntegerQ[p]], EqQ[Add[m, p, 1], 0]}
 result:     Multiply[e, Power[Multiply[e, Cos[Add[a, Multiply[b, x]]]], Add[m, Multiply[-1, 1]]], Power[Multiply[f, Sin[Add[a, Multiply[b, x]]]], Add[n, 1]], Power[Multiply[g, Sin[Add[c, Multiply[d, x]]]], p], Power[Multiply[b, f, Add[n, p, 1]], -1]]
-```
-
-## [C7.S7_2_3.Proofs](units/C7.S7_2_3.Proofs.md)
-
-### 7.2.3 #4 `rule4_source` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule4_source_real`, `rule4_source_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 7.2.3 #6, `OSR.Rubi.S7_2_3.rule6_fractional_real` in `OSR.Rubi.C7.S7_2_3.Proofs` (similarity 0.93).
-- Finding: The source conditions are transcribed.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[d1_, Multiply[e1., x_]]], Sqrt[Add[d2_, Multiply[e2., x_]]], Add[a., Multiply[b., Acosh[Multiply[c., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d1, e1, d2, e2}, x], EqQ[e1, Multiply[c, d1]], EqQ[e2, Multiply[-1, c, d2]]}
-result:     Multiply[1, Power[Multiply[b, c], -1], Simp[Multiply[Sqrt[Add[1, Multiply[c, x]]], Power[Sqrt[Add[d1, Multiply[e1, x]]], -1]]], Simp[Multiply[Sqrt[Add[-1, Multiply[c, x]]], Power[Sqrt[Add[d2, Multiply[e2, x]]], -1]]], Log[Add[a, Multiply[b, Acosh[Multiply[c, x]]]]]]
 ```
 
 ## [C4.S4_1_3_1.Proofs1](units/C4.S4_1_3_1.Proofs1.md)
@@ -846,23 +798,6 @@ result:     Star[Multiply[Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]]
 pattern:    Int[Multiply[Sqrt[Multiply[d., csc[Add[e., Multiply[f., x_]]]]], Power[Sqrt[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]
 conditions: {FreeQ[{a, b, d, e, f}, x], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}
 result:     Star[Multiply[Sqrt[Multiply[d, Csc[Add[e, Multiply[f, x]]]]], Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]], Power[Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]], -1]], Int[Multiply[1, Power[Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]], -1]], x]]
-```
-
-## [C7.S7_5_1.Proofs1](units/C7.S7_5_1.Proofs1.md)
-
-### 7.5.1 #1 `rule1` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule1_real`, `rule1_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 7.5.1 #2, `OSR.Rubi.S7_5_1.rule2_fractional_real` in `OSR.Rubi.C7.S7_5_1.Proofs1` (similarity 0.72).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Asech[Multiply[c., x_]], x_symbol]
-conditions: {FreeQ[c, x]}
-result:     Add[Multiply[x, Asech[Multiply[c, x]]], Star[Multiply[Sqrt[Add[1, Multiply[c, x]]], Sqrt[Multiply[1, Power[Add[1, Multiply[c, x]], -1]]]], Int[Multiply[1, Power[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], -1]], x]]]
 ```
 
 ## [C4.S4_1_1_3.ProofsLocallyConstantFactor](units/C4.S4_1_1_3.ProofsLocallyConstantFactor.md)
