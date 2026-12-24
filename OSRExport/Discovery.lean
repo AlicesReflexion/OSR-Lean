@@ -3,6 +3,7 @@ import OSR.HeadSemantics
 import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.OffCutThin
 import OSR.Registry
+import OSRExport.SettledHeads
 
 /-!
 # Name-based proof discovery (core v2)
@@ -277,14 +278,17 @@ structure Discovered where
   deriving Inhabited
 
 /-- The mapping assurance of a rule, `syms` being its symbols that count.  Head symbols have their
-meaning in `OSR/Heads/`, not in the registry: `unsupported` where a head has none, else at best
-`provisional` (the meanings are reviewed, but not recorded as such). -/
+meaning in `OSR/Heads/`, not in the registry: `unsupported` where a head has none, `provisional` where
+its meaning is not settled (`OSRExport/SettledHeads.lean`), else the weakest assurance of its symbols. -/
 def Discovered.assurance (d : Discovered) (syms : List OMSymbol) (dom : Domain) : Assurance :=
   let heads := d.rule.headSymbols
   let reg := Registry.mappingAssurance (syms.filter (!heads.contains ·)) dom
+  let settled := heads.map (settled? · dom)
   if heads.isEmpty then reg
   else if d.headless.contains dom || reg == .unsupported then .unsupported
-  else .provisional
+  else if reg == .provisional || settled.any (·.isNone) then .provisional
+  else if reg == .reviewed || settled.any (·.any (·.assurance == .reviewed)) then .reviewed
+  else .formallyRelated
 
 def Discovered.find? (d : Discovered) (kind : Kind) (refuted : Bool) (dom : Domain) :
     Option Found :=

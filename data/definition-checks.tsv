@@ -1,0 +1,43 @@
+definition	points	mpmath agree	mpmath differ	mpmath no value	wolfram agree	wolfram differ	wolfram no value
+root	300	300	0	0	300	0	0
+arcsin	300	300	0	0	300	0	0
+arccos	300	300	0	0	300	0	0
+arcsinh	300	300	0	0	300	0	0
+arccosh	300	300	0	0	300	0	0
+arctanh	300	300	0	0	300	0	0
+arctan (off its cuts)	300	300	0	0	300	0	0
+Erf	300	300	0	0	300	0	0
+Erfc	300	300	0	0	300	0	0
+Erfi	300	300	0	0	300	0	0
+FresnelS	300	300	0	0	300	0	0
+FresnelC	300	300	0	0	300	0	0
+SinIntegral	300	300	0	0	300	0	0
+SinhIntegral	300	300	0	0	300	0	0
+CosIntegral	300	300	0	0	300	0	0
+CoshIntegral	300	300	0	0	300	0	0
+ExpIntegralEi	300	300	0	0	300	0	0
+ExpIntegralEi over R	300	300	0	0	300	0	0
+LogIntegral	300	300	0	0	300	0	0
+LogIntegral over R	300	300	0	0	300	0	0
+Gamma[a, z]	300	300	0	0	300	0	0
+Gamma[n, z], n = 1, 2, ...	300	300	0	0	300	0	0
+ExpIntegralE	300	300	0	0	300	0	0
+LogGamma	300	300	0	0	300	0	0
+PolyGamma[n, z], n = 0 to 4	300	300	0	0	299	0	1
+Zeta[s, a]	300	299	0	1	299	0	1
+BesselJ	300	300	0	0	300	0	0
+BesselJ, integer order	300	300	0	0	300	0	0
+Hypergeometric2F1[a, b, b + 1, z]	300	300	0	0	299	0	1
+HypergeometricPFQ, 3F2	300	300	0	0	300	0	0
+AppellF1[a, b, c, a + 1, x, y]	300	300	0	0	299	0	1
+PolyLog	300	300	0	0	300	0	0
+PolyLog, Re s <= 0, |z| < 1	300	300	0	0	300	0	0
+re_polylog	300	300	0	0	300	0	0
+ProductLog	300	300	0	0	300	0	0
+EllipticF	300	300	0	0	300	0	0
+EllipticE	300	300	0	0	300	0	0
+HypergeometricPFQ, 1F1, 1F2, and 2F2	300	300	0	0	300	0	0
+EllipticPi	300	285	15	0	265	35	0
+EllipticPi over R	300	300	0	0	300	0	0
+PolyGamma[-2, z]	300	300	0	0	300	0	0
+Gamma	300	300	0	0	300	0	0

@@ -37,7 +37,10 @@
   "$defs": {
     "rule_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" },
     "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-    "assurance": { "enum": ["reviewed", "formally_related", "provisional", "unsupported"] },
+    "assurance": {
+      "description": "How well the meaning given to a symbol is founded. reviewed: checked by this project against the source that the justification names; no review by anybody outside the project is claimed. formally_related: the same, and the listed obligations are proved. A justification that begins with \"OSR's own\" states a convention of OSR, not a standard meaning. provisional: usable, but a question is open. unsupported: no meaning.",
+      "enum": ["reviewed", "formally_related", "provisional", "unsupported"]
+    },
     "domain": { "enum": ["real", "complex", "boolean"] },
     "build": {
       "type": "object",

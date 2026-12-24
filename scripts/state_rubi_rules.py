@@ -474,8 +474,8 @@ _1112 = "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x
 _PI = ("the result contains EllipticPi[n, phi, m], and over ℂ it has no value where 1 - n sin(phi)^2 or 1 - m sin(phi)^2 is a "
        "negative real number or 0. ")
 _PI_KEPT = (" The integrand can have a value there. EllipticPi over ℂ is the integral along a path. Mathematica's EllipticPi "
-            "has more jumps, and RUBI's formula does not hold for it there, so this meaning is provisional "
-            "(OSR/Heads/EllipticPi.lean).")
+            "has more jumps, and RUBI's formula does not hold for it there, so this rule is about our function, "
+            "not Mathematica's (OSR/Heads/EllipticPi.lean).")
 _PI_AXIS = (" For a real n > 1 and |Re phi| > pi/2 the value contains a principal value.")
 
 

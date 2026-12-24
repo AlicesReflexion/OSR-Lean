@@ -355,7 +355,7 @@ expression exponent; `Interp.toInt?` (with `toInt?_eq`) recovers the integer
 an exponent equals, and the power is defined only when there is one (and the
 base is nonzero for a negative exponent).  An integer-valued rule variable is
 an ordinary variable with the condition `p ∈ ℤ`.  The conditions only have a real meaning: `Interp` carries an
-order, and the registry maps `relation1#gt` over ℂ provisionally, between real values
+order, and the registry maps `relation1#gt` over ℂ by a convention of OSR, between real values
 only (`Semantics.complexGt`): a condition `a > 0` restricts a parameter to the positive
 reals.  `Cond.ge` (`relation1#geq`, read the same way, or equal values) and `Cond.or` (binary `logic1#or`, which holds when one
 side holds and is mapped over ℝ, ℂ and the Booleans) state RUBI's `GeQ`,

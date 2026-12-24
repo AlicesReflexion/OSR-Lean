@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `p`), as v1 faithfulness requires.
 
 ### Changed
+- Settle the meaning of 6 symbols of the registry over ℂ (`arith1#root`, `arcsin`, `arccos`, `arcsinh`, `arccosh`, and
+  `arctanh`) and of the head symbols (`OSRExport/SettledHeads.lean`): each entry names its source, has proved properties
+  (`OSR/MappingEvidence/`), and, for functions, was compared with mpmath and Wolfram Engine at random points
+  (`scripts/check_definitions.py`, `data/definition-checks.tsv`). `relation1#gt` and `relation1#geq` over ℂ and
+  `osr1#defined` are settled as conventions of OSR, and the export says so. Rules that use only settled symbols are now
+  certified. This is this project's own check, not a review by others. Still provisional: `arctan` and `EllipticPi` over ℂ, `Atan2`,
+  `arith1#gcd`, `arith1#sum`, and `calculus1#diff` as a head.
+- The schema says what the assurance levels of a symbol mean.
 - The exporter reports a domain without proof or counterexample as unproved
   whenever the registry interprets every symbol of the rule there, and as
   unsupported otherwise (`Export.openStatus`); before, an explicit `unproved`

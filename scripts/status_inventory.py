@@ -1031,8 +1031,11 @@ def status_md(data: dict) -> str:
         "",
         "## By section",
         "",
-        "Proved means proved for every exponent; ℂ counts include proofs whose symbol mapping is "
-        "provisional. Unsupported rules use a function or a Rubi construct OSR has no semantics for "
+        "Proved means proved for every exponent. The counts include proofs whose symbol mapping is "
+        "provisional: the proof is complete, but the meaning OSR gives to a symbol is not settled. In the other "
+        "proofs each symbol has its standard meaning, checked by this project against a source that the export "
+        "names, or a convention of OSR that the export states, such as a > b over ℂ between real values only. "
+        "Conditions can be narrower than necessary. Unsupported rules use a function or a Rubi construct OSR has no semantics for "
         "(the status page names it). Rules that are not applicable use the imaginary unit, which has no real "
         "value, or have no instance in that domain (`data/no-instance.tsv`), or no point where both sides have a "
         "value there (`data/no-common-domain.tsv`). "
@@ -1070,7 +1073,7 @@ def readme_status(data: dict) -> str:
         "",
         "| | ℝ | ℂ |",
         "|---|--:|--:|",
-        f"| Proved for every exponent | {fmt(proved(R))} | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
+        f"| Proved for every exponent | {fmt(proved(R))} ({fmt(R.get('pv', 0))} with a provisional mapping) | {fmt(proved(C))} ({fmt(C.get('pv', 0))} with a provisional mapping) |",
         f"| ... of these, only with an extra condition | {fmt(m['extra']['R'])} | {fmt(m['extra']['C'])} |",
         *([f"| Proved for integer exponents only | {fmt(integer_only(R))} | {fmt(integer_only(C))} ({fmt(C.get('iv', 0))} with a provisional mapping) |"]
           if integer_only(R) or integer_only(C) else []),

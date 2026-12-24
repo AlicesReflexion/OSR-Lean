@@ -67,7 +67,10 @@ faithfulness of that encoding is reviewed, not proved.  Their theorems
 (`CRule.HoldsX`, `CRule.HoldsFX`) are kernel-checked as usual; only the
 link from the JSON text back to the stated rule is trusted.  Head meanings
 (`OSR/Heads/`) are Lean definitions, so what a head means is checked; that a
-head's meaning matches Rubi's function of the same name is reviewed.
+head's meaning matches Rubi's function of the same name is not proved.  The
+evidence is in `OSRExport/SettledHeads.lean` (a source, proved properties) and
+`data/definition-checks.tsv` (values compared with mpmath and Wolfram Engine).
+This project did these checks; nobody outside it has reviewed them.
 
 ## What `applicability: defined_pattern` means
 

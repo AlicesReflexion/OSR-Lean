@@ -55,9 +55,9 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
   (e.interpretation? .real).isSome || (e.interpretation? .boolean).isSome
 -- Symbols without a complex interpretation are not certified over ℂ; the reciprocal
 -- functions sec, csc, sech and csch are interpreted over ℂ as in the CMP, and
--- arith1#root (index 2) as the principal square root off its branch cut (provisional);
+-- arith1#root (index 2) as the principal square root off its branch cut;
 -- arith1#abs as the modulus.
-#guard Registry.mappingAssurance [⟨"arith1", "root"⟩] .complex == .provisional
+#guard Registry.mappingAssurance [⟨"arith1", "root"⟩] .complex == .formallyRelated
 #guard Registry.mappingAssurance [⟨"arith1", "abs"⟩] .complex == .formallyRelated
 #guard [⟨"transc1", "sec"⟩, ⟨"transc1", "csc"⟩, ⟨"transc1", "sech"⟩, ⟨"transc1", "csch"⟩].all fun s =>
   Registry.mappingAssurance [s] .complex == .formallyRelated
@@ -69,16 +69,18 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
 #guard [Domain.boolean, .real, .complex].all fun d =>
   Registry.mappingAssurance [⟨"logic1", "or"⟩] d == .formallyRelated
 -- transc1#coth is interpreted over ℂ as in the CMP; transc1#arctanh as the principal
--- inverse hyperbolic tangent off its branch cuts (provisional).
+-- inverse hyperbolic tangent off its branch cuts.
 #guard Registry.mappingAssurance [⟨"transc1", "coth"⟩] .complex == .formallyRelated
-#guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .provisional
--- arcsin, arccos and arcsinh: principal values off their branch cuts (provisional).
-#guard [⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩].all fun s =>
-  Registry.mappingAssurance [s] .complex == .provisional
--- relation1#gt and relation1#geq hold over ℂ between real values only (provisional).
-#guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .provisional
+#guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .formallyRelated
+-- arcsin, arccos, arcsinh, and arccosh: principal values off their branch cuts.  transc1#arctan has a
+-- value on its cuts, where OpenMath's formula gives another one (provisional).
+#guard [⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩, ⟨"transc1", "arccosh"⟩].all fun s =>
+  Registry.mappingAssurance [s] .complex == .formallyRelated
+#guard Registry.mappingAssurance [⟨"transc1", "arctan"⟩] .complex == .provisional
+-- relation1#gt and relation1#geq over ℂ, by OSR's convention between real values only.
+#guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .formallyRelated
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .real == .formallyRelated
-#guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .provisional
+#guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .formallyRelated
 -- A domain without proof or counterexample is unproved when the entry says so or when
 -- the registry interprets every symbol there, unsupported otherwise.
 #guard Export.openStatus true .unsupported == .unproved
