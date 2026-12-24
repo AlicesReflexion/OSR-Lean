@@ -239,18 +239,15 @@ def rule64 : CRule where
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
     .int (.var "m"),
-    .ge (.var "m") (.int 3),
-    .ge (.app2 .mul (.int (-2)) (.app2 .add (.var "p") (.int 1))) (.var "m"),
     .int (.var "p"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
     .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206427
   description := "RUBI 5.3.6 #62"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:62" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#62"
+
+/-- The heads `rule64` uses, with their registered meanings. -/
+noncomputable def rule64.heads : List OSR.HeadSem := []
 
 end
 

@@ -217,10 +217,7 @@ def rule3 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .cot (.var "x"))))]
   substs := [("I1", (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.ne (.var "c") (.int 0)]
   priority := 19023
   description := "RUBI 5.1.2 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n:1" "5 Inverse trig functions/5.1 Inverse sine/5.1.2 (d x)^m (a+b arcsin(c x))^n.m#1"

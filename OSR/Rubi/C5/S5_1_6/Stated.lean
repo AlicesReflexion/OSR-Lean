@@ -279,9 +279,7 @@ def rule29 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.app1 .tan (.var "x"))))]
   substs := [("I1", (.app1 .arccos (.app2 .mul (.var "a") (.pow (.var "x") (.var "p")))))]
   independent := ["a", "p", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
+  conditions := [.ne (.var "a") (.int 0),
     .ne (.var "p") (.int 0)]
   priority := 19021
   description := "RUBI 5.1.6 #29"
@@ -315,9 +313,7 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "n")) (.app1 .cot (.var "x"))))]
   substs := [("I1", (.app1 .arcsin (.app2 .mul (.var "a") (.pow (.var "x") (.var "p")))))]
   independent := ["a", "p", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
+  conditions := [.ne (.var "a") (.int 0),
     .ne (.var "p") (.int 0)]
   priority := 19086
   description := "RUBI 5.1.6 #28"

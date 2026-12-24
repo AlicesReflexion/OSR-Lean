@@ -260,6 +260,9 @@ _JUMPS_ARCTAN_U = (" The condition on u has two solutions. The result jumps on t
                    "and on the cut of ln(u) for one of them; for the other one the arctangent is on its cut "
                    "there too (checked numerically at 12 random points each, not proved in Lean). So the exclusion "
                    "is necessary for general parameters.")
+_JUMPS_BY_PI = (" The arctangent, and with it the integrand, jumps there, so for general parameters no function has the "
+                "integrand as its derivative there, and the exclusion is necessary (an argument by hand, not proved "
+                "in Lean).")
 _W1 = "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]"
 _W2 = ("Multiply[2, c, Add[d, Multiply[e, x]], Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], "
        "Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
@@ -607,6 +610,11 @@ _W_SPLIT_POWERS = ("the result contains the logarithms of (a + b x)^(p r), of (c
 _C_SPLIT_POWERS = (" The result jumps on the cuts of the three logarithms and has no value on the cuts of the two powers "
                    "(checked numerically at 12 random points of each cut, not proved in Lean), so the exclusion is "
                    "necessary for general parameters.")
+_CDEX = "Multiply[c, Power[Add[d, Multiply[e, x]], n]]"
+_Y_FGX = f"Multiply[e, {_FGX}, Power[Add[Multiply[e, f], Multiply[-1, d, g]], -1]]"
+_LN_X_CUT = _W_LN_PARTS.format("x")
+_W_ROOT_FACTOR = ("the result contains the square root of 1 + g1 g2 x^2/(f1 f2), which has no value over C where that is a "
+                  "negative real number, although the integrand can have a value there.")
 _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which have no value over C where z is a "
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
@@ -1376,7 +1384,19 @@ BRANCH_CUTS = {
        for n, f, w in ((9, "arctanh", "1 - z^2"), (10, "arctan", "1 + z^2"))},
     **{rule: ([], ["Multiply[Power[c, 2], Power[x, 2]]"],
               "the result contains √(c^2 x^2), which has no value where c^2 x^2 is a negative real number.", _NO_ROOT)
-       for rule in (f"rubi:{_551}:33", f"rubi:{_551}:34", f"rubi@{RELEASE}:{_551}.m:25", f"rubi@{RELEASE}:{_551}.m:26")},
+       for rule in (*(f"rubi:{_551}:{n}" for n in (21, 22, 31, 32, 33, 34)),
+                    *(f"rubi@{RELEASE}:{_551}.m:{n}" for n in (15, 16, 25, 26)))},
+    **{f"rubi:{_551}:{n}": ([], ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]"],
+                            "the result contains √(e + d/x^2), which has no value where e + d/x^2 is a negative real number.",
+                            _NO_ROOT) for n in (19, 20, 27, 28)},
+    **{f"rubi:{_534}:{n}": ([], ["Add[1, Multiply[Power[c, 2], Power[x, 2]]]"],
+                            "the result contains √(1 + c^2 x^2), which has no value where 1 + c^2 x^2 is a negative real number.",
+                            _NO_ROOT) for n in (21, 87)},
+    f"rubi:{_534}:25": ([], ["Add[1, Power[Multiply[c, x], 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI),
+    **{f"rubi:{path}:{n}": ([], [f"Add[1, Power[{w}, 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI) for path, n, w in (
+        (_534, 99, "Multiply[c, x]"), (_534, 101, "Power[Multiply[c, x], -1]"),
+        (_534, 102, "Power[Multiply[c, x], -1]"),
+        (f"{_5_3}5.3.6 Exponentials of inverse tangent", 62, "Power[Multiply[a, x], -1]"))},
     **{rule: ([], ["Multiply[-1, Power[c, 2], Power[x, 2]]"],
               "the result contains √(-c^2 x^2), which has no value where c x is a real number other than 0.",
               _NO_ROOT + " For real c and x this is everywhere, so over ℝ the formula as RUBI writes it has no value.")
@@ -1465,6 +1485,16 @@ BRANCH_CUTS = {
     **{f"rubi:{_3_2_3}:{n}": ([], [f"Power[{_ABX}, Multiply[p, r]]", f"Power[{_CDX}, Multiply[q, r]]", _ABX, _CDX, _LOG_ARGUMENT],
                               _W_SPLIT_POWERS, _C_SPLIT_POWERS) for n in (5, 9)},
     f"rubi:{_3_2_3}:13": ([], [_ABX, _CDX, _LOG_ARGUMENT], _W_SPLIT_LOG),
+    f"rubi:{_3_3}:4": ([], ["x"], _LN_X_CUT),
+    **{r: ([], [_Y_FGX, _CDEX], _W_LN_PARTS.format("e (f + g x)/(e f - d g)")) for r in (
+        f"rubi:{_3_3}:6", f"rubi:{_3_3}:8", f"rubi@{RELEASE}:{_3_3}.m:6", f"rubi@{RELEASE}:{_3_3}.m:8")},
+    **{f"rubi:{_3_3}:{n}": ([], [_CDEX], _LN_CUT) for n in (9, 53)},
+    f"rubi:{_3_3}:17": ([], ["Add[1, Multiply[g1, g2, Power[Multiply[f1, f2], -1], Power[x, 2]]]"], _W_ROOT_FACTOR),
+    f"rubi:{_3_3}:38": ([], ["x", _CDEX], _LN_X_CUT),
+    f"rubi:{_3_3}:40": ([], ["x", _CDEX, "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"], _LN_X_CUT),
+    f"rubi:{_3_3}:43": ([], ["Add[i, Multiply[j, x]]", "Multiply[h, Power[Add[i, Multiply[j, x]], m]]"],
+                        _W_LN_PARTS.format("i + j x")),
+    f"rubi:{_3_4}:13": ([], [_FGX, "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"], _W_LN_PARTS.format("f + g x")),
     "rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:4":
         ([], ["Log[Multiply[c, x]]", "Multiply[c, x]"], _LN_CUT),
     "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:2":
@@ -3940,6 +3970,11 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                           if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 known = {n for c in free for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
+                # InverseFunctionFreeQ[u, x] and Not[MatchQ[u, form]] are tests of a function u of x.
+                known |= {n for c in si.parse_full_form(conditions)[1:]
+                          for c in [c[1] if c[0] == "Not" and c[1][0] == "MatchQ" else c]
+                          if c[0] in ("InverseFunctionFreeQ", "MatchQ")
+                          for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
                 conditions = ff(["List", *free])

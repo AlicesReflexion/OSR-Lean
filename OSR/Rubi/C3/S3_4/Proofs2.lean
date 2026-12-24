@@ -552,46 +552,6 @@ theorem rule28_fractional_complex : rule28.HoldsF .complex :=
   rubi34r20_holdsF Interp.complex PowerExt.complex PowerCalc.complex
 
 omit [CharZero 𝕜] in
-/-- 3.4 #23: rewriting as another integral. -/
-theorem rubi34r23_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
-    (lc : LogCalc I) (oc : OrdCalc I) :
-    AntiderivRecHoldsF I P "x" rule31.conditions
-      rule31.body rule31.result
-      rule31.integrals := by
-  intro env hcs t hF
-  simp [rule31, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
-    "g" = g, env "m" = m, env "n" = n, env "p" = p, env "q" = q, env "r" = r, env "s" = s at *
-  try simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨⟨hba, hbb, hbc⟩, ⟨⟨hbd, hbe⟩, hbf⟩, hbg⟩ := hF
-  obtain ⟨hi1, ho1, hi2, hi3, hi4⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
-  have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
-  have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
-  have hbd0 := K.ne_zero _ _ hbd.self_of_nhds
-  have hbe0 := K.ne_zero _ _ hbe.self_of_nhds
-  have hbf0 := lc.ln_ne _ hbf.self_of_nhds
-  have hbg0 := K.ne_zero _ _ hbg.self_of_nhds
-  refine ⟨by tauto, fun Φ h1 => ?_⟩
-  refine (h1).congr_deriv ?_
-  clear hba hbb hbc hbd hbe hbf hbg h1
-  generalize P.pow (a + b * I.ln (c * P.pow (d + e * P.pow t n) p)) q = W1 at *
-  generalize I.ln (c * P.pow (d + e * P.pow t n) p) = ln1 at *
-  generalize P.pow (f + g * P.pow t s) r = W2 at *
-  generalize P.pow (d + e * P.pow t n) p = W3 at *
-  generalize P.pow t m = W4 at *
-  generalize P.pow t s = W5 at *
-  generalize P.pow t n = W6 at *
-  generalize hz3 : f + g * W5 = z3 at *
-  generalize hz5 : d + e * W6 = z5 at *
-  generalize hz7 : a + b * ln1 = z7 at *
-  field_simp
-
-theorem rule31_fractional_real : rule31.HoldsF .real :=
-  rubi34r23_holdsF Interp.real PowerExt.real PowerCalc.real LogCalc.real OrdCalc.real
-
-omit [CharZero 𝕜] in
 /-- 3.4 #25: rewriting as the same integral. -/
 theorem rubi34r25_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P) :
     AntiderivRecHoldsF I P "x" rule35.conditions

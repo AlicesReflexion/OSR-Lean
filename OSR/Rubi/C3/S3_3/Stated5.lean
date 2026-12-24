@@ -74,14 +74,9 @@ def rule53 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x")))) (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n"))))) (.pow (.var "x") (.int (-1))))),
     ("I2", (.app2 .mul (.app1 .ln (.app2 .mul (.var "c") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "n")))) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "d", "e", "n", "h", "i", "j", "m"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "e") (.var "i")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "j"))) (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "h") (.int 0),
-    .ne (.var "j") (.int 0),
+  conditions := [.ne (.var "j") (.int 0),
     .ne (.var "m") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))), (.app2 .mul (.var "h") (.pow (.app2 .add (.var "i") (.app2 .mul (.var "j") (.var "x"))) (.var "m")))]
   priority := 203666
   description := "RUBI 3.3 #43"
   provenance := migrated "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:43" "3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p.m#43"
