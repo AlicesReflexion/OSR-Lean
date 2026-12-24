@@ -263,6 +263,12 @@ _JUMPS_ARCTAN_U = (" The condition on u has two solutions. The result jumps on t
 _JUMPS_BY_PI = (" The arctangent, and with it the integrand, jumps there, so for general parameters no function has the "
                 "integrand as its derivative there, and the exclusion is necessary (an argument by hand, not proved "
                 "in Lean).")
+_LN_OF_INVERSE = ("the result contains ln({0}), which is not continuous over C where {0} is a negative real number, "
+                  "although the integrand has a value there.")
+_LN_JUMP = (" The logarithm in the result jumps by 2 pi i there (an argument by hand, not proved in Lean), so the "
+            "exclusion is necessary for general parameters.")
+_CX, _CX_INVERSE = "Multiply[c, x]", "Power[Multiply[c, x], -1]"
+_CXN = "Multiply[c, Power[x, n]]"
 _W1 = "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]"
 _W2 = ("Multiply[2, c, Add[d, Multiply[e, x]], Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], "
        "Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
@@ -392,6 +398,7 @@ _LN_BODIES = [
         *(f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:{n}" for n in (160, 161)),
     ]),
 ]
+_513 = "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n"
 _5_3 = "5 Inverse trig functions/5.3 Inverse tangent/"
 _532 = f"{_5_3}5.3.2 (d x)^m (a+b arctan(c x^n))^p"
 _533, _534 = f"{_5_3}5.3.3 (d+e x)^m (a+b arctan(c x^n))^p", f"{_5_3}5.3.4 u (a+b arctan(c x))^p"
@@ -1398,6 +1405,17 @@ BRANCH_CUTS = {
                             "the result contains √(1 + c^2 x^2), which has no value where 1 + c^2 x^2 is a negative real number.",
                             _NO_ROOT) for n in (21, 87)},
     f"rubi:{_534}:25": ([], ["Add[1, Power[Multiply[c, x], 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI),
+    f"rubi:{_513}:1": ([], ["Add[a, Multiply[b, Asin[Multiply[c, x]]]]"], _LN_OF_INVERSE.format("a + b arcsin(c x)"), _LN_JUMP),
+    **{f"rubi:{_534}:{n}": ([], [f"Multiply[k[a, b, c], Add[a, Multiply[b, Atan[{w}]]]]", f"Add[1, Power[{w}, 2]]"],
+                            _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI) for n, w in ((13, _CX), (14, _CX_INVERSE))},
+    f"rubi:{_534}:125": ([], [*(f"Add[a, Multiply[b, Atan[{w}]]]" for w in (_CX, _CX_INVERSE)),
+                              *(f"Add[1, Power[{w}, 2]]" for w in (_CX, _CX_INVERSE))],
+                         _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI),
+    **{f"rubi:{_537}:{n}": ([], [t, f"Add[1, Power[{w}, 2]]"], _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI) for n, t, w in (
+        (15, "x", _OVER_ROOT), (16, "x", f"Power[{_OVER_ROOT}, -1]"), (19, f"Atan[{_OVER_ROOT}]", _OVER_ROOT),
+        (20, f"Atan[Power[{_OVER_ROOT}, -1]]", f"Power[{_OVER_ROOT}, -1]"))},
+    **{rule: ([], ["Add[d, Multiply[e, x]]", f"Add[1, Power[{w}, 2]]"], _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI)
+       for rule, w in ((f"rubi:{_533}:13", _CXN), (f"rubi@{RELEASE}:{_533}.m:13", _CXN), (f"rubi:{_533}:14", f"Power[{_CXN}, -1]"))},
     **{f"rubi:{path}:{n}": ([], [f"Add[1, Power[{w}, 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI) for path, n, w in (
         (_534, 99, "Multiply[c, x]"), (_534, 101, "Power[Multiply[c, x], -1]"),
         (_534, 102, "Power[Multiply[c, x], -1]"),

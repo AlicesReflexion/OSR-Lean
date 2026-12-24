@@ -419,6 +419,11 @@ class CheckMine(unittest.TestCase):
                          [("catalogue.lean", 4, "OSR.Rubi.S1.a_real"), ("opens.lean", 2, "OSR.Rubi.S1.a_real"),
                           ("same.lean", 2, "OSR.Rubi.S2.b_real")])
 
+    def test_declared_names(self):
+        text = ("namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n\ndef b_nondegenerate : CRule := { b with\n"
+                "  id := \"b\" }\n\ntheorem rule1_real : x := y\ndef c := 1\n")
+        self.assertEqual(check_mine.declared(text), {f"OSR.R.S1.{n}" for n in ("rule1", "b_nondegenerate", "rule1_real")})
+
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
                          for i, m, d in (("r1", "P1", "a"), ("r1_nondegenerate", "P2", "a_n"), ("r1_x_y", "P3", "a_xy"),
@@ -426,6 +431,19 @@ class CheckMine(unittest.TestCase):
         proved = {f"P{k}": {f"OSR.R.{d}_real"} for k, d in enumerate(("a", "a_n", "a_xy", "b", "b_o"), 1)} | {"P6": set()}
         self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a"}, proved), {"P2", "P3"})
         self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a_n"}, proved), set())
+
+    def test_modules_that_name_a_changed_rule(self):
+        imports = {"S1.Stated": [], "S1.Proofs1": ["S1.Stated"], "S2.Proofs1": ["S1.Proofs1"], "S1.Proofs2": ["S1.Stated"],
+                   "S3.Proofs1": []}
+        texts = {
+            "S1.Stated": "namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n",
+            "S1.Proofs1": "namespace OSR.R.S1\ntheorem rule1_real : x rule1 := y\n",
+            # In another section's file, through another module; a longer name; not imported.
+            "S2.Proofs1": "namespace OSR.R.S2\ntheorem old : x S1.rule1 := y\n",
+            "S1.Proofs2": "namespace OSR.R.S1\ntheorem rule12_real : x rule12 rule1' := y\n",
+            "S3.Proofs1": "open OSR.R.S1\ntheorem old : x rule1 := y\n"}
+        self.assertEqual(check_mine.naming_modules({"OSR.R.S1.rule1"}, texts, imports), {"S1.Proofs1", "S2.Proofs1"})
+        self.assertEqual(check_mine.naming_modules({"OSR.R.S1.rule2"}, texts, imports), set())
 
     def test_rows_to_check(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{i}", f"OSR.R.{i}_real OSR.R.{i}_complex"))

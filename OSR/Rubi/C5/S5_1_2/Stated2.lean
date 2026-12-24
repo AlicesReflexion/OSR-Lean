@@ -26,9 +26,7 @@ def rule9 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["m", "a", "b", "c", "n"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .ge (.var "n") (.int (-2)),
-    .gt (.int (-1)) (.var "n"),
+    .ne (.var "n") (.int (-1)),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 205888
@@ -48,9 +46,7 @@ def rule10 : CRule where
   substs := [("I1", (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))))]
   independent := ["m", "a", "b", "c", "n"]
   conditions := [.int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .ge (.var "n") (.int (-2)),
-    .gt (.int (-1)) (.var "n"),
+    .ne (.var "n") (.int (-1)),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 205889
