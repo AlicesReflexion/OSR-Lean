@@ -33,6 +33,7 @@ public import OSR.Toolkit.InverseHyperbolicSine
 public import OSR.Toolkit.Statements
 public import OSRTest.Calculus
 public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.WeightedPower
 
 @[expose] public section
 noncomputable section
@@ -874,3 +875,141 @@ theorem OSR.Rubi.S7_1_3.rule9_real : OSR.Rubi.S7_1_3.rule9.Holds .real :=
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     OSR.Rubi.S7_1_3.rule9_nondegenerate_real
+
+namespace OSR.Rubi.S7_1_3
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rule6_fractional_real : rule6.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule6.conditions
+    rule6.body rule6.result rule6.integrals
+  intro env hcs t hF
+  simp [rule6, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n,
+    env "p" = p at *
+  simp only [K.pow_neg_one, K.pow_two] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arcsinh_eq] at *
+  obtain ⟨hq, -, hp1, hd, -, -, -⟩ := hcs
+  obtain ⟨hW, hS, hUn⟩ := hF
+  change 0 < p at hp1
+  have hr : ∀ᶠ x in 𝓝 t, 0 < 1 + 1 * c ^ 2 * x ^ 2 := .of_forall fun x => by positivity
+  have hU : HasDerivAt (fun x => a + b * Real.arsinh (c * x))
+      (1 * b * c * (√(1 + 1 * c ^ 2 * t ^ 2))⁻¹) t := by
+    have h := (((Real.hasDerivAt_arsinh (c * t)).comp t
+      ((hasDerivAt_id' t).const_mul c)).const_mul b).const_add a
+    refine h.congr_deriv ?_
+    rw [show 1 + (c * t) ^ 2 = 1 + 1 * c ^ 2 * t ^ 2 by ring]
+    ring
+  have he : e = 1 * c ^ 2 * d := by linear_combination hq
+  have eW : ∀ x : ℝ, d + e * x ^ 2 = d * (1 + 1 * c ^ 2 * x ^ 2) := fun x => by rw [he]; ring
+  have hp : 0 < d ∨ ∃ k : ℤ, p = k := hW.self_of_nhds.imp
+    (fun h => (mul_pos_iff_of_pos_right hr.self_of_nhds).1 (eW t ▸ h)) fun h => h.2
+  have hU0 : a + b * Real.arsinh (c * t) ≠ 0 := hUn.self_of_nhds.elim (fun h => h.ne') (·.1)
+  have main := fun Φ₁ Φ₂ => weighted_power_down (Φ₁ := Φ₁) (Φ₂ := Φ₂) (σ := 1) (s := 1)
+    (b := b) (n := n) he hr hd hp (fun h => by linarith) hU hU0
+  refine ⟨?_, fun Φ i1 i2 => ⟨?_, ?_⟩⟩
+  · repeat' apply And.intro
+    all_goals first
+      | exact hW
+      | exact hW
+      | exact hUn
+      | exact hW.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hW.mono fun x h => powDefined_shift 1 h (by push_cast; ring1)
+      | exact hUn.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hr.mono fun x h => .inl (by linarith)
+      | exact hr.mono fun x h => .inl (Real.rpow_pos_of_pos (by linarith) _).ne'
+      | exact Or.inl fun h => by linarith
+      | exact Or.inl ⟨hd, fun h => by linarith⟩
+      | (tauto)
+  · repeat' apply And.intro
+    all_goals first
+      | exact hW
+      | exact hW
+      | exact hUn
+      | exact hW.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hW.mono fun x h => powDefined_shift 1 h (by push_cast; ring1)
+      | exact hUn.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hr.mono fun x h => .inl (by linarith)
+      | exact hr.mono fun x h => .inl (Real.rpow_pos_of_pos (by linarith) _).ne'
+      | exact Or.inl fun h => by linarith
+      | exact Or.inl ⟨hd, fun h => by linarith⟩
+      | (tauto)
+  · refine (main (Φ "I1") (Φ "I2") ?_ ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)
+    · convert i1 using 1
+      all_goals ring_nf
+    · convert i2 using 1
+      all_goals ring_nf
+    · ring_nf
+
+end
+end OSR.Rubi.S7_1_3
+
+namespace OSR.Rubi.S7_1_3
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rule8_fractional_real : rule8.HoldsF .real := by
+  have K := PowerCalc.real
+  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule8.conditions
+    rule8.body rule8.result rule8.integrals
+  intro env hcs t hF
+  simp [rule8, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n,
+    env "p" = p at *
+  simp only [K.pow_neg_one, K.pow_two] at *
+  simp only [Toolkit.real_pow_eq, Toolkit.real_powDefined_iff, Toolkit.real_arcsinh_eq] at *
+  obtain ⟨hq, -, hp1, -, hd, -, -, -⟩ := hcs
+  obtain ⟨hW, hS, hUn⟩ := hF
+  change p < -1 at hp1
+  have hr : ∀ᶠ x in 𝓝 t, 0 < 1 + 1 * c ^ 2 * x ^ 2 := .of_forall fun x => by positivity
+  have hU : HasDerivAt (fun x => a + b * Real.arsinh (c * x))
+      (1 * b * c * (√(1 + 1 * c ^ 2 * t ^ 2))⁻¹) t := by
+    have h := (((Real.hasDerivAt_arsinh (c * t)).comp t
+      ((hasDerivAt_id' t).const_mul c)).const_mul b).const_add a
+    refine h.congr_deriv ?_
+    rw [show 1 + (c * t) ^ 2 = 1 + 1 * c ^ 2 * t ^ 2 by ring]
+    ring
+  have he : e = 1 * c ^ 2 * d := by linear_combination hq
+  have eW : ∀ x : ℝ, d + e * x ^ 2 = d * (1 + 1 * c ^ 2 * x ^ 2) := fun x => by rw [he]; ring
+  have hp : 0 < d ∨ ∃ k : ℤ, p = k := hW.self_of_nhds.imp
+    (fun h => (mul_pos_iff_of_pos_right hr.self_of_nhds).1 (eW t ▸ h)) fun h => h.2
+  have hU0 : a + b * Real.arsinh (c * t) ≠ 0 := hUn.self_of_nhds.elim (fun h => h.ne') (·.1)
+  have main := fun Φ₁ Φ₂ => weighted_power_up (Φ₁ := Φ₁) (Φ₂ := Φ₂) (σ := 1) (s := 1)
+    (b := b) (n := n) he hr hd hp (fun h => by linarith) hU hU0
+  refine ⟨?_, fun Φ i1 i2 => ⟨?_, ?_⟩⟩
+  · repeat' apply And.intro
+    all_goals first
+      | exact hW
+      | exact hW
+      | exact hUn
+      | exact hW.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hW.mono fun x h => powDefined_shift 1 h (by push_cast; ring1)
+      | exact hUn.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hr.mono fun x h => .inl (by linarith)
+      | exact hr.mono fun x h => .inl (Real.rpow_pos_of_pos (by linarith) _).ne'
+      | exact Or.inl fun h => by linarith
+      | exact Or.inl ⟨hd, fun h => by linarith⟩
+      | (tauto)
+  · repeat' apply And.intro
+    all_goals first
+      | exact hW
+      | exact hW
+      | exact hUn
+      | exact hW.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hW.mono fun x h => powDefined_shift 1 h (by push_cast; ring1)
+      | exact hUn.mono fun x h => powDefined_shift (-1) h (by push_cast; ring1)
+      | exact hr.mono fun x h => .inl (by linarith)
+      | exact hr.mono fun x h => .inl (Real.rpow_pos_of_pos (by linarith) _).ne'
+      | exact Or.inl fun h => by linarith
+      | exact Or.inl ⟨hd, fun h => by linarith⟩
+      | (tauto)
+  · refine (main (Φ "I1") (Φ "I2") ?_ ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)
+    · convert i1 using 1
+      all_goals ring_nf
+    · convert i2 using 1
+      all_goals ring_nf
+    · ring_nf
+
+end
+end OSR.Rubi.S7_1_3
