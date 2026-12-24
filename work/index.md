@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `a65553b5`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `ac1f0fe5`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -613,7 +613,6 @@ Generated from the status at `a65553b5`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_5_1.Proofs1](units/C7.S7_5_1.Proofs1.md) | 7.5.1 u (a+b arcsech(c x))^n | 17 | 1 / 13 / 3 | open |
 | [C7.S7_5_1.Proofs2](units/C7.S7_5_1.Proofs2.md) | 7.5.1 u (a+b arcsech(c x))^n | 6 | 0 / 6 / 0 | open |
 | [C7.S7_5_1.Proofs3](units/C7.S7_5_1.Proofs3.md) | 7.5.1 u (a+b arcsech(c x))^n | 6 | 0 / 6 / 0 | open |
-| [C7.S7_5_1.Proofs6](units/C7.S7_5_1.Proofs6.md) | 7.5.1 u (a+b arcsech(c x))^n | 2 | 0 / 2 / 0 | open |
 | [C7.S7_5_2.Proofs1](units/C7.S7_5_2.Proofs1.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 14 | 6 / 6 / 2 | open |
 | [C7.S7_5_2.Proofs2](units/C7.S7_5_2.Proofs2.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 5 | 1 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs3](units/C7.S7_5_2.Proofs3.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 2 / 2 | open |

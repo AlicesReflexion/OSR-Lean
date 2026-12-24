@@ -1,5 +1,5 @@
 {
- "commit": "a65553b5",
+ "commit": "ac1f0fe5",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -125717,92 +125717,6 @@
    "claimed_by": "",
    "counts": {
     "medium": 6
-   }
-  },
-  "C7.S7_5_1.Proofs6": {
-   "unit": "C7.S7_5_1.Proofs6",
-   "path": "OSR/Rubi/C7/S7_5_1/Proofs6.lean",
-   "section": "7.5.1",
-   "title": "u (a+b arcsech(c x))^n",
-   "chapter": 7,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "7.5.1 #34",
-     "numbering": "list",
-     "id": "integration.rubi_7_5_1_r34",
-     "declaration": "OSR.Rubi.S7_5_1.listRule34",
-     "theorems": [
-      "OSR.Rubi.S7_5_1.listRule34_v2_real",
-      "OSR.Rubi.S7_5_1.listRule34_v2fractional_real",
-      "OSR.Rubi.S7_5_1.listRule34_v2_counterexample_real",
-      "OSR.Rubi.S7_5_1.listRule34_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d., Multiply[e., Power[x_, 2]]], p.], Add[a., Multiply[b., Acsch[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, p}, x], Or[Or[And[IGtQ[p, 0], Not[And[ILtQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]], 0], GtQ[Add[m, Multiply[2, p], 3], 0]]]], And[IGtQ[Multiply[Add[m, 1], Power[2, -1]], 0], Not[And[ILtQ[p, 0], GtQ[Add[m, Multiply[2, p], 3], 0]]]]], And[ILtQ[Multiply[Add[m, Multiply[2, p], 1], Power[2, -1]], 0], Not[ILtQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]], 0]]]]}",
-     "result": "With[{Set[u, IntHide[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], p]], x]]}, Add[Dist[Add[a, Multiply[b, Acsch[Multiply[c, x]]]], u, x], Multiply[-1, b, c, x, Power[Sqrt[Multiply[-1, Power[c, 2], Power[x, 2]]], -1], Int[SimplifyIntegrand[Multiply[u, Power[Multiply[x, Sqrt[Add[-1, Multiply[-1, Power[c, 2], Power[x, 2]]]]], -1]], x], x]]]]",
-     "exponents": "symbolic exponent (m, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where (-1) c^2 x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.33,
-     "similar": {
-      "rule": "7.5.1 #34",
-      "theorem": "OSR.Rubi.S7_5_1.listRule34_v2fractional_complex",
-      "module": "OSR.Rubi.C7.S7_5_1.Proofs6",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "7.5.1 #26",
-     "numbering": "release",
-     "id": "integration.release4173_7_5_1_r26",
-     "declaration": "OSR.Rubi.S7_5_1.rule26",
-     "theorems": [
-      "OSR.Rubi.S7_5_1.rule26_v2_real",
-      "OSR.Rubi.S7_5_1.rule26_v2fractional_real",
-      "OSR.Rubi.S7_5_1.rule26_v2_counterexample_real",
-      "OSR.Rubi.S7_5_1.rule26_v2fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d., Multiply[e., Power[x_, 2]]], p.], Add[a., Multiply[b., Acsch[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, p}, x], Or[Or[And[IGtQ[p, 0], Not[And[ILtQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]], 0], GtQ[Add[m, Multiply[2, p], 3], 0]]]], And[IGtQ[Multiply[Add[m, 1], Power[2, -1]], 0], Not[And[ILtQ[p, 0], GtQ[Add[m, Multiply[2, p], 3], 0]]]]], And[ILtQ[Multiply[Add[m, Multiply[2, p], 1], Power[2, -1]], 0], Not[ILtQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]], 0]]]]}",
-     "result": "With[{Set[u, IntHide[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], p]], x]]}, Add[Star[Add[a, Multiply[b, Acsch[Multiply[c, x]]]], u], Multiply[-1, Star[Multiply[b, c, x, Power[Sqrt[Multiply[-1, Power[c, 2], Power[x, 2]]], -1]], Int[SimplifyIntegrand[Multiply[u, Power[Multiply[x, Sqrt[Add[-1, Multiply[-1, Power[c, 2], Power[x, 2]]]]], -1]], x], x]]]]]",
-     "exponents": "symbolic exponent (m, p): fully proved only with a `_v2fractional_` proof",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where (-1) c^2 x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 3.42,
-     "similar": {
-      "rule": "7.5.1 #26",
-      "theorem": "OSR.Rubi.S7_5_1.rule26_v2fractional_complex",
-      "module": "OSR.Rubi.C7.S7_5_1.Proofs6",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 2
    }
   },
   "C7.S7_5_2.Proofs1": {
