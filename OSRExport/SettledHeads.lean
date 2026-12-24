@@ -205,6 +205,10 @@ def settledHeads : List SettledHead := [
   { symbol := ⟨"osr1", "piecewiseLinear"⟩, convention := true, source := "one constant other than 0 is the derivative of a function at every point near which it is defined." },
   { symbol := ⟨"osr1", "nonconstant"⟩, convention := true, source := "a function is constant near no point near which it is defined.",
     obligations := [prop "x has this property" ``MappingEvidence.nonconstant_id] },
+  { symbol := ⟨"osr1", "defined_near"⟩, convention := true, source := "for a function u of y and a function y of x: at every point near which u(y(x)) is defined, u is defined near the value of y.",
+    obligations := [prop "every u that is defined everywhere has this property" ``MappingEvidence.definedNear_total] },
+  { symbol := ⟨"osr1", "open_domain"⟩, convention := true, source := "a function is defined near every point where it is defined.",
+    obligations := [prop "it implies osr1#defined_near for every y" ``MappingEvidence.openDomain_definedNear] },
   { symbol := ⟨"osr1", "apart"⟩, convention := true, source := "two functions differ at every point where both are defined." },
   { symbol := ⟨"osr1", "above"⟩, convention := true, source := "the difference of two functions is a positive real number at every point where both are defined." }]
 
