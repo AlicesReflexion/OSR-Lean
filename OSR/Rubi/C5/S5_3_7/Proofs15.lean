@@ -1,7 +1,7 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Rubi.C5.S5_3_7.Stated
+public import OSR.Rubi.C5.S5_3_7.Proofs1
 public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.ReciprocalQuadratic
