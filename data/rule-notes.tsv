@@ -5315,6 +5315,8 @@
 =5314	range: the statement has NeQ[b, 0] and NeQ[n, 0] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0 or n = 0 the argument of the arctangent is constant and can lie on the branch cut.
 =5315	range: the statement has NeQ[b, 0], NeQ[d, 0], and NeQ[f, 1] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0, d = 0, or f = 1 the argument of the arctangent is constant and can lie on the branch cut.
 =5316	range: the statement has NeQ[b, 0], NeQ[d, 0], and NeQ[f, 1] in place of RUBI's tests (IntegerQ[m]; Greater[m, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With b = 0, d = 0, or f = 1 the argument of the arctangent is constant and can lie on the branch cut. The formula holds for every m.
+=5317	branch cut left out: over ℂ, arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there. So the integrand jumps where the argument crosses the cut, unless the factor in front is 0 at that point (an argument by hand, not proved in Lean).
+=5318	branch cut left out: over ℂ, arctan(z) has a value where 1 + z^2 is a negative real number, and ln(z) where z is one, but they are not continuous there. So the integrand jumps where the argument crosses the cut, unless the factor in front is 0 at that point (an argument by hand, not proved in Lean).
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -16525,3 +16527,10 @@ integration.rubi_5_3_6_r45_corrected	corrected: the exponents i n/2 for n/2 in t
 integration.rubi_5_3_6_r47_corrected	corrected: the exponents i n/2 for n/2 in the remaining integral, and the factor x^m (1/x)^m in the result. integration.rubi_5_3_6_r47 itself is as RUBI prints it, and it is false in general: n/2 belongs to the rule for arccoth, and x^m (1/x)^m is not 1 for every m and x. This is confirmed with RUBI's own Int (its rule 5628).
 integration.rubi_5_3_6_r72_corrected	corrected: arccot for arccoth in the integrand. integration.rubi_5_3_6_r72 itself is as RUBI prints it, and it is false in general: the remaining integral belongs to arccot. This is confirmed with RUBI's own Int (its rule 5653).	conditions: m ∈ ℤ, -2 ≤ i n ≤ 2, n ≠ 0, b ≠ 0, and c ≠ 0, as for integration.rubi_5_3_6_r36.
 integration.rubi_5_3_6_r73_corrected	corrected: arccot for arccoth in the integrand. integration.rubi_5_3_6_r73 itself is as RUBI prints it, and it is false in general: the result belongs to arccot. This is confirmed with RUBI's own Int (its rule 5654).	conditions: b ≠ 0 and c ≠ 0, as for integration.rubi_5_3_6_r71.
+integration.release4173_5_3_7_r74_nonconstant	=4502	=4503	=5317	=4505
+integration.release4173_5_3_7_r78_nonconstant	=4506	=4507	=5318	=4505
+integration.release4173_5_3_7_r79_nonconstant	=4506	=4507	=5318	=4505
+integration.rubi_5_3_7_r76_nonconstant	=4502	=4503	=5317	=4505
+integration.rubi_5_3_7_r77_nonconstant	=4502	=4503	=5317	=4505
+integration.rubi_5_3_7_r78_nonconstant	=4506	=4507	=5318	=4505
+integration.rubi_5_3_7_r79_nonconstant	=4506	=4507	=5318	=4505

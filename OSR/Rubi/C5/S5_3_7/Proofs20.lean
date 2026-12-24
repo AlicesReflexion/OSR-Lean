@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.C5.S5_3_7.Stated
+public import OSR.Rubi.C5.S5_3_7.Proofs1
+public import OSR.Rubi.C5.S5_3_7.Proofs2
 public import OSR.Toolkit.ArctanHalf
 public import OSR.Toolkit.LinearCombination
 
@@ -28,7 +29,8 @@ theorem half_arctan_complex {v s : ℂ} (hs : s ^ 2 = 1) (hr : Interp.complex.ro
 
 theorem rule25_fractional_complex : rule25.HoldsF .complex := by
   have L := Laws.complex
-  refine L.linear (r := rule25) (by decide) fun env hc x hF => ?_
+  change AntiderivRecHoldsF Interp.complex PowerExt.complex "x" rule25.conditions rule25.body rule25.result rule25.integrals
+  refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule25, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_one,
@@ -46,7 +48,8 @@ theorem rule25_fractional_complex : rule25.HoldsF .complex := by
 
 theorem rule26_fractional_complex : rule26.HoldsF .complex := by
   have L := Laws.complex
-  refine L.linear (r := rule26) (by decide) fun env hc x hF => ?_
+  change AntiderivRecHoldsF Interp.complex PowerExt.complex "x" rule26.conditions rule26.body rule26.result rule26.integrals
+  refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule26, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,

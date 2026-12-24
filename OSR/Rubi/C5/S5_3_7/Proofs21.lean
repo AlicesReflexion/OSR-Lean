@@ -7,6 +7,8 @@ public import OSR.Toolkit.Nonconstant
 @[expose] public section
 noncomputable section
 
+set_option linter.unusedSimpArgs false
+
 /-!
 # Rubi section 5.3.7: integration by parts with `arctan` and `ln` of arbitrary functions over ℂ, off the branch cuts
 
@@ -36,7 +38,7 @@ theorem listRule76_nonconstant_v2fractional_complex : CRule.HoldsFX listRule76_n
       have dn := readsNonconstant_complex (by simp [listRule76_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [listRule76_nonconstant, listRule76, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨-, ⟨-, da⟩, -, na⟩ := hc
       obtain ⟨hk, ha, la⟩ := ht
       have a1 := la.mono fun _ h => one_add_sq_ne h
@@ -83,7 +85,7 @@ theorem listRule77_nonconstant_v2fractional_complex : CRule.HoldsFX listRule77_n
       have dn := readsNonconstant_complex (by simp [listRule77_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [listRule77_nonconstant, listRule77, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨-, ⟨-, da⟩, -, na⟩ := hc
       obtain ⟨hk, ⟨ha, za⟩, la⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -135,7 +137,7 @@ theorem rule74_nonconstant_v2fractional_complex : CRule.HoldsFX rule74_nonconsta
       have dn := readsNonconstant_complex (by simp [rule74_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule74_nonconstant, rule74, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨-, ⟨-, da⟩, -, na⟩ := hc
       obtain ⟨hk, ⟨ha, za⟩, la⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -188,7 +190,7 @@ theorem listRule78_nonconstant_v2fractional_complex : CRule.HoldsFX listRule78_n
       have dn := readsNonconstant_complex (by simp [listRule78_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [listRule78_nonconstant, listRule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ha, la⟩, hw, lw⟩ := ht
       have a1 := la.mono fun _ h => one_add_sq_ne h
@@ -251,7 +253,7 @@ theorem listRule79_nonconstant_v2fractional_complex : CRule.HoldsFX listRule79_n
       have dn := readsNonconstant_complex (by simp [listRule79_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [listRule79_nonconstant, listRule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ⟨ha, za⟩, la⟩, hw, lw⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -319,7 +321,7 @@ theorem rule78_nonconstant_v2fractional_complex : CRule.HoldsFX rule78_nonconsta
       have dn := readsNonconstant_complex (by simp [rule78_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule78_nonconstant, rule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ha, la⟩, hw, lw⟩ := ht
       have a1 := la.mono fun _ h => one_add_sq_ne h
@@ -382,7 +384,7 @@ theorem rule79_nonconstant_v2fractional_complex : CRule.HoldsFX rule79_nonconsta
       have dn := readsNonconstant_complex (by simp [rule79_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule79_nonconstant, rule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _, Complex.cpow_ofNat, Complex.cpow_neg_one] at hc ht he
+        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ⟨ha, za⟩, la⟩, hw, lw⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h

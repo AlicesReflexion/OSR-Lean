@@ -70,9 +70,9 @@ theorem holdsFX_halfDifference {hs : List HeadSem} {r : CRule} {n₁ n₂ : Stri
   have L := Laws.complexWith E
   replace hi1 : (Interp.complex.withExt E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi1
   replace hi2 : (Interp.complex.withExt E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi2
-  have a1 : ∀ env, val (Interp.complex.withExt E) (PowerExt.complexWith E) env (.head ⟨"nums1", "i"⟩ (.args [])) = Complex.I :=
+  have a1 : ∀ env, evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env (.head ⟨"nums1", "i"⟩ (.args [])) = Complex.I :=
     fun env => by read_rule; exact hi1
-  have a2 : ∀ env, Dom (Interp.complex.withExt E) (PowerExt.complexWith E) env (.head ⟨"nums1", "i"⟩ (.args [])) :=
+  have a2 : ∀ env, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) env (.head ⟨"nums1", "i"⟩ (.args [])) :=
     fun env => by read_rule; exact hi2
   have key : AntiderivRecHoldsF (Interp.complex.withExt E) (PowerExt.complexWith E) r.x r.conditions
       (cutAway r.body r.offCutComplex) (halfDifference n₁ n₂) [(n₁, H₁), (n₂, H₂)] := by
@@ -81,10 +81,10 @@ theorem holdsFX_halfDifference {hs : List HeadSem} {r : CRule} {n₁ n₂ : Stri
     obtain ⟨d1, d2, e⟩ := h E hi1 hi2 _ ((L.read _ _).2.1 h1.1) fun e he => (L.read _ e).1 ▸ (h1.2 e he).2
     refine ⟨fun _ => 0, fun _ => Complex.I * 2⁻¹, fun _ => -(Complex.I * 2⁻¹), 0, fun v z₁ z₂ => ?_, hasDerivAt_const _ _,
       hasDerivAt_const _ _, hasDerivAt_const _ _, d1, d2, fun z₁ z₂ => ?_, ?_⟩
-    · simp only [val, a1, Function.update_of_ne hn.2.1, Function.update_of_ne hn.2.2, if_neg hn.1.symm, if_true]
+    · simp only [val, a1, Function.update_of_ne hn.2.1, Function.update_of_ne hn.2.2, ite_eq_right hn.1.symm, ite_true]
       push_cast
       ring
-    · simp [Dom, a2]
+    · simp [Dom, val, a2]
     · have h2 : val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env r.x t)
           (cutAway r.body r.offCutComplex) = val (Interp.complex.withExt E) (PowerExt.complexWith E)
             (Function.update env r.x t) r.body := by

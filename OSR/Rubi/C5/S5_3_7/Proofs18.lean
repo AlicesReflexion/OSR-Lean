@@ -9,6 +9,8 @@ public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 
+set_option linter.unusedSimpArgs false
+
 /-!
 # Rubi section 5.3.7: integration by parts with `arctan w` and `arctan (1/w)`, over ℝ and, off the branch cuts, over ℂ
 
@@ -84,6 +86,8 @@ theorem over_root_deriv (ic : InvCalc I) {a b c t : 𝕜} (hb : b + c ^ 2 = 0) (
   generalize I.root (a + -c ^ 2 * t ^ 2) 2 = r at *
   have h4 : r ^ 2 + (c * t) ^ 2 ≠ 0 := fun e => h3 (by field_simp; linear_combination e)
   have h5 : 1 + (c * t * r⁻¹) ^ 2 = (r ^ 2 + (c * t) ^ 2) * (r ^ 2)⁻¹ := by field_simp
+  have h6 : c ^ 2 * t ^ 2 + r ^ 2 ≠ 0 := fun e => h4 (by linear_combination e)
+  have h7 : r ^ 2 + c ^ 2 * t ^ 2 ≠ 0 := fun e => h4 (by linear_combination e)
   rw [h5]
   field_simp
   ring
@@ -99,8 +103,8 @@ theorem rule13_parts (L : Laws I P) (ic : InvCalc I) (A : ArctanCalc I) :
   obtain ⟨h1, h2⟩ := (hasDerivAt_arctan_of A hw).1 hA
   rw [e h1] at h2
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, (hasDerivAt_id' t).fun_mul h2, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [hr, r0]
-  · simp [hr, r0, hA]
+  · simp only [hr, r0, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hr, r0, hA, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
 
 theorem rule13_v2fractional_real : CRule.HoldsFX rule13.heads rule13 .real :=
@@ -126,8 +130,8 @@ theorem rule14_parts (L : Laws I P) (ic : InvCalc I) (A : ArctanCalc I) :
   obtain ⟨h1, h2⟩ := (hasDerivAt_arctan_of A hw).2 w0 hA
   rw [e h1] at h2
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, (hasDerivAt_id' t).fun_mul h2, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [hr, r0]
-  · simp [hr, r0, hA, w0]
+  · simp only [hr, r0, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hr, r0, hA, w0, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
 
 theorem rule14_v2fractional_real : CRule.HoldsFX rule14.heads rule14 .real :=
@@ -182,8 +186,8 @@ theorem rule45_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   rw [e] at h2
   have hAU := (hasDerivAt_id' t).fun_mul h2
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [h4]
-  · simp [hT, hA]
+  · simp only [h4, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hT, hA, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
 
 theorem rule45_v2fractional_real : CRule.HoldsFX rule45.heads rule45 .real :=
@@ -197,8 +201,8 @@ theorem rule45_v2fractional_complex : CRule.HoldsFX rule45.heads rule45 .complex
       obtain ⟨hT, hA⟩ := ht
       have b0 := hc
       have R := ExpRatio.tanh hT
-      have hw : HasDerivAt (fun v => Complex.tanh (env "a" + env "b" * v)) _ t := by
-        simpa only [zero_add, one_mul] using R.hasDerivAt 0 1
+      have hw := R.hasDerivAt 0 1
+      simp only [zero_add, one_mul] at hw
       have h0 := R.slope_ne one_ne_zero (mul_ne_zero two_ne_zero b0)
       exact ⟨_, hT, hw, h0⟩)
     fun E _ => rule45_parts (Laws.offLog E) (FunCalc.offLog E) (ArctanCalc.offLog E)
@@ -219,8 +223,8 @@ theorem rule46_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   rw [e] at h2
   have hAU := (hasDerivAt_id' t).fun_mul h2
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [h4]
-  · simp [hT, hA, w0]
+  · simp only [h4, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hT, hA, w0, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
 
 theorem rule46_v2fractional_real : CRule.HoldsFX rule46.heads rule46 .real :=
@@ -234,8 +238,8 @@ theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex
       obtain ⟨⟨hT, w0⟩, hA⟩ := ht
       have b0 := hc
       have R := ExpRatio.tanh hT
-      have hw : HasDerivAt (fun v => Complex.tanh (env "a" + env "b" * v)) _ t := by
-        simpa only [zero_add, one_mul] using R.hasDerivAt 0 1
+      have hw := R.hasDerivAt 0 1
+      simp only [zero_add, one_mul] at hw
       have h0 := R.slope_ne one_ne_zero (mul_ne_zero two_ne_zero b0)
       exact ⟨_, ⟨hT, w0⟩, hw.fun_inv w0, div_ne_zero (neg_ne_zero.2 h0) (pow_ne_zero 2 w0)⟩)
     fun E _ => rule46_parts (Laws.offLog E) (FunCalc.offLog E) (ArctanCalc.offLog E)
@@ -256,8 +260,8 @@ theorem rule47_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   rw [e] at h2
   have hAU := (hasDerivAt_id' t).fun_mul h2
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [h4]
-  · simp [hT, hA]
+  · simp only [h4, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hT, hA, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
 
 theorem rule47_v2fractional_real : CRule.HoldsFX rule47.heads rule47 .real :=
@@ -271,8 +275,8 @@ theorem rule47_v2fractional_complex : CRule.HoldsFX rule47.heads rule47 .complex
       obtain ⟨hT, hA⟩ := ht
       have b0 := hc
       have R := ExpRatio.coth hT
-      have hw : HasDerivAt (fun v => FnC.coth (env "a" + env "b" * v)) _ t := by
-        simpa only [zero_add, one_mul] using R.hasDerivAt 0 1
+      have hw := R.hasDerivAt 0 1
+      simp only [zero_add, one_mul] at hw
       have h0 := R.slope_ne one_ne_zero (mul_ne_zero two_ne_zero b0)
       exact ⟨_, hT, hw, h0⟩)
     fun E _ => rule47_parts (Laws.offLog E) (FunCalc.offLog E) (ArctanCalc.offLog E)
@@ -293,8 +297,8 @@ theorem rule48_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   rw [e] at h2
   have hAU := (hasDerivAt_id' t).fun_mul h2
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [h4]
-  · simp [hT, hA, w0]
+  · simp only [h4, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hT, hA, w0, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
 
 theorem rule48_v2fractional_real : CRule.HoldsFX rule48.heads rule48 .real :=
@@ -308,8 +312,8 @@ theorem rule48_v2fractional_complex : CRule.HoldsFX rule48.heads rule48 .complex
       obtain ⟨⟨hT, w0⟩, hA⟩ := ht
       have b0 := hc
       have R := ExpRatio.coth hT
-      have hw : HasDerivAt (fun v => FnC.coth (env "a" + env "b" * v)) _ t := by
-        simpa only [zero_add, one_mul] using R.hasDerivAt 0 1
+      have hw := R.hasDerivAt 0 1
+      simp only [zero_add, one_mul] at hw
       have h0 := R.slope_ne one_ne_zero (mul_ne_zero two_ne_zero b0)
       exact ⟨_, ⟨hT, w0⟩, hw.fun_inv w0, div_ne_zero (neg_ne_zero.2 h0) (pow_ne_zero 2 w0)⟩)
     fun E _ => rule48_parts (Laws.offLog E) (FunCalc.offLog E) (ArctanCalc.offLog E)
@@ -333,8 +337,8 @@ theorem rule50_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   rw [add_neg_cancel_right] at hU
   have hAU := (hU.fun_mul h2).mul_const (env "f" * (env "m" + 1))⁻¹
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [h4, hm1]
-  · simp [hT, hA, w0, hm1, m1, f0]
+  · simp only [h4, hm1, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hT, hA, w0, hm1, m1, f0, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · field_simp
     ring
 
@@ -349,8 +353,8 @@ theorem rule50_v2fractional_complex : CRule.HoldsFX rule50.heads rule50 .complex
       obtain ⟨hm, ⟨hT, w0⟩, hA⟩ := ht
       obtain ⟨m1, f0, b0⟩ := hc
       have R := ExpRatio.tanh hT
-      have hw : HasDerivAt (fun v => Complex.tanh (env "a" + env "b" * v)) _ t := by
-        simpa only [zero_add, one_mul] using R.hasDerivAt 0 1
+      have hw := R.hasDerivAt 0 1
+      simp only [zero_add, one_mul] at hw
       have h0 := R.slope_ne one_ne_zero (mul_ne_zero two_ne_zero b0)
       exact ⟨_, ⟨hT, w0⟩, hw.fun_inv w0, div_ne_zero (neg_ne_zero.2 h0) (pow_ne_zero 2 w0)⟩)
     fun E _ => rule50_parts (Laws.offLog E) (FunCalc.offLog E) (ArctanCalc.offLog E)
@@ -374,8 +378,8 @@ theorem rule52_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   rw [add_neg_cancel_right] at hU
   have hAU := (hU.fun_mul h2).mul_const (env "f" * (env "m" + 1))⁻¹
   refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
-  · simp [h4, hm1]
-  · simp [hT, hA, w0, hm1, m1, f0]
+  · simp only [h4, hm1, ne_eq, true_and, and_true, not_false_eq_true, and_self]
+  · simp only [hT, hA, w0, hm1, m1, f0, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · field_simp
     ring
 
@@ -390,8 +394,8 @@ theorem rule52_v2fractional_complex : CRule.HoldsFX rule52.heads rule52 .complex
       obtain ⟨hm, ⟨hT, w0⟩, hA⟩ := ht
       obtain ⟨m1, f0, b0⟩ := hc
       have R := ExpRatio.coth hT
-      have hw : HasDerivAt (fun v => FnC.coth (env "a" + env "b" * v)) _ t := by
-        simpa only [zero_add, one_mul] using R.hasDerivAt 0 1
+      have hw := R.hasDerivAt 0 1
+      simp only [zero_add, one_mul] at hw
       have h0 := R.slope_ne one_ne_zero (mul_ne_zero two_ne_zero b0)
       exact ⟨_, ⟨hT, w0⟩, hw.fun_inv w0, div_ne_zero (neg_ne_zero.2 h0) (pow_ne_zero 2 w0)⟩)
     fun E _ => rule52_parts (Laws.offLog E) (FunCalc.offLog E) (ArctanCalc.offLog E)
