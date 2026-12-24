@@ -71,7 +71,7 @@ theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
     have a1 : 1 + -1 * Complex.I * env "a" + -1 * Complex.I * env "b" * (PowerExt.complexWith E).pow (env "x") (env "n") = 1 + -1 * Complex.I * (env "a" + env "b" * (PowerExt.complexWith E).pow (env "x") (env "n")) := by ring
     have a2 : 1 + Complex.I * env "a" + Complex.I * env "b" * (PowerExt.complexWith E).pow (env "x") (env "n") = 1 + Complex.I * (env "a" + env "b" * (PowerExt.complexWith E).pow (env "x") (env "n")) := by ring
     simp only [a1, a2]
-    exact ⟨by simp [hi', hx, x0, g1], by simp [hi', hx, x0, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hx, x0] using g1, by simpa [hi', hx, x0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
 theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex := by
@@ -95,7 +95,7 @@ theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex :=
     simp only [hi] at hcut ⊢
     obtain ⟨⟨⟨hx, w0⟩, hA⟩, x0⟩ := hd
     obtain ⟨g1, g2, e⟩ := arctan_split hA hcut
-    exact ⟨by simp [hi', hx, x0, w0, g1], by simp [hi', hx, x0, w0, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hx, x0, w0] using g1, by simpa [hi', hx, x0, w0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
 theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex := by
@@ -108,6 +108,7 @@ theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
     read_rule at hc hv ⊢
     simp only [hi]
     obtain ⟨hx, hA⟩ := hv
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨h1, h2⟩ := deriv_base_power E (a := env "a") (t := v) hx hc.1 hc.2.1 hc.2.2
     have h3 := (deriv_one_sub_I h1 h2).1
     exact ⟨_, by simp [hi', hx], h3.1, h3.2⟩
@@ -118,11 +119,12 @@ theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
     read_rule at hd hcut ⊢
     simp only [hi] at hcut ⊢
     obtain ⟨hx, hA⟩ := hd
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨g1, g2, e⟩ := arctan_split hA hcut
     have a1 : 1 + -1 * Complex.I * env "a" + -1 * Complex.I * env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x") = 1 + -1 * Complex.I * (env "a" + env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x")) := by ring
     have a2 : 1 + Complex.I * env "a" + Complex.I * env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x") = 1 + Complex.I * (env "a" + env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x")) := by ring
     simp only [a1, a2]
-    exact ⟨by simp [hi', hx, g1], by simp [hi', hx, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hx] using g1, by simpa [hi', hx] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
 theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex := by
@@ -135,6 +137,7 @@ theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex :=
     read_rule at hc hv ⊢
     simp only [hi]
     obtain ⟨⟨hx, w0⟩, hA⟩ := hv
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨h1, h2⟩ := deriv_base_power E (a := env "a") (t := v) hx hc.1 hc.2.1 hc.2.2
     have h3 := (deriv_one_sub_I h1 h2).2 w0
     exact ⟨_, by simp [hi', hx, w0], h3.1, h3.2⟩
@@ -145,8 +148,9 @@ theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex :=
     read_rule at hd hcut ⊢
     simp only [hi] at hcut ⊢
     obtain ⟨⟨hx, w0⟩, hA⟩ := hd
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨g1, g2, e⟩ := arctan_split hA hcut
-    exact ⟨by simp [hi', hx, w0, g1], by simp [hi', hx, w0, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hx, w0] using g1, by simpa [hi', hx, w0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
 theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex := by
@@ -159,6 +163,7 @@ theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
     read_rule at hc hv ⊢
     simp only [hi]
     obtain ⟨hm, hx, hA⟩ := hv
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨h1, h2⟩ := deriv_base_power E (a := env "a") (t := v) hx hc.1 hc.2.1 hc.2.2
     have h3 := (deriv_one_sub_I h1 h2).1
     exact ⟨_, by simp [hi', hx], h3.1, h3.2⟩
@@ -169,11 +174,12 @@ theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
     read_rule at hd hcut ⊢
     simp only [hi] at hcut ⊢
     obtain ⟨hm, hx, hA⟩ := hd
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨g1, g2, e⟩ := arctan_split hA hcut
     have a1 : 1 + -1 * Complex.I * env "a" + -1 * Complex.I * env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x") = 1 + -1 * Complex.I * (env "a" + env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x")) := by ring
     have a2 : 1 + Complex.I * env "a" + Complex.I * env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x") = 1 + Complex.I * (env "a" + env "b" * (PowerExt.complexWith E).pow (env "f") (env "c" + env "d" * env "x")) := by ring
     simp only [a1, a2]
-    exact ⟨by simp [hi', hx, hm, g1], by simp [hi', hx, hm, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hx, hm] using g1, by simpa [hi', hx, hm] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
 theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex := by
@@ -186,6 +192,7 @@ theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex
     read_rule at hc hv ⊢
     simp only [hi]
     obtain ⟨hm, ⟨hx, w0⟩, hA⟩ := hv
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨h1, h2⟩ := deriv_base_power E (a := env "a") (t := v) hx hc.1 hc.2.1 hc.2.2
     have h3 := (deriv_one_sub_I h1 h2).2 w0
     exact ⟨_, by simp [hi', hx, w0], h3.1, h3.2⟩
@@ -196,8 +203,9 @@ theorem rule10_v2fractional_complex : CRule.HoldsFX rule10.heads rule10 .complex
     read_rule at hd hcut ⊢
     simp only [hi] at hcut ⊢
     obtain ⟨hm, ⟨hx, w0⟩, hA⟩ := hd
+    replace hx := hx.resolve_left (by simp)
     obtain ⟨g1, g2, e⟩ := arctan_split hA hcut
-    exact ⟨by simp [hi', hx, hm, w0, g1], by simp [hi', hx, hm, w0, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hx, hm, w0] using g1, by simpa [hi', hx, hm, w0] using g2, by rw [e]; ring⟩
 
 /-- Off the half of the branch cut of the arctangent where the two logarithms give the other value, over ℂ. -/
 theorem rule75_v2fractional_complex : CRule.HoldsFX rule75.heads rule75 .complex := by
@@ -222,6 +230,6 @@ theorem rule75_v2fractional_complex : CRule.HoldsFX rule75.heads rule75 .complex
     simp only [hi] at hcut ⊢
     obtain ⟨⟨hA, hl⟩, x0⟩ := hd
     obtain ⟨g1, g2, e⟩ := arctan_split hA hcut
-    exact ⟨by simp [hi', hl, x0, g1], by simp [hi', hl, x0, g2], by rw [e]; ring⟩
+    exact ⟨by simpa [hi', hl, x0] using g1, by simpa [hi', hl, x0] using g2, by rw [e]; ring⟩
 
 end OSR.Rubi.S5_3_7

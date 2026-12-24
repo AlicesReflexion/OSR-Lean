@@ -106,7 +106,7 @@ theorem cutThin_of_deriv {E : Ext ℂ} {x : String} {cs : List Cond} {F e : Expr
     classical
     refine ⟨fun v => if hv : Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x v) F then
       (h env hc v hv).choose else 0, hF.mono fun v hv => ?_⟩
-    simp only [dif_pos hv.1]
+    simp only [dite_eq_left hv.1]
     exact (h env hc v hv.1).choose_spec
 
 /-- `arctan_eq_logs` in the interpretation, for an arctangent with a value. -/

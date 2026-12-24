@@ -296,7 +296,7 @@ theorem rule48_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   have h4 := F.sech_of _ h3
   rw [e] at h2
   have hAU := (hasDerivAt_id' t).fun_mul h2
-  refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
+  refine ⟨_, fun _ => -1 * env "b", _, fun _ _ => by ring, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
   · simp only [h4, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · simp only [hT, hA, w0, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · ring
@@ -377,7 +377,7 @@ theorem rule52_parts (L : Laws I P) (F : FunCalc I) (A : ArctanCalc I) :
   have hU := L.deriv_pow (p := env "m" + 1) (hasStrictDerivAt_affine (env "e") (env "f") t).hasDerivAt (.inr hm1)
   rw [add_neg_cancel_right] at hU
   have hAU := (hU.fun_mul h2).mul_const (env "f" * (env "m" + 1))⁻¹
-  refine ⟨_, fun _ => _, _, fun _ _ => rfl, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
+  refine ⟨_, fun _ => -1 * (env "b" * (env "f" * (env "m" + 1))⁻¹), _, fun _ _ => by ring, hAU, hasDerivAt_const _ _, ?_, ?_, ?_⟩
   · simp only [h4, hm1, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · simp only [hT, hA, w0, hm1, m1, f0, mul_eq_zero, or_self, ne_eq, true_and, and_true, not_false_eq_true, and_self]
   · field_simp

@@ -38,20 +38,21 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
 open OSR OSR.Calculus Filter Topology
 
-/-- `S5_3_7.rule50_nondegenerate`, stated through its shared definition. -/
-def rule50_nondegenerate : CRule := Toolkit.weightedCotTanhNondeg
+/-- `S5_3_7.rule50_nondegenerate`, with a positive integer `m`: it holds without a cut over ℝ. -/
+def rule50_nondegenerate : CRule := {Toolkit.weightedCotTanhNondeg with
+  conditions := [.int (.var "m"), .gt (.var "m") (.int 0), .ne (.var "f") (.int 0), .ne (.var "b") (.int 0), Toolkit.slopeGuard]
+  offCutComplex := []}
 
 theorem rule50_nondegenerate_real : rule50_nondegenerate.Holds .real := by
-  show Toolkit.weightedCotTanhNondeg.Holds .real
-  change AntiderivRecHolds Interp.real "x" Toolkit.weightedCotTanhNondeg.conditions Toolkit.weightedCotTanhNondeg.body Toolkit.weightedCotTanhNondeg.result Toolkit.weightedCotTanhNondeg.integrals
+  change AntiderivRecHolds Interp.real "x" rule50_nondegenerate.conditions rule50_nondegenerate.body rule50_nondegenerate.result rule50_nondegenerate.integrals
   intro env guards t source
-  have one := guards (.int (.var "m")) (by simp [Toolkit.weightedCotTanhNondeg, rule50, Toolkit.lp41HyperRules_corrected])
+  have one := guards (.int (.var "m")) (by simp [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg, rule50, Toolkit.lp41HyperRules_corrected])
   obtain ⟨_,m,hm⟩ := one
   change intValue? (env "m") = some m at hm
   have em := (intValue?_eq _ _).mp hm
   have isu : intValue? (env "m"+1)=some (m+1) := (intValue?_eq _ _).2 (by rw [em]; push_cast; ring)
-  have gp := guards (.gt (.var "m") (.int 0)) (by simp [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected])
-  have gf := guards Toolkit.slopeGuard (by simp [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected])
+  have gp := guards (.gt (.var "m") (.int 0)) (by simp [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected])
+  have gf := guards Toolkit.slopeGuard (by simp [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected])
   norm_num [Toolkit.slopeGuard,Cond.Holds,Defined,eval,Interp.real] at gp gf
   have hmpos : (0:ℤ) < m := by rw [em] at gp; exact_mod_cast gp
   have hp : (0:ℤ) ≤ m+1 := by omega
@@ -61,18 +62,18 @@ theorem rule50_nondegenerate_real : rule50_nondegenerate.Holds .real := by
   have dbl (w:ℝ) : 2*(env "a"+env "b"*w)=2*env "a"+2*env "b"*w := by ring
   refine ⟨?_,fun Φ hΦ => ⟨?_,?_⟩⟩
   · intro i hi
-    simp only [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false] at hi
+    simp only [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false] at hi
     subst i
     filter_upwards [source] with w hw
-    norm_num [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
+    norm_num [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
     grind
   · filter_upwards [source] with w hw
-    norm_num [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
+    norm_num [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hw ⊢
     all_goals grind
-  · simp only [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false,forall_eq] at hΦ
-    norm_num [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hΦ ⊢
+  · simp only [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,List.mem_cons,List.not_mem_nil,or_false,forall_eq] at hΦ
+    norm_num [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at hΦ ⊢
     have ht := source.self_of_nhds
-    norm_num [Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at ht
+    norm_num [rule50_nondegenerate, Toolkit.weightedCotTanhNondeg,rule50,Toolkit.lp41HyperRules_corrected,Toolkit.slopeGuard,Defined,eval,recEnv,Interp.real,hm,isu] at ht
     have hang := ((OSR.Lp41HyperAngles.cotTanh (env "a"+env "b"*t) (by tauto))).comp t hphase
     have lin : HasDerivAt (fun w:ℝ => env "e"+env "f"*w) (env "f") t := by
       simpa using ((hasDerivAt_id t).const_mul (env "f")).const_add (env "e")
