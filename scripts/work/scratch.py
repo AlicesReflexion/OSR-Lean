@@ -15,7 +15,8 @@ declaration (`OSR.Rubi.S1_1_1_2.rule5`, or `S1_1_1_2.rule5`). The file goes to
 of the unit's module when that file exists, else the section's `Stated` and
 `Lemmas` modules. A rule with core v2 heads takes the v2 forms (`v1` and
 `fractional` select them), and a domain where the rule has no instance
-(data/no-instance.tsv) is refused. The body is `done`, so the first check fails with the goal
+(data/no-instance.tsv), or no point with a value of both sides
+(data/no-common-domain.tsv), is refused. The body is `done`, so the first check fails with the goal
 to prove; no `sorry` is ever written.
 """
 
@@ -47,10 +48,13 @@ V2_FORM = {"v1": "v2", "fractional": "v2fractional"}
 
 
 def no_instance() -> dict[tuple[str, str], str]:
-    """Reason by (rule id, domain) from data/no-instance.tsv."""
-    path = ROOT / "data" / "no-instance.tsv"
-    lines = [l for l in path.read_text().splitlines() if l and not l.startswith("#")] if path.exists() else []
-    return {(i, d): why for i, d, why in (l.split("\t") for l in lines[1:])}
+    """Reason by (rule id, domain) from data/no-instance.tsv and data/no-common-domain.tsv."""
+    out = {}
+    for name in ("no-instance.tsv", "no-common-domain.tsv"):
+        path = ROOT / "data" / name
+        lines = [l for l in path.read_text().splitlines() if l and not l.startswith("#")] if path.exists() else []
+        out.update({(i, d): why for i, d, why in (l.split("\t") for l in lines[1:])})
+    return out
 
 
 @functools.cache
@@ -129,7 +133,7 @@ def main(argv: list[str]) -> int:
     status = json.loads(status_file.read_text()) if status_file.exists() else {"sections": [], "rows": []}
     p = find(layout_mod.load(status), key)
     if why := no_instance().get((p.id, domain)):
-        raise SystemExit(f"scratch: {p.id} has no instance over {domain}, so a proof would be vacuous: {why}")
+        raise SystemExit(f"scratch: {p.id} is not applicable over {domain}: {why}")
     if form in V2_FORM and has_heads(p):
         form = V2_FORM[form]
     name, text = render(p, domain, form)

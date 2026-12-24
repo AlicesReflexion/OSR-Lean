@@ -301,19 +301,24 @@ def defined_term(f: Facts, e) -> bool:
     return all(defined_term(f, x) for x in e if isinstance(x, tuple))
 
 
-def cases(known: list) -> list[list]:
-    """The known conditions without `or`: the lists of literals of which one holds."""
-    def literals(c):
-        return literals(c[1]) + literals(c[2]) if c[0] == "or" else [c]
-    return [list(x) for x in itertools.product(*(literals(c) for c in known))]
+def literals(c: tuple) -> list:
+    """The conditions of an `or`."""
+    return literals(c[1]) + literals(c[2]) if c[0] == "or" else [c]
 
 
 def follows(c: tuple, known: list, domain: str) -> bool:
-    """Whether `c` follows from the `known` conditions in the domain "R" or "C"."""
+    """Whether `c` follows from the `known` conditions in the domain "R" or "C".
+
+    One condition of each `or` holds.  They are tried one `or` after the other, and only as far as
+    `c` is still open: all combinations at once are too many for a rule with several long tests."""
     if c in known:
         return True
-    for case in cases(known):
+    ors = sorted((ls for ls in map(literals, known) if len(ls) > 1), key=len)
+
+    def go(case: list, ors: list) -> bool:
         f = Facts(case, domain)
-        if not holds(f, c) and not f.contradictory():
-            return False
-    return True
+        if holds(f, c) or f.contradictory():
+            return True
+        ors = [ls for ls in ors if not any(x in case for x in ls)]
+        return bool(ors) and all(go(case + [x], ors[1:]) for x in ors[0])
+    return go([ls[0] for ls in map(literals, known) if len(ls) == 1], ors)

@@ -61,7 +61,16 @@ unsafe def tests : MetaM Unit := do
   let d ← discoverRow (row "test.off_cut_half" `offCutHalf)
   unless d.found.size == 1 && !d.offCutThin do
     throwError "test.off_cut_half: expected one proof on part of the domain"
+  -- Not applicable over ℝ: the counterexample there is not exported.
+  unless (← discoverRow { row "test.no_common" `noCommon with
+      noCommonDomain := [.real] }).found.isEmpty do
+    throwError "test.no_common: a counterexample was exported"
   -- Refused.
+  mustFail (row "test.no_common" `noCommon) "does not list the rule"
+  mustFail { row "test.no_common_wrong" `noCommonWrong with noCommonDomain := [.real] }
+    "expected exactly"
+  mustFail { row "test.bad" `bad with noCommonDomain := [.real] } "does not exist"
+  mustFail { row "test.good" `good with noCommonDomain := [.real] } "never both have a value"
   mustFail (row "test.off_cut_half_wrong" `offCutHalfWrong) "expected exactly"
   mustFail (row "test.off_cut_unproved" `offCutUnproved) "needs a HoldsFX proof"
   mustFail (row "test.wrong_type" `wrongType) "expected exactly"
@@ -94,5 +103,9 @@ def noInstanceOf (text : String) : Except String (List Domain) :=
 #guard (noInstanceOf "id\tdomain\treason\nr\treal\t\n").toOption.isNone
 #guard (noInstanceOf "id\tdomain\treason\nr\tsurreal\twhy\n").toOption.isNone
 #guard ((parseNoInstance "h\nr\treal\twhy\n").bind (attachNoInstance #[])).toOption.isNone
+
+#guard ((parseNoInstance "h\nr\treal\twhy\n").bind (attachNoCommonDomain #[])).toOption.isNone
+#guard ((parseNoInstance "h\ntest.good\tcomplex\twhy\n").bind
+  (attachNoCommonDomain #[row "test.good" `good])).toOption.isNone
 
 end OSRTest.Discovery

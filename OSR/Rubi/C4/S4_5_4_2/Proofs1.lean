@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.IntegerExponents
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
@@ -3804,10 +3805,13 @@ theorem rubi4542r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn2, hn5, hn4⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine ((((((hco.const_mul _).mul (K.hasDerivAt_comp'
@@ -3821,17 +3825,15 @@ theorem rubi4542r17_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
   generalize hw1 : m + n + 1 = w1 at *
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hw1 hz2 hz4
+  grind
 
 theorem rule17_fractional_real : rule17.HoldsF .real :=
   rubi4542r17_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -3840,257 +3842,88 @@ theorem rule17_fractional_complex : rule17.HoldsF .complex :=
   rubi4542r17_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
 set_option maxHeartbeats 1000000 in
-theorem rule17_real : rule17.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule17.conditions rule17.body
-    rule17.result rule17.integrals
-  intro env hc t hF
-  have hr0 : ((env "m"*env "C")*((env "a"^2)+(-1*(env "b"^2)))) = 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.eq (.app2 .mul (.app2 .mul (.var "m") (.var "C")) (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))))) (.int 0)) (by simp [rule17])
-  have hn3 : (env "m" + env "n") + 1 ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rule17])
-  have hn4_0 : env "f" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "f") (.int 0)) (by simp [rule17])
-  have hn4_1 : (env "m" + env "n") + 1 ≠ 0 := by
-    have h := hc4
-    simp [Cond.Holds, Defined, eval] at h
-    tauto
-  have hn5_0 : env "b" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "b") (.int 0)) (by simp [rule17])
-  have hn5_1 : (env "m" + env "n") + 1 ≠ 0 := by
-    have h := hc5
-    simp [Cond.Holds, Defined, eval] at h
-    tauto
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule17, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_two, Fn.csc] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule17, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h
-  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm2 : intValue? (env "m" + -2) = some (m - 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have hom1 : m + 1 < 0 → m < 0 := by omega
-  have hom2 : m + 2 < 0 → m < 0 := by omega
-  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk2 : intValue? (env "n" + -2) = some (k - 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hok1 : k + 1 < 0 → k < 0 := by omega
-  have hok2 : k + 2 < 0 → k < 0 := by omega
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule17.body →
-      Real.sin (env "e" + env "f" * w) ≠ 0 ∧
-          (m < 0 → (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ≠ 0) ∧
-          (k < 0 → (env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹) ≠ 0) := by
-    intro w h
-    simp [rule17, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h ⊢
-    try tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule17, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [Defined, eval, Interp.real, hkm, hkk, Fn.csc] at h ⊢
-    try tauto
-  · filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [rule17, Defined, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one,
-        Fn.csc] at h hn3 hn4_0 hn4_1 hn5_0 hn5_1 ⊢
-    try tauto
-  · simp only [rule17, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
-        (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        ((((env "A" * env "b") * ((env "m" + env "n") + 1)) + ((env "b" * env "C") * env "n")) +
-        ((((env "a" * env "C") * env "m") + ((env "b" * env "B") * ((env "m" + env "n") + 1))) *
-        (Real.sin ((env "e" + (env "f" * t))))⁻¹))) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, hkm, hkk, Fn.csc, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule17.integrals.map (·.1)) Φ
-        "x" w) rule17.result) =
-            fun w => ((((((-1) * env "C") *
-            (Real.cos ((env "e" + (env "f" * w))) / Real.sin ((env "e" + (env "f" * w))))) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹))) ^ (m)) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ^ (k)) *
-            ((env "f" * ((env "m" + env "n") + 1)))⁻¹) +
-            (1 * ((env "b" * ((env "m" + env "n") + 1)))⁻¹) * Φ "I1" w := by
-      funext w
-      simp [rule17, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one, Fn.csc,
-          Real.cot_eq_cos_div_sin, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hEF : eval Interp.real (Function.update env "x" t) rule17.body =
-        (((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        ((env "A" + (env "B" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) +
-        (env "C" * ((Real.sin ((env "e" + (env "f" * t))))⁻¹) ^ 2)) := by
-      simp [rule17, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc]
-    rw [hfun, hEF]
-    obtain ⟨hs0, hBm0, hBk0⟩ := hD t hF.self_of_nhds
-    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
-        (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBm0 (hEm (by omega)))
-    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
-        (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBk0 (hEm (by omega)))
-    refine ((((((hasDerivAt_const t (((-1) *
-        env "C"))).mul (((Real.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).div ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))) hs0)).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "d")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0)))).mul (hasDerivAt_const t (((env "f" * ((env "m" + env "n") + 1)))⁻¹))).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply, Pi.div_apply, Pi.inv_apply]
-    have hn3c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn3
-    have hn4_1c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn4_1
-    have hn5_1c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn5_1
-    rw [(intValue?_eq _ _).1 hkm] at *
-    rw [(intValue?_eq _ _).1 hkk] at *
-    have hP := Real.sin_sq_add_cos_sq (env "e" + env "f" * t)
-    rcases eq_or_ne m 0 with hm0 | hm0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hm0
-        subst hk0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (env "C") * hP + (0) * hr0
-      · subst hm0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k]
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        have hden : ((k : ℤ) : ℝ) + 1 ≠ 0 := by exact_mod_cast (show k + 1 ≠ 0 by omega)
-        rw [div_eq_iff hden]
-        linear_combination (env "C"*env "d"*Pk*((k : ℤ) : ℝ) + env "C"*env "d"*Pk) * hP + (0) * hr0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-            1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        have hden : ((m : ℤ) : ℝ) + 1 ≠ 0 := by exact_mod_cast (show m + 1 ≠ 0 by omega)
-        rw [div_eq_iff hden]
-        linear_combination (env "C"*env "a"*env "b"*Pm*S + env "C"*env "b"^2*Pm*((m : ℤ) : ℝ) +
-            env "C"*env "b"^2*Pm) * hP + (Pm*S^2) * hr0
-      · have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-          1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (env "C"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℝ) +
-            env "C"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S +
-            env "C"*env "b"^2*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℝ) +
-            env "C"*env "b"^2*env "d"*env "f"*Pk*Pm*((m : ℤ) : ℝ) +
-            env "C"*env "b"^2*env "d"*env "f"*Pk*Pm) * hP +
-            (Pk*Pm*S^2*env "d"*env "f") * hr0
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
+
+/-- 4.5.4.2 #17 for integer exponents, from the theorem for all exponents. -/
+theorem rubi4542r17_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (R : IntegerReading I P) (T : FunCalc I)
+    (h : AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals) :
+    AntiderivRecHolds I "x" (rule17.conditions ++ []) rule17.body rule17.result
+      rule17.integrals := by
+  refine h.integer_or R rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
+    fun env hc t hF => ?_
+  have h0 := hF.self_of_nhds
+  have i0 : I.toInt? (0 : 𝕜) = some 0 := by simpa using I.toInt?_cast 0
+  refine (fun q r => ⟨q.1, q.2.1, q.2.2, r⟩ : (_ ∧ _ ∧ _) → _ → _) ?_ ?_
+  · integer_reading [rule17] at hc h0
+    clear hF h i0
+    generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b,
+      env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+    casesm* _ ∧ _
+    casesm* Exists _, And _ _
+    subst_vars
+    try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+    integer_obligations []
+  have hab : ¬(env "a" = 0 ∧ env "b" = 0) := fun h =>
+    hc (.ne (.var "b") (.int 0)) (by simp [rule17]) |>.2.2 (by simpa [eval] using h.2)
+  by_cases hd : env "d" = 0
+  · obtain ⟨k, hk, hk0⟩ : ∃ k : ℤ, env "n" = k ∧ 0 ≤ k := by
+      obtain ⟨⟨-, -, -, k, hk, h1⟩, -⟩ := h0
+      exact ⟨k, by simpa [eval] using (I.toInt?_eq _ _).1 hk, by
+        by_contra h2
+        exact h1 (by omega) (by simp [eval, hd])⟩
+    obtain rfl | hk0 := hk0.eq_or_lt
+    · -- with `n = 0`, the value of `d` doesn't matter
+      have hn : env "n" = 0 := by simpa using hk
+      have closed : ∀ c ∈ rule17.conditions, closedPowersCond c = true := by decide
+      have hc' : ∀ c ∈ rule17.conditions, c.Holds I (Function.update env "d" 1) := by
+        have := fun c hm => hc c (List.mem_append_left _ hm)
+        simpa [rule17, Cond.Holds, Defined, eval] using this
+      have hF' : ∀ᶠ v in 𝓝 t,
+          Defined I (Function.update (Function.update env "d" 1) "x" v) rule17.body := by
+        filter_upwards [hF] with v hv
+        simpa [rule17, Defined, eval, hd, hn, i0] using hv
+      have key := (fun q : _ ∧ _ ∧ _ ∧ _ => h.integer_identity R rfl rfl rfl (by decide)
+        (by decide) (by decide) (Function.update env "d" 1)
+        (fun c hm => R.powers.condF _ c (closed c hm) (hc' c hm)) t hF' q.1 q.2.1 q.2.2.1
+        q.2.2.2) (by
+          integer_reading [rule17] at hc h0
+          clear hF h hc' hF' closed i0 hd hk
+          generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b,
+            env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+          casesm* _ ∧ _
+          casesm* Exists _, And _ _
+          subst_vars
+          try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+          have z0 := T.csc_sum_isolated_or e hab (f := f) (by assumption) t
+          have z1 := T.csc_isolated e (f := f) (by assumption) t
+          integer_obligations [z0, z1])
+      right
+      simpa [rule17, eval, d, hd, hn, i0] using key
+    · -- the second base is 0 everywhere, and both sides are 0
+      have h1 : (0 : 𝕜) ^ k = 0 := zero_zpow k hk0.ne'
+      exact .inr (by simp [rule17, eval, d, hd, hk, I.toInt?_cast, h1])
+  left
+  integer_reading [rule17] at hc h0
+  clear hF h i0
+  generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b,
+    env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  casesm* _ ∧ _
+  casesm* Exists _, And _ _
+  subst_vars
+  try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+  have z0 := T.csc_sum_isolated_or e hab (f := f) (by assumption) t
+  have z1 := T.csc_isolated e (f := f) (by assumption) t
+  integer_obligations [z0, z1]
+
+theorem rule17_real : rule17.Holds .real :=
+  rubi4542r17_integer IntegerReading.real FunCalc.real rule17_fractional_real
+
+theorem rule17_complex : rule17.Holds .complex :=
+  rubi4542r17_integer IntegerReading.complex FunCalc.complex rule17_fractional_complex
+
+end
 
 /-- 4.5.4.2 #18: rewriting as another integral. -/
 theorem rubi4542r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -4109,10 +3942,13 @@ theorem rubi4542r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn2, hn4, hn5⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine ((((((hco.const_mul _).mul (K.hasDerivAt_comp'
@@ -4126,17 +3962,15 @@ theorem rubi4542r18_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * C * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
   generalize hw1 : m + n + 1 = w1 at *
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hw1 hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hw1 hz2 hz4
+  grind
 
 theorem rule18_fractional_real : rule18.HoldsF .real :=
   rubi4542r18_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -4145,255 +3979,88 @@ theorem rule18_fractional_complex : rule18.HoldsF .complex :=
   rubi4542r18_holdsF Interp.complex PowerExt.complex PowerCalc.complex Toolkit.complex_cot_defined_of_csc_defined Toolkit.complex_csc_sq Toolkit.hasDerivAt_complex_csc_linear
 
 set_option maxHeartbeats 1000000 in
-theorem rule18_real : rule18.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule18.conditions rule18.body
-    rule18.result rule18.integrals
-  intro env hc t hF
-  have hr0 : ((env "m"*env "C")*((env "a"^2)+(-1*(env "b"^2)))) = 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.eq (.app2 .mul (.app2 .mul (.var "m") (.var "C")) (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))))) (.int 0)) (by simp [rule18])
-  have hn3 : (env "m" + env "n") + 1 ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real,
-        Toolkit.intValue_real_two] using hc (.ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rule18])
-  have hn4_0 : env "b" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "b") (.int 0)) (by simp [rule18])
-  have hn4_1 : (env "m" + env "n") + 1 ≠ 0 := by
-    have h := hc4
-    simp [Cond.Holds, Defined, eval] at h
-    tauto
-  have hn5_0 : env "f" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "f") (.int 0)) (by simp [rule18])
-  have hn5_1 : (env "m" + env "n") + 1 ≠ 0 := by
-    have h := hc5
-    simp [Cond.Holds, Defined, eval] at h
-    tauto
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule18, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_two, Fn.csc] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule18, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h
-  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm2 : intValue? (env "m" + -2) = some (m - 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have hom1 : m + 1 < 0 → m < 0 := by omega
-  have hom2 : m + 2 < 0 → m < 0 := by omega
-  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk2 : intValue? (env "n" + -2) = some (k - 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hok1 : k + 1 < 0 → k < 0 := by omega
-  have hok2 : k + 2 < 0 → k < 0 := by omega
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule18.body →
-      Real.sin (env "e" + env "f" * w) ≠ 0 ∧
-          (m < 0 → (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ≠ 0) ∧
-          (k < 0 → (env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹) ≠ 0) := by
-    intro w h
-    simp [rule18, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h ⊢
-    try tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule18, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [Defined, eval, Interp.real, hkm, hkk, Fn.csc] at h ⊢
-    try tauto
-  · filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [rule18, Defined, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one,
-        Fn.csc] at h hn3 hn4_0 hn4_1 hn5_0 hn5_1 ⊢
-    try tauto
-  · simp only [rule18, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
-        (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        ((((env "A" * env "b") * ((env "m" + env "n") + 1)) + ((env "b" * env "C") * env "n")) +
-        (((env "a" * env "C") * env "m") * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, hkm, hkk, Fn.csc, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule18.integrals.map (·.1)) Φ
-        "x" w) rule18.result) =
-            fun w => ((((((-1) * env "C") *
-            (Real.cos ((env "e" + (env "f" * w))) / Real.sin ((env "e" + (env "f" * w))))) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹))) ^ (m)) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ^ (k)) *
-            ((env "f" * ((env "m" + env "n") + 1)))⁻¹) +
-            (1 * ((env "b" * ((env "m" + env "n") + 1)))⁻¹) * Φ "I1" w := by
-      funext w
-      simp [rule18, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one, Fn.csc,
-          Real.cot_eq_cos_div_sin, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hEF : eval Interp.real (Function.update env "x" t) rule18.body =
-        (((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        (env "A" + (env "C" * ((Real.sin ((env "e" + (env "f" * t))))⁻¹) ^ 2)) := by
-      simp [rule18, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc]
-    rw [hfun, hEF]
-    obtain ⟨hs0, hBm0, hBk0⟩ := hD t hF.self_of_nhds
-    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
-        (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBm0 (hEm (by omega)))
-    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
-        (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBk0 (hEm (by omega)))
-    refine ((((((hasDerivAt_const t (((-1) *
-        env "C"))).mul (((Real.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).div ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))) hs0)).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "d")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0)))).mul (hasDerivAt_const t (((env "f" * ((env "m" + env "n") + 1)))⁻¹))).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply, Pi.div_apply, Pi.inv_apply]
-    have hn3c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn3
-    have hn4_1c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn4_1
-    have hn5_1c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn5_1
-    rw [(intValue?_eq _ _).1 hkm] at *
-    rw [(intValue?_eq _ _).1 hkk] at *
-    have hP := Real.sin_sq_add_cos_sq (env "e" + env "f" * t)
-    rcases eq_or_ne m 0 with hm0 | hm0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hm0
-        subst hk0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (env "C") * hP + (0) * hr0
-      · subst hm0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k]
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        have hden : ((k : ℤ) : ℝ) + 1 ≠ 0 := by exact_mod_cast (show k + 1 ≠ 0 by omega)
-        rw [div_eq_iff hden]
-        linear_combination (env "C"*env "d"*Pk*((k : ℤ) : ℝ) + env "C"*env "d"*Pk) * hP + (0) * hr0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-            1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        have hden : ((m : ℤ) : ℝ) + 1 ≠ 0 := by exact_mod_cast (show m + 1 ≠ 0 by omega)
-        rw [div_eq_iff hden]
-        linear_combination (env "C"*env "a"*env "b"*Pm*S + env "C"*env "b"^2*Pm*((m : ℤ) : ℝ) +
-            env "C"*env "b"^2*Pm) * hP + (Pm*S^2) * hr0
-      · have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-          1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (env "C"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℝ) +
-            env "C"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S +
-            env "C"*env "b"^2*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℝ) +
-            env "C"*env "b"^2*env "d"*env "f"*Pk*Pm*((m : ℤ) : ℝ) +
-            env "C"*env "b"^2*env "d"*env "f"*Pk*Pm) * hP +
-            (Pk*Pm*S^2*env "d"*env "f") * hr0
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
+
+/-- 4.5.4.2 #18 for integer exponents, from the theorem for all exponents. -/
+theorem rubi4542r18_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (R : IntegerReading I P) (T : FunCalc I)
+    (h : AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals) :
+    AntiderivRecHolds I "x" (rule18.conditions ++ []) rule18.body rule18.result
+      rule18.integrals := by
+  refine h.integer_or R rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
+    fun env hc t hF => ?_
+  have h0 := hF.self_of_nhds
+  have i0 : I.toInt? (0 : 𝕜) = some 0 := by simpa using I.toInt?_cast 0
+  refine (fun q r => ⟨q.1, q.2.1, q.2.2, r⟩ : (_ ∧ _ ∧ _) → _ → _) ?_ ?_
+  · integer_reading [rule18] at hc h0
+    clear hF h i0
+    generalize env "A" = A, env "C" = C, env "a" = a, env "b" = b, env "d" = d,
+      env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+    casesm* _ ∧ _
+    casesm* Exists _, And _ _
+    subst_vars
+    try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+    integer_obligations []
+  have hab : ¬(env "a" = 0 ∧ env "b" = 0) := fun h =>
+    hc (.ne (.var "b") (.int 0)) (by simp [rule18]) |>.2.2 (by simpa [eval] using h.2)
+  by_cases hd : env "d" = 0
+  · obtain ⟨k, hk, hk0⟩ : ∃ k : ℤ, env "n" = k ∧ 0 ≤ k := by
+      obtain ⟨⟨-, -, -, k, hk, h1⟩, -⟩ := h0
+      exact ⟨k, by simpa [eval] using (I.toInt?_eq _ _).1 hk, by
+        by_contra h2
+        exact h1 (by omega) (by simp [eval, hd])⟩
+    obtain rfl | hk0 := hk0.eq_or_lt
+    · -- with `n = 0`, the value of `d` doesn't matter
+      have hn : env "n" = 0 := by simpa using hk
+      have closed : ∀ c ∈ rule18.conditions, closedPowersCond c = true := by decide
+      have hc' : ∀ c ∈ rule18.conditions, c.Holds I (Function.update env "d" 1) := by
+        have := fun c hm => hc c (List.mem_append_left _ hm)
+        simpa [rule18, Cond.Holds, Defined, eval] using this
+      have hF' : ∀ᶠ v in 𝓝 t,
+          Defined I (Function.update (Function.update env "d" 1) "x" v) rule18.body := by
+        filter_upwards [hF] with v hv
+        simpa [rule18, Defined, eval, hd, hn, i0] using hv
+      have key := (fun q : _ ∧ _ ∧ _ ∧ _ => h.integer_identity R rfl rfl rfl (by decide)
+        (by decide) (by decide) (Function.update env "d" 1)
+        (fun c hm => R.powers.condF _ c (closed c hm) (hc' c hm)) t hF' q.1 q.2.1 q.2.2.1
+        q.2.2.2) (by
+          integer_reading [rule18] at hc h0
+          clear hF h hc' hF' closed i0 hd hk
+          generalize env "A" = A, env "C" = C, env "a" = a, env "b" = b, env "d" = d,
+            env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+          casesm* _ ∧ _
+          casesm* Exists _, And _ _
+          subst_vars
+          try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+          have z0 := T.csc_sum_isolated_or e hab (f := f) (by assumption) t
+          have z1 := T.csc_isolated e (f := f) (by assumption) t
+          integer_obligations [z0, z1])
+      right
+      simpa [rule18, eval, d, hd, hn, i0] using key
+    · -- the second base is 0 everywhere, and both sides are 0
+      have h1 : (0 : 𝕜) ^ k = 0 := zero_zpow k hk0.ne'
+      exact .inr (by simp [rule18, eval, d, hd, hk, I.toInt?_cast, h1])
+  left
+  integer_reading [rule18] at hc h0
+  clear hF h i0
+  generalize env "A" = A, env "C" = C, env "a" = a, env "b" = b, env "d" = d,
+    env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  casesm* _ ∧ _
+  casesm* Exists _, And _ _
+  subst_vars
+  try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+  have z0 := T.csc_sum_isolated_or e hab (f := f) (by assumption) t
+  have z1 := T.csc_isolated e (f := f) (by assumption) t
+  integer_obligations [z0, z1]
+
+theorem rule18_real : rule18.Holds .real :=
+  rubi4542r18_integer IntegerReading.real FunCalc.real rule18_fractional_real
+
+theorem rule18_complex : rule18.Holds .complex :=
+  rubi4542r18_integer IntegerReading.complex FunCalc.complex rule18_fractional_complex
+
+end
 
 /-- 4.5.4.2 #19: raising `m` by 1. -/
 theorem rubi4542r19Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
@@ -4433,7 +4100,6 @@ theorem rubi4542r19Nondeg_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCa
   generalize hw2 : m + 1 = w2 at *
   field_simp
   subst hw1 hw2 hz2
-  clear hn1 hn2 hn3 hn4 hn5 hg1 hb20
   grind
 
 theorem rule19_nondegenerate_fractional_real : rule19_nondegenerate.HoldsF .real :=
@@ -5009,212 +4675,99 @@ def rule25_nondegenerate : CRule where
   description := "RUBI 4.5.4.2 #25"
   provenance := _root_.OSR.IntegrationNum1.Helpers.migrated "rubi:4 Trig functions/4.5 Secant/4.5.4.2 (a+b sec)^m (d sec)^n (A+B sec+C sec^2):25" "4 Trig functions/4.5 Secant/4.5.4.2 (a+b sec)^m (d sec)^n (A+B sec+C sec^2).m#25"
 
-theorem rule25_nondegenerate_real : rule25_nondegenerate.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule25_nondegenerate.conditions rule25_nondegenerate.body
-    rule25_nondegenerate.result rule25_nondegenerate.integrals
-  intro env hc t hF
-  have hn3_0 : env "f" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval] using hc (.ne (.var "f") (.int 0)) (by simp [rule25_nondegenerate])
-  have hn3_1 : (env "m" + env "n") + 1 ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval] using
-      hc (.ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rule25_nondegenerate])
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule25_nondegenerate, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_two, Fn.csc] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule25_nondegenerate, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h
-  have hb1 : m ≠ 0 := by
-    intro hz
-    have h := hc (.ne (.var "m") (.int 0)) (by simp [rule25_nondegenerate])
-    simp [Cond.Holds, Defined, eval, (intValue?_eq _ _).1 hkm, hz] at h
-  have hltm : m < 1 → m < 0 := by omega
-  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm2 : intValue? (env "m" + -2) = some (m - 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have hom1 : m + 1 < 0 → m < 0 := by omega
-  have hom2 : m + 2 < 0 → m < 0 := by omega
-  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk2 : intValue? (env "n" + -2) = some (k - 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hok1 : k + 1 < 0 → k < 0 := by omega
-  have hok2 : k + 2 < 0 → k < 0 := by omega
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule25_nondegenerate.body →
-      Real.sin (env "e" + env "f" * w) ≠ 0 ∧
-          (m < 0 → (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ≠ 0) ∧
-          (k < 0 → (env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹) ≠ 0) := by
-    intro w h
-    simp [rule25_nondegenerate, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule25_nondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [Defined, eval, Interp.real, hkk, emmm1, Toolkit.intValue_real_two, Fn.csc] at h ⊢
-    tauto
-  · filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [rule25_nondegenerate, Defined, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one,
-        Fn.csc] at h hn3_0 hn3_1 ⊢
-    tauto
-  · simp only [rule25_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
-        (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        (((((env "a" * env "A") * ((env "m" + env "n") + 1)) + ((env "a" * env "C") * env "n")) +
-        (((((env "A" * env "b") + (env "a" * env "B")) * ((env "m" + env "n") + 1)) +
-        ((env "b" * env "C") * (env "m" + env "n"))) * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) +
-        ((((env "b" * env "B") * ((env "m" + env "n") + 1)) + ((env "a" * env "C") * env "m")) *
-        ((Real.sin ((env "e" + (env "f" * t))))⁻¹) ^ 2))) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, hkk, emmm1, Toolkit.intValue_real_two, Fn.csc, sub_eq_add_neg, -mul_eq_mul_left_iff,
-          -mul_eq_mul_right_iff]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule25_nondegenerate.integrals.map (·.1)) Φ
-        "x" w) rule25_nondegenerate.result) =
-            fun w => ((((((-1) * env "C") *
-            (Real.cos ((env "e" + (env "f" * w))) / Real.sin ((env "e" + (env "f" * w))))) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹))) ^ (m)) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ^ (k)) *
-            ((env "f" * ((env "m" + env "n") + 1)))⁻¹) + (1 * (((env "m" + env "n") + 1))⁻¹) *
-            Φ "I1" w := by
-      funext w
-      simp [rule25_nondegenerate, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one, Fn.csc,
-          Real.cot_eq_cos_div_sin, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hEF : eval Interp.real (Function.update env "x" t) rule25_nondegenerate.body =
-        (((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        ((env "A" + (env "B" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) +
-        (env "C" * ((Real.sin ((env "e" + (env "f" * t))))⁻¹) ^ 2)) := by
-      simp [rule25_nondegenerate, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc]
-    rw [hfun, hEF]
-    obtain ⟨hs0, hBm0, hBk0⟩ := hD t hF.self_of_nhds
-    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
-        (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBm0 (hEm (by omega)))
-    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
-        (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBk0 (hEm (by omega)))
-    refine ((((((hasDerivAt_const t (((-1) *
-        env "C"))).mul (((Real.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).div ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))) hs0)).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "d")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0)))).mul (hasDerivAt_const t (((env "f" * ((env "m" + env "n") + 1)))⁻¹))).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply, Pi.div_apply, Pi.inv_apply]
-    have hn3_1c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 ≠ 0 :=
-        by rw [← (intValue?_eq _ _).1 hkm, ← (intValue?_eq _ _).1 hkk]; exact hn3_1
-    rw [(intValue?_eq _ _).1 hkm] at *
-    rw [(intValue?_eq _ _).1 hkk] at *
-    have hP := Real.sin_sq_add_cos_sq (env "e" + env "f" * t)
-    rcases eq_or_ne m 0 with hm0 | hm0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hm0
-        exact absurd rfl hb1
-      · subst hm0
-        exact absurd rfl hb1
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-            1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (env "C"*env "a"*Pm*S + env "C"*env "b"*Pm*((m : ℤ) : ℝ) +
-            env "C"*env "b"*Pm) * hP
-      · have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-          1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (env "C"*env "a"*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℝ) +
-            env "C"*env "a"*env "d"*env "f"*Pk*Pm*S +
-            env "C"*env "b"*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℝ) +
-            env "C"*env "b"*env "d"*env "f"*Pk*Pm*((m : ℤ) : ℝ) +
-            env "C"*env "b"*env "d"*env "f"*Pk*Pm) * hP
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
+
+/-- 4.5.4.2 #25 for integer exponents, from the theorem for all exponents. -/
+theorem rubi4542r25_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (R : IntegerReading I P) (T : FunCalc I)
+    (h : AntiderivRecHoldsF I P "x" rule25.conditions rule25.body rule25.result rule25.integrals) :
+    AntiderivRecHolds I "x" (rule25.conditions ++ [.ne (.var "m") (.int 0)]) rule25.body rule25.result
+      rule25.integrals := by
+  refine h.integer_or R rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
+    fun env hc t hF => ?_
+  have h0 := hF.self_of_nhds
+  have i0 : I.toInt? (0 : 𝕜) = some 0 := by simpa using I.toInt?_cast 0
+  refine (fun q r => ⟨q.1, q.2.1, q.2.2, r⟩ : (_ ∧ _ ∧ _) → _ → _) ?_ ?_
+  · integer_reading [rule25] at hc h0
+    clear hF h i0
+    generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b,
+      env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+    casesm* _ ∧ _
+    casesm* Exists _, And _ _
+    subst_vars
+    try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+    integer_obligations []
+  by_cases hab : env "a" = 0 ∧ env "b" = 0
+  · -- the first base is 0 everywhere, and both sides are 0
+    obtain ⟨ha, hb⟩ := hab
+    integer_reading [rule25] at hc h0
+    obtain ⟨k, hk, hk0⟩ : ∃ k : ℤ, env "m" = k ∧ 0 < k := by
+      clear hF h
+      casesm* _ ∧ _
+      casesm* Exists _, And _ _
+      refine ⟨_, by assumption, ?_⟩
+      simp_all
+      omega
+    have h1 : (0 : 𝕜) ^ k = 0 := zero_zpow k hk0.ne'
+    exact .inr (by simp [rule25, eval, d, ha, hb, hk, I.toInt?_cast, h1])
+  by_cases hd : env "d" = 0
+  · obtain ⟨k, hk, hk0⟩ : ∃ k : ℤ, env "n" = k ∧ 0 ≤ k := by
+      obtain ⟨⟨-, -, -, k, hk, h1⟩, -⟩ := h0
+      exact ⟨k, by simpa [eval] using (I.toInt?_eq _ _).1 hk, by
+        by_contra h2
+        exact h1 (by omega) (by simp [eval, hd])⟩
+    obtain rfl | hk0 := hk0.eq_or_lt
+    · -- with `n = 0`, the value of `d` doesn't matter
+      have hn : env "n" = 0 := by simpa using hk
+      have closed : ∀ c ∈ rule25.conditions, closedPowersCond c = true := by decide
+      have hc' : ∀ c ∈ rule25.conditions, c.Holds I (Function.update env "d" 1) := by
+        have := fun c hm => hc c (List.mem_append_left _ hm)
+        simpa [rule25, Cond.Holds, Defined, eval] using this
+      have hF' : ∀ᶠ v in 𝓝 t,
+          Defined I (Function.update (Function.update env "d" 1) "x" v) rule25.body := by
+        filter_upwards [hF] with v hv
+        simpa [rule25, Defined, eval, hd, hn, i0] using hv
+      have key := (fun q : _ ∧ _ ∧ _ ∧ _ => h.integer_identity R rfl rfl rfl (by decide)
+        (by decide) (by decide) (Function.update env "d" 1)
+        (fun c hm => R.powers.condF _ c (closed c hm) (hc' c hm)) t hF' q.1 q.2.1 q.2.2.1
+        q.2.2.2) (by
+          integer_reading [rule25] at hc h0
+          clear hF h hc' hF' closed i0 hd hk
+          generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b,
+            env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+          casesm* _ ∧ _
+          casesm* Exists _, And _ _
+          subst_vars
+          try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+          have z0 := T.csc_sum_isolated_or e hab (f := f) (by assumption) t
+          have z1 := T.csc_isolated e (f := f) (by assumption) t
+          integer_obligations [z0, z1])
+      right
+      simpa [rule25, eval, d, hd, hn, i0] using key
+    · -- the second base is 0 everywhere, and both sides are 0
+      have h1 : (0 : 𝕜) ^ k = 0 := zero_zpow k hk0.ne'
+      exact .inr (by simp [rule25, eval, d, hd, hk, I.toInt?_cast, h1])
+  left
+  integer_reading [rule25] at hc h0
+  clear hF h i0
+  generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b,
+    env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  casesm* _ ∧ _
+  casesm* Exists _, And _ _
+  subst_vars
+  try simp only [Int.cast_eq_zero, Int.cast_eq_one] at *
+  have z0 := T.csc_sum_isolated_or e hab (f := f) (by assumption) t
+  have z1 := T.csc_isolated e (f := f) (by assumption) t
+  integer_obligations [z0, z1]
+
+theorem rule25_nondegenerate_real : rule25_nondegenerate.Holds .real :=
+  rubi4542r25_integer IntegerReading.real FunCalc.real rule25_fractional_real
+
+theorem rule25_nondegenerate_complex : rule25_nondegenerate.Holds .complex :=
+  rubi4542r25_integer IntegerReading.complex FunCalc.complex rule25_fractional_complex
+
+end
 
 theorem rule25_nondegenerate_fractional_real : rule25_nondegenerate.HoldsF .real :=
   OSR.Calculus.CRule.HoldsF.real_of (r := rule25) rfl [] (by simp [rule25, rule25_nondegenerate]) (by simp) rule25_fractional_real
@@ -5245,11 +4798,14 @@ theorem rubi4542r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "e" = e, env "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn5, hn1, hn3⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   have hb4p := hb4.mono fun x h => K.defined_add_one h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine (((((hco.const_mul _).mul (K.hasDerivAt_comp' (f := fun v => a + b * I.fn Op1.csc
@@ -5263,16 +4819,14 @@ theorem rubi4542r15_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * A * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hz2 hz4
+  grind
 
 theorem rule15_listRule15_fractional_real : rule15_listRule15.HoldsF .real :=
   rubi4542r15_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -5297,11 +4851,14 @@ theorem rubi4542r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
     "f" = f, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨⟨hb1, hb2⟩, hb3, hb4⟩, hb5⟩ := hF
-  obtain ⟨hk1, hn5, hn4, hn1⟩ := hcs
+  casesm* _ ∧ _
   have hb20 := K.ne_zero _ _ hb2.self_of_nhds
   have hb40 := K.ne_zero _ _ hb4.self_of_nhds
   have hbk := hb1.mono fun x h => cotd _ h
   have hb4p := hb4.mono fun x h => K.defined_add_one h
+  have hd0 : d ≠ 0 := by
+    rintro rfl
+    exact hb40 (by ring)
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   obtain ⟨hcs', hco⟩ := cscd e f t hb1.self_of_nhds
   refine (((((hco.const_mul _).mul (K.hasDerivAt_comp' (f := fun v => a + b * I.fn Op1.csc
@@ -5315,16 +4872,14 @@ theorem rubi4542r16_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   have hsc := cscr (e + f * t) hb1.self_of_nhds
   generalize I.fn .csc (e + f * t) = cn at *
   generalize I.fn .cot (e + f * t) = kn at *
+  have q1 : m * A * (a ^ 2 + -b ^ 2) = 0 := by
+    simp only [mul_eq_zero]
+    tauto
   generalize hz2 : a + b * cn = z2 at *
   generalize hz4 : d * cn = z4 at *
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
-  · field_simp
-    subst hz2 hz4
-    clear hn1 hn2 hn3 hn4 hn5 hb20 hb40
-    grind
+  field_simp
+  subst hz2 hz4
+  grind
 
 theorem rule16_listRule16_fractional_real : rule16_listRule16.HoldsF .real :=
   rubi4542r16_holdsF Interp.real PowerExt.real PowerCalc.real Toolkit.real_cot_defined_of_csc_defined Toolkit.real_csc_sq Toolkit.hasDerivAt_real_csc_linear
@@ -5337,392 +4892,95 @@ end
 section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
-theorem rule15_listRule15_real : rule15_listRule15.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule15_listRule15.conditions rule15_listRule15.body
-    rule15_listRule15.result rule15_listRule15.integrals
-  intro env hc t hF
-  have hr0 : ((env "m"*env "A")*((env "a"^2)+(-1*(env "b"^2)))) = 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.eq (.app2 .mul (.app2 .mul (.var "m") (.var "A")) (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))))) (.int 0)) (by simp [rule15_listRule15])
-  have hn3_0 : env "f" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "f") (.int 0)) (by simp [rule15_listRule15])
-  have hn3_1 : env "n" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "n") (.int 0)) (by simp [rule15_listRule15])
-  have hn4_0 : env "b" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "b") (.int 0)) (by simp [rule15_listRule15])
-  have hn4_2 : env "n" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "n") (.int 0)) (by simp [rule15_listRule15])
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule15_listRule15, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_two, Fn.csc] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule15_listRule15, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h
-  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have hom1 : m + 1 < 0 → m < 0 := by omega
-  have hom2 : m + 2 < 0 → m < 0 := by omega
-  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hok1 : k + 1 < 0 → k < 0 := by omega
-  have hok2 : k + 2 < 0 → k < 0 := by omega
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule15_listRule15.body →
-      Real.sin (env "e" + env "f" * w) ≠ 0 ∧
-          (m < 0 → (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ≠ 0) ∧
-          (k < 0 → (env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹) ≠ 0) := by
-    intro w h
-    simp [rule15_listRule15, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule15_listRule15, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [Defined, eval, Interp.real, hkm, emk1, Fn.csc] at h ⊢
-    tauto
-  · filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [rule15_listRule15, Defined, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one,
-        Fn.csc] at h hn3_0 hn3_1 hn4_0 hn4_2 ⊢
-    tauto
-  · simp only [rule15_listRule15, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
-        (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1)) *
-        ((((env "a" * env "A") * env "m") + ((((-1) * env "b") * env "B") * env "n")) +
-        ((((-1) * env "b") * ((env "A" * ((env "m" + env "n") + 1)) + (env "C" * env "n"))) *
-        (Real.sin ((env "e" + (env "f" * t))))⁻¹))) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, hkm, emk1, Fn.csc, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule15_listRule15.integrals.map (·.1)) Φ
-        "x" w) rule15_listRule15.result) =
-            fun w => ((((env "A" *
-            (Real.cos ((env "e" + (env "f" * w))) / Real.sin ((env "e" + (env "f" * w))))) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹))) ^ (m)) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ^ (k)) *
-            ((env "f" * env "n"))⁻¹) + ((-1) * (((env "b" * env "d") * env "n"))⁻¹) * Φ "I1" w := by
-      funext w
-      simp [rule15_listRule15, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one, Fn.csc,
-          Real.cot_eq_cos_div_sin, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hEF : eval Interp.real (Function.update env "x" t) rule15_listRule15.body =
-        (((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        ((env "A" + (env "B" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) +
-        (env "C" * ((Real.sin ((env "e" + (env "f" * t))))⁻¹) ^ 2)) := by
-      simp [rule15_listRule15, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc]
-    rw [hfun, hEF]
-    obtain ⟨hs0, hBm0, hBk0⟩ := hD t hF.self_of_nhds
-    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
-        (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBm0 (hEm (by omega)))
-    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
-        (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBk0 (hEm (by omega)))
-    refine ((((((hasDerivAt_const t (env "A")).mul (((Real.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).div ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))) hs0)).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "d")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0)))).mul (hasDerivAt_const t (((env "f" * env "n"))⁻¹))).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply, Pi.div_apply, Pi.inv_apply]
-    have hn3_1c : ((k : ℤ) : ℝ) ≠ 0 := by rw [← (intValue?_eq _ _).1 hkk]; exact hn3_1
-    have hn4_2c : ((k : ℤ) : ℝ) ≠ 0 := by rw [← (intValue?_eq _ _).1 hkk]; exact hn4_2
-    rw [(intValue?_eq _ _).1 hkm] at *
-    rw [(intValue?_eq _ _).1 hkk] at *
-    have hP := Real.sin_sq_add_cos_sq (env "e" + env "f" * t)
-    rcases eq_or_ne m 0 with hm0 | hm0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        exact absurd (by norm_num) hn3_1c
-      · subst hm0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k, e1k]
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (-env "A"*Pk*((k : ℤ) : ℝ) - env "A"*Pk) * hP + (0) * hr0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        exact absurd (by norm_num) hn3_1c
-      · have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-          1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k, e1k]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (-env "A"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℝ) -
-            env "A"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S -
-            env "A"*env "b"^2*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℝ) -
-            env "A"*env "b"^2*env "d"*env "f"*Pk*Pm*((m : ℤ) : ℝ) -
-            env "A"*env "b"^2*env "d"*env "f"*Pk*Pm) * hP +
-            (-Pk*Pm*S^2*env "d"*env "f") * hr0
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
 
-theorem rule16_listRule16_real : rule16_listRule16.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule16_listRule16.conditions rule16_listRule16.body
-    rule16_listRule16.result rule16_listRule16.integrals
-  intro env hc t hF
-  have hr0 : ((env "m"*env "A")*((env "a"^2)+(-1*(env "b"^2)))) = 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.eq (.app2 .mul (.app2 .mul (.var "m") (.var "A")) (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))))) (.int 0)) (by simp [rule16_listRule16])
-  have hn3_0 : env "b" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "b") (.int 0)) (by simp [rule16_listRule16])
-  have hn3_2 : env "n" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "n") (.int 0)) (by simp [rule16_listRule16])
-  have hn4_0 : env "f" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "f") (.int 0)) (by simp [rule16_listRule16])
-  have hn4_1 : env "n" ≠ 0 := by
-    simpa [Cond.Holds, Defined, eval, Interp.real, Toolkit.intValue_real_two, Toolkit.intValue_real_neg_one] using hc (.ne (.var "n") (.int 0)) (by simp [rule16_listRule16])
-  rcases hkm : intValue? (env "m") with _ | m
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule16_listRule16, Defined, eval, Interp.real, hkm, Toolkit.intValue_real_two, Fn.csc] at h
-  rcases hkk : intValue? (env "n") with _ | k
-  · exfalso
-    have h := hF.self_of_nhds
-    simp [rule16_listRule16, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h
-  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkm]; push_cast; ring)
-  have hom1 : m + 1 < 0 → m < 0 := by omega
-  have hom2 : m + 2 < 0 → m < 0 := by omega
-  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
-    (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hkk]; push_cast; ring)
-  have hok1 : k + 1 < 0 → k < 0 := by omega
-  have hok2 : k + 2 < 0 → k < 0 := by omega
-  have hD : ∀ w, Defined Interp.real (Function.update env "x" w) rule16_listRule16.body →
-      Real.sin (env "e" + env "f" * w) ≠ 0 ∧
-          (m < 0 → (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ≠ 0) ∧
-          (k < 0 → (env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹) ≠ 0) := by
-    intro w h
-    simp [rule16_listRule16, Defined, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc] at h ⊢
-    tauto
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule16_listRule16, List.mem_cons, List.not_mem_nil, or_false] at hi
-    subst hi
-    filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [Defined, eval, Interp.real, hkm, emk1, Fn.csc] at h ⊢
-    tauto
-  · filter_upwards [hF] with w hw
-    have h := hD w hw
-    simp [rule16_listRule16, Defined, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one,
-        Fn.csc] at h hn3_0 hn3_2 hn4_0 hn4_1 ⊢
-    tauto
-  · simp only [rule16_listRule16, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
-    have hΦ' : HasDerivAt (Φ "I1") ((((env "a" +
-        (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1)) *
-        (((env "a" * env "A") * env "m") +
-        ((((-1) * env "b") * ((env "A" * ((env "m" + env "n") + 1)) + (env "C" * env "n"))) *
-        (Real.sin ((env "e" + (env "f" * t))))⁻¹))) t := by
-      convert hΦ using 1
-      simp [eval, Interp.real, hkm, emk1, Fn.csc, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hfun : (fun w => eval Interp.real (recEnv env (rule16_listRule16.integrals.map (·.1)) Φ
-        "x" w) rule16_listRule16.result) =
-            fun w => ((((env "A" *
-            (Real.cos ((env "e" + (env "f" * w))) / Real.sin ((env "e" + (env "f" * w))))) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * w))))⁻¹))) ^ (m)) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * w))))⁻¹)) ^ (k)) *
-            ((env "f" * env "n"))⁻¹) + ((-1) * (((env "b" * env "d") * env "n"))⁻¹) * Φ "I1" w := by
-      funext w
-      simp [rule16_listRule16, eval, recEnv, Interp.real, hkm, hkk, Toolkit.intValue_real_neg_one, Fn.csc,
-          Real.cot_eq_cos_div_sin, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
-    have hEF : eval Interp.real (Function.update env "x" t) rule16_listRule16.body =
-        (((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m) *
-        ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k)) *
-        (env "A" + (env "C" * ((Real.sin ((env "e" + (env "f" * t))))⁻¹) ^ 2)) := by
-      simp [rule16_listRule16, eval, Interp.real, hkm, hkk, Toolkit.intValue_real_two, Fn.csc]
-    rw [hfun, hEF]
-    obtain ⟨hs0, hBm0, hBk0⟩ := hD t hF.self_of_nhds
-    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
-        (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBm0 (hEm (by omega)))
-    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
-        (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ E := by
-      intro E hEm
-      by_cases hE : 0 ≤ E
-      · exact Or.inr hE
-      · exact Or.inl (hBk0 (hEm (by omega)))
-    refine ((((((hasDerivAt_const t (env "A")).mul (((Real.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).div ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))) hs0)).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "d")).mul (((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))).inv hs0)))).mul (hasDerivAt_const t (((env "f" * env "n"))⁻¹))).add (hΦ'.const_mul _)).congr_deriv ?_
-    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply, Pi.div_apply, Pi.inv_apply]
-    have hn3_2c : ((k : ℤ) : ℝ) ≠ 0 := by rw [← (intValue?_eq _ _).1 hkk]; exact hn3_2
-    have hn4_1c : ((k : ℤ) : ℝ) ≠ 0 := by rw [← (intValue?_eq _ _).1 hkk]; exact hn4_1
-    rw [(intValue?_eq _ _).1 hkm] at *
-    rw [(intValue?_eq _ _).1 hkk] at *
-    have hP := Real.sin_sq_add_cos_sq (env "e" + env "f" * t)
-    rcases eq_or_ne m 0 with hm0 | hm0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        exact absurd (by norm_num) hn3_2c
-      · subst hm0
-        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
-            add_zero]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k, e1k]
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (-env "A"*Pk*((k : ℤ) : ℝ) - env "A"*Pk) * hP + (0) * hr0
-    · rcases eq_or_ne k 0 with hk0 | hk0
-      · subst hk0
-        exact absurd (by norm_num) hn3_2c
-      · have hdmm : (env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ≠ 0 ∨ 0 ≤ m -
-          1 := by
-          by_cases hm : m < 0
-          · exact Or.inl (hBm0 hm)
-          · exact Or.inr (by omega)
-        have e0m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ m =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 1 hdmm
-          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
-        have e1m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 1) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 2 hdmm
-          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
-        have e2m : ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m + 2) =
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) *
-            ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) (m -
-              1) 3 hdmm
-          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
-        simp only [e0m]
-        have hdmk : (env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹) ≠ 0 ∨ 0 ≤ k - 1 := by
-          by_cases hm : k < 0
-          · exact Or.inl (hBk0 hm)
-          · exact Or.inr (by omega)
-        have e0k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ k =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 1 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 1 hdmk
-          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
-        have e1k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 1) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 2 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 2 hdmk
-          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
-        have e2k : ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k + 2) =
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) *
-            ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ 3 := by
-          have := Toolkit.zpow_add_natCast_of ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) (k - 1) 3 hdmk
-          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
-        simp only [e0k, e1k]
-        generalize ((env "a" + (env "b" * (Real.sin ((env "e" + (env "f" * t))))⁻¹))) ^ (m - 1) = Pm
-        generalize ((env "d" * (Real.sin ((env "e" + (env "f" * t))))⁻¹)) ^ (k - 1) = Pk
-        generalize Real.sin (env "e" + env "f" * t) = S at hs0 hP ⊢
-        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
-        field_simp
-        linear_combination (-env "A"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℝ) -
-            env "A"*env "a"*env "b"*env "d"*env "f"*Pk*Pm*S -
-            env "A"*env "b"^2*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℝ) -
-            env "A"*env "b"^2*env "d"*env "f"*Pk*Pm*((m : ℤ) : ℝ) -
-            env "A"*env "b"^2*env "d"*env "f"*Pk*Pm) * hP +
-            (-Pk*Pm*S^2*env "d"*env "f") * hr0
+/-- `rule15_listRule15` with the condition that it needs where a power with an integer exponent has its usual
+value at base 0. -/
+def rule15_listRule15_nondegenerate : CRule :=
+  { rule15_listRule15 with
+    id := rule15_listRule15.id ++ "_nondegenerate"
+    conditions := rule15_listRule15.conditions ++ [.ne (.var "d") (.int 0)] }
+
+/-- 4.5.4.2 #15 for integer exponents, from the theorem for all exponents. -/
+theorem rubi4542r15_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (R : IntegerReading I P) (T : FunCalc I)
+    (h : AntiderivRecHoldsF I P "x" rule15_listRule15.conditions rule15_listRule15.body rule15_listRule15.result rule15_listRule15.integrals) :
+    AntiderivRecHolds I "x" (rule15_listRule15.conditions ++ [.ne (.var "d") (.int 0)]) rule15_listRule15.body rule15_listRule15.result
+      rule15_listRule15.integrals := by
+  refine h.integer R rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
+    fun env hc t hF => ?_
+  have h0 := hF.self_of_nhds
+  integer_reading [rule15_listRule15] at hc h0
+  clear hF h
+  generalize env "A" = A, env "B" = B, env "C" = C, env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  casesm* _ ∧ _
+  have z0 := T.csc_sum_isolated a e (b := b) (by assumption) (f := f) (by assumption) t
+  have z1 := T.csc_isolated e (f := f) (by assumption) t
+  casesm* Exists _, And _ _
+  subst_vars
+  integer_obligations [z0, z1]
+
+theorem rule15_listRule15_nondegenerate_real : rule15_listRule15_nondegenerate.Holds .real :=
+  rubi4542r15_integer IntegerReading.real FunCalc.real rule15_listRule15_fractional_real
+
+theorem rule15_listRule15_nondegenerate_complex : rule15_listRule15_nondegenerate.Holds .complex :=
+  rubi4542r15_integer IntegerReading.complex FunCalc.complex rule15_listRule15_fractional_complex
+
+theorem rule15_listRule15_nondegenerate_fractional_real : rule15_listRule15_nondegenerate.HoldsF .real :=
+  CRule.HoldsF.real_of (r := rule15_listRule15) rfl [] (by simp [rule15_listRule15_nondegenerate]) (by simp)
+    rule15_listRule15_fractional_real
+
+theorem rule15_listRule15_nondegenerate_fractional_complex : rule15_listRule15_nondegenerate.HoldsF .complex :=
+  CRule.HoldsF.complex_of (r := rule15_listRule15) rfl [] (by simp [rule15_listRule15_nondegenerate]) (by simp)
+    rule15_listRule15_fractional_complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.SymDeriv Filter Topology
+
+/-- `rule16_listRule16` with the condition that it needs where a power with an integer exponent has its usual
+value at base 0. -/
+def rule16_listRule16_nondegenerate : CRule :=
+  { rule16_listRule16 with
+    id := rule16_listRule16.id ++ "_nondegenerate"
+    conditions := rule16_listRule16.conditions ++ [.ne (.var "d") (.int 0)] }
+
+/-- 4.5.4.2 #16 for integer exponents, from the theorem for all exponents. -/
+theorem rubi4542r16_integer {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (R : IntegerReading I P) (T : FunCalc I)
+    (h : AntiderivRecHoldsF I P "x" rule16_listRule16.conditions rule16_listRule16.body rule16_listRule16.result rule16_listRule16.integrals) :
+    AntiderivRecHolds I "x" (rule16_listRule16.conditions ++ [.ne (.var "d") (.int 0)]) rule16_listRule16.body rule16_listRule16.result
+      rule16_listRule16.integrals := by
+  refine h.integer R rfl rfl rfl (by decide) (by decide) (by decide) (by decide)
+    fun env hc t hF => ?_
+  have h0 := hF.self_of_nhds
+  integer_reading [rule16_listRule16] at hc h0
+  clear hF h
+  generalize env "A" = A, env "C" = C, env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  casesm* _ ∧ _
+  have z0 := T.csc_sum_isolated a e (b := b) (by assumption) (f := f) (by assumption) t
+  have z1 := T.csc_isolated e (f := f) (by assumption) t
+  casesm* Exists _, And _ _
+  subst_vars
+  integer_obligations [z0, z1]
+
+theorem rule16_listRule16_nondegenerate_real : rule16_listRule16_nondegenerate.Holds .real :=
+  rubi4542r16_integer IntegerReading.real FunCalc.real rule16_listRule16_fractional_real
+
+theorem rule16_listRule16_nondegenerate_complex : rule16_listRule16_nondegenerate.Holds .complex :=
+  rubi4542r16_integer IntegerReading.complex FunCalc.complex rule16_listRule16_fractional_complex
+
+theorem rule16_listRule16_nondegenerate_fractional_real : rule16_listRule16_nondegenerate.HoldsF .real :=
+  CRule.HoldsF.real_of (r := rule16_listRule16) rfl [] (by simp [rule16_listRule16_nondegenerate]) (by simp)
+    rule16_listRule16_fractional_real
+
+theorem rule16_listRule16_nondegenerate_fractional_complex : rule16_listRule16_nondegenerate.HoldsF .complex :=
+  CRule.HoldsF.complex_of (r := rule16_listRule16) rfl [] (by simp [rule16_listRule16_nondegenerate]) (by simp)
+    rule16_listRule16_fractional_complex
+
+end
 
 end
 

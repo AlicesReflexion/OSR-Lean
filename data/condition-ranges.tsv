@@ -880,6 +880,187 @@ integration.release4173_1_2_2_3_r66	*	-	exact	sufficient	Over ℂ the formula al
 integration.rubi_2_3_r9	all	NeQ[Rt[Multiply[b, Log[F]], 2], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_2_3_r9	added	NeQ[Rt[Multiply[b, Log[F]], 2], 0]	has no value	has no value	
 integration.rubi_2_3_r9	*	-	exact	exact	
+integration.rubi_1_1_1_2_r34	all	NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[(b c - a d)/b] to choose this form of the result. The statement needs no sign: it asks for a constant q with q^3 = (b c - a d)/b that is not 0.
+integration.rubi_1_1_1_2_r34	*	-	-	exact	
+integration.rubi_1_1_1_2_r35	all	NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[(b c - a d)/b] to choose this form of the result. The statement needs no sign: it asks for a constant q with q^3 = -(b c - a d)/b that is not 0.
+integration.rubi_1_1_1_2_r35	*	-	-	exact	
+integration.rubi_1_1_1_2_r36	all	NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[(b c - a d)/b] to choose this form of the result. The statement needs no sign: it asks for a constant q with q^3 = (b c - a d)/b that is not 0.
+integration.rubi_1_1_1_2_r36	*	-	-	exact	
+integration.rubi_1_1_1_2_r37	all	NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[(b c - a d)/b] to choose this form of the result. The statement needs no sign: it asks for a constant q with q^3 = -(b c - a d)/b that is not 0.
+integration.rubi_1_1_1_2_r37	*	-	-	exact	
+integration.release4173_1_1_3_1_r8	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.release4173_1_1_3_1_r8	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.release4173_1_1_3_1_r9	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.release4173_1_1_3_1_r9	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.release4173_1_1_3_1_r10	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.release4173_1_1_3_1_r10	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.release4173_1_1_3_1_r11	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.release4173_1_1_3_1_r11	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.rubi_1_1_3_1_r67	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.rubi_1_1_3_1_r67	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.rubi_1_1_3_1_r68	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.rubi_1_1_3_1_r68	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.rubi_1_1_3_1_r69	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.rubi_1_1_3_1_r69	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.rubi_1_1_3_1_r70	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n.
+integration.rubi_1_1_3_1_r70	*	-	sufficient	sufficient	The formula also holds for b = 0 and s = 0, where the condition on r and s has no value.
+integration.release4173_1_1_3_2_r35	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[m]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. It also holds for m = 0 and m = n - 1.
+integration.release4173_1_1_3_2_r35	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0, and for m = n = -1.
+integration.release4173_1_1_3_2_r36	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[m]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. It also holds for m = 0 and m = n - 1.
+integration.release4173_1_1_3_2_r36	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0, and for m = n = -1.
+integration.release4173_1_1_3_2_r37	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. For even n the formula needs an even m, which RUBI has from gcd(m + 1, n) = 1, by a rule that it tries earlier.
+integration.release4173_1_1_3_2_r37	follows	IntegerQ[Multiply[m, Power[2, -1]]]	yes	yes	An earlier rule of RUBI takes the case where m + 1 and n have a common divisor. Here n is even, so m + 1 is odd.
+integration.release4173_1_1_3_2_r37	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0.
+integration.release4173_1_1_3_2_r38	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. For even n the formula needs an even m, which RUBI has from gcd(m + 1, n) = 1, by a rule that it tries earlier.
+integration.release4173_1_1_3_2_r38	follows	IntegerQ[Multiply[m, Power[2, -1]]]	yes	yes	An earlier rule of RUBI takes the case where m + 1 and n have a common divisor. Here n is even, so m + 1 is odd.
+integration.release4173_1_1_3_2_r38	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0.
+integration.rubi_1_1_3_2_r112	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[m]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. It also holds for m = 0 and m = n - 1.
+integration.rubi_1_1_3_2_r112	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0, and for m = n = -1.
+integration.rubi_1_1_3_2_r113	all	IntegerQ[Multiply[Add[n, -1], Power[2, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[m]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. It also holds for m = 0 and m = n - 1.
+integration.rubi_1_1_3_2_r113	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0, and for m = n = -1.
+integration.rubi_1_1_3_2_r114	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. For even n the formula needs an even m, which RUBI has from gcd(m + 1, n) = 1, by a rule that it tries earlier.
+integration.rubi_1_1_3_2_r114	follows	IntegerQ[Multiply[m, Power[2, -1]]]	yes	yes	An earlier rule of RUBI takes the case where m + 1 and n have a common divisor. Here n is even, so m + 1 is odd.
+integration.rubi_1_1_3_2_r114	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0.
+integration.rubi_1_1_3_2_r115	all	IntegerQ[Multiply[Add[n, -2], Power[4, -1]]]; GtQ[n, 0]; NeQ[a, 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GeQ[m, 0]; GtQ[n, m]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] and NegQ[a/b] to choose this form of the result. The statement needs no sign: r/s is any n-th root. RUBI also asks n > 3 or more, because other rules take the small n. For even n the formula needs an even m, which RUBI has from gcd(m + 1, n) = 1, by a rule that it tries earlier.
+integration.rubi_1_1_3_2_r115	follows	IntegerQ[Multiply[m, Power[2, -1]]]	yes	yes	An earlier rule of RUBI takes the case where m + 1 and n have a common divisor. Here n is even, so m + 1 is odd.
+integration.rubi_1_1_3_2_r115	*	-	sufficient	sufficient	The formula also holds for m = 0 if b = 0 and s = 0.
+integration.rubi_1_1_3_1_r53	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] to choose this form of the result. The formula is 1 = ((r - s x^2) + (r + s x^2))/(2 r), so it needs no relation between r, s, a, and b.
+integration.rubi_1_1_3_1_r53	*	-	exact	exact	
+integration.rubi_1_1_3_1_r54	all	-	-	-	RUBI's tests only choose between rules. RUBI uses Not[GtQ[a/b, 0]] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_1_3_1_r54	*	-	exact	exact	
+integration.rubi_1_1_3_1_r56	all	Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]]	-	-	RUBI's tests only choose between rules. RUBI uses Not[GtQ[a/b, 0]] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root. The condition on n says that x^(n/2) has a value where the integrand has one; RUBI asks that 4 divides n.
+integration.rubi_1_1_3_1_r56	*	-	exact	exact	
+integration.rubi_1_1_3_2_r89	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] to choose this form of the result. The formula is x^2 = ((r + s x^2) - (r - s x^2))/(2 s), so it needs no relation between r, s, a, and b.
+integration.rubi_1_1_3_2_r89	*	-	exact	exact	
+integration.rubi_1_1_3_2_r90	all	-	-	-	RUBI's tests only choose between rules. RUBI uses Not[GtQ[a/b, 0]] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_1_3_2_r90	*	-	exact	exact	
+integration.rubi_1_1_3_2_r92	all	Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Not[IntegerQ[m]]]	-	-	RUBI's tests only choose between rules. RUBI uses Not[GtQ[a/b, 0]] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root. The condition on n says that x^(n/2) has a value where the integrand has one; RUBI asks that 4 divides n.
+integration.rubi_1_1_3_2_r92	*	-	exact	exact	
+integration.rubi_1_1_3_2_r93	all	Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Not[IntegerQ[m]]]	-	-	RUBI's tests only choose between rules. RUBI uses Not[GtQ[a/b, 0]] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root. The condition on n says that x^(n/2) has a value where the integrand has one; RUBI asks that 4 divides n.
+integration.rubi_1_1_3_2_r93	*	-	exact	exact	
+integration.rubi_1_1_3_1_r57	all	GtQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
+integration.rubi_1_1_3_1_r57	*	-	exact	sufficient	
+integration.rubi_1_1_3_1_r58	all	GtQ[0, a]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
+integration.rubi_1_1_3_1_r58	*	-	exact	sufficient	
+integration.rubi_1_1_3_2_r94	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
+integration.rubi_1_1_3_2_r94	*	-	exact	exact	
+integration.rubi_1_1_3_2_r95	all	-	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
+integration.rubi_1_1_3_2_r95	*	-	exact	exact	
+integration.rubi_1_1_3_7_r39	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
+integration.rubi_1_1_3_7_r39	*	-	exact	exact	
+integration.rubi_1_1_3_7_r41	all	-	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result, whose integrals its next rules know. The formula only splits the numerator, so it holds for both signs of a and any constants r and s with r ≠ 0.
+integration.rubi_1_1_3_7_r41	*	-	exact	exact	
+integration.rubi_1_1_3_7_r21	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_1_3_7_r21	*	-	exact	exact	
+integration.rubi_1_1_3_7_r22	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_1_3_7_r22	*	-	exact	exact	
+integration.rubi_1_1_3_7_r38	all	GtQ[a, 0]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[-3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
+integration.rubi_1_1_3_7_r38	*	-	exact	sufficient	
+integration.rubi_1_1_3_7_r40	all	GtQ[0, a]; NeQ[c, 0]; NeQ[d, 0]; EqQ[Multiply[b, Power[c, 3]], Multiply[2, Add[5, Multiply[3, Rt[3, 2]]], a, Power[d, 3]]]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a] to choose this form of the result. Over ℝ the square roots in the result need this sign of a.
+integration.rubi_1_1_3_7_r40	*	-	exact	sufficient	
+integration.rubi_1_2_1_1_r16	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[b^2 - 4 a c] and PerfectSquareQ[b^2 - 4 a c] to choose this form of the result. The statement needs no sign: r is any constant with r^2 = b^2 - 4 a c, and over ℝ this is the sign.
+integration.rubi_1_2_1_1_r16	*	-	exact	exact	
+integration.rubi_1_2_1_4_r11	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[p, -1]	-	-	RUBI's tests only choose between rules. RUBI also accepts this rule only for p < -1 and q > 0, where the new integral is simpler.
+integration.rubi_1_2_1_4_r11	added	NeQ[a, 0]	has no value	has no value	
+integration.rubi_1_2_1_4_r11	*	-	exact	exact	
+integration.release4173_1_2_4_2_r4	all	NeQ[b, 0]; NeQ[n, q]; EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; Or[Or[IntegerQ[Multiply[q, Power[2, -1]]], Not[IntegerQ[q]]], Or[Not[IntegerQ[m]], Not[IntegerQ[n]]]]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[n - q] to choose which power is taken out of the root, and has this rule for a few exponents only. The condition on the exponents says that x^(q/2) has a value for x < 0 if the integrand has one there.
+integration.release4173_1_2_4_2_r4	follows	Or[Or[IntegerQ[Multiply[q, Power[2, -1]]], Not[IntegerQ[q]]], Or[Not[IntegerQ[m]], Not[IntegerQ[n]]]]	yes	yes	RUBI's test asks for m = 1, n = 3, and q = 2, or for an m that is not an integer.
+integration.release4173_1_2_4_2_r4	*	-	sufficient	sufficient	
+integration.rubi_1_4_1_r87	all	IntegerQ[p]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ on the differences of the exponents to take out the lowest power. The formula holds for every one of them.
+integration.rubi_1_4_1_r87	*	-	sufficient	sufficient	
+integration.rubi_1_4_1_r88	all	IntegerQ[p]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ on the differences of the exponents to take out the lowest power. The formula holds for every one of them.
+integration.rubi_1_4_1_r88	*	-	sufficient	sufficient	
+integration.rubi_1_4_1_r89	all	IntegerQ[p]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ on the differences of the exponents to take out the lowest power. The formula holds for every one of them.
+integration.rubi_1_4_1_r89	*	-	sufficient	sufficient	
+integration.rubi_1_4_3_r58	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_4_3_r58	*	-	exact	exact	
+integration.rubi_1_4_3_r59	all	-	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_4_3_r59	*	-	exact	exact	
+integration.rubi_1_4_3_r60	all	-	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_4_3_r60	*	-	exact	exact	
+integration.rubi_1_4_3_r61	all	-	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[a/b] to choose this form of the result, or the one with the opposite sign under the root. The statement needs no sign: it asks for constants r and s of which r/s is any such root.
+integration.rubi_1_4_3_r61	*	-	exact	exact	
+integration.rubi_4_1_2_1_r81	all	GtQ[Multiply[d, Power[b, -1]], 0]	-	-	RUBI's tests only choose between rules. RUBI asks a^2 < b^2 and b^2 > 0, and writes Sign[b] in the result. The statement asks for d/b > 0: then the roots of d sin(z) and sign(b) sin(z) have values for the same z.
+integration.rubi_4_1_2_1_r81	added	GtQ[Multiply[d, Power[b, -1]], 0]	has no value	can have no value	
+integration.rubi_4_1_2_1_r81	*	-	exact	sufficient	
+integration.rubi_4_7_5_r8	all	IntegerQ[n]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[q - p] to take out the lower power. The formula holds for both.
+integration.rubi_4_7_5_r8	*	-	sufficient	sufficient	
+integration.rubi_4_7_5_r9	all	IntegerQ[n]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ on the differences of the exponents to take out the lowest power. The formula holds for every one of them.
+integration.rubi_4_7_5_r9	*	-	sufficient	sufficient	
+integration.rubi_4_7_5_r10	all	IntegerQ[n]	-	-	RUBI's tests only choose between rules. RUBI uses NegQ[p] to take out a negative power only. The formula holds for every p.
+integration.rubi_4_7_5_r10	*	-	sufficient	sufficient	
+integration.release4173_5_3_4_r113	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.release4173_5_3_4_r113	*	-	exact	exact	
+integration.release4173_5_3_4_r114	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.release4173_5_3_4_r114	*	-	exact	exact	
+integration.release4173_5_5_1_r25	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.release4173_5_5_1_r25	*	-	exact	exact	
+integration.release4173_5_5_1_r26	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.release4173_5_5_1_r26	*	-	exact	exact	
+integration.release4173_7_3_4_r113	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.release4173_7_3_4_r113	*	-	exact	exact	
+integration.release4173_7_3_4_r114	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.release4173_7_3_4_r114	*	-	exact	exact	
+integration.release4173_7_5_1_r25	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.release4173_7_5_1_r25	*	-	exact	exact	
+integration.release4173_7_5_1_r26	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.release4173_7_5_1_r26	*	-	-	exact	
+integration.rubi_5_3_4_r154	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.rubi_5_3_4_r154	*	-	exact	exact	
+integration.rubi_5_3_4_r155	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.rubi_5_3_4_r155	*	-	exact	exact	
+integration.rubi_5_5_1_r33	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.rubi_5_5_1_r33	*	-	exact	exact	
+integration.rubi_5_5_1_r34	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.rubi_5_5_1_r34	*	-	exact	exact	
+integration.rubi_7_3_4_r154	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.rubi_7_3_4_r154	*	-	exact	exact	
+integration.rubi_7_3_4_r155	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^q.
+integration.rubi_7_3_4_r155	*	-	exact	exact	
+integration.rubi_7_5_1_r33	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.rubi_7_5_1_r33	*	-	exact	exact	
+integration.rubi_7_5_1_r34	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
+integration.rubi_7_5_1_r34	*	-	-	exact	
+integration.rubi_9_4_r3	all	-	-	-	RUBI's tests only choose between rules. The result only repeats the integral.
+integration.rubi_9_4_r3	*	-	exact	exact	
+integration.rubi_9_4_r4	all	-	-	-	RUBI's tests only choose between rules. The result only repeats the integral.
+integration.rubi_9_4_r4	*	-	exact	exact	
+integration.rubi_9_4_r7	all	IntegerQ[p]	-	-	RUBI's tests only choose between rules. RUBI takes out the power only if n is not positive. The formula holds for every n.
+integration.rubi_9_4_r7	*	-	sufficient	sufficient	
+integration.rubi_9_3_r52	all	-	-	-	RUBI's tests only choose between rules. RUBI chooses the substitution by the signs of a and c. The formula needs only that its root has a value and that it does not divide by 0.
+integration.rubi_9_3_r52	*	-	sufficient	sufficient	
+integration.rubi_9_3_r53	all	-	-	-	RUBI's tests only choose between rules. RUBI chooses the substitution by the signs of a and c. The formula needs only that its root has a value and that it does not divide by 0.
+integration.rubi_9_3_r53	*	-	sufficient	sufficient	
+integration.rubi_9_3_r54	all	-	-	-	RUBI's tests only choose between rules. RUBI chooses the substitution by the signs of a and c. The formula needs only that its root has a value and that it does not divide by 0.
+integration.rubi_9_3_r54	*	-	sufficient	sufficient	
+integration.rubi_9_3_r42	all	NeQ[b, 0]; NeQ[s, r]; Or[Or[IntegerQ[m], Or[Not[IntegerQ[r]], Not[IntegerQ[s]]]], IntegerQ[Multiply[r, Power[2, -1]]]]; Or[Or[IntegerQ[m], Or[Not[IntegerQ[r]], Not[IntegerQ[s]]]], IntegerQ[Multiply[r, m]]]	-	-	RUBI's tests only choose between rules. RUBI uses PosQ[s - r] to take out the lower power. The formula holds for both. The conditions say that x^(r m) has a value and x^r is positive for x < 0 if the integrand has a value there.
+integration.rubi_9_3_r42	added	Or[Or[IntegerQ[m], Or[Not[IntegerQ[r]], Not[IntegerQ[s]]]], IntegerQ[Multiply[r, Power[2, -1]]]]	can have no value	can have no value	
+integration.rubi_9_3_r42	added	Or[Or[IntegerQ[m], Or[Not[IntegerQ[r]], Not[IntegerQ[s]]]], IntegerQ[Multiply[r, m]]]	can have no value	can have no value	
+integration.rubi_9_3_r42	*	-	sufficient	sufficient	
+integration.rubi_5_3_7_r74	pattern	-	-	-	The formula also holds for n = 0.
+integration.rubi_5_3_7_r75	pattern	-	-	-	The formula also holds for n = 0.
+integration.rubi_7_3_7_r69	pattern	-	-	-	The formula also holds for n = 0.
+integration.rubi_7_3_7_r70	pattern	-	-	-	The formula also holds for n = 0.
+integration.rubi_9_2_piec_r5	PosQ[Multiply[Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]]]	GtQ[Multiply[Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]], 0]	-	-	RUBI's test chooses this form of the result and also accepts a term whose sign it does not know. The statement asks for the sign.
+integration.rubi_9_2_piec_r5	NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0]	-	-	-	It follows from the sign.
+integration.rubi_9_2_piec_r6	NegQ[Multiply[Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]]]	GtQ[0, Multiply[Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]]]	-	-	RUBI's test chooses this form of the result and also accepts a term whose sign it does not know. The statement asks for the sign.
+integration.rubi_9_2_piec_r6	NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0]	-	-	-	It follows from the sign.
+integration.rubi_9_2_piec_r9	PosQ[Multiply[a, b]]	GtQ[Multiply[a, b], 0]; GtQ[0, Multiply[Add[Multiply[b, u], Multiply[-1, a, v]], Power[a, -1]]]	-	-	RUBI's test chooses this form of the result and also accepts a term whose sign it does not know. The statement asks for the sign. The second condition is not RUBI's: over ℝ the argument of the result's arctanh has absolute value at least 1 without it, and the result has no value.
+integration.rubi_9_2_piec_r9	NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0]	-	-	-	It follows from the sign.
+integration.rubi_9_2_piec_r10	NegQ[Multiply[a, b]]	GtQ[0, Multiply[a, b]]	-	-	RUBI's test chooses this form of the result and also accepts a term whose sign it does not know. The statement asks for the sign.
+integration.rubi_9_2_piec_r10	NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0]	-	-	-	If b u - a v = 0 and a b < 0, the integrand has no value over ℝ.
+integration.rubi_9_2_piec_r12	NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0]	-	-	-	RUBI's test only excludes a case that needs another rule.
+integration.rubi_9_2_piec_r13	NeQ[Add[Multiply[b, u], Multiply[-1, a, v]], 0]	-	-	-	RUBI's test only excludes a case that needs another rule.
+integration.rubi_9_2_piec_r12	Or[Or[Or[And[And[LtQ[m, -1], GtQ[n, 0]], Not[And[ILtQ[Add[m, n], -2], Or[FractionQ[m], GeQ[Add[Multiply[2, n], m, 1], 0]]]]], And[And[IGtQ[n, 0], IGtQ[m, 0]], LeQ[n, m]]], And[IGtQ[n, 0], Not[IntegerQ[m]]]], And[ILtQ[m, 0], Not[IntegerQ[n]]]]	-	-	-	RUBI's test only chooses between rules; the formula is an integration by parts.
+integration.rubi_9_2_piec_r13	NeQ[Add[m, n, 2], 0]	-	-	-	RUBI's test only chooses between rules; the formula is an integration by parts.
+integration.rubi_9_2_piec_r13	GtQ[n, 0]	-	-	-	RUBI's test only chooses between rules; the formula is an integration by parts.
+integration.rubi_9_2_piec_r13	Not[And[IGtQ[m, 0], Or[Not[IntegerQ[n]], LtQ[0, m, n]]]]	-	-	-	RUBI's test only chooses between rules; the formula is an integration by parts.
+integration.rubi_9_2_piec_r13	Not[ILtQ[Add[m, n], -2]]	-	-	-	RUBI's test only chooses between rules; the formula is an integration by parts.
+integration.rubi_9_2_piec_r9	added	AboveQ[0, Multiply[Add[Multiply[D[v, x], u], Multiply[-1, D[u, x], v]], Power[D[u, x], -1]]]	has no value	can have no value	Over ℂ it has no value where v and a (a v - b u) are positive real numbers.
+integration.rubi_9_2_piec_r5	*	-	sufficient	sufficient	
+integration.rubi_9_2_piec_r6	*	-	-	sufficient	Over ℝ the result has no value where v is larger than -(b u - a v)/a, although the integrand has one.
+integration.rubi_9_2_piec_r9	*	-	sufficient	sufficient	
+integration.rubi_9_2_piec_r10	*	-	sufficient	sufficient	
 integration.rubi_4_1_2_1_r44	all	NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_1_2_1_r44	*	-	sufficient	sufficient	The formula also holds for some parameters with c ^ 2 = d ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
 integration.rubi_4_1_2_1_r62	all	NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]; Or[NeQ[f, 0], NeQ[Add[c, Multiply[d, Sin[e]]], 0]]; NeQ[Add[a, Multiply[-1, b]], 0]	-	-	RUBI's tests only choose between rules.
@@ -1048,7 +1229,7 @@ integration.rubi_4_1_4_1_r14	*	-	exact	exact
 integration.rubi_4_1_4_1_r15	all	NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_1_4_1_r15	*	-	exact	exact	
 integration.rubi_4_1_4_1_r5	all	NeQ[f, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_1_4_1_r5	*	-	exact	exact	
+integration.rubi_4_1_4_1_r5	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs b ≠ 0 as well; integration.rubi_4_1_4_1_r5_nondegenerate states that.
 integration.rubi_4_3_2_1_r21	all	NeQ[f, 0]; NeQ[Add[m, 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_3_2_1_r21	*	-	exact	exact	
 integration.rubi_4_3_3_1_r5	all	NeQ[Add[m, 1], 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
@@ -1068,10 +1249,10 @@ integration.rubi_4_5_1_2_r79	all	NeQ[Add[Add[m, n], Multiply[-1, 1]], 0]; NeQ[b,
 integration.rubi_4_5_1_2_r79	added	NeQ[Add[Add[m, n], Multiply[-1, 1]], 0]	has no value	has no value	
 integration.rubi_4_5_1_2_r79	*	-	exact	exact	
 integration.rubi_4_5_3_1_r18	all	EqQ[Multiply[Multiply[m, A], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Multiply[A, Add[Add[m, n], 1]], 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[n, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_3_1_r18	*	-	exact	exact	
+integration.rubi_4_5_3_1_r18	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_3_1_r18_nondegenerate states that.
 integration.rubi_4_5_3_1_r23	all	NeQ[f, 0]; NeQ[Add[m, n], 0]; EqQ[Multiply[Multiply[B, Add[m, -1]], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_3_1_r23	added	NeQ[Add[m, n], 0]	has no value	has no value	
-integration.rubi_4_5_3_1_r23	*	-	sufficient	sufficient	If a power with an integer exponent also has its usual value at base 0, the rule needs m ≠ 0 as well; integration.rubi_4_5_3_1_r23_nondegenerate states that.
+integration.rubi_4_5_3_1_r23	*	-	sufficient	sufficient	If a power with an integer exponent also has its usual value at base 0, the rule needs m ≠ 0 and d ≠ 0 as well; integration.rubi_4_5_3_1_r23_nondegenerate states that.
 integration.rubi_4_5_3_1_r31	all	NeQ[f, 0]; NeQ[Add[m, n], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_3_1_r31	added	NeQ[Add[m, n], 0]	has no value	has no value	
 integration.rubi_4_5_3_1_r31	*	-	exact	exact	
@@ -1108,10 +1289,10 @@ integration.rubi_4_1_4_2_r6	*	-	exact	exact
 integration.rubi_4_3_2_1_r1	all	EqQ[Multiply[m, Add[Multiply[b, c], Multiply[a, d]]], 0]; EqQ[Multiply[m, Add[Power[a, 2], Power[b, 2]]], 0]; IntegerQ[m]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_3_2_1_r1	*	-	exact	exact	
 integration.rubi_4_5_1_2_r26	all	EqQ[Multiply[m, Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Add[Add[m, n], 1], 0]; NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 1], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_1_2_r26	*	-	exact	exact	
+integration.rubi_4_5_1_2_r26	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_1_2_r26_nondegenerate states that.
 integration.rubi_4_5_1_2_r54	all	NeQ[b, 0]; NeQ[f, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_1_2_r54	*	-	exact	exact	
-integration.rubi_4_5_2_1_r2	all	EqQ[Multiply[m, Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; EqQ[Multiply[m, Add[Multiply[b, c], Multiply[a, d]]], 0]; NeQ[c, 0]; NeQ[a, 0]; IntegerQ[m]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_2_1_r2	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[m]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_2_1_r2	*	-	sufficient	exact	
 integration.rubi_4_5_3_1_r15	all	NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_3_1_r15	*	-	exact	exact	
@@ -1130,9 +1311,9 @@ integration.rubi_4_5_4_2_r11	*	-	exact	exact
 integration.rubi_4_5_4_2_r12	all	NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_4_2_r12	*	-	exact	exact	
 integration.rubi_4_5_4_2_r15	all	EqQ[Multiply[Multiply[m, A], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[n, 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_4_2_r15	*	-	exact	exact	
+integration.rubi_4_5_4_2_r15	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_4_2_r15_nondegenerate states that.
 integration.rubi_4_5_4_2_r16	all	EqQ[Multiply[Multiply[m, A], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[n, 0]; NeQ[f, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_5_4_2_r16	*	-	exact	exact	
+integration.rubi_4_5_4_2_r16	*	-	exact	exact	If a power with an integer exponent also has its usual value at base 0, the rule needs d ≠ 0 as well; integration.rubi_4_5_4_2_r16_nondegenerate states that.
 integration.rubi_4_5_4_2_r17	all	EqQ[Multiply[Multiply[m, C], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[f, 0]; NeQ[Add[Add[m, n], 1], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_5_4_2_r17	*	-	exact	exact	
 integration.rubi_4_5_4_2_r18	all	EqQ[Multiply[Multiply[m, C], Add[Power[a, 2], Multiply[-1, Power[b, 2]]]], 0]; NeQ[b, 0]; NeQ[f, 0]; NeQ[Add[Add[m, n], 1], 0]	-	-	RUBI's tests only choose between rules.

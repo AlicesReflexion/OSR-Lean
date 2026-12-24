@@ -197,7 +197,7 @@ theorem r4342c23_algebra {K : Type} [Field K] (a b A C w z : K)
 theorem rule23_real : rule23.Holds .real := by
   apply Toolkit.holds_of_two_constant_residuals rule23.body (rule23.integrals[0]!).2 (rule23.integrals[1]!).2 (S4.lp40ElementaryProofs_coeff1 rule23.result) (S4.lp40ElementaryProofs_coeff2 rule23.result) (by decide) (by decide)
   intro env guards t h
-  have g := guards _ (show rule23.conditions[1]! ∈ rule23.conditions by simp [rule23])
+  have g := guards _ (show rule23.conditions[0]! ∈ rule23.conditions by simp [rule23])
   norm_num [rule23, Cond.Holds, Defined, eval, Interp.real] at g
   norm_num [rule23, S4.lp40ElementaryProofs_coeff1, S4.lp40ElementaryProofs_coeff2, Toolkit.lp40ElementaryProofs_leftFactor, Defined, eval, Interp.real, g] at h ⊢
   have hn := h.2.2

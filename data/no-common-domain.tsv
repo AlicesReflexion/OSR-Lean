@@ -1,0 +1,12 @@
+# Rules whose two sides never both have a value in a domain: no point has a value of the integrand and
+# also of the result and of every integrand that remains.  Such a rule says nothing there, whatever
+# further conditions its parameters have, so it is not applicable there, not refuted.  One row per
+# rule and domain, with the argument.  The exporter gives the domain the status "unsupported".
+# Each row is proved in Lean: `<rule>_no_common_real_domain` in the rule's section, with the statement
+# `CRule.NoCommonRealDomain` (OSR/Toolkit/NoCommonDomain.lean).  The exporter checks it.
+# Not listed: a rule for which another real form of the same formula holds; it gets a variant with
+# that form.  Nor a rule that meets the criterion only because a test such as Not[GtQ[a, 0]] is read as
+# a <= 0: RUBI also uses it when it cannot decide the sign of a, so it does apply.
+id	domain	reason
+integration.release4173_7_3_6_r47	real	arccoth(a x) is real only for |a x| > 1, and arctanh(a x) in the integral that remains only for |a x| < 1, so no real x has a value of both sides.
+integration.release4173_7_3_6_r47_off_cut	real	arccoth(a x) is real only for |a x| > 1, and arctanh(a x) in the integral that remains only for |a x| < 1, so no real x has a value of both sides.
