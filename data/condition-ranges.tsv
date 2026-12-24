@@ -1022,9 +1022,9 @@ integration.rubi_7_5_1_r33	*	-	exact	exact
 integration.rubi_7_5_1_r34	all	-	-	-	RUBI's tests only choose between rules. RUBI's tests say when the first integral is elementary. The rule is integration by parts and holds with any antiderivative u of (f x)^m (d + e x^2)^p.
 integration.rubi_7_5_1_r34	*	-	-	exact	
 integration.rubi_9_4_r3	all	-	-	-	RUBI's tests only choose between rules. The result only repeats the integral.
-integration.rubi_9_4_r3	*	-	exact	exact	
+integration.rubi_9_4_r3	*	-	exact	exact	The theorem in Lean has no condition, so it covers every parameter.
 integration.rubi_9_4_r4	all	-	-	-	RUBI's tests only choose between rules. The result only repeats the integral.
-integration.rubi_9_4_r4	*	-	exact	exact	
+integration.rubi_9_4_r4	*	-	exact	exact	The theorem in Lean has no condition, so it covers every parameter.
 integration.rubi_9_4_r7	all	IntegerQ[p]	-	-	RUBI's tests only choose between rules. RUBI takes out the power only if n is not positive. The formula holds for every n.
 integration.rubi_9_4_r7	*	-	sufficient	sufficient	
 integration.rubi_9_3_r52	all	-	-	-	RUBI's tests only choose between rules. RUBI chooses the substitution by the signs of a and c. The formula needs only that its root has a value and that it does not divide by 0.
@@ -1191,3 +1191,10 @@ integration.source_4_5_3_1_r40	all	NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]
 integration.source_4_5_3_1_r40	*	-	sufficient	sufficient	The formula also holds for some parameters with a ^ 2 = b ^ 2: in all samples over ℂ, and over ℝ if the zeros of the radicand lie outside the domain of the integrand.
 integration.source_4_5_4_1_r11	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.source_4_5_4_1_r11	*	-	exact	exact	
+integration.rubi_3_2_2_r15	pattern	-	-	-	The formula also holds if one of them is 0.
+integration.rubi_3_2_2_r15	+	Or[NeQ[Add[Multiply[u1, v0], Multiply[-1, u0, v1]], 0], Defined[Power[Multiply[u1, Power[v1, -1]], Multiply[1, Power[2, -1]]]]]	-	-	If u/v is a constant, it must not be a negative real number.
+integration.rubi_3_2_2_r15	added	Or[NeQ[Add[Multiply[u1, v0], Multiply[-1, u0, v1]], 0], Defined[Power[Multiply[u1, Power[v1, -1]], Multiply[1, Power[2, -1]]]]]	has no value	can have no value	
+integration.rubi_3_2_2_r15	*	-	sufficient	sufficient	
+integration.rubi_3_3_r50	all	NeQ[f, 0]; Defined[Power[d, n]]	-	-	RUBI's tests only choose between rules. If d is a negative real number and n is not an integer, d^n has no value, and RUBI's result contains it.
+integration.rubi_3_3_r50	added	Defined[Power[d, n]]	has no value	has no value	
+integration.rubi_3_3_r50	*	-	-	sufficient	

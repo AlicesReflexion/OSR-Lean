@@ -175,6 +175,14 @@ _LINEAR_POWER = (_PROPORTIONAL + "u is stated as (d + e x)^k with new parameters
                  "result only repeats the integral; that case is not stated.")
 
 # key -> (pattern, conditions, result, finding)
+_U, _V = "u0 + u1*x", "v0 + v1*x"
+_LOG_FACTOR = (
+    "locally constant factor in a logarithm: RUBI integrates with {0} in the logarithm, and Subst then replaces this "
+    "term by {1} in the result. The two differ by the factor {2}, which does not change with x as long as "
+    "no power crosses its branch cut. So RUBI's result is an antiderivative with this factor times {3} in the "
+    "logarithm, for the constant value that the factor has near x, and the remaining integral is stated with "
+    "the factor written out. The integrands are then equal, and what makes this RUBI's result is that the factor is "
+    "constant near x: proved in Lean over ℂ, {4} in OSR/Toolkit/LogarithmFactor.lean.")
 RESTATED = {
     **_powers(68, "a + b*x"), **_powers(121, "a + b*x^2"),
     "9.1 #1": _D2, "9.1 #2": _D4, "9.1 #3": _D5,
@@ -231,6 +239,17 @@ RESTATED = {
         "writes u as a function f of ((a + b x)/(c + d x))^(1/n). u is stated so, f being a function "
         "metavariable, for all a, b, c, and d with d ≠ 0 and b c - a d ≠ 0 (else the quotient is free of x or "
         "linear) and integers n > 1. More general than RUBI's rule: any function f."),
+    "3.2.2 #15": (
+        f"w_*(A + B*Log[e*({_U})^n*({_V})^mn])^p", ["FreeQ[{e, A, B, n, mn, p, u0, u1, v0, v1}, x]", "EqQ[n + mn, 0]"],
+        f"Int[w*(A + B*Log[e*(({_U})^n/(({_V})^n*(({_U})/({_V}))^n))*(({_U})/({_V}))^n])^p, x]", _LOG_FACTOR.format(
+            "e (u/v)^n", "e u^n/v^n", "u^n/(v^n (u/v)^n)", "(u/v)^n", "quotient_factor_eventually_const") + " u and v are stated as u0 + u1 x and v0 + "
+        "v1 x, and RUBI's test that n is not an integer only chooses the rule. Over ℝ the factor "
+        "is 1 wherever the integrand has a value."),
+    "3.3 #50": (
+        "u_*(a + b*Log[c*(d*(e + f*x)^m)^n])^p", ["FreeQ[{a, b, c, d, e, f, m, n, p}, x]"],
+        "Int[u*(a + b*Log[c*((d*(e + f*x)^m)^n/(d^n*(e + f*x)^(m*n)))*d^n*(e + f*x)^(m*n)])^p, x]",
+        _LOG_FACTOR.format("c d^n (e + f x)^(m n)", "c (d (e + f x)^m)^n",
+                           "(d (e + f x)^m)^n/(d^n (e + f x)^(m n))", "d^n (e + f x)^(m n)", "power_factor_eventually_const")),
     "9.3 #52": _euler(["NeQ[b^2 - 4*a*c, 0]", "Defined[Sqrt[a]]"], "b^2 ≠ 4 a c and √a has a value", "(-b + 2*Sqrt[a]*x)/(c - x^2)",
                       "(c*Sqrt[a] - b*x + Sqrt[a]*x^2)/(c - x^2)",
                       "(c*Sqrt[a] - b*x + Sqrt[a]*x^2)/(c - x^2)^2", f"(-Sqrt[a] + Sqrt[{_Q}])/x"),
