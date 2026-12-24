@@ -235,6 +235,16 @@ exact type and its axioms, and then writes the condition as `osr1#off_cut_real_t
 out, and the page still shows them. The rule then counts over ℝ as it would over ℂ: "fully proved", or "only
 with an extra condition" if it has one.
 
+**No point with a value of both sides over ℝ.** For some rules, no point has a real value of the integrand and
+also of the result and every integrand that remains: `arccoth(a x)` on one side and `arctanh(a x)` on the other,
+for example. Such a rule can't be used over ℝ, and no further condition on its parameters helps. A theorem
+`<rule>_no_common_real_domain : <rule>.NoCommonRealDomain <heads>` (`OSR/Toolkit/NoCommonDomain.lean`; `<heads>`
+is `[]` for a v1 rule) and a row with the reason in `data/no-common-domain.tsv` make it not applicable over ℝ
+instead of refuted. The exporter requires both or neither, checks the theorem's exact type and axioms, refuses
+a proof over ℝ, and doesn't export a counterexample over ℝ. Don't list a rule if the same formula holds over ℝ
+in another real form: state that form as a variant. Don't list one that meets the criterion only
+because a test such as `Not[GtQ[a, 0]]` is read as `a ≤ 0`: RUBI also uses it when the sign of `a` is undecided.
+
 What to list, and what to write in the note:
 
 - List the weakest exclusion that is true. If the formula holds on a part of the
@@ -639,5 +649,5 @@ has no standard symbol for them.
 Layout and names: `OSR/Rubi/C<n>/S<section>/{Stated,Proofs,Proofs<k>,Lemmas}.lean`,
 `OSR/Heads/`, `OSR/Toolkit/`, namespace `OSR.Rubi.S<section>`, `rule<n>`,
 `listRule<n>`, `_<qualifier>`, `_real`/`_complex`, `_fractional_`,
-`_counterexample_`, `_v2_`, `_v2fractional_`, `_offCutThin_`, `data/rename-v2.tsv`,
+`_counterexample_`, `_v2_`, `_v2fractional_`, `_offCutThin_`, `_no_common_real_domain`, `data/rename-v2.tsv`,
 `scripts/rename_v2/`.
