@@ -144,8 +144,7 @@ theorem rule29_v2fractional_complex : CRule.HoldsFX rule29.heads rule29 .complex
   simp [rule29, CondF, DefinedF, evalF, evalArgsF, K.pow_neg_one, p3] at hcs' hF'
   simp only [rule29, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hC
   simp [evalF, evalArgsF, K.pow_two, K.pow_neg_one] at hC
-  have ha := hcs'.2.1
-  have a0 : env "a" ≠ 0 := fun h => by rw [h] at ha; exact lt_irrefl (0 : ℝ) ha.2.2
+  have a0 : env "a" ≠ 0 := hcs'.2.1
   refine rule29_near K (ReadsE.complex hE) (EllipticCalc.complex E₀) (EllipticRoot.complex E₀) rfl rfl Q
     InvCalc.complex.root env t a0 hcs ?_
   filter_upwards [hF'.1, hF'.2, hC.1, hC.2] with v h1 h2 h3 h4
@@ -232,7 +231,7 @@ theorem rule31_v2fractional_real : CRule.HoldsFX rule31.heads rule31 .real := by
   have hb : env "a" * ((Interp.real.withExt E₀).ext.fn "s" [env "d", env "c"] * ((1 + (Interp.real.withExt E₀).root 3 2) * env "d" * (env "c")⁻¹)) ^ 3 = env "b" * (Interp.real.withExt E₀).ext.fn "s" [env "d", env "c"] ^ 3 := by
     field_simp
     linear_combination -hbc + env "a" * env "d" ^ 3 * (3 + (Interp.real.withExt E₀).root 3 2) * w2
-  have ha' : env "a" < 0 := ha
+  have ha' : env "a" < 0 := neg_pos.1 ha
   refine rule31_near K (ReadsE.real hE) (EllipticCalc.real E₀) (EllipticRoot.real E₀) rfl rfl Q
     InvCalc.real.root env t ha'.ne hcs ?_
   filter_upwards [hF'.1, hF'.2] with v h1 h2
@@ -280,8 +279,7 @@ theorem rule31_v2fractional_complex : CRule.HoldsFX rule31.heads rule31 .complex
   simp [rule31, CondF, DefinedF, evalF, evalArgsF, K.pow_neg_one, p3] at hcs' hF'
   simp only [rule31, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hC
   simp [evalF, evalArgsF, K.pow_two, K.pow_neg_one] at hC
-  have ha := hcs'.2.1
-  have a0 : env "a" ≠ 0 := fun h => by rw [h] at ha; exact lt_irrefl (0 : ℝ) ha.2.2
+  have a0 : env "a" ≠ 0 := fun h => hcs'.2.1 (by simp [h])
   refine rule31_near K (ReadsE.complex hE) (EllipticCalc.complex E₀) (EllipticRoot.complex E₀) rfl rfl Q
     InvCalc.complex.root env t a0 hcs ?_
   filter_upwards [hF'.1, hF'.2, hC.1, hC.2] with v h1 h2 h3 h4
