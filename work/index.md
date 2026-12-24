@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `a7f85a40`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `36914d93`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -451,8 +451,7 @@ Generated from the status at `a7f85a40`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_7_9.Proofs4](units/C4.S4_7_9.Proofs4.md) | 4.7.9 Active trig functions | 7 | 7 / 0 / 0 | open |
 | [C4.S4_7_9.Proofs5](units/C4.S4_7_9.Proofs5.md) | 4.7.9 Active trig functions | 14 | 0 / 6 / 8 | open |
 | [C5.S5_1_2.Proofs](units/C5.S5_1_2.Proofs.md) | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 1 | 1 / 0 / 0 | open |
-| [C5.S5_1_2.Proofs2](units/C5.S5_1_2.Proofs2.md) | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 2 | 0 / 0 / 2 | open |
-| [C5.S5_1_3.Proofs1](units/C5.S5_1_3.Proofs1.md) | 5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n | 10 | 4 / 2 / 4 | open |
+| [C5.S5_1_3.Proofs1](units/C5.S5_1_3.Proofs1.md) | 5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n | 8 | 2 / 2 / 4 | open |
 | [C5.S5_1_4.Proofs1](units/C5.S5_1_4.Proofs1.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 11 | 3 / 0 / 8 | open |
 | [C5.S5_1_4.Proofs2](units/C5.S5_1_4.Proofs2.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 4 | 0 / 2 / 2 | open |
 | [C5.S5_1_4.Proofs8](units/C5.S5_1_4.Proofs8.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 2 | 0 / 0 / 2 | open |
@@ -462,15 +461,15 @@ Generated from the status at `a7f85a40`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_1.Proofs2](units/C5.S5_3_1.Proofs2.md) | 5.3.1 (a+b arctan(c x^n))^p | 2 | 1 / 1 / 0 | open |
 | [C5.S5_3_2.Proofs](units/C5.S5_3_2.Proofs.md) | 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 3 | 1 / 2 / 0 | open |
 | [C5.S5_3_2.Proofs2](units/C5.S5_3_2.Proofs2.md) | 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 6 | 1 / 1 / 4 | open |
-| [C5.S5_3_3.Proofs](units/C5.S5_3_3.Proofs.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 6 | 2 / 2 / 2 | open |
+| [C5.S5_3_3.Proofs](units/C5.S5_3_3.Proofs.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 4 | 2 / 0 / 2 | open |
 | [C5.S5_3_3.Proofs2](units/C5.S5_3_3.Proofs2.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 2 | 0 / 0 / 2 | open |
 | [C5.S5_3_4.Proofs1](units/C5.S5_3_4.Proofs1.md) | 5.3.4 u (a+b arctan(c x))^p | 7 | 1 / 4 / 2 | open |
-| [C5.S5_3_4.Proofs11](units/C5.S5_3_4.Proofs11.md) | 5.3.4 u (a+b arctan(c x))^p | 6 | 2 / 0 / 4 | open |
+| [C5.S5_3_4.Proofs11](units/C5.S5_3_4.Proofs11.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 0 / 0 / 4 | open |
 | [C5.S5_3_4.Proofs19](units/C5.S5_3_4.Proofs19.md) | 5.3.4 u (a+b arctan(c x))^p | 2 | 2 / 0 / 0 | open |
 | [C5.S5_3_4.Proofs2](units/C5.S5_3_4.Proofs2.md) | 5.3.4 u (a+b arctan(c x))^p | 1 | 0 / 1 / 0 | open |
 | [C5.S5_3_4.Proofs4](units/C5.S5_3_4.Proofs4.md) | 5.3.4 u (a+b arctan(c x))^p | 1 | 0 / 1 / 0 | open |
 | [C5.S5_3_4.Proofs5](units/C5.S5_3_4.Proofs5.md) | 5.3.4 u (a+b arctan(c x))^p | 1 | 0 / 1 / 0 | open |
-| [C5.S5_3_4.Proofs6](units/C5.S5_3_4.Proofs6.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 1 / 1 / 2 | open |
+| [C5.S5_3_4.Proofs6](units/C5.S5_3_4.Proofs6.md) | 5.3.4 u (a+b arctan(c x))^p | 3 | 0 / 1 / 2 | open |
 | [C5.S5_3_4.Proofs7](units/C5.S5_3_4.Proofs7.md) | 5.3.4 u (a+b arctan(c x))^p | 3 | 0 / 0 / 3 | open |
 | [C5.S5_3_4.Proofs8](units/C5.S5_3_4.Proofs8.md) | 5.3.4 u (a+b arctan(c x))^p | 14 | 4 / 3 / 7 | open |
 | [C5.S5_3_4.Proofs9](units/C5.S5_3_4.Proofs9.md) | 5.3.4 u (a+b arctan(c x))^p | 2 | 0 / 2 / 0 | open |
@@ -479,7 +478,7 @@ Generated from the status at `a7f85a40`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_6.Proofs5](units/C5.S5_3_6.Proofs5.md) | 5.3.6 Exponentials of inverse tangent | 23 | 17 / 4 / 2 | open |
 | [C5.S5_3_6.Proofs6](units/C5.S5_3_6.Proofs6.md) | 5.3.6 Exponentials of inverse tangent | 25 | 7 / 11 / 7 | open |
 | [C5.S5_3_6.Proofs7](units/C5.S5_3_6.Proofs7.md) | 5.3.6 Exponentials of inverse tangent | 16 | 3 / 6 / 7 | open |
-| [C5.S5_3_7.Proofs1](units/C5.S5_3_7.Proofs1.md) | 5.3.7 Miscellaneous inverse tangent | 11 | 10 / 1 / 0 | open |
+| [C5.S5_3_7.Proofs1](units/C5.S5_3_7.Proofs1.md) | 5.3.7 Miscellaneous inverse tangent | 7 | 6 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs2](units/C5.S5_3_7.Proofs2.md) | 5.3.7 Miscellaneous inverse tangent | 6 | 5 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs3](units/C5.S5_3_7.Proofs3.md) | 5.3.7 Miscellaneous inverse tangent | 9 | 5 / 4 / 0 | open |
 | [C5.S5_3_7.Proofs4](units/C5.S5_3_7.Proofs4.md) | 5.3.7 Miscellaneous inverse tangent | 25 | 0 / 5 / 20 | open |
