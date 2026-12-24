@@ -418,7 +418,10 @@ _ARCTAN_BODIES = [
     (["Add[1, Power[Power[Multiply[a, x], -1], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
                                                              for n in (55, *range(56, 62))]),
     (["Add[1, Power[Multiply[a, x], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
-                                                for n in (11, 12, 13, 19, 20, 21, 22)]),
+                                                for n in (*range(1, 7), *range(11, 16), *range(19, 25), 28)]),
+    (["Add[1, Power[Multiply[c, Add[a, Multiply[b, x]]], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}"
+                                                                for n in (35, 37)]),
+    (["Add[1, Power[Add[a, Multiply[b, x]], 2]]"], [f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:38"]),
     *(([f"Add[1, Power[{f}[{_ABX}], 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:{n}"])
       for f, n in (("Tanh", 47), ("Coth", 49))),
     ([f"Add[1, Power[{_ABX}, 2]]"], [f"rubi:{_5_3}5.3.7 Miscellaneous inverse tangent:74"]),
@@ -443,6 +446,9 @@ _ARCTAN_BODIES = [
      [f"rubi:{_537}:18", f"rubi@{RELEASE}:{_537}.m:22", f"rubi@{RELEASE}:{_537}.m:24"]),
 ]
 # Both a logarithm and an arctangent.
+_CONJUGATE_BODY = ("the new integral has powers of two factors with the product {}, and one of them is a negative real number "
+                   "where that product is one. The powers have no value there, unless the exponents are integers, although "
+                   "the integrand can have one there.")
 _LN_ARCTAN_BODIES = [
     ([_LN_SQUARE, _SQUARE], [f"rubi:{_534}:144"]),
     ([_LN_SQUARE, _SQUARE], [
@@ -490,7 +496,8 @@ _NO_ROOT = (" The integrand has a value there. The result has none, so for the f
             "is exact.")
 # Rules with a factor that RUBI takes as it is: core v2 states it as an unknown function of x.
 UNKNOWN_FACTORS = {*(f"rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:{n}"
-                     for n in (87, 88, 89)), "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7"}
+                     for n in (87, 88, 89)), "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7",
+                   *(f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}" for n in (48, 63))}
 _1112 = "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
 _PI = ("the result contains EllipticPi[n, phi, m], and over ℂ it has no value where 1 - n sin(phi)^2 or 1 - m sin(phi)^2 is a "
        "negative real number or 0. ")
@@ -740,6 +747,7 @@ BRANCH_CUTS = {
         ("rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent", (
             (18, "Add[1, Multiply[Power[a, 2], Power[x, 2]]]"),
             (27, "Add[1, Multiply[Power[a, 2], Power[x, 2]]]"),
+            (30, "Add[1, Multiply[Power[a, 2], Power[x, 2]]]"),
         )),
         ("rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.11 (e x)^m (a+b tanh(c+d x^n))^p", (
             (15, "x"),
@@ -1197,6 +1205,15 @@ BRANCH_CUTS = {
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m", _NO_POWER, (
             (95, ["x"]),
         )),
+        ("rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent", _NO_POWER, (
+            (10, ["x", "Add[1, Multiply[c, x, Power[d, -1]]]"]),
+            (34, ["x", "Add[1, Multiply[Power[a, 2], Power[x, 2]]]"]),
+            (49, ["x", "Add[1, Multiply[c, Power[Multiply[d, x], -1]]]"]),
+            (52, ["Add[1, Multiply[d, Power[Multiply[c, x], -1]]]"]),
+            (54, ["Add[1, Multiply[d, Power[Multiply[c, x], -1]]]"]),
+            (64, ["x", "Add[1, Multiply[1, Power[Multiply[Power[a, 2], Power[x, 2]], -1]]]"]),
+            (69, ["Add[1, Multiply[1, Power[Multiply[Power[a, 2], Power[x, 2]], -1]]]"]),
+        )),
         ("rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent", _NO_POWER, (
             (12, ["x", "Add[1, Multiply[Multiply[c, x], Power[d, -1]]]"]),
             (37, ["x", "Add[1, Multiply[Multiply[-1, a], x]]", "Add[1, Multiply[a, x]]"]),
@@ -1435,6 +1452,14 @@ BRANCH_CUTS = {
         "the result and the new integral contain powers of a + b x^(s - r), which have no value where this term is a "
         "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
+    **{f"{r}:{_5_3}5.3.6 Exponentials of inverse tangent{n}": ([], [cut], _CONJUGATE_BODY.format(w),
+                                                              _NO_POWER) for r, n, cut, w in (
+        ("rubi", ":29", "Add[1, Power[Multiply[a, x], 2]]", "1 + (a x)^2"),
+        ("rubi", ":32", "Add[1, Power[Power[Multiply[a, x], -1], 2]]", "1 + 1/(a x)^2"))},
+    **{f"{r}:{_5_3}5.3.6 Exponentials of inverse tangent{n}": ([], ["x", "Add[1, Power[Multiply[a, x], 2]]"],
+        "the new integral has a power of x and powers of the factors 1 - i a x and 1 + i a x of 1 + (a x)^2. They have no "
+        "value where x or the factor is a negative real number, unless the exponent is an integer, although the integrand "
+        "can have one there.", _NO_POWER) for r, n in (("rubi", ":33"), (f"rubi@{RELEASE}", ".m:35"))},
     **{rule: ([], cuts, _LN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_BODIES for rule in rules},
     **{rule: ([], cuts, _LN_ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _LN_ARCTAN_BODIES for rule in rules},
     **{f"{r}:2 Exponentials/2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p{m}:1":

@@ -696,7 +696,7 @@ def check_added(rule: str, d: dict, rubi: dict, D: Domain, claims: dict, points:
         rng, found, base = random.Random(2), {}, None
         stop = time.monotonic() + RULE_SECONDS
         tests = [k for k in rubi["conditions"] + d["conditions"] if k != c]
-        marked = {k for (what, _), k in d["marked"].items() if what == "added"}
+        marked = [k for (what, _), k in d["marked"].items() if what == "added"]
         # A root is missing if what stands under it is negative, or has no value itself.
         under = c[1][2] if c[0] in ("ne", "defined") and c[1][:2] == ("app2", "root") else None
         zero = c[1][1] if c[0] == "defined" and c[1][0] == "pow" else None
