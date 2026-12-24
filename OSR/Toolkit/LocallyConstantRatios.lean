@@ -37,7 +37,7 @@ theorem Laws.ratio_over (L : Laws I P) {u v c d p K : 𝕜} {j : ℤ} (hK : K = 
   have := zpow_ne_zero j d0
   have := L.alg.ne_zero _ _ h2
   field_simp
-  linear_combination (-1) * e1
+  linear_combination -e1
 
 /-- `u ^ m = u ^ j √u` for `m = j + 1/2`. -/
 theorem Laws.pow_half_over (L : Laws I P) {u m : 𝕜} {j : ℤ} (hm : m = j + 2⁻¹)
