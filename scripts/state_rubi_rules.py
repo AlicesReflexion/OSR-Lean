@@ -1339,6 +1339,12 @@ BRANCH_CUTS = {
     **{f"rubi:8 Special functions/8.8 Polylogarithm function:{n}":
        ([], ["Multiply[f, Power[Add[d, Multiply[e, x]], n]]"], _LN_CUT) for n in (15, 18, 23, 24)},
     **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [_ABX], _LN_CUT) for n in (18, 19)},
+    **{f"rubi:9 Miscellaneous/9.2 Piecewise linear functions:{n}": ([], [
+        "Multiply[D[v, x], u, Power[Add[Multiply[D[v, x], u], Multiply[-1, D[u, x], v]], -1]]"],
+        "Hypergeometric2F1[..., z] with 1 - z = b u/(b u - a v) in the result, for a = u' and b = v', is not continuous "
+        "where this is a negative real number.", why) for n, why in (
+            (8, " The integrand can be continuous there."),
+            (17, " The power (b u/(b u - a v))^m in the result has no value there."))},
     **{f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:{n}": (
         [_SHIFTED], [_SHIFTED], _SHIFTED_WHY, _SHIFTED_JUMP.format(p=p)) for n, p in ((13, 2), (15, 3))},
     **{f"rubi:6 Hyperbolic functions/6.3 Hyperbolic tangent/6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n:{n}": (

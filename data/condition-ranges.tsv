@@ -2613,3 +2613,8 @@ integration.rubi_9_2_r19	Not[LinearQ[u, x]]	-	-	-	RUBI's test only chooses betwe
 integration.rubi_9_2_r19	GtQ[n, 0]	-	-	-	RUBI's test only chooses between rules.
 integration.rubi_9_2_r19	pattern	NeQ[b, 0]	-	-	RUBI has another rule for the case without a power. The formula holds there too.
 integration.rubi_9_2_piec_r16	follows	NeQ[m, -1]	yes	yes	An m that is not rational is not -1.
+integration.rubi_9_2_piec_r8	Not[IntegerQ[n]]	Or[Not[IntegerQ[n]], GtQ[Add[n, 1], 0]]	-	-	For n = -1, -2, … Hypergeometric2F1 has no value or the result divides by 0. For the other integers the formula holds.
+integration.rubi_9_2_piec_r17	Not[IntegerQ[m]]	-	-	-	RUBI's test only chooses between rules.
+integration.rubi_9_2_piec_r17	Not[IntegerQ[n]]	Or[Not[IntegerQ[n]], GtQ[Add[n, 1], 0]]	-	-	For n = -1, -2, … Hypergeometric2F1 has no value or the result divides by 0. For the other integers the formula holds.
+integration.rubi_9_2_piec_r8	pattern	-	-	-	The formula also holds for n = 0.
+integration.rubi_9_2_piec_r17	pattern	-	-	-	The formula also holds for m = 0 and for n = 0.
