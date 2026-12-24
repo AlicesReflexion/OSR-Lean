@@ -3371,4 +3371,4 @@ integration.source_5_3_4_r87	all	EqQ[e, Multiply[Power[c, 2], d]]	-	-	RUBI's tes
 integration.source_5_3_4_r87	*	-	sufficient	sufficient	
 integration.rubi_5_3_4_r25	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r25	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. For c = 0 the result has no value.
-integration.rubi_5_3_4_r25	*	-	exact	exact	
+integration.rubi_5_3_4_r25	*	-	sufficient	sufficient	For c = 0 the result has no value. For b = 0 the formula holds also for other e.

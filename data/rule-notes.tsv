@@ -11677,7 +11677,7 @@ integration.rubi_5_3_4_r7	=1650	=13	=2175	=93	=1664	=521	=4594
 integration.rubi_5_3_4_r8	=1650	=13	=2175	=93	=1664	=521	=4594
 integration.rubi_5_3_4_r20	=1650	=13	=1205	=71	=491	=3183
 integration.rubi_5_3_4_r22	=1650	=13	=71	=491	=4843	=4997	=4966	=4967	=4495
-integration.rubi_5_3_4_r25	=2397	=2398	=5191	=1663	=70	=5183	range: the statement has EqQ[e, Multiply[Power[c, 2], d]] and NeQ[c, 0] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For c = 0 the result has no value.	=4531	=4532
+integration.rubi_5_3_4_r25	=2397	=2398	=5191	=1663	=70	=5183	range: the statement has EqQ[e, Multiply[Power[c, 2], d]] and NeQ[c, 0] in place of RUBI's tests (EqQ[e, Multiply[Power[c, 2], d]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For c = 0 the result has no value.	range over ℝ: sufficient; not known to be necessary. For c = 0 the result has no value. For b = 0 the formula holds also for other e.	range over ℂ: sufficient; not known to be necessary. For c = 0 the result has no value. For b = 0 the formula holds also for other e.
 integration.rubi_5_3_4_r26	=1650	=749	=1663	=70	=4594
 integration.rubi_5_3_4_r29	=1650	=13	=2177	=71	=1663	=70	=3182	=4594
 integration.rubi_5_3_4_r30	=1650	=13	=2177	=71	=1663	=70	=4594
