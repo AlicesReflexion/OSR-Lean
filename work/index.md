@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `13926b7d`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `4f1f96db`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -582,10 +582,6 @@ Generated from the status at `13926b7d`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_5_2.Proofs2](units/C7.S7_5_2.Proofs2.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 5 | 1 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs3](units/C7.S7_5_2.Proofs3.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 2 / 2 | open |
 | [C7.S7_5_2.Proofs4](units/C7.S7_5_2.Proofs4.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 3 / 1 | open |
-| [C9.S9_1.Proofs](units/C9.S9_1.Proofs.md) | 9.1 Derivative integration rules | 5 | 3 / 1 / 1 | open |
-| [C9.S9_1List.Proofs](units/C9.S9_1List.Proofs.md) | 9.1 Integrand simplification rules | 1 | 1 / 0 / 0 | open |
-| [C9.S9_2.Proofs](units/C9.S9_2.Proofs.md) | 9.2 Piecewise linear functions | 13 | 1 / 8 / 4 | open |
-| [C9.S9_2List.Proofs](units/C9.S9_2List.Proofs.md) | 9.2 Derivative integration rules | 14 | 3 / 8 / 3 | open |
 | [C9.S9_3.Proofs3](units/C9.S9_3.Proofs3.md) | 9.3 Miscellaneous integration rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_3.Proofs5](units/C9.S9_3.Proofs5.md) | 9.3 Miscellaneous integration rules | 2 | 0 / 2 / 0 | open |
 | [C9.S9_3.Proofs6](units/C9.S9_3.Proofs6.md) | 9.3 Miscellaneous integration rules | 25 | 5 / 13 / 7 | open |
