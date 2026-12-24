@@ -4944,6 +4944,20 @@
 =4943	range: RUBI's test IntegerQ[p] is replaced by FreeQ[p, x]. The test only chooses between rules.
 =4944	branch cut left out: the result contains (e x)^m and (1/x)^m. Over C the second has no value where x is a negative real number and m is not an integer, although the integrand can have one there. The result has no value there, so the exclusion is necessary.
 =4945	range: the statement has no condition in place of RUBI's tests (IntegerQ[p]; ILtQ[n, 0]; Not[RationalQ[m]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. Over C the formula holds for all parameters, off the branch cut.
+=4946	branch cut left out: the integral that remains has the power p of the first listed expression, which has no value where that expression is a negative real number, unless p is an integer, and both integrands have powers of x or ln(x), whose cut is the second one. So the exclusion is necessary when the exponent is not an integer; for an integer exponent it is not.
+=4947	range: the statement has NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0], NeQ[e, 0], NeQ[c, 0], and NeQ[n, 0] in place of RUBI's tests (NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]) and of the nonzero parameters of its pattern. The result divides by b^2 d^2 n^2 - (m + 1)^2. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
+=4948	range: the statement has NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0], NeQ[e, 0], NeQ[c, 0], and NeQ[n, 0] in place of RUBI's tests (IGtQ[p, 1]; NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]) and of the nonzero parameters of its pattern. The result divides by b^2 d^2 n^2 p^2 - (m + 1)^2. RUBI's other tests only choose between rules. The integrand has no value where the hyperbolic function is 0, so the formula holds for every p. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
+=4949	range: the statement has NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], -1], 0], NeQ[c, 0], and NeQ[n, 0] in place of RUBI's tests (IGtQ[p, 1]; NeQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[n, 2], Power[p, 2]], Multiply[-1, 1]], 0]) and of the nonzero parameters of its pattern. The result divides by b^2 d^2 n^2 p^2 - 1. RUBI's other tests only choose between rules. The integrand has no value where the hyperbolic function is 0, so the formula holds for every p. With c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
+=4950	range: the statement has EqQ[m, Add[n, -1]], NeQ[a, 0], NeQ[n, 0], and NeQ[b, 0] in place of RUBI's tests (EqQ[m, Add[n, Multiply[-1, 1]]]) and of the nonzero parameters of its pattern. The result divides by a n. With b = 0 the integrand has no value. The formula holds for m = 0 too.
+=4951	range: the statement has NeQ[e, 0], NeQ[c, 0], and NeQ[n, 0] in place of RUBI's tests (Or[NeQ[c, 1], NeQ[n, 1]]) and of the nonzero parameters of its pattern. The formula is a substitution and holds for every p; for c = 1 and n = 1 it is trivial. With e = 0 or c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
+=4952	range: the statement has NeQ[c, 0] and NeQ[n, 0] in place of RUBI's tests (Or[NeQ[c, 1], NeQ[n, 1]]) and of the nonzero parameters of its pattern. The formula is a substitution and holds for every p; for c = 1 and n = 1 it is trivial. With c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
+=4953	range: the statement has NeQ[c, 0] and NeQ[n, 0] in place of RUBI's tests (RationalQ[b, n, p]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. With c = 0 the integrand has no value, and with n = 0 its logarithm is constant and c can lie on the branch cut.
+=4954	range: the statement has IntegerQ[p] and EqQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[p, 2]], -1], 0] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[p, 2]], Multiply[-1, 1]], 0]) and of the nonzero parameters of its pattern. The formula holds for negative integers too. It takes a constant out of a power, which needs an integer p.
+=4955	range: the statement has IntegerQ[p], EqQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0], and NeQ[m, -1] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[b, 2], Power[d, 2], Power[p, 2]], Multiply[-1, Power[Add[m, 1], 2]]], 0]) and of the nonzero parameters of its pattern. The formula holds for negative integers too. It takes a constant out of a power, which needs an integer p, and it divides by m + 1.
+=4956	range: m ≠ -1 follows from RUBI's tests. If m = -1, then b^2 d^2 p^2 = 0, but RUBI's pattern and its test on p exclude b = 0, d = 0, and p = 0.
+=4957	range: the statement has NeQ[d, 0] and NeQ[b, 0] in place of RUBI's tests () and of the nonzero parameters of its pattern. The formula holds for every p. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut; over R the formula holds with b d = 0 too.
+=4958	range: the statement has NeQ[d, 0] and NeQ[b, 0] in place of RUBI's tests () and of the nonzero parameters of its pattern. The formula holds for every p. Over C the branch cut of the new base is left out, and with b d = 0 that base is a constant that can lie on the cut. Over R the new bases are negative where the hyperbolic cotangent is positive, so there p has to be an integer (the variant _nondegenerate).
+=4959	range: the statement has IntegerQ[p] in place of RUBI's tests (IntegerQ[p]) and of the nonzero parameters of its pattern. The formula takes a constant out of a power, which needs an integer p; it needs nothing else.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	real: even with n ≠ 0, ln x in the result is undefined for x < 0, where the integrand can be defined (n even, d > 0); not proved.	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or n = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, n ≠ 0, p ≠ 0, which RUBI's rule leaves to its pattern.
@@ -5670,10 +5684,10 @@ integration.rubi_6_7_6_r9	=85	=13	=108	=109	=3164
 integration.rubi_6_7_7_r31	=104	=13	=471	=343	=3389	=3154
 integration.rubi_6_7_7_r5	=543	=323	=3384	=3154	=4055
 integration.rubi_6_7_7_r6	=543	=323	=3384	=3154	=4055
-integration.rubi_6_7_8_r13	=544	=112	=3168
-integration.rubi_6_7_8_r14	=544	=112	=3168
-integration.rubi_6_7_8_r15	=71	=13	=545	=112	=3168
-integration.rubi_6_7_8_r16	=71	=13	=545	=112	=3168
+integration.rubi_6_7_8_r13	=2397	=2398	=4593	=112	=4947
+integration.rubi_6_7_8_r14	=2397	=2398	=4593	=112	=4947
+integration.rubi_6_7_8_r15	=2397	=2398	=4593	=13	=112	=4948
+integration.rubi_6_7_8_r16	=2397	=2398	=4593	=13	=112	=4948
 integration.rubi_6_7_9_r1	=104	=13	=113	=114	=3338
 integration.rubi_6_7_9_r10	=104	=13	=115	=116	=3338
 integration.rubi_6_7_9_r11	=104	=13	=113	=114	=3338
@@ -5922,8 +5936,8 @@ integration.rubi_4_7_7_r17	=630	=614	=77	=13	=635	=323
 integration.rubi_4_7_7_r18	=630	=616	=77	=13	=635	=323
 integration.rubi_6_7_8_r3	=636	=187
 integration.rubi_6_7_8_r4	=636	=187
-integration.rubi_6_7_8_r5	=608	=71	=13	=637	=187
-integration.rubi_6_7_8_r6	=608	=71	=13	=637	=187
+integration.rubi_6_7_8_r5	=2397	=2398	=4593	=13	=187	=4949
+integration.rubi_6_7_8_r6	=2397	=2398	=4593	=13	=187	=4949
 integration.rubi_4_7_6_r5	=127	=13	=470	=4688	=4619	=4620
 integration.rubi_4_7_6_r4	=127	=13	=470	=4688	=4619	=4620
 integration.rubi_6_7_6_r4	=127	=13	=622	=470	=3160
@@ -5995,7 +6009,7 @@ integration.rubi_1_2_1_3_r79	=13	=457	=669	=3450
 integration.rubi_3_3_r17	=13	conditions: RUBI's EqQ[Add[Multiply[f2, g1], Multiply[f1, g2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=2324	nonzero: RUBI's pattern cannot match with b = 0 or c = 0 or d = 0 or e = 0 or n = 0 or f1 = 0 or g1 = 0 or f2 = 0 or g2 = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, c ≠ 0, d ≠ 0, e ≠ 0, n ≠ 0, f1 ≠ 0, g1 ≠ 0, f2 ≠ 0, g2 ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_1_2_3_2_r15	=377	=13	=670	=379	=3224
 integration.rubi_5_1_4_r45	=13	=671	=553	=3433
-integration.rubi_6_7_8_r49	=13	=327	=328	=3387
+integration.rubi_6_7_8_r49	=2397	=2398	=4593	=13	=328	=4950
 integration.rubi_7_2_4_r42	=558	=13	=672	=673	=3426
 integration.rubi_1_2_1_3_r80	=13	=247	nonzero: RUBI's pattern cannot match with f = 0 or g = 0 or e = 0 or a = 0 or c = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions f ≠ 0, g ≠ 0, e ≠ 0, a ≠ 0, c ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_1_2_1_6_r29	=13	=674	=675	=3451
@@ -6004,7 +6018,7 @@ integration.rubi_1_2_3_4_r62	=409	=13	conditions: RUBI's EqQ[n2, Multiply[2, n]]
 integration.rubi_1_2_3_4_r62_nondegenerate	=4442
 integration.rubi_1_2_3_2_r16	=377	=13	=677	=379	=3345
 integration.rubi_5_1_4_r46	=13	=671	=553	=3433
-integration.rubi_6_7_8_r50	=13	=327	=328	=3387
+integration.rubi_6_7_8_r50	=2397	=2398	=4593	=13	=328	=4950
 integration.rubi_7_2_4_r43	=558	=13	=671	=553	=3433
 integration.rubi_1_2_1_7_r29	=13	=456	=678	nonzero: RUBI's pattern cannot match with B = 0 or C = 0 or a = 0 or c = 0 or e = 0 or f = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions B ≠ 0, C ≠ 0, a ≠ 0, c ≠ 0, e ≠ 0, f ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_1_2_3_4_r63	=409	=13	conditions: RUBI's EqQ[n2, Multiply[2, n]]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IGtQ[n, 0]; GtQ[p, 0]; LtQ[m, 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=414	=3339
@@ -6742,8 +6756,8 @@ integration.rubi_4_3_1_2_r28	=455	=13	=775	=766	=3275
 integration.rubi_4_3_9_r13	=360	=13	=1140	=1141	=3259
 integration.rubi_4_3_4_2_r3	=13	=1142	=1143	nonzero: RUBI's pattern cannot match with b = 0 or f = 0 or m = 0 or d = 0 or n = 0 or A = 0 or C = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, f ≠ 0, m ≠ 0, d ≠ 0, n ≠ 0, A ≠ 0, C ≠ 0, which RUBI's rule leaves to its pattern.
 integration.rubi_6_7_9_r50	=77	=13	=78	=1144	=3608
-integration.rubi_6_7_8_r21	=13	=1138	=1139	=3606
-integration.rubi_6_7_8_r34	=533	=13	=1138	=1139	=3606
+integration.rubi_6_7_8_r21	=2397	=2398	=4593	=13	=1139	=4951
+integration.rubi_6_7_8_r34	=2397	=2398	=4593	=13	=1139	=4951
 integration.rubi_7_1_4_r1	=77	=13	=1145	=736	=3182
 integration.rubi_7_1_6_r1	=13	=1146	=3609
 integration.rubi_7_3_2_r6	=71	=13	=91	=638	=3269
@@ -6796,9 +6810,9 @@ integration.rubi_4_3_9_r8	=1159	=13	=1177	=1178	=3259
 integration.rubi_4_3_2_1_r2	=13	=1176	=766	=3539
 integration.rubi_4_3_1_3_r1	=85	=13	=643	=908	=3264
 integration.rubi_6_7_9_r49	=77	=13	=78	=1144	=3608
-integration.rubi_6_7_8_r12	=13	=1138	=399	=3607
-integration.rubi_6_7_8_r33	=13	=1138	=1139	=3606
-integration.rubi_6_7_8_r46	=546	=13	=1138	=1139	=3606
+integration.rubi_6_7_8_r12	=2397	=2398	=4593	=13	=399	=4952
+integration.rubi_6_7_8_r33	=2397	=2398	=4593	=13	=1139	=4951
+integration.rubi_6_7_8_r46	=2397	=2398	=4593	=13	=1139	=4951
 integration.rubi_7_1_5_r1	=77	=13	=78	matching: the optional wildcards a., b., c., n., d. and e. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=3183
 integration.rubi_7_1_6_r12	=627	=77	=13	=78	=1127	=3601
 integration.rubi_7_3_1_r39	=71	=13	=1179	=491	=3183
@@ -6847,8 +6861,8 @@ integration.rubi_4_3_1_2_r21	=85	=13	=1194	=908	=3264
 integration.rubi_4_3_9_r7	=1159	=13	=1177	=1178	=3259
 integration.rubi_4_3_4_1_r2	=13	=1142	=1195	=3536
 integration.rubi_4_3_2_1_r14	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]; NeQ[Add[Power[c, 2], Power[d, 2]], 0]; EqQ[Add[Multiply[2, a, c, d], Multiply[-1, b, Add[Power[c, 2], Multiply[-1, Power[d, 2]]]]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=851	=3516
-integration.rubi_6_7_8_r11	=13	=1138	=399	=3607
-integration.rubi_6_7_8_r30	=533	=13	=1138	=399	=3607
+integration.rubi_6_7_8_r11	=2397	=2398	=4593	=13	=399	=4952
+integration.rubi_6_7_8_r30	=2397	=2398	=4593	=13	=399	=4952
 integration.rubi_7_1_4_r21	=120	=13	=1196	=1166	=3620
 integration.rubi_7_1_3_r7	=77	=13	=1145	=736	=3182
 integration.rubi_7_1_6_r4	=13	=1167	=1190	=3628
@@ -6904,8 +6918,8 @@ integration.rubi_4_3_1_2_r10	=455	=13	=775	=839	=3516
 integration.rubi_4_3_9_r6	=1159	=13	=1177	=1209	=3259
 integration.rubi_4_3_4_1_r1	=13	=1142	=1195	=3536
 integration.rubi_6_7_9_r52	=1135	=13	=1136	=1137	=3605
-integration.rubi_6_7_8_r29	=13	=1138	=399	=3607
-integration.rubi_6_7_8_r40	=546	=13	=1138	=399	=3607
+integration.rubi_6_7_8_r29	=2397	=2398	=4593	=13	=399	=4952
+integration.rubi_6_7_8_r40	=2397	=2398	=4593	=13	=399	=4952
 integration.rubi_7_1_4_r18	=104	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; IGtQ[n, 0]; IntegerQ[m] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=736	=3632
 integration.rubi_7_1_1_r3	=13	=37	=3269
 integration.rubi_7_1_6_r3	=13	=1167	=1126	=3600
@@ -6963,8 +6977,8 @@ integration.rubi_4_3_3_1_r28	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Mult
 integration.rubi_4_3_9_r5	=1159	=13	=1177	=1209	=3259
 integration.rubi_4_3_9_r14	=360	=13	=1140	=1141	=3259
 integration.rubi_6_7_9_r51	=1135	=13	=1136	=1137	=3605
-integration.rubi_6_7_8_r22	=13	=1138	=1139	=3606
-integration.rubi_6_7_8_r39	=13	=1138	=399	=3607
+integration.rubi_6_7_8_r22	=2397	=2398	=4593	=13	=1139	=4951
+integration.rubi_6_7_8_r39	=2397	=2398	=4593	=13	=399	=4952
 integration.rubi_7_1_4_r3	=627	=77	=13	=1145	=736	=3182
 integration.rubi_7_1_6_r2	=13	=1163	=3619
 integration.rubi_7_1_2_r1	=77	=13	=78	=1	=3184
@@ -11550,29 +11564,29 @@ integration.rubi_6_7_7_r29	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Pow
 integration.rubi_6_7_7_r32	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Power[g, 2]], 0]; EqQ[Add[Power[h, 2], Multiply[-1, Power[i, 2]]], 0]; EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=344
 integration.rubi_6_7_7_r35	=1650	=13	=2140	=1668	=2141	=3864	=3154
 integration.rubi_6_7_7_r36	=1650	=13	=2140	=1668	=2141	=3864	=3154
-integration.rubi_6_7_8_r1	=1650	=13	=2222	=2223	=1960	=3615
-integration.rubi_6_7_8_r2	=1650	=13	=2222	=2223	=1960	=3615
-integration.rubi_6_7_8_r7	=1650	=13	=2224	=71	=1664	=2143	=3165
-integration.rubi_6_7_8_r8	=1650	=13	=2224	=71	=1664	=2143	=3165
+integration.rubi_6_7_8_r1	=2397	=2398	=4593	=13	=1960	=4953
+integration.rubi_6_7_8_r2	=2397	=2398	=4593	=13	=1960	=4953
+integration.rubi_6_7_8_r7	=2397	=2398	=4593	=13	=1664	=2143	=4954
+integration.rubi_6_7_8_r8	=2397	=2398	=4593	=13	=1664	=2143	=4954
 integration.rubi_6_7_8_r9	=2397	=2398	=4844	=13	=2225	=4938
 integration.rubi_6_7_8_r10	=2397	=2398	=4844	=13	=2225	=4938
-integration.rubi_6_7_8_r17	=1650	=13	=2226	=71	=1664	=2145	=3865
-integration.rubi_6_7_8_r18	=1650	=13	=2226	=71	=1664	=2145	=3865
+integration.rubi_6_7_8_r17	=2397	=2398	=4593	=13	=1664	=2145	=4955	=4956
+integration.rubi_6_7_8_r18	=2397	=2398	=4593	=13	=1664	=2145	=4955	=4956
 integration.rubi_6_7_8_r19	=2397	=2398	=4844	=13	=2227	=4938
 integration.rubi_6_7_8_r20	=2397	=2398	=4844	=13	=2227	=4938
-integration.rubi_6_7_8_r27	=1650	=13	=2143	=3881
-integration.rubi_6_7_8_r28	=1650	=13	=2143	=3881
-integration.rubi_6_7_8_r31	=1650	=13	=2145	=3882
-integration.rubi_6_7_8_r32	=1650	=13	=2145	=3882
-integration.rubi_6_7_8_r35	=1650	=13	=82	=71	=2143	=3881
-integration.rubi_6_7_8_r36	=1650	=13	=82	=71	=2143	=3881
+integration.rubi_6_7_8_r27	=2397	=2398	=4946	=13	=2143	=4957
+integration.rubi_6_7_8_r28	=2397	=2398	=4946	=13	=2143	=4958
+integration.rubi_6_7_8_r31	=2397	=2398	=4946	=13	=2145	=4957
+integration.rubi_6_7_8_r32	=2397	=2398	=4946	=13	=2145	=4958
+integration.rubi_6_7_8_r35	=2397	=2398	=4593	=13	=2143	=4959
+integration.rubi_6_7_8_r36	=2397	=2398	=4593	=13	=2143	=4959
 integration.rubi_6_7_8_r37	=2397	=2398	=4844	=13	=2143	=4938
 integration.rubi_6_7_8_r38	=2397	=2398	=4844	=13	=2143	=4938
-integration.rubi_6_7_8_r41	=1650	=13	=82	=71	=2145	=3882
-integration.rubi_6_7_8_r42	=1650	=13	=82	=71	=2145	=3882
+integration.rubi_6_7_8_r41	=2397	=2398	=4593	=13	=2145	=4959
+integration.rubi_6_7_8_r42	=2397	=2398	=4593	=13	=2145	=4959
 integration.rubi_6_7_8_r43	=2397	=2398	=4844	=13	=2145	=4938
 integration.rubi_6_7_8_r44	=2397	=2398	=4844	=13	=2145	=4938
-integration.rubi_6_7_8_r45	=1650	=13	=1138	=1139	=3606
+integration.rubi_6_7_8_r45	=2397	=2398	=4593	=13	=1139	=4951
 integration.rubi_6_7_9_r5	=2397	=2398	root: RUBI's Rt[a^2 + b^2, 2] is stated as a constant r (a function metavariable of its parameters) with r^(2) = a^2 + b^2. More general than RUBI's rule: any such root, not only the principal one.	=13	=116	range: the statement has NeQ[m, -1], NeQ[f, 0], and NeQ[b, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]) and of the nonzero parameters of its pattern. The result divides by b f (m + 1). The formula needs neither an integer m > 0 nor two different roots.
 integration.rubi_6_7_9_r6	=2397	=2398	root: RUBI's Rt[a^2 - b^2, 2] is stated as a constant r (a function metavariable of its parameters) with r^(2) = a^2 - b^2. More general than RUBI's rule: any such root, not only the principal one.	=13	=116	root: for a^2 < b^2 no real number r has r^2 = a^2 - b^2, so over ℝ the statement says nothing there, like RUBI's formula, whose Rt[a^2 - b^2, 2] has no real value.	range: the statement has NeQ[m, -1], NeQ[f, 0], and NeQ[b, 0] in place of RUBI's tests (IGtQ[m, 0]; NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]) and of the nonzero parameters of its pattern. The result divides by b f (m + 1). The formula needs neither an integer m > 0 nor two different roots.
 integration.rubi_6_7_9_r7	=1650	=13	conditions: RUBI's IGtQ[n, 1]; EqQ[Add[Power[a, 2], Power[b, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=77	=116

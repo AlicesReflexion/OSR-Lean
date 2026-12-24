@@ -92,11 +92,6 @@ local macro "source_complex_near" r:ident e:ident : tactic =>
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
-
-end
-
-section
 open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
 
 theorem sourceCoshCut_hs : Complex.sinh ((2:ℂ)⁻¹ * ((Real.pi : ℂ)*Complex.I)) = Complex.I := by
@@ -332,51 +327,6 @@ theorem rule54_nondegenerate_counterexample_complex : ¬ rule54_nondegenerate.Ho
     exact hz
   have h := bigger (sourceCutSpecialisation_extend env) cg t dom
   simpa [rule54_nondegenerate,rule52_nondegenerate,Defined,eval,Interp.complex,recEnv,sourceCutSpecialisation_extend] using h
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -859,11 +809,6 @@ theorem rule54_nondegenerate_real : rule54_nondegenerate.Holds .real := by
 end
 
 section
-open OSR OSR.Calculus OSR.FractionalPower RealCounterexample
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
@@ -954,161 +899,7 @@ theorem rule54_nondegenerate_fractional_real : rule54_nondegenerate.HoldsF .real
 
 end
 
-/-! Substitutions `y = c x ^ n` and `y = ln (c x ^ n)` with a factor -/
-
-section
-
-open OSR OSR.Calculus OSR.FractionalPower
-
-theorem rule33_fractional_real : CRule.HoldsF rule33 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .one (x
-  := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e := .var "c") (hc _
-  (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem?
-  (i := 4) rfl))) (by decide) (by decide)⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow
-  (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv
-  _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide))
-
-theorem rule34_fractional_real : CRule.HoldsF rule34 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .one (x
-  := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e := .var "c") (hc _
-  (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem?
-  (i := 4) rfl))) (by decide) (by decide)⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow
-  (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv
-  _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide))
-
-theorem rule37_fractional_real : CRule.HoldsF rule37 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .pow
-  (e₀ := "e") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
-  (value_ne_zero (e := .var "e") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e :=
-  .var "c") (hc _ (List.mem_of_getElem? (i := 5) rfl))) (value_ne_zero (e := .var "n") (hc _
-  (List.mem_of_getElem? (i := 6) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
-  (by decide)⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app1 _ (.app2 _ (.var (hv _
-  (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)))) (.var
-  (hv _ (by decide))) (by decide))
-
-theorem rule38_fractional_real : CRule.HoldsF rule38 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .pow
-  (e₀ := "e") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
-  (value_ne_zero (e := .var "e") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e :=
-  .var "c") (hc _ (List.mem_of_getElem? (i := 5) rfl))) (value_ne_zero (e := .var "n") (hc _
-  (List.mem_of_getElem? (i := 6) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
-  (by decide)⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app1 _ (.app2 _ (.var (hv _
-  (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)))) (.var
-  (hv _ (by decide))) (by decide))
-
-theorem rule43_fractional_real : CRule.HoldsF rule43 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .one (x
-  := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e := .var "c") (hc _
-  (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem?
-  (i := 4) rfl))) (by decide) (by decide)⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow
-  (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv
-  _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide))
-
-theorem rule44_fractional_real : CRule.HoldsF rule44 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .one (x
-  := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real (value_ne_zero (e := .var "c") (hc _
-  (List.mem_of_getElem? (i := 3) rfl))) (value_ne_zero (e := .var "n") (hc _ (List.mem_of_getElem?
-  (i := 4) rfl))) (by decide) (by decide)⟩) (fun _ h => h) (by decide) fun _ _ hv hl => (.pow
-  (.app1 _ (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv
-  _ (by decide))) hl)))) (.var (hv _ (by decide))) (by decide))
-
-theorem rule49_fractional_real : CRule.HoldsF rule49 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .pow
-  (e₀ := "e") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
-  (value_ne_zero (e := .var "e") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e :=
-  .var "c") (hc _ (List.mem_of_getElem? (i := 5) rfl))) (value_ne_zero (e := .var "n") (hc _
-  (List.mem_of_getElem? (i := 6) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
-  (by decide)⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app1 _ (.app2 _ (.var (hv _
-  (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)))) (.var
-  (hv _ (by decide))) (by decide))
-
-theorem rule50_fractional_real : CRule.HoldsF rule50 .real :=
-  Weight.power PowerCalc.real LogPower.real PowerAlg.real (x := "x") (N := "I1") (c₀ := "c") (n₀ :=
-  "n") (by decide) (by decide) (by decide) (by decide) (by decide) (fun env hc => ⟨_, _, _, .pow
-  (e₀ := "e") (m₀ := "m") (x := "x") (N := "I1") (c₀ := "c") (n₀ := "n") PowerCalc.real
-  (value_ne_zero (e := .var "e") (hc _ (List.mem_of_getElem? (i := 1) rfl))) (value_ne_zero (e :=
-  .var "c") (hc _ (List.mem_of_getElem? (i := 5) rfl))) (value_ne_zero (e := .var "n") (hc _
-  (List.mem_of_getElem? (i := 6) rfl))) (by decide) (by decide) (by decide) (by decide) (by decide)
-  (by decide)⟩) (fun _ h => h.2) (by decide) fun _ _ hv hl => (.pow (.app1 _ (.app2 _ (.var (hv _
-  (by decide))) (.app2 _ (.var (hv _ (by decide))) (.app2 _ (.var (hv _ (by decide))) hl)))) (.var
-  (hv _ (by decide))) (by decide))
-
-end
-
 end OSR.Rubi.S6_7_8
-
-/-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S6_7_8.rule53_fractional_real : OSR.Rubi.S6_7_8.rule53.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S6_7_8.rule53_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_8.rule53, OSR.Rubi.S6_7_8.rule53_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [OSR.Rubi.S6_7_8.rule53])
-      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule53])
-      have h2 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule53])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_7_8.rule53_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S6_7_8.rule53_real : OSR.Rubi.S6_7_8.rule53.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_8.rule53_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_8.rule53, OSR.Rubi.S6_7_8.rule53_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [OSR.Rubi.S6_7_8.rule53])
-      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule53])
-      have h2 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule53])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_7_8.rule53_nondegenerate_real
-
-theorem OSR.Rubi.S6_7_8.rule54_fractional_real : OSR.Rubi.S6_7_8.rule54.HoldsF .real :=
-  OSR.Calculus.CRule.HoldsF.real_of (r := OSR.Rubi.S6_7_8.rule54_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_8.rule54, OSR.Rubi.S6_7_8.rule54_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [OSR.Rubi.S6_7_8.rule54])
-      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule54])
-      have h2 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule54])
-      norm_num [OSR.FractionalPower.CondF, OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_7_8.rule54_nondegenerate_fractional_real
-
-theorem OSR.Rubi.S6_7_8.rule54_real : OSR.Rubi.S6_7_8.rule54.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S6_7_8.rule54_nondegenerate) rfl [(.ne (.app2 .mul (.var "a") (.var "n")) (.int 0))]
-    (by simp [OSR.Rubi.S6_7_8.rule54, OSR.Rubi.S6_7_8.rule54_nondegenerate]) (by
-      intro env h
-      have h0 := h (.eq (.var "m") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (by simp [OSR.Rubi.S6_7_8.rule54])
-      have h1 := h (.ne (.var "a") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule54])
-      have h2 := h (.ne (.var "n") (.int 0)) (by simp [OSR.Rubi.S6_7_8.rule54])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S6_7_8.rule54_nondegenerate_real
 
 /-! ### Results that are linear combinations of integrals -/
 
@@ -1153,8 +944,6 @@ theorem rule31_linear [CharZero 𝕜] (L : LnLaws I P) :
   generalize P.pow (1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x))) p = D at *
   field_simp
 
-theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear LnLaws.real
-
 theorem rule35_linear [CharZero 𝕜] (L : LnLaws I P) :
     AntiderivRecHoldsF I P "x" rule35.conditions rule35.body rule35.result rule35.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
@@ -1189,190 +978,6 @@ theorem rule35_linear [CharZero 𝕜] (L : LnLaws I P) :
   refine ⟨⟨⟨h0, p1.1, h7⟩, ⟨p1.1, h8⟩, h10⟩, ?_⟩
   generalize P.pow (1 + I.exp (d * (a + b * I.ln x)) * I.exp (d * (a + b * I.ln x))) p = D at *
   field_simp
-
-theorem rule35_fractional_real : rule35.HoldsF .real := rule35_linear LnLaws.real
-
-theorem rule39_linear [CharZero 𝕜] (L : LnLaws I P) :
-    AntiderivRecHoldsF I P "x" rule39.conditions rule39.body rule39.result rule39.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule39, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
-  generalize env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
-  obtain ⟨⟨k, rfl⟩, -⟩ := hc
-  obtain ⟨⟨h1, -⟩, h2⟩ := hF
-  have hw := L.pow.ne_zero _ _ h2
-  rw [L.fn.sech_eq] at hw h2 ⊢
-  have hv := inv_ne_zero hw
-  rw [inv_inv] at hv
-  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
-  have p2 := L.exp_ln_mul (-2 * b * d) h1
-  have h3 : 1 + I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
-      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x)) := by
-    rw [p2.2, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
-      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
-      L.fn.cosh_exp]
-    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
-    field_simp
-  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
-      I.exp (-(d * (a + b * I.ln x))) ^ k := by
-    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
-  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
-  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
-  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
-  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
-  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
-  rw [h3, q1.2, q2.2, q3.2]
-  refine ⟨⟨p1.1, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
-  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
-      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x))) ^ k)⁻¹ =
-        (I.fn .cosh (d * (a + b * I.ln x)))⁻¹ ^ k := by
-    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
-    congr 1
-    field_simp
-  rw [← h4] at e1
-  linear_combination e1
-
-theorem rule39_fractional_real : rule39.HoldsF .real := rule39_linear LnLaws.real
-
-theorem rule40_linear [CharZero 𝕜] (L : LnLaws I P) :
-    AntiderivRecHoldsF I P "x" rule40.conditions rule40.body rule40.result rule40.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule40, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
-  generalize env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
-  obtain ⟨⟨k, rfl⟩, -⟩ := hc
-  obtain ⟨⟨h1, -⟩, h2⟩ := hF
-  have hw := L.pow.ne_zero _ _ h2
-  rw [L.fn.csch_eq] at hw h2 ⊢
-  have hv := inv_ne_zero hw
-  rw [inv_inv] at hv
-  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
-  have p2 := L.exp_ln_mul (-2 * b * d) h1
-  have h3 : 1 + -1 * I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
-      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x)) := by
-    rw [p2.2, mul_assoc, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
-      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
-      L.fn.sinh_exp]
-    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
-    field_simp
-    ring
-  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
-      I.exp (-(d * (a + b * I.ln x))) ^ k := by
-    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
-  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
-  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
-  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
-  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
-  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
-  rw [h3, q1.2, q2.2, q3.2]
-  refine ⟨⟨p1.1, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
-  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
-      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x))) ^ k)⁻¹ =
-        (I.fn .sinh (d * (a + b * I.ln x)))⁻¹ ^ k := by
-    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
-    congr 1
-    field_simp
-  rw [← h4] at e1
-  linear_combination e1
-
-theorem rule40_fractional_real : rule40.HoldsF .real := rule40_linear LnLaws.real
-
-theorem rule45_linear [CharZero 𝕜] (L : LnLaws I P) :
-    AntiderivRecHoldsF I P "x" rule45.conditions rule45.body rule45.result rule45.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule45, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
-  generalize env "e" = e, env "m" = m, env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
-  obtain ⟨⟨k, rfl⟩, -⟩ := hc
-  obtain ⟨h0, ⟨h1, -⟩, h2⟩ := hF
-  have hw := L.pow.ne_zero _ _ h2
-  rw [L.fn.sech_eq] at hw h2 ⊢
-  have hv := inv_ne_zero hw
-  rw [inv_inv] at hv
-  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
-  have p2 := L.exp_ln_mul (-2 * b * d) h1
-  have h3 : 1 + I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
-      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x)) := by
-    rw [p2.2, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
-      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
-      L.fn.cosh_exp]
-    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
-    field_simp
-  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
-      I.exp (-(d * (a + b * I.ln x))) ^ k := by
-    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
-  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
-  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
-  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
-  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
-  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
-  rw [h3, q1.2, q2.2, q3.2]
-  refine ⟨⟨⟨h0, p1.1⟩, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
-  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
-      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .cosh (d * (a + b * I.ln x))) ^ k)⁻¹ =
-        (I.fn .cosh (d * (a + b * I.ln x)))⁻¹ ^ k := by
-    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
-    congr 1
-    field_simp
-  rw [← h4] at e1
-  linear_combination P.pow (e * x) m * e1
-
-theorem rule45_fractional_real : rule45.HoldsF .real := rule45_linear LnLaws.real
-
-theorem rule46_linear [CharZero 𝕜] (L : LnLaws I P) :
-    AntiderivRecHoldsF I P "x" rule46.conditions rule46.body rule46.result rule46.integrals := by
-  refine L.linear (by decide) fun env hc x hF => ?_
-  simp only [rule46, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
-    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
-    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
-    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
-  generalize env "e" = e, env "m" = m, env "d" = d, env "a" = a, env "b" = b, env "p" = p at *
-  obtain ⟨⟨k, rfl⟩, -⟩ := hc
-  obtain ⟨h0, ⟨h1, -⟩, h2⟩ := hF
-  have hw := L.pow.ne_zero _ _ h2
-  rw [L.fn.csch_eq] at hw h2 ⊢
-  have hv := inv_ne_zero hw
-  rw [inv_inv] at hv
-  have p1 := L.exp_ln_mul (-1 * b * d * k) h1
-  have p2 := L.exp_ln_mul (-2 * b * d) h1
-  have h3 : 1 + -1 * I.exp (-2 * a * d) * P.pow x (-2 * b * d) =
-      2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x)) := by
-    rw [p2.2, mul_assoc, ← L.fn.exp_add, show -2 * a * d + -2 * b * d * I.ln x =
-      -(d * (a + b * I.ln x)) + -(d * (a + b * I.ln x)) by ring, L.fn.exp_add, L.fn.exp_neg,
-      L.fn.sinh_exp]
-    have h7 := L.fn.exp_ne (d * (a + b * I.ln x))
-    field_simp
-    ring
-  have h4 : I.exp (-1 * a * d * k) * P.pow x (-1 * b * d * k) =
-      I.exp (-(d * (a + b * I.ln x))) ^ k := by
-    rw [p1.2, ← L.fn.exp_add, ← L.exp_int_mul]; exact congrArg I.exp (by ring)
-  have h5 := L.fn.exp_ne (-(d * (a + b * I.ln x)))
-  have h6 := mul_ne_zero (mul_ne_zero (two_ne_zero (α := 𝕜)) h5) hv
-  have q1 := L.int_pow (v := (2 : 𝕜)) (e := (k : 𝕜)) k two_ne_zero rfl rfl
-  have q2 := L.int_pow (e := (k : 𝕜)) k h6 rfl rfl
-  have q3 := L.int_pow (e := (k : 𝕜)) k hw rfl rfl
-  rw [h3, q1.2, q2.2, q3.2]
-  refine ⟨⟨⟨h0, p1.1⟩, ⟨p2.1, q2.1⟩, zpow_ne_zero k h6⟩, q1.1, ?_⟩
-  have e1 : (2 : 𝕜) ^ k * I.exp (-(d * (a + b * I.ln x))) ^ k *
-      ((2 * I.exp (-(d * (a + b * I.ln x))) * I.fn .sinh (d * (a + b * I.ln x))) ^ k)⁻¹ =
-        (I.fn .sinh (d * (a + b * I.ln x)))⁻¹ ^ k := by
-    rw [← mul_zpow, ← inv_zpow, ← mul_zpow]
-    congr 1
-    field_simp
-  rw [← h4] at e1
-  linear_combination P.pow (e * x) m * e1
-
-theorem rule46_fractional_real : rule46.HoldsF .real := rule46_linear LnLaws.real
 
 /-- RUBI 6.7.8 #28, with p ∈ ℤ. -/
 def rule32_nondegenerate : CRule where
@@ -1429,7 +1034,6 @@ theorem rule32_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P) :
   have h9 := zpow_ne_zero k h0
   have h10 := zpow_ne_zero k hs
   field_simp
-
 
 theorem rule32_nondegenerate_fractional_real : rule32_nondegenerate.HoldsF .real := rule32_nondegenerate_linear LnLaws.real
 
@@ -1490,7 +1094,6 @@ theorem rule36_nondegenerate_linear [CharZero 𝕜] (L : LnLaws I P) :
   have h9 := zpow_ne_zero k h0
   have h10 := zpow_ne_zero k hs
   field_simp
-
 
 theorem rule36_nondegenerate_fractional_real : rule36_nondegenerate.HoldsF .real := rule36_nondegenerate_linear LnLaws.real
 

@@ -332,7 +332,11 @@ _LN_BODIES = [
     ([f"Add[a, Multiply[b, Power[Power[F, Multiply[e, {_CDX}]], n]]]"],
      [f"rubi@{RELEASE}:2 Exponentials/2.3 Miscellaneous exponentials.m:95"]),
     (["Multiply[b, x]"], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
-                          for n in (47, 48)]),
+                          for n in (47, 48, 49, 50)]),
+    ([_CXN], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
+              for n in (1, 2, 5, 6, 11, 12, 13, 14, 15, 16, 21, 22, 29, 30, 33, 34, 39, 40, 45, 46)]),
+    (["x"], [f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}"
+             for n in (7, 8, 17, 18, 35, 36, 41, 42)]),
     ([_LN_LINEAR_3], [
         *(f"rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:{n}" for n in (29, 30)),
         f"rubi@{RELEASE}:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m:41",
@@ -969,6 +973,12 @@ BRANCH_CUTS = {
     "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:18": (
         [], ["Multiply[d, Power[x, n]]"], "the result contains CoshIntegral[d x^n], which over C is not continuous where "
         "d x^n is a negative real number, although the integrand has a value there.", _LN_JUMPS),
+    **{f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}": (
+        [], [f"Add[-1, {t}]", "x"], "the integral that remains has the power p of the first listed expression, which has no value "
+        "where that expression is a negative real number, unless p is an integer, and both integrands have powers of x or "
+        "ln(x), whose cut is the second one.", _NO_POWER) for n, t in (
+            *((n, "Multiply[Power[E, Multiply[2, a, d]], Power[x, Multiply[2, b, d]]]") for n in (27, 31)),
+            *((n, "Multiply[-1, Power[E, Multiply[2, a, d]], Power[x, Multiply[2, b, d]]]") for n in (28, 32)))},
     **{f"rubi:6 Hyperbolic functions/6.7 Miscellaneous/6.7.8 u hyper(a+b log(c x^n))^p:{n}": (
         [], ["Multiply[c, Power[x, n]]", "x"], "the result and the integrals that remain contain powers of c x^n and of x, "
         "which have no value where the base is a negative real number, unless the exponent is an integer, although the "
