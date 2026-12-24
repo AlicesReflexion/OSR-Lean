@@ -3383,8 +3383,8 @@ integration.rubi_5_3_4_r14	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[b, 0]; NeQ[
 integration.rubi_5_3_4_r14	*	-	-	sufficient	
 integration.rubi_5_3_4_r125	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_4_r125	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[Multiply[4, a], Multiply[b, Pi]], 0]; NeQ[Add[Multiply[4, a], Multiply[-1, b, Pi]], 0]	-	-	RUBI's tests only choose between rules. For b = 0 or c = 0 the result has no value. The sum of the two inverse functions is pi/2 or -pi/2, so the denominator of the result is 0 on one side of x = 0 if 4 a = b pi or 4 a = -b pi.
-integration.rubi_5_3_4_r125	added	NeQ[Add[Multiply[4, a], Multiply[b, Pi]], 0]	has no value	has no value	
-integration.rubi_5_3_4_r125	added	NeQ[Add[Multiply[4, a], Multiply[-1, b, Pi]], 0]	has no value	has no value	
+integration.rubi_5_3_4_r125	added	NeQ[Add[Multiply[4, a], Multiply[b, Pi]], 0]	can have no value	can have no value	
+integration.rubi_5_3_4_r125	added	NeQ[Add[Multiply[4, a], Multiply[-1, b, Pi]], 0]	can have no value	can have no value	
 integration.rubi_5_3_4_r125	*	-	-	sufficient	
 integration.rubi_5_3_7_r15	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_7_r15	all	EqQ[Add[b, Power[c, 2]], 0]	-	-	RUBI's tests only choose between rules.
