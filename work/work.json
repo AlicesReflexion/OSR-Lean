@@ -1,5 +1,5 @@
 {
- "commit": "ac1f0fe5",
+ "commit": "01110ed3",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -74481,44 +74481,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "4.3.2.1 #1",
-     "numbering": "release",
-     "id": "integration.rubi_4_3_2_1_r1",
-     "declaration": "OSR.Rubi.S4_3_2_1.rule1",
-     "theorems": [
-      "OSR.Rubi.S4_3_2_1.rule1_real",
-      "OSR.Rubi.S4_3_2_1.rule1_fractional_real",
-      "OSR.Rubi.S4_3_2_1.rule1_v2_real",
-      "OSR.Rubi.S4_3_2_1.rule1_v2fractional_real",
-      "OSR.Rubi.S4_3_2_1.rule1_counterexample_real",
-      "OSR.Rubi.S4_3_2_1.rule1_fractional_counterexample_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[a_, Multiply[b., tan[Add[e., Multiply[f., x_]]]]], m.], Power[Add[c_, Multiply[d., tan[Add[e., Multiply[f., x_]]]]], n.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, n}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], EqQ[Add[Power[a, 2], Power[b, 2]], 0], IntegerQ[m], Not[And[IGtQ[n, 0], Or[LtQ[m, 0], GtQ[m, n]]]]}",
-     "result": "Star[Multiply[Power[a, m], Power[c, m]], Int[Multiply[Power[Sec[Add[e, Multiply[f, x]]], Multiply[2, m]], Power[Add[c, Multiply[d, Tan[Add[e, Multiply[f, x]]]]], Add[n, Multiply[-1, m]]]], x]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 0.58,
-     "similar": {
-      "rule": "4.3.2.1 #1",
-      "theorem": "OSR.Rubi.S4_3_2_1.rule1_fractional_complex",
-      "module": "OSR.Rubi.C4.S4_3_2_1.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "4.3.2.1 #15",
      "numbering": "release",
      "id": "integration.source_4_3_2_1_r13",
@@ -74777,7 +74739,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 1,
     "medium": 5,
     "hard": 1
    }
@@ -78233,7 +78194,7 @@
      "score": 8.95,
      "similar": {
       "rule": "4.5.1.2 #80",
-      "theorem": "OSR.Rubi.S4_5_1_2.rule80_nondegenerate_fractional_real",
+      "theorem": "OSR.Rubi.S4_5_1_2.rule80_fractional_real",
       "module": "OSR.Rubi.C4.S4_5_1_2.Proofs4",
       "similarity": 0.95
      }

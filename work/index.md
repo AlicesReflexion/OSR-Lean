@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `ac1f0fe5`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `01110ed3`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -412,7 +412,7 @@ Generated from the status at `ac1f0fe5`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_3_1_2.Proofs4](units/C4.S4_3_1_2.Proofs4.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_3_1_3.Proofs](units/C4.S4_3_1_3.Proofs.md) | 4.3.1.3 (d sin)^m (a+b tan)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_3_1_3.Proofs2](units/C4.S4_3_1_3.Proofs2.md) | 4.3.1.3 (d sin)^m (a+b tan)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_3_2_1.Proofs1](units/C4.S4_3_2_1.Proofs1.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 7 | 1 / 5 / 1 | open |
+| [C4.S4_3_2_1.Proofs1](units/C4.S4_3_2_1.Proofs1.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 6 | 0 / 5 / 1 | open |
 | [C4.S4_3_2_1.Proofs2](units/C4.S4_3_2_1.Proofs2.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_3_2_1.Proofs3](units/C4.S4_3_2_1.Proofs3.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_3_2_1.Proofs4](units/C4.S4_3_2_1.Proofs4.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 2 | 0 / 2 / 0 | open |
