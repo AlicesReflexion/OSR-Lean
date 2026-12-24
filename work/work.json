@@ -1,5 +1,5 @@
 {
- "commit": "a1bbab2c",
+ "commit": "f7017ba2",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -2843,7 +2843,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 9.85,
      "similar": {
@@ -3677,7 +3677,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 11.85,
      "similar": {
@@ -3722,7 +3722,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 13.33,
      "similar": {
@@ -5000,7 +5000,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.27,
      "similar": {
@@ -6502,7 +6502,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.44,
      "similar": {
@@ -8287,7 +8287,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 10.82,
      "similar": {
@@ -19029,7 +19029,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 2.38,
      "similar": {
@@ -21371,7 +21371,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.99,
      "similar": {
@@ -21686,7 +21686,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.83,
      "similar": {
@@ -30364,7 +30364,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.42,
      "similar": {
@@ -31265,7 +31265,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.63,
      "similar": {
@@ -34135,7 +34135,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.36,
      "similar": {
@@ -44373,7 +44373,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.24,
      "similar": {
@@ -44418,7 +44418,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 6.27,
      "similar": {
@@ -44463,7 +44463,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 7.24,
      "similar": {
@@ -44598,7 +44598,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 7.81,
      "similar": {
@@ -44643,7 +44643,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 10.93,
      "similar": {
@@ -44703,7 +44703,7 @@
      "residual_integrals": 0,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": -0.51,
      "similar": {
@@ -44741,7 +44741,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.42,
      "similar": {
@@ -44779,7 +44779,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 2.83,
      "similar": {
@@ -44824,7 +44824,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.12,
      "similar": {
@@ -51078,7 +51078,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 8.5,
      "similar": {
@@ -51123,7 +51123,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 10.39,
      "similar": {
@@ -52038,7 +52038,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.05,
      "similar": {
@@ -52688,7 +52688,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.0,
      "similar": {
@@ -54595,7 +54595,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 2.82,
      "similar": {
@@ -55195,7 +55195,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 13.25,
      "similar": {
@@ -55743,7 +55743,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.64,
      "similar": {
@@ -60655,7 +60655,7 @@
      "residual_integrals": 0,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.62,
      "similar": {
@@ -60693,7 +60693,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.85,
      "similar": {
@@ -61694,7 +61694,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 2.72,
      "similar": {
@@ -64912,7 +64912,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 2.7,
      "similar": {
@@ -65133,7 +65133,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.7,
      "similar": {
@@ -65376,7 +65376,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.36,
      "similar": {
@@ -66717,7 +66717,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 8.87,
      "similar": {
@@ -68399,7 +68399,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.77,
      "similar": {
@@ -68960,7 +68960,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.39,
      "similar": {
@@ -69239,7 +69239,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 1.42,
      "similar": {
@@ -69443,7 +69443,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.08,
      "similar": {
@@ -69488,7 +69488,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 6.03,
      "similar": {
@@ -70245,7 +70245,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.67,
      "similar": {
@@ -70524,7 +70524,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.67,
      "similar": {
@@ -70562,7 +70562,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.17,
      "similar": {
@@ -71228,7 +71228,7 @@
      "residual_integrals": 0,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": -1.56,
      "similar": {
@@ -72562,7 +72562,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.93,
      "similar": {
@@ -72880,7 +72880,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.5,
      "similar": {
@@ -72918,7 +72918,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.75,
      "similar": {
@@ -81087,7 +81087,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arcsin is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arcsin is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.37,
      "similar": {
@@ -81288,7 +81288,7 @@
      "residual_integrals": 0,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": -1.17,
      "similar": {
@@ -81961,7 +81961,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arcsin is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arcsin is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 2.15,
      "similar": {
@@ -83745,7 +83745,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arcsin is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arcsin is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 2.52,
      "similar": {
@@ -83862,7 +83862,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 2.92,
      "similar": {
@@ -83907,7 +83907,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 9.03,
      "similar": {
@@ -86165,7 +86165,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 1.83,
      "similar": {
@@ -90132,7 +90132,7 @@
      "residual_integrals": 0,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: unproved; arith1#root is interpreted over ℂ as the principal square root off its branch cut (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: unproved; arith1#root is interpreted over ℂ as the principal square root off its branch cut; no complex proof is given yet.",
      "difficulty": "easy",
      "score": -3.83,
      "similar": {
@@ -90253,7 +90253,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.42,
      "similar": {
@@ -90291,7 +90291,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.42,
      "similar": {
@@ -90336,7 +90336,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.83,
      "similar": {
@@ -99007,7 +99007,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arcsinh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arcsinh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 2.4,
      "similar": {
@@ -100202,7 +100202,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arcsinh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arcsinh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.79,
      "similar": {
@@ -103851,7 +103851,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 1.5,
      "similar": {
@@ -104024,7 +104024,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 6.27,
      "similar": {
@@ -104257,7 +104257,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.28,
      "similar": {
@@ -104302,7 +104302,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 14.31,
      "similar": {
@@ -104347,7 +104347,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 14.31,
      "similar": {
@@ -105135,7 +105135,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 6.42,
      "similar": {
@@ -105511,7 +105511,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.33,
      "similar": {
@@ -105594,7 +105594,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 4.83,
      "similar": {
@@ -105865,7 +105865,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 1.82,
      "similar": {
@@ -106310,7 +106310,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.58,
      "similar": {
@@ -106462,7 +106462,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 5.17,
      "similar": {
@@ -106538,7 +106538,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 7.75,
      "similar": {
@@ -106614,7 +106614,7 @@
      "residual_integrals": 3,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 10.25,
      "similar": {
@@ -106652,7 +106652,7 @@
      "residual_integrals": 4,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 17.08,
      "similar": {
@@ -106706,7 +106706,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "medium",
      "score": 3.92,
      "similar": {
@@ -106744,7 +106744,7 @@
      "residual_integrals": 2,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "hard",
      "score": 9.83,
      "similar": {
@@ -109741,7 +109741,7 @@
      "residual_integrals": 0,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": -3.83,
      "similar": {
@@ -109817,7 +109817,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.42,
      "similar": {
@@ -109900,7 +109900,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": 0.84,
      "similar": {
@@ -110074,7 +110074,7 @@
      "residual_integrals": 1,
      "placeholder_result": false,
      "special_functions": [],
-     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+     "finding": "complex: not proved; transc1#arctanh is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
      "difficulty": "easy",
      "score": -0.25,
      "similar": {
@@ -120166,7 +120166,7 @@
    "residual_integrals": 0,
    "placeholder_result": false,
    "special_functions": [],
-   "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
+   "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.",
    "difficulty": "easy",
    "score": -1.56,
    "similar": {
@@ -120622,7 +120622,7 @@
    "residual_integrals": 0,
    "placeholder_result": false,
    "special_functions": [],
-   "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.",
+   "finding": "complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.",
    "difficulty": "easy",
    "score": -1.17,
    "similar": {

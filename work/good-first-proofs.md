@@ -730,7 +730,7 @@ result:     Multiply[Power[e, 2], Power[Add[d, Multiply[e, x]], Add[m, Multiply[
 - Theorems to add: `rule4_real`, `rule4_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (m): fully proved only under fractional_powers/1.
 - Closest proved rule: 4.5.2.2 #1, `OSR.Rubi.S4_5_2_2.rule1_fractional_real` in `OSR.Rubi.C4.S4_5_2_2.Proofs1` (similarity 0.91).
-- Finding: complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.
+- Finding: complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.
 
 ```
 pattern:    Int[Multiply[csc[Add[e., Multiply[f., x_]]], Power[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]], m.], Sqrt[Add[c_, Multiply[d., csc[Add[e., Multiply[f., x_]]]]]]], x_symbol]
@@ -890,7 +890,7 @@ result:     Multiply[d, Power[Add[c, Multiply[d, x]], Add[n, Multiply[-1, 1]]], 
 - Theorems to add: `rule4_real`, `rule4_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Closest proved rule: 5.1.3 #6, `OSR.Rubi.S5_1_3.rule6_fractional_real` in `OSR.Rubi.C5.S5_1_3.Proofs1` (similarity 0.88).
-- Finding: complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts (provisional mapping); no complex proof is given yet.
+- Finding: complex: not proved; transc1#arccos is interpreted over ℂ as the principal value off its branch cuts; no complex proof is given yet.
 
 ```
 pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], Add[a., Multiply[b., Acos[Multiply[c., x_]]]]], -1]], x_symbol]
