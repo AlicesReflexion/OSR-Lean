@@ -25,9 +25,7 @@ def rule1 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.int 1)) (.pow (.int 2) (.int (-1))))) (.pow (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["n", "a"]
-  conditions := [.int (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206366
   description := "RUBI 5.3.6 #1"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:1" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#1"
@@ -43,10 +41,7 @@ def rule2 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.int 1)) (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1)))))]
   independent := ["m", "n", "a"]
-  conditions := [.int (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206367
   description := "RUBI 5.3.6 #2"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:2" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#2"
@@ -62,9 +57,7 @@ def rule3 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["n", "a"]
-  conditions := [.nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206368
   description := "RUBI 5.3.6 #3"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:3" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#3"
@@ -80,10 +73,7 @@ def rule4 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["m", "n", "a"]
-  conditions := [.nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206369
   description := "RUBI 5.3.6 #4"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:4" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#4"
@@ -99,13 +89,9 @@ def rule5 : CRule where
   result := (.app2 .mul (.pow (.var "c") (.var "p")) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.var "x")) (.pow (.var "c") (.int (-1))))) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "c") (.int 2))) (.pow (.var "d") (.int 2))) (.int 0),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.or (.int (.var "p")) (.gt (.var "c") (.int 0)),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206370
   description := "RUBI 5.3.6 #5"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:5" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#5"
@@ -121,14 +107,7 @@ def rule6 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "c") (.int 2))) (.pow (.var "d") (.int 2))) (.int 0),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206371
   description := "RUBI 5.3.6 #6"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:6" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#6"
@@ -166,14 +145,7 @@ def rule9 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0),
-    .nint (.var "p"),
-    .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))]
   priority := 206374
   description := "RUBI 5.3.6 #9"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:9" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#9"
@@ -189,17 +161,16 @@ def rule11 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.var "a") (.var "x"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.pow (.var "n") (.int 2)) (.int 1))) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
   independent := ["n", "a", "c", "d"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")),
-    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.pow (.var "n") (.int 2)) (.int 1)) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206376
   description := "RUBI 5.3.6 #11"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:11" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#11"
 
 /-- The heads `rule11` uses, with their registered meanings. -/
-noncomputable def rule11.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule11.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #12 -/
 def rule12 : CRule where
@@ -210,20 +181,16 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .gt (.int (-1)) (.var "p"),
-    .nint (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")),
     .ne (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.int 4) (.pow (.app2 .add (.var "p") (.int 1)) (.int 2)))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206377
   description := "RUBI 5.3.6 #12"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:12" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#12"
 
 /-- The heads `rule12` uses, with their registered meanings. -/
-noncomputable def rule12.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #14 -/
 def rule14 : CRule where
@@ -234,14 +201,9 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .int (.var "p"),
-    .int (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .nint (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206379
   description := "RUBI 5.3.6 #14"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:14" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#14"
@@ -259,11 +221,8 @@ def rule15 : CRule where
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
     .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206380
   description := "RUBI 5.3.6 #15"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:15" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#15"
@@ -280,15 +239,8 @@ def rule16 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
     .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))) (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
   priority := 206381
   description := "RUBI 5.3.6 #16"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:16" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#16"
@@ -305,15 +257,8 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n"))) (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
     .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .gt (.int 0) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
   priority := 206382
   description := "RUBI 5.3.6 #17"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:17" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#17"
@@ -350,17 +295,15 @@ def rule19 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "n")) (.var "x")))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.pow (.var "n") (.int 2)) (.int 1))) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
   independent := ["n", "a", "c", "d"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
+    .ne (.app2 .add (.pow (.var "n") (.int 2)) (.int 1)) (.int 0),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206384
   description := "RUBI 5.3.6 #19"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:19" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#19"
 
 /-- The heads `rule19` uses, with their registered meanings. -/
-noncomputable def rule19.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule19.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #20 -/
 def rule20 : CRule where
@@ -371,19 +314,15 @@ def rule20 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .gt (.int (-1)) (.var "p"),
-    .nint (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "p") (.int (-1)),
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206385
   description := "RUBI 5.3.6 #20"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:20" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#20"
 
 /-- The heads `rule20` uses, with their registered meanings. -/
-noncomputable def rule20.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule20.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #21 -/
 def rule22 : CRule where
@@ -394,18 +333,17 @@ def rule22 : CRule where
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
     .eq (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.app2 .add (.var "p") (.int 1)))) (.int 0),
-    .nint (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
+    .ne (.app2 .add (.pow (.var "n") (.int 2)) (.int 1)) (.int 0),
     .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
     .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206386
   description := "RUBI 5.3.6 #21"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:21" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#21"
 
 /-- The heads `rule22` uses, with their registered meanings. -/
-noncomputable def rule22.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule22.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #22 -/
 def rule23 : CRule where
@@ -416,20 +354,16 @@ def rule23 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .gt (.int (-1)) (.var "p"),
-    .nint (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")),
     .ne (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.int 4) (.pow (.app2 .add (.var "p") (.int 1)) (.int 2)))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "a") (.int 0),
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206387
   description := "RUBI 5.3.6 #22"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:22" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#22"
 
 /-- The heads `rule23` uses, with their registered meanings. -/
-noncomputable def rule23.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #23 -/
 def rule24 : CRule where
@@ -441,14 +375,8 @@ def rule24 : CRule where
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
     .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .int (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.int 1)) (.pow (.int 2) (.int (-1)))),
-    .nint (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206388
   description := "RUBI 5.3.6 #23"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:23" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#23"
@@ -466,12 +394,8 @@ def rule25 : CRule where
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
     .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206389
   description := "RUBI 5.3.6 #24"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:24" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#24"
@@ -488,16 +412,8 @@ def rule26 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")))))]
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
     .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .gt (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))) (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
   priority := 206390
   description := "RUBI 5.3.6 #25"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:25" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#25"
@@ -514,16 +430,8 @@ def rule27 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n"))) (.int (-1)))))]
   independent := ["m", "c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
     .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .gt (.int 0) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
   priority := 206391
   description := "RUBI 5.3.6 #26"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:26" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#26"
@@ -562,11 +470,8 @@ def rule29 : CRule where
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
     .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206393
   description := "RUBI 5.3.6 #28"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:28" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#28"
@@ -582,15 +487,10 @@ def rule30 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "p")]))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .add (.var "p") (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "n")) (.pow (.int 2) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
-    .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .int (.fn "k" (.args [(.var "p")])),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206394
   description := "RUBI 5.3.6 #29"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:29" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#29"
@@ -606,22 +506,18 @@ def rule31 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "c") (.fn "k" (.args [(.var "p")]))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")])))))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.fn "k" (.args [(.var "p")]))))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .int (.fn "k" (.args [(.var "p")])),
+  conditions := [.int (.fn "k" (.args [(.var "p")])),
+    .eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
+    .or (.int (.var "p")) (.defined (.app1 .ln (.var "c"))),
     .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))))]
   priority := 206395
   description := "RUBI 5.3.6 #30"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:30" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#30"
 
 /-- The heads `rule31` uses, with their registered meanings. -/
-noncomputable def rule31.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule31.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #32 -/
 def rule33 : CRule where
@@ -632,12 +528,10 @@ def rule33 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0),
-    .nint (.var "p"),
-    .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .gt (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
+    .or (.int (.var "p")) (.gt (.var "c") (.int 0)),
+    .ne (.var "c") (.int 0),
     .ne (.var "a") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206397
   description := "RUBI 5.3.6 #32"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:32" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#32"
@@ -653,14 +547,8 @@ def rule35 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.app2 .add (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))) (.var "p")))) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")))) (.int (-1)))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0),
-    .nint (.var "p"),
-    .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0)]
+  offCutComplex := [(.var "x"), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206398
   description := "Rubi 4.17.3.0 5.3.6 #35"
   provenance := release "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#35"
@@ -676,19 +564,14 @@ def rule36 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.var "p"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.int (-1)))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2)))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0),
-    .nint (.var "p"),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0)]
+  offCutComplex := [(.var "x"), (.app2 .add (.int 1) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))))]
   priority := 206399
   description := "RUBI 5.3.6 #34"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:34" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#34"
 
 /-- The heads `rule36` uses, with their registered meanings. -/
-noncomputable def rule36.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule36.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #35 -/
 def rule37 : CRule where
@@ -698,10 +581,8 @@ def rule37 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "c"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "b")) (.var "c")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.pow (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "c"))) (.app2 .mul (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "b")) (.var "c")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["n", "c", "a", "b"]
-  conditions := [.ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)))]
   priority := 206400
   description := "RUBI 5.3.6 #35"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:35" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#35"
@@ -741,12 +622,8 @@ def rule39 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "c"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "b")) (.var "c")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "c"))) (.app2 .mul (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "b")) (.var "c")) (.var "x"))) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))) (.int (-1)))))]
   independent := ["d", "e", "m", "n", "c", "a", "b"]
-  conditions := [.ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int 2)))]
   priority := 206402
   description := "RUBI 5.3.6 #37"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:37" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#37"
@@ -765,13 +642,9 @@ def rule40 : CRule where
   conditions := [.eq (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "e")),
     .eq (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.app2 .add (.int 1) (.pow (.var "a") (.int 2))))) (.int 0),
     .or (.int (.var "p")) (.gt (.app2 .mul (.var "c") (.pow (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.int (-1)))) (.int 0)),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+    .ne (.var "b") (.int 0),
+    .ne (.app2 .add (.int 1) (.pow (.var "a") (.int 2))) (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.int 2)))]
   priority := 206403
   description := "RUBI 5.3.6 #38"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:38" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#38"
@@ -925,20 +798,14 @@ def rule50 : CRule where
   result := (.app2 .mul (.pow (.var "d") (.var "p")) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.var "x")) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "c") (.int 2))) (.pow (.var "d") (.int 2))) (.int 0),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .int (.var "p"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.int (.var "p"),
+    .ne (.var "d") (.int 0)]
   priority := 206413
   description := "RUBI 5.3.6 #48"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:48" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#48"
 
 /-- The heads `rule50` uses, with their registered meanings. -/
-noncomputable def rule50.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule50.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #49 -/
 def rule51 : CRule where
@@ -948,19 +815,14 @@ def rule51 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "p")) (.pow (.app2 .mul (.pow (.var "x") (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.var "x")) (.int (-1))))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.var "x")) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "c") (.int 2))) (.pow (.var "d") (.int 2))) (.int 0),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .nint (.var "p"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0)]
+  offCutComplex := [(.var "x"), (.app2 .add (.int 1) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.var "x")) (.int (-1)))))]
   priority := 206414
   description := "RUBI 5.3.6 #49"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:49" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#49"
 
 /-- The heads `rule51` uses, with their registered meanings. -/
-noncomputable def rule51.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule51.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #50 -/
 def rule52 : CRule where
@@ -1020,21 +882,15 @@ def rule54 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))) (.var "p")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.or (.int (.var "p")) (.defined (.app1 .ln (.var "c"))),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   priority := 206417
   description := "RUBI 5.3.6 #52"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:52" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#52"
 
 /-- The heads `rule54` uses, with their registered meanings. -/
-noncomputable def rule54.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule54.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #53 -/
 def rule55 : CRule where
@@ -1069,21 +925,15 @@ def rule56 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "d") (.int 2)))) (.int 0),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.or (.int (.var "p")) (.defined (.app1 .ln (.var "c"))),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   priority := 206419
   description := "RUBI 5.3.6 #54"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:54" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#54"
 
 /-- The heads `rule56` uses, with their registered meanings. -/
-noncomputable def rule56.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule56.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #56 -/
 def rule58 : CRule where
@@ -1093,17 +943,16 @@ def rule58 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "n") (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "x")))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.pow (.var "n") (.int 2)) (.int 1))) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
   independent := ["n", "a", "c", "d"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.pow (.var "n") (.int 2)) (.int 1)) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206421
   description := "RUBI 5.3.6 #56"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:56" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#56"
 
 /-- The heads `rule58` uses, with their registered meanings. -/
-noncomputable def rule58.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule58.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #57 -/
 def rule59 : CRule where
@@ -1114,21 +963,16 @@ def rule59 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .gt (.int (-1)) (.var "p"),
-    .ne (.var "p") (.app2 .mul (.int (-3)) (.pow (.int 2) (.int (-1)))),
     .ne (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.int 4) (.pow (.app2 .add (.var "p") (.int 1)) (.int 2)))) (.int 0),
-    .or (.nint (.var "p")) (.nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))),
-    .or (.int (.var "p")) (.nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206422
   description := "RUBI 5.3.6 #57"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:57" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#57"
 
 /-- The heads `rule59` uses, with their registered meanings. -/
-noncomputable def rule59.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule59.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #58 -/
 def rule60 : CRule where
@@ -1138,17 +982,16 @@ def rule60 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "a") (.var "n")) (.var "x")))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")) (.app2 .add (.pow (.var "n") (.int 2)) (.int 1))) (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1))))
   independent := ["n", "a", "c", "d"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
-    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.pow (.var "n") (.int 2)) (.int 1)) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206423
   description := "RUBI 5.3.6 #58"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:58" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#58"
 
 /-- The heads `rule60` uses, with their registered meanings. -/
-noncomputable def rule60.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule60.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #59 -/
 def rule61 : CRule where
@@ -1159,21 +1002,16 @@ def rule61 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .ge (.int (-1)) (.var "p"),
-    .ne (.var "p") (.app2 .mul (.int (-3)) (.pow (.int 2) (.int (-1)))),
     .ne (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.int 4) (.pow (.app2 .add (.var "p") (.int 1)) (.int 2)))) (.int 0),
-    .or (.nint (.var "p")) (.nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))),
-    .or (.int (.var "p")) (.nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206424
   description := "RUBI 5.3.6 #59"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:59" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#59"
 
 /-- The heads `rule61` uses, with their registered meanings. -/
-noncomputable def rule61.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule61.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #61 -/
 def rule63 : CRule where
@@ -1184,21 +1022,16 @@ def rule63 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .ge (.int (-1)) (.var "p"),
-    .ne (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.app2 .add (.var "p") (.int 1)))) (.int 0),
     .ne (.app2 .add (.pow (.var "n") (.int 2)) (.app2 .mul (.int 4) (.pow (.app2 .add (.var "p") (.int 1)) (.int 2)))) (.int 0),
-    .or (.nint (.var "p")) (.nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1))))),
-    .or (.int (.var "p")) (.nint (.app2 .mul (.app2 .add (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))) (.int 2)))]
   priority := 206426
   description := "RUBI 5.3.6 #61"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:61" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#61"
 
 /-- The heads `rule63` uses, with their registered meanings. -/
-noncomputable def rule63.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule63.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #63 -/
 def rule65 : CRule where
@@ -1209,19 +1042,13 @@ def rule65 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.int 2) (.var "p")))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
   conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .int (.var "p"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+    .int (.var "p")]
   priority := 206428
   description := "RUBI 5.3.6 #63"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:63" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#63"
 
 /-- The heads `rule65` uses, with their registered meanings. -/
-noncomputable def rule65.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule65.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #64 -/
 def rule66 : CRule where
@@ -1231,19 +1058,14 @@ def rule66 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1))))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.var "x") (.app2 .mul (.int 2) (.var "p")))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c")),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .nint (.var "p"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.eq (.var "d") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "c"))]
+  offCutComplex := [(.var "x"), (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1)))))]
   priority := 206429
   description := "RUBI 5.3.6 #64"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:64" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#64"
 
 /-- The heads `rule66` uses, with their registered meanings. -/
-noncomputable def rule66.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule66.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #65 -/
 def rule67 : CRule where
@@ -1356,21 +1178,14 @@ def rule71 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1))))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1))))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d")),
-    .nint (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .nint (.var "p"),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.eq (.var "c") (.app2 .mul (.pow (.var "a") (.int 2)) (.var "d"))]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "x") (.int 2))) (.int (-1)))))]
   priority := 206434
   description := "RUBI 5.3.6 #69"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:69" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#69"
 
 /-- The heads `rule71` uses, with their registered meanings. -/
-noncomputable def rule71.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
+noncomputable def rule71.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.3.6 #70 -/
 def rule72 : CRule where
@@ -1519,14 +1334,8 @@ def listRule33 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.var "p"))) (.pow (.app2 .mul (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.var "p"))) (.int (-1)))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.head ⟨"nums1", "i"⟩ (.args []))) (.var "a")) (.var "x"))) (.var "p"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "a")) (.var "x"))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctan (.app2 .mul (.var "a") (.var "x")))))))]
   independent := ["c", "d", "p", "n", "a"]
-  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0),
-    .nint (.var "p"),
-    .int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
-    .ge (.int 0) (.var "c"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0)]
+  conditions := [.eq (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2))) (.var "d"))) (.int 0)]
+  offCutComplex := [(.var "x"), (.app2 .add (.int 1) (.pow (.app2 .mul (.var "a") (.var "x")) (.int 2)))]
   priority := 206442
   description := "RUBI 5.3.6 #33"
   provenance := migrated "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:33" "5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent.m#33"

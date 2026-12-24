@@ -3430,7 +3430,7 @@ integration.rubi_5_3_4_r14	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_4_r14	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. For b = 0 or c = 0 the result has no value.
 integration.rubi_5_3_4_r14	*	-	-	sufficient	
 integration.rubi_5_3_4_r125	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_4_r125	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[Multiply[4, a], Multiply[b, Pi]], 0]; NeQ[Add[Multiply[4, a], Multiply[-1, b, Pi]], 0]	-	-	RUBI's tests only choose between rules. For b = 0 or c = 0 the result has no value. The sum of the two inverse functions is pi/2 or -pi/2, so the denominator of the result is 0 on one side of x = 0 if 4 a = b pi or 4 a = -b pi.
+integration.rubi_5_3_4_r125	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[Multiply[4, a], Multiply[b, Pi]], 0]; NeQ[Add[Multiply[4, a], Multiply[-1, b, Pi]], 0]	-	-	RUBI's tests only choose between rules. For b = 0 or c = 0 the result has no value. The sum of the two inverse functions is pi/2 or -pi/2, so the denominator of the result is 0 on one side of x = 0 if 4 a = b pi or 4 a = -b pi. This is confirmed with RUBI's own Int (its rule 5535): for a = pi, b = 4, c = d = e = 1, and x = -0.7 the derivative of its answer is Indeterminate, and the integrand is about -1.3748.
 integration.rubi_5_3_4_r125	added	NeQ[Add[Multiply[4, a], Multiply[b, Pi]], 0]	can have no value	can have no value	
 integration.rubi_5_3_4_r125	added	NeQ[Add[Multiply[4, a], Multiply[-1, b, Pi]], 0]	can have no value	can have no value	
 integration.rubi_5_3_4_r125	*	-	-	sufficient	
@@ -3729,3 +3729,142 @@ integration.rubi_1_2_3_3_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[b, e, 
 integration.rubi_1_2_3_3_r8	*	-	sufficient	sufficient	
 integration.release4173_1_2_2_3_r95	all	NeQ[d, 0]; NeQ[Add[Multiply[a, Power[e, 2]], Multiply[c, Power[d, 2]]], 0]; NeQ[Add[q, 1], 0]	-	-	The formula needs only denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_2_3_r95	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r11	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r11	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r11	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r11	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r12	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r12	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r12	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r19	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r19	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r19	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r19	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r20	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r20	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[p, -1]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r20	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r21	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r21	all	EqQ[d, Multiply[Power[a, 2], c]]; EqQ[Add[Power[n, 2], Multiply[-1, 2, Add[p, 1]]], 0]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[n, 0]; NeQ[d, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r21	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r21	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r22	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r22	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r22	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r56	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r56	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r56	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r56	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r57	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r57	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r57	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r58	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r58	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], 1], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r58	follows	NeQ[Add[Power[n, 2], 1], 0]	yes	yes	An n with n ^ 2 = -1 is i or -i, and RUBI's tests exclude both. Over ℝ there is none.
+integration.rubi_5_3_6_r58	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r59	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r59	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r59	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r61	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r61	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[Add[Power[n, 2], Multiply[4, Power[Add[p, 1], 2]]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. In all other cases with d = a ^ 2 c the denominator of the result is 0.
+integration.rubi_5_3_6_r61	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r10	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r10	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition.
+integration.rubi_5_3_6_r10	*	-	-	sufficient	
+integration.rubi_5_3_6_r30	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_6_r30	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r30	follows	Or[IntegerQ[p], Defined[Log[c]]]	yes	yes	Over ℂ, ln has a value at every number that is not 0. Over ℝ the integrand is (c (1 + a² x²))^p times other factors, and for a p that is not an integer it has a value only if c > 0.
+integration.rubi_5_3_6_r34	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r34	all	EqQ[Add[c, Multiply[-1, Power[a, 2], d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r34	*	-	-	sufficient	
+integration.rubi_5_3_6_r48	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r48	all	IntegerQ[p]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition.
+integration.rubi_5_3_6_r48	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r49	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r49	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition.
+integration.rubi_5_3_6_r49	*	-	-	sufficient	
+integration.rubi_5_3_6_r52	all	Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_6_r52	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r52	follows	Or[IntegerQ[p], Defined[Log[c]]]	yes	yes	Over ℂ, ln has a value at every number that is not 0. Over ℝ RUBI's test c² + a² d² = 0 holds only if c = 0, and then d/(c x) in the result has no value.
+integration.rubi_5_3_6_r54	all	Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_6_r54	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r54	follows	Or[IntegerQ[p], Defined[Log[c]]]	yes	yes	Over ℂ, ln has a value at every number that is not 0. Over ℝ RUBI's test c² + a² d² = 0 holds only if c = 0, and then d/(c x) in the result has no value.
+integration.rubi_5_3_6_r63	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r63	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r63	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r64	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r64	all	EqQ[d, Multiply[Power[a, 2], c]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r64	*	-	-	sufficient	
+integration.rubi_5_3_6_r69	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r69	all	EqQ[c, Multiply[Power[a, 2], d]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r69	*	-	sufficient	sufficient	
+integration.rubi_5_3_6_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r1	all	-	-	-	RUBI's tests only choose between rules. RUBI's test that i n is odd only chooses the form of the result.
+integration.rubi_5_3_6_r1	*	-	-	exact	
+integration.rubi_5_3_6_r2	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r2	all	-	-	-	RUBI's tests only choose between rules. RUBI's test that i n is odd only chooses the form of the result.
+integration.rubi_5_3_6_r2	*	-	-	exact	
+integration.rubi_5_3_6_r3	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r3	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r3	*	-	-	exact	
+integration.rubi_5_3_6_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r4	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r4	*	-	-	exact	
+integration.rubi_5_3_6_r5	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r5	all	Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d.
+integration.rubi_5_3_6_r5	*	-	-	sufficient	
+integration.rubi_5_3_6_r6	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r6	all	-	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d.
+integration.rubi_5_3_6_r6	*	-	-	exact	
+integration.rubi_5_3_6_r9	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r9	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r9	*	-	-	sufficient	
+integration.rubi_5_3_6_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r14	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r14	*	-	-	sufficient	
+integration.rubi_5_3_6_r15	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r15	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r15	*	-	-	sufficient	
+integration.rubi_5_3_6_r16	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r16	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r16	*	-	-	sufficient	
+integration.rubi_5_3_6_r17	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r17	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r17	*	-	-	sufficient	
+integration.rubi_5_3_6_r23	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r23	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r23	*	-	-	sufficient	
+integration.rubi_5_3_6_r24	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r24	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r24	*	-	-	sufficient	
+integration.rubi_5_3_6_r25	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r25	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r25	*	-	-	sufficient	
+integration.rubi_5_3_6_r26	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r26	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r26	*	-	-	sufficient	
+integration.rubi_5_3_6_r28	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r28	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r28	*	-	-	sufficient	
+integration.rubi_5_3_6_r29	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r29	all	EqQ[d, Multiply[Power[a, 2], c]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r29	*	-	-	sufficient	
+integration.rubi_5_3_6_r32	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r32	all	EqQ[Add[c, Multiply[-1, Power[a, 2], d]], 0]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
+integration.rubi_5_3_6_r32	*	-	-	sufficient	
+integration.rubi_5_3_6_r33	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r33	all	EqQ[Add[c, Multiply[-1, Power[a, 2], d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r33	*	-	-	sufficient	
+integration.release4173_5_3_6_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.release4173_5_3_6_r35	all	EqQ[Add[c, Multiply[-1, Power[a, 2], d]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_5_3_6_r35	*	-	-	sufficient	
+integration.rubi_5_3_6_r35	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r35	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r35	*	-	-	sufficient	
+integration.rubi_5_3_6_r37	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r37	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_5_3_6_r37	*	-	-	sufficient	
+integration.rubi_5_3_6_r38	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
+integration.rubi_5_3_6_r38	all	EqQ[Multiply[b, d], Multiply[2, a, e]]; EqQ[Add[Multiply[Power[b, 2], c], Multiply[-1, e, Add[1, Power[a, 2]]]], 0]; Or[IntegerQ[p], GtQ[Multiply[c, Power[Add[1, Power[a, 2]], -1]], 0]]; NeQ[b, 0]; NeQ[Add[1, Power[a, 2]], 0]	-	-	RUBI's tests only choose between rules. The formula takes the power (c/(1 + a^2))^p out of the integral; that is wrong on a part of the plane when p is not an integer and c/(1 + a^2) is not positive.
+integration.rubi_5_3_6_r38	*	-	-	sufficient	
+integration.rubi_5_3_6_r38	follows	NeQ[Add[1, Power[a, 2]], 0]	yes	-	1 + a² is positive for every real a.
+integration.rubi_5_3_6_r38	added	NeQ[Add[1, Power[a, 2]], 0]	-	has no value	
