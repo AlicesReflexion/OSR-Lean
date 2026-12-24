@@ -54,8 +54,6 @@ theorem rule3_source_reduction (L : Laws I P) :
   field_simp
   linear_combination -M * hab
 
-theorem rule3_source_fractional_real : rule3_source.HoldsF .real := rule3_source_reduction .real
-
 theorem rule3_source_fractional_complex : rule3_source.HoldsF .complex := rule3_source_reduction .complex
 
 theorem rule90_reduction (L : Laws I P) :
