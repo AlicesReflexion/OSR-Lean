@@ -604,6 +604,7 @@ def rule33 : CRule where
   conditions := [.ne (.var "d") (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "n") (.int 0)]
+  offCutComplex := [(.head ⟨"rubi1", "ProductLog"⟩ (.args [(.app2 .mul (.var "a") (.pow (.var "x") (.var "n")))]))]
   priority := 208074
   description := "RUBI 8.9 #33"
   provenance := migrated "rubi:8 Special functions/8.9 Product logarithm function:33" "8 Special functions/8.9 Product logarithm function.m#33"

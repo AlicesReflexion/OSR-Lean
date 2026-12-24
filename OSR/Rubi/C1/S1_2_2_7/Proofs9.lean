@@ -37,7 +37,9 @@ theorem rule14_v2fractional_real :
     rw [show G = fun v => a + c * v ^ 4 from funext fun v => (hG v).symm]
     exact (((hasDerivAt_id' t).fun_pow 4).const_mul _).const_add _ |>.congr_deriv (by simp; ring)
   simp only [hG] at hF ⊢
-  obtain ⟨hcd, -, hAB, ⟨-, hBA⟩, ⟨-, hKp⟩, A0, B0, d0, e0, a0, c0⟩ := hcs
+  obtain ⟨hcd, hAB, ⟨-, hBA⟩, ⟨-, hKp⟩, A0, B0, d0, e0, a0, c0⟩ := hcs
+  have hBA := Real.sqrt_ne_zero'.1 hBA
+  have hKp := Real.sqrt_ne_zero'.1 hKp
   obtain ⟨q, hq, hqq⟩ : ∃ q, 0 < q ∧ √(B * A⁻¹) = q := ⟨_, Real.sqrt_pos.2 hBA, rfl⟩
   have hq2 : B * A⁻¹ = q ^ 2 := by rw [← hqq, Real.sq_sqrt hBA.le]
   have hB : B = q ^ 2 * A := by rw [← hq2]; field_simp

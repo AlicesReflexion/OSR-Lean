@@ -11,6 +11,7 @@ public import OSR.Registry
 public import OSR.Rubi.C5.S5_1_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.RootsOfRealSum
 
 @[expose] public section
 noncomputable section
@@ -55,7 +56,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem rule31_linear [CharZero 𝕜] (L : NearLaws I P) :
+theorem rule31_linear [CharZero 𝕜] (L : NearLaws I P) (R : RealSumRoots I) :
     AntiderivRecHoldsF I P "x" rule31.conditions rule31.body rule31.result rule31.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule31, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
@@ -76,7 +77,7 @@ theorem rule31_linear [CharZero 𝕜] (L : NearLaws I P) :
     · exact absurd ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩ hnj
     · exact ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩
   have hw := L.lt_neg _ hg
-  have hdd := L.lt_mul _ _ hd hd
+  have hdd : I.lt 0 (d * d) := by rwa [← pow_two]
   have h4 : f + g * x = -(g * e⁻¹) * (d + -(e * x)) := by
     field_simp
     linear_combination hq1
@@ -86,9 +87,9 @@ theorem rule31_linear [CharZero 𝕜] (L : NearLaws I P) :
   obtain ⟨h6, h7, h8⟩ := L.scale _ _ q (.inr hw) h2
   have h9 := (L.shift (e := q) 1 (t - s) h1 rfl
     (by push_cast; linear_combination ht - hs) rfl).1
-  have h10 := L.conj (d + e * x) (d + -(e * x)) d d q (.inr ⟨hd, hd⟩) (by ring)
-  have h11 := h10.1.2 ⟨h9, h7⟩
-  have h12 := h10.2 h11
+  obtain ⟨h11, h12⟩ := R.pow_mul L.toLaws t ht (.inl (by
+    rw [show (d + e * x + (d + -(e * x))) ^ 2 = 2 ^ 2 * d ^ 2 by ring]
+    exact L.lt_mul _ _ (by rw [pow_two]; exact L.lt_mul _ _ (L.lt_ofNat 2) (L.lt_ofNat 2)) hd)) h9 h7
   rw [← h5] at h11 h12
   obtain ⟨h13, h14, h15⟩ := L.scale _ _ q (.inr hdd) h11
   have hw0 := (L.root_of_pos _ hw).2
@@ -110,11 +111,11 @@ theorem rule31_linear [CharZero 𝕜] (L : NearLaws I P) :
   field_simp
   linear_combination X5 * X3 * X1 * h12
 
-theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear NearLaws.real
+theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear NearLaws.real RealSumRoots.real
 
-theorem rule31_fractional_complex : rule31.HoldsF .complex := rule31_linear NearLaws.complex
+theorem rule31_fractional_complex : rule31.HoldsF .complex := rule31_linear NearLaws.complex RealSumRoots.complex
 
-theorem rule32_linear [CharZero 𝕜] (L : NearLaws I P) :
+theorem rule32_linear [CharZero 𝕜] (L : NearLaws I P) (R : RealSumRoots I) :
     AntiderivRecHoldsF I P "x" rule32.conditions rule32.body rule32.result rule32.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule32, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
@@ -135,7 +136,7 @@ theorem rule32_linear [CharZero 𝕜] (L : NearLaws I P) :
     · exact absurd ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩ hnj
     · exact ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩
   have hw := L.lt_neg _ hg
-  have hdd := L.lt_mul _ _ hd hd
+  have hdd : I.lt 0 (d * d) := by rwa [← pow_two]
   have h4 : f + g * x = -(g * e⁻¹) * (d + -(e * x)) := by
     field_simp
     linear_combination hq1
@@ -145,9 +146,9 @@ theorem rule32_linear [CharZero 𝕜] (L : NearLaws I P) :
   obtain ⟨h6, h7, h8⟩ := L.scale _ _ q (.inr hw) h2
   have h9 := (L.shift (e := q) 1 (t - s) h1 rfl
     (by push_cast; linear_combination ht - hs) rfl).1
-  have h10 := L.conj (d + e * x) (d + -(e * x)) d d q (.inr ⟨hd, hd⟩) (by ring)
-  have h11 := h10.1.2 ⟨h9, h7⟩
-  have h12 := h10.2 h11
+  obtain ⟨h11, h12⟩ := R.pow_mul L.toLaws t ht (.inl (by
+    rw [show (d + e * x + (d + -(e * x))) ^ 2 = 2 ^ 2 * d ^ 2 by ring]
+    exact L.lt_mul _ _ (by rw [pow_two]; exact L.lt_mul _ _ (L.lt_ofNat 2) (L.lt_ofNat 2)) hd)) h9 h7
   rw [← h5] at h11 h12
   obtain ⟨h13, h14, h15⟩ := L.scale _ _ q (.inr hdd) h11
   have hw0 := (L.root_of_pos _ hw).2
@@ -169,9 +170,9 @@ theorem rule32_linear [CharZero 𝕜] (L : NearLaws I P) :
   field_simp
   linear_combination X5 * X3 * X1 * h12
 
-theorem rule32_fractional_real : rule32.HoldsF .real := rule32_linear NearLaws.real
+theorem rule32_fractional_real : rule32.HoldsF .real := rule32_linear NearLaws.real RealSumRoots.real
 
-theorem rule32_fractional_complex : rule32.HoldsF .complex := rule32_linear NearLaws.complex
+theorem rule32_fractional_complex : rule32.HoldsF .complex := rule32_linear NearLaws.complex RealSumRoots.complex
 
 end
 

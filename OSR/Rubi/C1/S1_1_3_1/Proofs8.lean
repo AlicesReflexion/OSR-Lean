@@ -36,10 +36,12 @@ theorem rule14_linear [CharZero 𝕜] (L : NearLaws I P) :
     zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "n" = n at *
-  obtain ⟨⟨k, hk⟩, -, ⟨-, hab⟩, ⟨hs, hs0⟩, ha, hb, -⟩ := hc
+  obtain ⟨⟨k, hk⟩, -, ⟨⟨-, hab⟩, hrt⟩, ⟨hs, hs0⟩, ha, hb, -⟩ := hc
+  have hab0 : a * b⁻¹ ≠ 0 := fun h =>
+    hrt (pow_eq_zero_iff two_ne_zero |>.1 (by rw [L.root_sq _ hab, h]))
   obtain ⟨h1, h2⟩ := hF
   have hx := L.pow.ne_zero _ _ h1
-  have h3 := L.pow_of_pos (p := 4⁻¹) hab
+  have h3 := L.root_pow _ 4⁻¹ hab hab0
   have h4 := L.pow_root h3 4 (by norm_num)
   have p1 := L.int_pow (v := x) (e := n * 4⁻¹) k hx hk rfl
   have p2 := L.int_pow (v := x) (e := n * 2⁻¹) (r := (x ^ k) ^ (2 : ℕ)) (k * 2) hx

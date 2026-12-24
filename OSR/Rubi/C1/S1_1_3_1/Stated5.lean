@@ -29,7 +29,7 @@ def rule14 : CRule where
   independent := ["a", "b", "n"]
   conditions := [.int (.app2 .mul (.var "n") (.pow (.int 4) (.int (-1)))),
     .gt (.app2 .mul (.var "n") (.pow (.int 4) (.int (-1)))) (.int 1),
-    .gt (.app2 .mul (.var "a") (.pow (.var "b") (.int (-1)))) (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "a") (.pow (.var "b") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.fn "s" (.args [(.var "a"), (.var "b")])) (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),

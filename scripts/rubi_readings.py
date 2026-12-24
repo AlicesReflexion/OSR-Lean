@@ -39,8 +39,8 @@ NOT_FREE = {"4.5.9 #25": "p", "4.5.9 #26": "p", "3.4 #33": "q", "3.4 #38": "q", 
             "9.2 #16": "n"}
 # RUBI's rules whose result names a symbol u that the pattern does not bind.
 STRAY_FACTOR = {"4.1.9 #3", "4.1.9 #4", "4.5.9 #3", "4.5.9 #4"}
-# Rules whose converted form lost the Int of the result (and the F of MemberQ in the last two).
-LOST_INT = {"8.1 #52", "8.2 #53", "8.4 #27", "8.5 #27"}
+# Rules whose test MemberQ[{…}, x] names x where the function F is meant.
+MEMBER_OF_X = {"8.4 #27", "8.5 #27"}
 # Conditions that come from an earlier rule, which takes the other instances.
 _GCD = ("EqQ[GCD[m + 1, n], 1]", "earlier rule: RUBI tries {0} first, and it takes the instances where m + 1 "
         "and n have a common divisor; so the statement has the condition gcd(m + 1, n) = 1, which makes m "
@@ -254,14 +254,12 @@ class Readings(Shapes):
                   "unevaluated integral; read as satisfied. RUBI's SubstFor writes u as a function of "
                   "tan(v/2), v being the linear term.")
 
-    def lost_int(self):
-        if self.key not in LOST_INT:
+    def member_of_x(self):
+        if self.key not in MEMBER_OF_X:
             return
-        self.R = rewrite(self.R, lambda t: ["Subst", ["Int", t[1], self.x], *t[2:]]
-                         if isinstance(t, list) and t[0] == "Subst" else t)
         self.cs = [["MemberQ", c[1], "F"] if c[0] == "MemberQ" else c for c in self.cs]
-        self.note("correction: the converted rule list has lost the Int of the result (Subst[F[…], x, …] in "
-                  "place of Subst[Int[F[…], x], x, …], as RUBI's source has it).")
+        self.note("correction: RUBI's test is MemberQ[{…}, x], which never holds, since x is the variable of "
+                  "integration; read as MemberQ[{…}, F], which the rule means.")
 
     def integrals_of_sums(self):
         """Sum[Int[f], …], a finite sum, as the integral of the sum."""
@@ -985,7 +983,7 @@ class Readings(Shapes):
                       "for it; so the statement has the condition n > 0.")
 
     def run(self) -> "Readings":
-        first = (self.terms, self.unevaluated, self.guard_integral, self.lost_int, self.constants, self.locals_first,
+        first = (self.terms, self.unevaluated, self.guard_integral, self.member_of_x, self.constants, self.locals_first,
                  self.flatten, self.positive_index, self.weaker, self.earlier, self.integrals_of_sums, self.root_of_quotient,
                  self.symbolic_roots, self.unit_powers, self.written_twice, self.alternatives, self.missing_freeq,
                  self.stray_factor, self.misprint, self.two_forms, self.common_factor, self.rational_root, self.lowest_power,

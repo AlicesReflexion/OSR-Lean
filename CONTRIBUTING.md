@@ -286,6 +286,10 @@ A pull request is ready for review when:
 4. The description lists each rule with its status before and after, per
    domain, each new theorem with its `#print axioms`, the commands you ran,
    and the rules you tried and left open, with the reason.
+5. No commit lists Claude, or any other AI tool, as a co-author. You are the
+   author of what you submit, whether or not a tool helped you write it. Claude
+   Code adds a `Co-Authored-By: Claude …` line on its own; to turn that off, put
+   `"attribution": {"commit": "", "pr": ""}` in `~/.claude/settings.json`.
 
 ## What reviewers check
 

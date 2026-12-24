@@ -23,6 +23,7 @@ import OSR.Heads.SinIntegral
 import OSR.Heads.Zeta
 import OSR.MappingEvidence.Heads
 import OSR.MappingEvidence.InverseFunctions
+import OSR.MappingEvidence.SumDiff
 import OSR.Toolkit.RePolyLogLimit
 
 /-!
@@ -159,6 +160,15 @@ def settledHeads : List SettledHead := [
     source := "DLMF 19.2.7, with n = α² and m = k²; for n > 1 the Cauchy principal value, by the change of characteristic of DLMF 19.7.8.",
     note := "That the formula for n > 1 is the principal value is not proved in Lean.",
     obligations := [prop "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_realEllipticPi] },
+  /- Sums and derivatives -/
+  { symbol := ⟨"arith1", "sum"⟩, source := "the OpenMath CDs arith1 and interval1: sum(integer_interval(a, b), λk. u) is the sum of u over the integers k with a ≤ k ≤ b; 0 if there is none.",
+    note := "a must be an integer and b a rational number; u must have a value at each of these k.",
+    obligations := [prop "n in integer_interval(a, b) iff n in Z, a ≤ n, and n ≤ b" ``MappingEvidence.sumRange_spec,
+      prop "the sum over integer_interval(m, n)" ``MappingEvidence.finiteSum_spec] },
+  { symbol := ⟨"calculus1", "diff"⟩, source := "the OpenMath CD calculus1: diff(λx. u)(t) is the derivative of u at t, where u is defined near t and differentiable at t.",
+    obligations := [prop "diff(f)(t) = f'(t)" ``MappingEvidence.derivative_spec,
+      prop "diff(lambda y:a(y) + b(y))(x) = diff(lambda y:a(y))(x) + diff(lambda y:b(y))(x)" ``MappingEvidence.derivative_cmp1,
+      prop "diff(lambda y:a(y) * b(y))(x) = diff(lambda y:a(y))(x) * b(x) + a(x) * diff(lambda y:b(y))(x)" ``MappingEvidence.derivative_cmp2] },
   /- Constants and numbers -/
   { symbol := ⟨"nums1", "gamma"⟩, source := "the OpenMath CD nums1 and DLMF 5.2.3; Mathlib's eulerMascheroniConstant.",
     obligations := [prop "gamma = limit_(m -> infinity)(sum_(j ranges from 1 to m)(1/j) - ln m)" ``MappingEvidence.eulerGamma_cmp] },
@@ -204,10 +214,6 @@ def settled? (s : OMSymbol) (d : Domain) : Option SettledHead :=
 
 /-- The heads whose meaning is not settled: the domains, and the open question. -/
 def openQuestions : List (OMSymbol × List Domain × String) := [
-  (⟨"calculus1", "diff"⟩, [.real, .complex], "The CD applies diff to a function and the result to a point. \
-    The export writes diff(λx. u, t), with the point as a second argument."),
-  (⟨"arith1", "sum"⟩, [.real, .complex], "The CD gives sum two arguments, the range and the function. \
-    The export writes sum(λk. u, a, b)."),
   (⟨"arith1", "gcd"⟩, [.real, .complex], "The CD says that a gcd is positive, but gcd(0, 0) is 0 here. No proved rule uses it."),
   (⟨"rubi1", "Atan2"⟩, [.real, .complex], "Over ℂ the function has a value on its branch cuts, where conventions differ. \
     Should it be undefined there, as the other functions are, or keep the value? The two domains must stay in step."),

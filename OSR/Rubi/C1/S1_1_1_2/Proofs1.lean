@@ -1006,7 +1006,7 @@ theorem rule24_reduction [CharZero 𝕜] (L : Laws I P) :
     pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
     OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨hq1, -, H1, H2, H3, H4⟩ := hc
+  obtain ⟨hq1, H1, H2, H3, H4⟩ := hc
   obtain rfl : a = -(b * c) / d := (eq_div_iff (H4)).2 (by linear_combination hq1)
   obtain ⟨⟨H5, H6⟩, H7⟩ := hF
   replace H5 := H5.resolve_left (Laws.not_int 9 4 (by decide) (by norm_num))
@@ -1055,7 +1055,7 @@ theorem rule26_reduction [CharZero 𝕜] (L : Laws I P) :
     pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
     OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
-  obtain ⟨hq1, -, H1, H2, H3, H4⟩ := hc
+  obtain ⟨hq1, H1, H2, H3, H4⟩ := hc
   obtain rfl : a = -(b * c) / d := (eq_div_iff (H4)).2 (by linear_combination hq1)
   obtain ⟨⟨H5, H6⟩, H7⟩ := hF
   replace H5 := H5.resolve_left (Laws.not_int 5 4 (by decide) (by norm_num))

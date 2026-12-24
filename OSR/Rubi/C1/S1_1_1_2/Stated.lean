@@ -594,7 +594,6 @@ def rule24 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1)))))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
-    .gt (.int 0) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
@@ -612,7 +611,6 @@ def rule26 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1)))))) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
-    .gt (.int 0) (.app2 .mul (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2))),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
@@ -654,7 +652,7 @@ def rule30 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.app2 .add (.app2 .mul (.var "a") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "c")))) (.var "x"))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d"]
   conditions := [.eq (.app2 .add (.var "b") (.var "d")) (.int 0),
-    .gt (.app2 .add (.var "a") (.var "c")) (.int 0),
+    .ge (.pow (.app2 .add (.var "a") (.var "c")) (.int 2)) (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "d") (.int 0)]

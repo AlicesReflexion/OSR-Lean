@@ -83,7 +83,9 @@ theorem rule24_v2fractional_real :
     rw [show A = fun v => a + b * v ^ 4 from funext fun v => (hA v).symm]
     exact (((hasDerivAt_id' t).fun_pow 4).const_mul _).const_add _ |>.congr_deriv (by simp; ring)
   simp only [hA] at hF ⊢
-  obtain ⟨⟨-, hba⟩, ha, b0⟩ := hcs
+  obtain ⟨hr, ha, b0⟩ := hcs
+  have hba : b * a⁻¹ < 0 :=
+    neg_pos.1 (Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hr.2)))
   obtain ⟨h1, h2⟩ := hF
   have h : ∀ᶠ v in 𝓝 t, 0 < A v := h2.mono fun v hv => pos_of_sqrt_ne (ne_of_neg_one_real hv id)
   have pA := h.self_of_nhds
@@ -186,11 +188,11 @@ theorem rule24_slit_holdsF [CompleteSpace 𝕜] [CharZero 𝕜] (K : PowerCalc I
       pow4]
     at hcs hF ⊢
   generalize env "a" = a, env "b" = b at *
-  obtain ⟨⟨-, hba⟩, ha, b0⟩ := hcs
+  obtain ⟨⟨⟨-, hr1⟩, hr2⟩, ha, b0⟩ := hcs
   obtain ⟨h1, h2⟩ := hF
   have a0 := (R.pos _ ha).2
-  -- the only use of `b/a < 0`: the fourth root of `-b/a` is defined
-  have hr : RootOK I (-(b * a⁻¹)) := RootOK.of_pos R (R.neg_pos _ hba)
+  -- the only use of `√(-b/a) ≠ 0`: the fourth root of `-b/a` is defined
+  have hr : RootOK I (-(b * a⁻¹)) := .of_ne R hr1 hr2
   obtain ⟨q, q0, -, -, -, hq, hn⟩ := R.quarters A hr.1 hr.2
   have hq1 := hn 1
   have hd := R.defined _ 4⁻¹ hr.1 hr.2

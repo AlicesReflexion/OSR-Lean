@@ -21,7 +21,7 @@ theorem listRule31_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Powe
   simp [listRule31, CondF, DefinedF, evalF, K.pow_two, K.pow_neg_one, Interp.withExt, Interp.complex,
     intValue?_two_complex] at hcs
   generalize hA : env "A" = A, hB : env "B" = B, ha : env "a" = a, hb : env "b" = b, hc : env "c" = c, hd : env "d" = d, he' : env "e" = e' at *
-  obtain ⟨-, -, -, -, -, A0, B0, d0, e0, a0, -, -, -⟩ := hcs
+  obtain ⟨-, -, -, -, A0, B0, d0, e0, a0, -, -, -⟩ := hcs
   filter_upwards [quartic_cuts (b := b) (c := c) A0 B0 a0 d0 e0 t] with s hs e he
   obtain ⟨h1, h2, h3, h4, h5⟩ := hs
   simp only [listRule31, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -66,7 +66,7 @@ theorem listRule31_v2fractional_complex : CRule.HoldsFX listRule31.heads listRul
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨hbc, -, hcd, -, hc, A0, B0, d0, e0, a0, -, c0, ⟨⟨-, u1⟩, u2⟩, ⟨-, u3⟩, u4⟩ := hcs
+  obtain ⟨hbc, -, hcd, hc, A0, B0, d0, e0, a0, -, c0, ⟨⟨-, u1⟩, u2⟩, ⟨-, u3⟩, u4⟩ := hcs
   have hBA := slit_of_sqrt_ne (u1.imp_right fun h => by rcases h with h | h <;> simp [h]) u2
   have hP := slit_of_sqrt_ne u3 u4
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]
@@ -130,7 +130,7 @@ theorem listRule32_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Powe
   simp [listRule32, CondF, DefinedF, evalF, K.pow_two, K.pow_neg_one, Interp.withExt, Interp.complex,
     intValue?_two_complex] at hcs
   generalize hA : env "A" = A, hB : env "B" = B, ha : env "a" = a, hc : env "c" = c, hd : env "d" = d, he' : env "e" = e' at *
-  obtain ⟨-, -, -, -, A0, B0, d0, e0, a0, -, -⟩ := hcs
+  obtain ⟨-, -, -, A0, B0, d0, e0, a0, -, -⟩ := hcs
   filter_upwards [quartic_cuts (b := 0) (c := c) A0 B0 a0 d0 e0 t] with s hs e he
   obtain ⟨h1, h2, h3, h4, h5⟩ := hs
   simp only [zero_mul, add_zero] at h1 h3 h5
@@ -176,7 +176,7 @@ theorem listRule32_v2fractional_complex : CRule.HoldsFX listRule32.heads listRul
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨-, hcd, -, hc, A0, B0, d0, e0, a0, c0, ⟨⟨-, u1⟩, u2⟩, ⟨-, u3⟩, u4⟩ := hcs
+  obtain ⟨-, hcd, hc, A0, B0, d0, e0, a0, c0, ⟨⟨-, u1⟩, u2⟩, ⟨-, u3⟩, u4⟩ := hcs
   have hBA := slit_of_sqrt_ne (u1.imp_right fun h => by rcases h with h | h <;> simp [h]) u2
   have hP := slit_of_sqrt_ne u3 u4
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]

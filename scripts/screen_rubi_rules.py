@@ -65,6 +65,8 @@ def parse(om):
     if k == "OMA":
         ap = om["applicant"]
         if ap["kind"] == "OMA":  # int(λx. H)(g)
+            if ap["applicant"]["name"] != "int":
+                raise ValueError(om)
             lam = ap["arguments"][0]
             return ("hole", parse(lam["object"]), parse(om["arguments"][0]))
         return ("op", ap["name"], [parse(a) for a in om["arguments"]])

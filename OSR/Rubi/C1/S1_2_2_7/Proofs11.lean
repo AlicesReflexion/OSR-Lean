@@ -21,7 +21,7 @@ theorem rule13_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
   simp [rule13, CondF, DefinedF, evalF, K.pow_two, K.pow_neg_one, Interp.withExt, Interp.complex,
     intValue?_two_complex] at hcs
   generalize hA : env "A" = A, hB : env "B" = B, ha : env "a" = a, hb : env "b" = b, hc : env "c" = c, hd : env "d" = d, he' : env "e" = e' at *
-  obtain ⟨-, -, -, -, -, A0, B0, d0, e0, a0, -, -, -⟩ := hcs
+  obtain ⟨-, -, -, -, A0, B0, d0, e0, a0, -, -, -⟩ := hcs
   filter_upwards [quartic_cuts (b := b) (c := c) A0 B0 a0 d0 e0 t] with s hs e he
   obtain ⟨h1, h2, h3, h4, h5⟩ := hs
   simp only [rule13, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -66,17 +66,9 @@ theorem rule13_v2fractional_complex : CRule.HoldsFX rule13.heads rule13 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨hcd, -, hc, ⟨-, u1, u2⟩, ⟨-, u3, u4⟩, A0, B0, d0, e0, a0, -, c0, hbA⟩ := hcs
-  have hBA : B * A⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := B * A⁻¹)
-      (by simp only [Complex.mul_im, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
-  have hP : -b + c * d * e⁻¹ + a * e * d⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := -b + c * d * e⁻¹ + a * e * d⁻¹)
-      (by simp only [Complex.add_im, Complex.neg_im, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.add_re, Complex.neg_re, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
+  obtain ⟨hcd, hc, ⟨⟨-, u1⟩, u2⟩, ⟨⟨-, u3⟩, u4⟩, A0, B0, d0, e0, a0, -, c0, hbA⟩ := hcs
+  have hBA := slit_of_sqrt_ne (u1.imp_right fun h => by rcases h with h | h <;> simp [h]) u2
+  have hP := slit_of_sqrt_ne u3 u4
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]
   have qP := complexSqrt_ne_zero hP
   have qB := complexSqrt_ne_zero hBA
@@ -131,7 +123,7 @@ theorem rule14_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
   simp [rule14, CondF, DefinedF, evalF, K.pow_two, K.pow_neg_one, Interp.withExt, Interp.complex,
     intValue?_two_complex] at hcs
   generalize hA : env "A" = A, hB : env "B" = B, ha : env "a" = a, hc : env "c" = c, hd : env "d" = d, he' : env "e" = e' at *
-  obtain ⟨-, -, -, -, -, A0, B0, d0, e0, a0, -⟩ := hcs
+  obtain ⟨-, -, -, -, A0, B0, d0, e0, a0, -⟩ := hcs
   filter_upwards [quartic_cuts (b := 0) (c := c) A0 B0 a0 d0 e0 t] with s hs e he
   obtain ⟨h1, h2, h3, h4, h5⟩ := hs
   simp only [zero_mul, add_zero] at h1 h3 h5
@@ -177,17 +169,9 @@ theorem rule14_v2fractional_complex : CRule.HoldsFX rule14.heads rule14 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨hcd, -, hc, ⟨-, u1, u2⟩, ⟨-, u3, u4⟩, A0, B0, d0, e0, a0, c0⟩ := hcs
-  have hBA : B * A⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := B * A⁻¹)
-      (by simp only [Complex.mul_im, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
-  have hP : c * d * e⁻¹ + a * e * d⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := c * d * e⁻¹ + a * e * d⁻¹)
-      (by simp only [Complex.add_im, Complex.neg_im, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.add_re, Complex.neg_re, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
+  obtain ⟨hcd, hc, ⟨⟨-, u1⟩, u2⟩, ⟨⟨-, u3⟩, u4⟩, A0, B0, d0, e0, a0, c0⟩ := hcs
+  have hBA := slit_of_sqrt_ne (u1.imp_right fun h => by rcases h with h | h <;> simp [h]) u2
+  have hP := slit_of_sqrt_ne u3 u4
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]
   have qP := complexSqrt_ne_zero hP
   have qB := complexSqrt_ne_zero hBA
@@ -242,7 +226,7 @@ theorem rule15_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
   simp [rule15, CondF, DefinedF, evalF, K.pow_two, K.pow_neg_one, Interp.withExt, Interp.complex,
     intValue?_two_complex] at hcs
   generalize hA : env "A" = A, hB : env "B" = B, ha : env "a" = a, hb : env "b" = b, hc : env "c" = c, hd : env "d" = d, he' : env "e" = e' at *
-  obtain ⟨-, -, -, -, -, A0, B0, d0, e0, a0, -, -, -⟩ := hcs
+  obtain ⟨-, -, -, -, A0, B0, d0, e0, a0, -, -, -⟩ := hcs
   filter_upwards [quartic_cuts (b := b) (c := c) A0 B0 a0 d0 e0 t] with s hs e he
   obtain ⟨h1, h2, h3, h4, h5⟩ := hs
   simp only [rule15, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -287,17 +271,9 @@ theorem rule15_v2fractional_complex : CRule.HoldsFX rule15.heads rule15 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨hcd, -, hc, ⟨-, u1, u2⟩, ⟨-, u3, u4⟩, A0, B0, d0, e0, a0, -, c0, hbA⟩ := hcs
-  have hBA : B * A⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := B * A⁻¹)
-      (by simp only [Complex.mul_im, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
-  have hP : b + -(c * d * e⁻¹) + -(a * e * d⁻¹) ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := b + -(c * d * e⁻¹) + -(a * e * d⁻¹))
-      (by simp only [Complex.add_im, Complex.neg_im, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.add_re, Complex.neg_re, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
+  obtain ⟨hcd, hc, ⟨⟨-, u1⟩, u2⟩, ⟨⟨-, u3⟩, u4⟩, A0, B0, d0, e0, a0, -, c0, hbA⟩ := hcs
+  have hBA := slit_of_sqrt_ne (u1.imp_right fun h => by rcases h with h | h <;> simp [h]) u2
+  have hP := slit_of_sqrt_ne u3 u4
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]
   have qP := complexSqrt_ne_zero hP
   have qB := complexSqrt_ne_zero hBA
@@ -353,7 +329,7 @@ theorem rule16_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
   simp [rule16, CondF, DefinedF, evalF, K.pow_two, K.pow_neg_one, Interp.withExt, Interp.complex,
     intValue?_two_complex] at hcs
   generalize hA : env "A" = A, hB : env "B" = B, ha : env "a" = a, hc : env "c" = c, hd : env "d" = d, he' : env "e" = e' at *
-  obtain ⟨-, -, -, -, -, A0, B0, d0, e0, a0, -⟩ := hcs
+  obtain ⟨-, -, -, -, A0, B0, d0, e0, a0, -⟩ := hcs
   filter_upwards [quartic_cuts (b := 0) (c := c) A0 B0 a0 d0 e0 t] with s hs e he
   obtain ⟨h1, h2, h3, h4, h5⟩ := hs
   simp only [zero_mul, add_zero] at h1 h3 h5
@@ -399,17 +375,9 @@ theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "A" = A, env "B" = B, env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨hcd, -, hc, ⟨-, u1, u2⟩, ⟨-, u3, u4⟩, A0, B0, d0, e0, a0, c0⟩ := hcs
-  have hBA : B * A⁻¹ ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := B * A⁻¹)
-      (by simp only [Complex.mul_im, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
-  have hP : -(c * d * e⁻¹) + -(a * e * d⁻¹) ∈ Complex.slitPlane := by
-    obtain ⟨r, r0, hr⟩ := exists_pos_of_lt (u := -(c * d * e⁻¹) + -(a * e * d⁻¹))
-      (by simp only [Complex.add_im, Complex.neg_im, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-      (by simp only [Complex.add_re, Complex.neg_re, Complex.mul_im, Complex.mul_re, Complex.inv_re, Complex.inv_im]; linarith)
-    exact hr ▸ ofReal_slit r0
+  obtain ⟨hcd, hc, ⟨⟨-, u1⟩, u2⟩, ⟨⟨-, u3⟩, u4⟩, A0, B0, d0, e0, a0, c0⟩ := hcs
+  have hBA := slit_of_sqrt_ne (u1.imp_right fun h => by rcases h with h | h <;> simp [h]) u2
+  have hP := slit_of_sqrt_ne u3 u4
   have sq : ∀ u : ℂ, FnC.sqrt u ^ 2 = u := fun u => by simp [FnC.sqrt]
   have qP := complexSqrt_ne_zero hP
   have qB := complexSqrt_ne_zero hBA

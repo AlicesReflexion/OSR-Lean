@@ -46,19 +46,13 @@ theorem rule43_v2fractional_real :
     rw [show C = fun v => c + d * v ^ 2 from funext fun v => (hC v).symm]
     exact ((((hasDerivAt_id' t).fun_pow 2).const_mul _).const_add _).congr_deriv (by simp; ring)
   simp only [hA, hC] at hF ⊢
-  obtain ⟨⟨-, hdc⟩, ⟨-, hba⟩, a0, b0, c0, d0⟩ := hcs
+  obtain ⟨hr, ha, a0, b0, c0, d0⟩ := hcs
+  have hdc : 0 < d * c⁻¹ := Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hr.2))
   obtain ⟨⟨h1, h2⟩, h3⟩ := hF
   have h : ∀ᶠ v in 𝓝 t, 0 < A v ∧ 0 < C v := h3.mono fun v hv => by
     have := ne_of_neg_one_real hv fun h => mul_ne_zero h.1 h.2
     exact ⟨pos_of_sqrt_ne (left_ne_zero_of_mul this), pos_of_sqrt_ne (right_ne_zero_of_mul this)⟩
   obtain ⟨pA, pC⟩ := h.self_of_nhds
-  have ha : 0 < a := by
-    by_contra hn
-    have ha : a < 0 := lt_of_le_of_ne (not_lt.1 hn) a0
-    have hb : b < 0 := by
-      have := mul_neg_of_pos_of_neg hba ha
-      rwa [inv_mul_cancel_right₀ a0] at this
-    have := hA t; nlinarith [sq_nonneg t]
   have hc : 0 < c := by
     by_contra hn
     have hc : c < 0 := lt_of_le_of_ne (not_lt.1 hn) c0
@@ -713,8 +707,8 @@ theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex
     have hdc : (Interp.complex.withExt E).rootDefined (env "d" * (env "c")⁻¹) 2 := by
       have := hcs (rule43.conditions[0]) (by simp [rule43])
       simp only [rule43, CondF, DefinedF, evalF, List.getElem_cons_zero, Int.cast_neg,
-        Int.cast_one, K.pow_neg_one, Int.cast_zero] at this
-      exact (R.pos _ this.2.2).1
+        Int.cast_one, K.pow_neg_one, Int.cast_zero, Int.cast_ofNat] at this
+      exact this.1.2.2
     set r := (Interp.complex.withExt E).root (env "d" * (env "c")⁻¹) 2 with hr
     have hr2 : r ^ 2 = env "d" * (env "c")⁻¹ := R.sq _ hdc
     have hr0 : r ≠ 0 := fun h => mul_ne_zero hd (inv_ne_zero hc) (by rw [← hr2, h]; ring)

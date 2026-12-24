@@ -247,6 +247,7 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.head ⟨"rubi1", "ExpIntegralE"⟩ (.args [(.int 1), (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "x"))])) (.pow (.var "x") (.int (-1)))))]
   independent := ["b"]
   conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.var "x"), (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "x"))]
   priority := 207913
   description := "RUBI 8.3 #11"
   provenance := migrated "rubi:8 Special functions/8.3 Exponential integral functions:11" "8 Special functions/8.3 Exponential integral functions.m#11"

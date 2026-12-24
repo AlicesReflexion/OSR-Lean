@@ -31,8 +31,7 @@ theorem rule39_holdsF [CompleteSpace 𝕜] (K : PowerCalc I P) (R : EllipticRoot
   simp [rule39, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom, K.pow_neg_one]
     at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨hc, ha, ⟨-, hk⟩, f0, b0, d0⟩ := hcs
-  have hk := hk.resolve_right (by simp [b0, d0])
+  obtain ⟨hc, ha, ⟨⟨-, Q1⟩, Q2⟩, f0, b0, d0⟩ := hcs
   obtain ⟨s1, ⟨x1, r1⟩, h0⟩ := hF
   have h0 : ∀ᶠ v in 𝓝 t, I.root (b * v) 2 * I.root (c + d * v) 2 ≠ 0 := h0.mono fun v hv => K.ne_of_closed_neg_one (by simpa using hv)
   have x2 : ∀ᶠ v in 𝓝 t, RootOK I (b * v) :=
@@ -47,10 +46,8 @@ theorem rule39_holdsF [CompleteSpace 𝕜] (K : PowerCalc I P) (R : EllipticRoot
     simpa using ((hasDerivAt_id' t).const_mul b)
   obtain ⟨A1, A0⟩ := RootOK.of_pos R ha
   obtain ⟨C1, C0⟩ := RootOK.of_pos R hc
-  obtain ⟨Q1, Q0⟩ := RootOK.of_pos R hk
   have A2 := R.root_ne A1 A0
   have C2 := R.root_ne C1 C0
-  have Q2 := R.root_ne Q1 Q0
   have C3 := R.sq _ C1
   have Q3 := R.sq _ Q1
   have q2 : ((I.root (-(b * d⁻¹)) 2)⁻¹ * (I.root (c) 2)⁻¹) ^ 2 = -(d * b⁻¹) * (c)⁻¹ := by
@@ -84,8 +81,7 @@ theorem listRule36_holdsF [CompleteSpace 𝕜] (K : PowerCalc I P) (R : Elliptic
   simp [listRule36, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, rd.val, rd.dom, K.pow_neg_one]
     at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨-, hc, ha, ⟨-, hk⟩, f0, b0, d0⟩ := hcs
-  have hk := hk.resolve_right (by simp [b0, d0])
+  obtain ⟨-, hc, ha, ⟨⟨-, Q1⟩, Q2⟩, f0, b0, d0⟩ := hcs
   obtain ⟨s1, ⟨x1, r1⟩, h0⟩ := hF
   have h0 : ∀ᶠ v in 𝓝 t, I.root (b * v) 2 * I.root (c + d * v) 2 ≠ 0 := h0.mono fun v hv => K.ne_of_closed_neg_one (by simpa using hv)
   have x2 : ∀ᶠ v in 𝓝 t, RootOK I (b * v) :=
@@ -100,10 +96,8 @@ theorem listRule36_holdsF [CompleteSpace 𝕜] (K : PowerCalc I P) (R : Elliptic
     simpa using ((hasDerivAt_id' t).const_mul b)
   obtain ⟨A1, A0⟩ := RootOK.of_pos R ha
   obtain ⟨C1, C0⟩ := RootOK.of_pos R hc
-  obtain ⟨Q1, Q0⟩ := RootOK.of_pos R hk
   have A2 := R.root_ne A1 A0
   have C2 := R.root_ne C1 C0
-  have Q2 := R.root_ne Q1 Q0
   have C3 := R.sq _ C1
   have Q3 := R.sq _ Q1
   have q2 : ((I.root (-(b * d⁻¹)) 2)⁻¹ * (I.root (c) 2)⁻¹) ^ 2 = -(d * b⁻¹) * (c)⁻¹ := by

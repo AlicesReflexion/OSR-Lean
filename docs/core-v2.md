@@ -135,7 +135,7 @@ built on Mathlib's `Polynomial` (unique over an infinite field, by
 | `PolynomialRemainder[P, Q, x]` | `bind …PolynomialRemainder …` | `(p % q).eval x`; same domain |
 | `Coeff[P, x, k]` | `bind …Coeff x [P] [k]` | `p.coeff k`; defined for a natural `k` |
 | `Expon[P, x]` | `bind …Expon x [P] []` | `p.natDegree` |
-| `Sum[t, {k, a, b}]` | `bind arith1#sum k [t] [a, b]` | the finite sum over the integers `a..b`; defined when `a`, `b` are integers and every term is defined |
+| `Sum[t, {k, a, b}]` | `bind arith1#sum k [t] [a, b]` | the finite sum over the integers `k` with `a ≤ k ≤ b`; defined when `a` is an integer, `b` a rational number, and every term is defined. Exported as `sum(integer_interval(a, b), λk. t)`, the form of the CDs `arith1` and `interval1` |
 | `EqQ[R, 0]` with `R` in `x` | `pred osr1#identity x [R, 0] []` | equal as functions |
 
 Proved in the prototype: Rubi 1.1.1.5 #3 (below) for every polynomial

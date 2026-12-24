@@ -44,18 +44,19 @@ theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨⟨-, h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, a0⟩ := hcs
-  obtain ⟨k, k0, hk⟩ := exists_pos_of_lt (u := -(d * c⁻¹)) (by simpa using by linarith)
-    (by simpa using by linarith)
+  obtain ⟨⟨⟨-, h1⟩, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, a0⟩ := hcs
+  obtain ⟨k, hk⟩ : ∃ k, -(d * c⁻¹) = k := ⟨_, rfl⟩
+  have k0 : k ∈ Complex.slitPlane := hk ▸ slit_of_sqrt_ne
+    (h1.imp_right fun h => by rcases h with rfl | rfl <;> simp) h2
+  have k1 : k ≠ 0 := Complex.slitPlane_ne_zero k0
   obtain ⟨C, C0, rfl⟩ := exists_pos_of_lt h3 h4
   obtain ⟨D, D0, rfl⟩ := exists_pos_of_lt h5 h6
   have C1 : (C : ℂ) ≠ 0 := by exact_mod_cast C0.ne'
   have D1 : (D : ℂ) ≠ 0 := by exact_mod_cast D0.ne'
-  have k1 : (k : ℂ) ≠ 0 := by exact_mod_cast k0.ne'
   obtain rfl : d = -(k * C) := by rw [← hk]; field_simp
   rw [show -(-(k * C : ℂ) * (C : ℂ)⁻¹) = k by field_simp] at *
   have q2 : FnC.sqrt (k : ℂ) ^ 2 = k := by simp [FnC.sqrt]
-  have q0 := complexSqrt_ne_zero (ofReal_slit k0)
+  have q0 := complexSqrt_ne_zero k0
   obtain ⟨⟨g1, g2⟩, g3⟩ := hF
   have e1 : ∀ v : ℂ, C + -(k * C) * v ^ 2 = C * (1 - (FnC.sqrt k * v) ^ 2) := fun v => by
     rw [mul_pow, q2]; ring
@@ -81,8 +82,8 @@ theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex
   have c1 := complexSqrt_ne_zero (ofReal_slit C0)
   have c2 := complexSqrt_ne_zero (ofReal_slit D0)
   have d1 : -(k * C : ℂ) ≠ 0 := neg_ne_zero.2 (mul_ne_zero k1 C1)
-  refine ⟨⟨⟨⟨⟨.inl (ofReal_slit C0), .inl (ofReal_slit D0)⟩, .inl C1, .inl (ofReal_slit k0)⟩,
-      .inl ⟨⟨⟨a0, c1⟩, c2⟩, q0⟩⟩, ⟨.inl ⟨a0, d1⟩, ⟨⟨.inl C1, .inl (ofReal_slit k0)⟩, hs.mono fun v h => h.1⟩,
+  refine ⟨⟨⟨⟨⟨.inl (ofReal_slit C0), .inl (ofReal_slit D0)⟩, .inl C1, .inl k0⟩,
+      .inl ⟨⟨⟨a0, c1⟩, c2⟩, q0⟩⟩, ⟨.inl ⟨a0, d1⟩, ⟨⟨.inl C1, .inl k0⟩, hs.mono fun v h => h.1⟩,
       .inl ⟨d1, D1⟩⟩, p1⟩, (p2.const_mul _).congr_deriv ?_⟩
   have h0 := h.self_of_nhds
   have s0 := hs.self_of_nhds
@@ -148,13 +149,15 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨⟨-, h1, h2⟩, c0, d0, a0, b0, e0, f0⟩ := hcs
-  obtain ⟨k, k0, hk⟩ := exists_pos_of_lt (u := d * c⁻¹) (by simpa using h1) (by simpa using h2)
-  have k1 : (k : ℂ) ≠ 0 := by exact_mod_cast k0.ne'
+  obtain ⟨⟨⟨-, h1⟩, h2⟩, c0, d0, a0, b0, e0, f0⟩ := hcs
+  obtain ⟨k, hk⟩ : ∃ k, d * c⁻¹ = k := ⟨_, rfl⟩
+  have k0 : k ∈ Complex.slitPlane := hk ▸ slit_of_sqrt_ne
+    (h1.imp_right fun h => by rcases h with rfl | rfl <;> simp) h2
+  have k1 : k ≠ 0 := Complex.slitPlane_ne_zero k0
   obtain rfl : d = k * c := by rw [← hk]; field_simp
   rw [hk] at *
   have q2 : FnC.sqrt (k : ℂ) ^ 2 = k := by simp [FnC.sqrt]
-  have q0 := complexSqrt_ne_zero (ofReal_slit k0)
+  have q0 := complexSqrt_ne_zero k0
   obtain ⟨g1, g2, g3⟩ := hF
   obtain ⟨g4, g5, g6⟩ := hC
   have hw : HasDerivAt (fun v => FnC.sqrt (k : ℂ) * v) (FnC.sqrt k) t := by
@@ -191,10 +194,10 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
   have r1 := complexSqrt_ne_zero p3
   have r2 := complexSqrt_ne_zero s2
   refine ⟨?_, (const_factor ?_ ((hP.and hQ).mono fun v hv => hK v hv.1 hv.2) ?_ p2).congr_deriv ?_⟩
-  · refine ⟨⟨hQ.mono fun _ h => .inl h, ⟨⟨⟨.inl c0, .inl (ofReal_slit k0)⟩, hP.mono fun _ h => .inl h⟩,
+  · refine ⟨⟨hQ.mono fun _ h => .inl h, ⟨⟨⟨.inl c0, .inl k0⟩, hP.mono fun _ h => .inl h⟩,
       hP.mono fun _ h => .inl ⟨e0, Complex.slitPlane_ne_zero h⟩, hs.mono fun _ h => .inl h.2.1⟩,
       (hP.and hs).mono fun v hv => .inl ⟨⟨⟨⟨a0, e0⟩, q0⟩, complexSqrt_ne_zero hv.1⟩,
-        complexSqrt_ne_zero hv.2.2.1⟩⟩, ⟨.inl ⟨a0, d0⟩, ⟨⟨.inl c0, .inl (ofReal_slit k0)⟩, ?_, ?_⟩,
+        complexSqrt_ne_zero hv.2.2.1⟩⟩, ⟨.inl ⟨a0, d0⟩, ⟨⟨.inl c0, .inl k0⟩, ?_, ?_⟩,
         .inl ⟨d0, e0⟩⟩, p1⟩
     · refine hs.mono fun v hv h => Complex.slitPlane_ne_zero hv.1 ?_
       rw [h]; simp
