@@ -427,8 +427,9 @@ section
 open OSR OSR.Calculus Filter Topology
 
 /-- The real rule fails at a=3, b=1, c=1 and x=-1. -/
-theorem rule19_counterexample_real : ¬ rule19.Holds .real := by
-  show ¬ AntiderivHoldsUnder Interp.real "x" rule19.conditions rule19.body rule19.result
+theorem rule19_v2_counterexample_real : ¬ CRule.HoldsX rule19.heads rule19 .real := by
+  refine fun h => (?_ : ¬ AntiderivHoldsUnder Interp.real "x" rule19.conditions rule19.body rule19.result)
+    (h.2 Ext.none (by simp [Ext.Admits, rule19.heads]))
   let env : String → ℝ := fun s => if s = "a" then 3 else if s = "b" then 1 else if s = "c" then 1 else 0
   refine not_antiderivHoldsUnder env (-1) ?_ ?_ ?_
   · intro c hc
