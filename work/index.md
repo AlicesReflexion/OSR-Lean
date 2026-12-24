@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `9ce1fc3e`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `daf0f74b`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -149,13 +149,12 @@ Generated from the status at `9ce1fc3e`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_2_1.Proofs3](units/C1.S1_2_2_1.Proofs3.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
 | [C1.S1_2_2_1.Proofs4](units/C1.S1_2_2_1.Proofs4.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 8 | 0 / 0 / 8 | open |
 | [C1.S1_2_2_1.Proofs5](units/C1.S1_2_2_1.Proofs5.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 3 | 0 / 1 / 2 | open |
-| [C1.S1_2_2_1.ProofsLocallyConstantFactor](units/C1.S1_2_2_1.ProofsLocallyConstantFactor.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 6 | 4 / 2 / 0 | open |
 | [C1.S1_2_2_2.Proofs1](units/C1.S1_2_2_2.Proofs1.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 2 | 1 / 1 / 0 | open |
 | [C1.S1_2_2_2.Proofs2](units/C1.S1_2_2_2.Proofs2.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
 | [C1.S1_2_2_2.Proofs5](units/C1.S1_2_2_2.Proofs5.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_2.Proofs6](units/C1.S1_2_2_2.Proofs6.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_2.Proofs7](units/C1.S1_2_2_2.Proofs7.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_2_2_2.ProofsLocallyConstantFactor](units/C1.S1_2_2_2.ProofsLocallyConstantFactor.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 4 | 1 / 1 / 2 | open |
+| [C1.S1_2_2_2.ProofsLocallyConstantFactor](units/C1.S1_2_2_2.ProofsLocallyConstantFactor.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 3 | 1 / 0 / 2 | open |
 | [C1.S1_2_2_3.Proofs1](units/C1.S1_2_2_3.Proofs1.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
 | [C1.S1_2_2_3.Proofs11](units/C1.S1_2_2_3.Proofs11.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_3.Proofs2](units/C1.S1_2_2_3.Proofs2.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
@@ -165,25 +164,21 @@ Generated from the status at `9ce1fc3e`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_2_3.Proofs6](units/C1.S1_2_2_3.Proofs6.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
 | [C1.S1_2_2_3.Proofs7](units/C1.S1_2_2_3.Proofs7.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 5 | 0 / 2 / 3 | open |
 | [C1.S1_2_2_3.Proofs8](units/C1.S1_2_2_3.Proofs8.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 0 / 7 | open |
-| [C1.S1_2_2_3.ProofsLocallyConstantFactor](units/C1.S1_2_2_3.ProofsLocallyConstantFactor.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 6 | 1 / 5 / 0 | open |
+| [C1.S1_2_2_3.ProofsLocallyConstantFactor](units/C1.S1_2_2_3.ProofsLocallyConstantFactor.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_2_4.Proofs1](units/C1.S1_2_2_4.Proofs1.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_2_4.Proofs2](units/C1.S1_2_2_4.Proofs2.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_4.Proofs5](units/C1.S1_2_2_4.Proofs5.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_2_4.Proofs7](units/C1.S1_2_2_4.Proofs7.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 0 / 7 | open |
 | [C1.S1_2_2_4.Proofs8](units/C1.S1_2_2_4.Proofs8.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_4.ProofsLocallyConstantFactor](units/C1.S1_2_2_4.ProofsLocallyConstantFactor.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 5 | 2 / 3 / 0 | open |
 | [C1.S1_2_2_5.Proofs2](units/C1.S1_2_2_5.Proofs2.md) | 1.2.2.5 P(x) (a+b x^2+c x^4)^p | 6 | 0 / 1 / 5 | open |
-| [C1.S1_2_2_5.ProofsLocallyConstantFactor](units/C1.S1_2_2_5.ProofsLocallyConstantFactor.md) | 1.2.2.5 P(x) (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
 | [C1.S1_2_2_6.Proofs2](units/C1.S1_2_2_6.Proofs2.md) | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 5 | 0 / 2 / 3 | open |
 | [C1.S1_2_2_6.Proofs3](units/C1.S1_2_2_6.Proofs3.md) | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
-| [C1.S1_2_2_6.ProofsLocallyConstantFactor](units/C1.S1_2_2_6.ProofsLocallyConstantFactor.md) | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
 | [C1.S1_2_2_7.Proofs1](units/C1.S1_2_2_7.Proofs1.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_2_7.Proofs11](units/C1.S1_2_2_7.Proofs11.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_7.Proofs3](units/C1.S1_2_2_7.Proofs3.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 1 / 1 / 0 | open |
 | [C1.S1_2_2_7.Proofs5](units/C1.S1_2_2_7.Proofs5.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 4 | 0 / 0 / 4 | open |
 | [C1.S1_2_2_7.Proofs6](units/C1.S1_2_2_7.Proofs6.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 17 | 0 / 2 / 15 | open |
 | [C1.S1_2_2_7.Proofs7](units/C1.S1_2_2_7.Proofs7.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 9 | 0 / 0 / 9 | open |
-| [C1.S1_2_2_7.ProofsLocallyConstantFactor](units/C1.S1_2_2_7.ProofsLocallyConstantFactor.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 6 | 0 / 6 / 0 | open |
 | [C1.S1_2_2_8.Proofs](units/C1.S1_2_2_8.Proofs.md) | 1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_8.Proofs2](units/C1.S1_2_2_8.Proofs2.md) | 1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p | 4 | 0 / 0 / 4 | open |
 | [C1.S1_2_3_1.ProofsLocallyConstantFactor](units/C1.S1_2_3_1.ProofsLocallyConstantFactor.md) | 1.2.3.1 (a+b x^n+c x^(2 n))^p | 3 | 1 / 1 / 1 | open |

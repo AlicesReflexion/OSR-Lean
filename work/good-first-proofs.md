@@ -865,23 +865,6 @@ conditions: {FreeQ[{b, c, d, e}, x], NeQ[Add[Multiply[c, d], Multiply[-1, b, e]]
 result:     Star[Multiply[Sqrt[x], Sqrt[Add[b, Multiply[c, x]]], Power[Sqrt[Add[Multiply[b, x], Multiply[c, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, x]], m], Power[Multiply[Sqrt[x], Sqrt[Add[b, Multiply[c, x]]]], -1]], x]]
 ```
 
-## [C1.S1_2_2_3.ProofsLocallyConstantFactor](units/C1.S1_2_2_3.ProofsLocallyConstantFactor.md)
-
-### 1.2.2.3 #5 `listRule5` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `listRule5_v2_real`, `listRule5_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (p, q): fully proved only with a `_v2fractional_` proof.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.2.2.3 #5, `OSR.Rubi.S1_2_2_3.listRule5_v2fractional_complex` in `OSR.Rubi.C1.S1_2_2_3.ProofsLocallyConstantFactor` (similarity 1.0).
-- Finding: branch cut over C: stated where d + e x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.
-
-```
-pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Power[Add[a_, Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]], p_]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e, p, q}, x], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}
-result:     Multiply[Power[Add[a, Multiply[b, Power[x, 2]], Multiply[c, Power[x, 4]]], p], Power[Power[Add[d, Multiply[e, Power[x, 2]]], Multiply[2, p]], -1], Int[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[2, p]]], x]]
-```
-
 ## [C1.S1_4_1.ProofsLocallyConstantFactor](units/C1.S1_4_1.ProofsLocallyConstantFactor.md)
 
 ### 1.4.1 #49 `rule49_normalized` (easy)
@@ -982,4 +965,21 @@ result:     Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x,
 pattern:    Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, n.]]], q.], Power[Add[a_, Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, n2.]]], p_]], x_symbol]
 conditions: {FreeQ[{a, b, c, d, e, n, p, q}, x], EqQ[n2, Multiply[2, n]], EqQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], Not[IntegerQ[p]], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}
 result:     Multiply[Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p], Power[Power[Add[d, Multiply[e, Power[x, n]]], Multiply[2, p]], -1], Int[Power[Add[d, Multiply[e, Power[x, n]]], Add[q, Multiply[2, p]]], x]]
+```
+
+## [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md)
+
+### 1.4.1 #40 `rule40` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule40_v2_real`, `rule40_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: symbolic exponent (m, n): fully proved only with a `_v2fractional_` proof.
+- Result has 1 residual integral(s).
+- Closest proved rule: 1.4.1 #39, `OSR.Rubi.S1_4_1.rule39_fractional_real` in `OSR.Rubi.C1.S1_4_1.Proofs2` (similarity 0.8).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
+
+```
+pattern:    Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]
+conditions: {FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}
+result:     Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]
 ```
