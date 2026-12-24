@@ -3,7 +3,7 @@ module
 public import OSR.HeadSemantics
 public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.IntegerPowerProducts
+public import OSR.Toolkit.PowersOfSquares
 public import OSR.Toolkit.InverseTangentValues
 public import OSR.Toolkit.MathlibImports
 
