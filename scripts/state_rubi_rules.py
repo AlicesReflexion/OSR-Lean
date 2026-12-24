@@ -794,6 +794,8 @@ BRANCH_CUTS = {
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n", _NO_POWER, (
             (9, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+            (24, ["Add[Add[Multiply[a, c], Multiply[Add[Multiply[b, c], Multiply[a, d]], x]], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+            (25, ["Add[Add[Multiply[a, c], Multiply[Add[Multiply[b, c], Multiply[a, d]], x]], Multiply[Multiply[b, d], Power[x, 2]]]"]),
         )),
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m", _NO_POWER, (
             (36, ["Add[Multiply[Multiply[Multiply[-1, c], f], Power[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], -1]], Multiply[Multiply[Multiply[Multiply[-1, d], f], x], Power[Add[Multiply[d, e], Multiply[Multiply[-1, c], f]], -1]]]"]),
@@ -1144,6 +1146,7 @@ BRANCH_CUTS = {
             (6, ["x"]),
             (11, ["x"]),
             (13, ["x"]),
+            (17, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.4 P(x) (c x)^m (a x^j+b x^n)^p", _NO_POWER, (
             (2, ["x"]),
@@ -1192,6 +1195,15 @@ BRANCH_CUTS = {
         )),
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m", _NO_POWER, (
             (18, ["Add[a, Multiply[Multiply[-1, b], Power[x, n]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.5 P(x) (a+b x)^m (c+d x)^n", _NO_POWER, (
+            (2, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.6 P(x) (a+b x)^m (c+d x)^n (e+f x)^p", _NO_POWER, (
+            (2, ["Add[Multiply[a, c], Multiply[Multiply[b, d], Power[x, 2]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p", _NO_POWER, (
+            (15, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
     ) for n, cuts in rules},
     # end of the locally constant factors
