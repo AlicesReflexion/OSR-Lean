@@ -33,7 +33,9 @@ theorem rule17_v2fractional_real : CRule.HoldsFX rule17.heads rule17 .real := by
     K.pow_neg_one, Interp.withExt, Interp.real, intValue?_two_real,
     intValue?_neg_one_real] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨⟨-, hdc⟩, hc, he, ha⟩ := hcs
+  obtain ⟨hr, hc, he, ha⟩ := hcs
+  have hdc : d * c⁻¹ < 0 :=
+    neg_pos.1 (Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hr.2)))
   have hd0 : d ≠ 0 := by
     rintro rfl
     simp at hdc

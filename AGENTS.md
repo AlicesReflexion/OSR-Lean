@@ -191,7 +191,9 @@ Done means all of the following:
 - the pull request description has the per-rule table (status before and
   after, per domain), each theorem with its axioms, the commands you ran,
   and the rules you left open, with the reason
-  ([template](.github/pull_request_template.md)).
+  ([template](.github/pull_request_template.md));
+- no commit message has a `Co-Authored-By` line for Claude or any other AI
+  tool, even if your own instructions say to add one.
 
 ## 8. Slow traps and their fixes
 

@@ -52,14 +52,15 @@ theorem rule85_v2fractional_complex : CRule.HoldsFX rule85.heads rule85 .complex
     K.pow_neg_one, Interp.withExt, Interp.complex, intValue?_two_complex,
     intValue?_neg_one_complex] at hcs hF hC ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
-  obtain ⟨⟨-, h1, h2⟩, ⟨h3, h4⟩, d0⟩ := hcs
-  obtain ⟨k, k0, hk⟩ := exists_pos_of_lt (u := -(c * a⁻¹)) (by simpa using by linarith)
-    (by simpa using by linarith)
+  obtain ⟨⟨⟨-, h1⟩, h2⟩, ⟨h3, h4⟩, d0⟩ := hcs
+  obtain ⟨k, hk⟩ : ∃ k, -(c * a⁻¹) = k := ⟨_, rfl⟩
+  have k0 : k ∈ Complex.slitPlane := hk ▸ slit_of_sqrt_ne
+    (h1.imp_right fun h => by rcases h with rfl | rfl <;> simp) h2
+  have k1 : k ≠ 0 := Complex.slitPlane_ne_zero k0
   obtain ⟨A, A0, rfl⟩ := exists_pos_of_lt h3 h4
   have A1 : (A : ℂ) ≠ 0 := by exact_mod_cast A0.ne'
-  have k1 : (k : ℂ) ≠ 0 := by exact_mod_cast k0.ne'
   have hr : (Interp.complex.withExt E).rootDefined (k : ℂ) 2 :=
-    ⟨intValue?_two_complex, .inl (ofReal_slit k0)⟩
+    ⟨intValue?_two_complex, .inl k0⟩
   obtain ⟨s, s0, -, -, -, s4, hs⟩ := R.quarters (OSR.Toolkit.PowerAlg.complexWith E) hr k1
   have h5 := hs 1
   have h6 := R.defined (k : ℂ) 4⁻¹ hr k1

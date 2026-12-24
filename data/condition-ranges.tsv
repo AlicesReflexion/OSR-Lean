@@ -63,6 +63,7 @@ integration.rubi_8_9_r15	*	-	exact	exact	For all other parameters the result has
 integration.rubi_8_9_r16	all	NeQ[b, 0]; NeQ[Rt[Multiply[-1, c], 2], 0]	-	-	The last condition says that the root of the result has a value and is not 0; over ℝ this is RUBI's test on the sign of c.
 integration.rubi_8_9_r16	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_1_3_1_r29	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_1_1_3_1_r30	NegQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[-1, b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_3_1_r30	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_4_1_0_1_r22	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
 integration.rubi_4_1_0_1_r23	all	-	-	-	RUBI's tests only choose between rules. The proof over ℝ needs no condition, so the formula holds for all parameters.
@@ -382,6 +383,7 @@ integration.rubi_7_5_2_r6	*	-	exact	exact
 integration.rubi_8_9_r2	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_8_9_r2	*	-	exact	exact	
 integration.rubi_1_1_3_1_r8	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_1_1_3_1_r26	NegQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[-1, b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
 integration.rubi_1_1_3_1_r26	*	-	exact	sufficient	For all other parameters the result has no value.
 integration.rubi_1_1_3_3_r42	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[Add[a, Multiply[-1, b, c, Power[d, -1]]], 0]; NeQ[a, 0]	-	-	The formula also holds for b = 0.
 integration.rubi_1_1_3_3_r42	*	-	-	sufficient	Over ℝ see the variant with a > 0.
@@ -431,12 +433,12 @@ integration.rubi_1_1_3_3_r2	all	IntegerQ[p]; IntegerQ[q]	-	-	RUBI's tests only c
 integration.rubi_1_1_3_3_r2	*	-	sufficient	sufficient	The proof needs that p and q are integers. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
 integration.rubi_1_1_3_4_r10	all	IntegerQ[p]; IntegerQ[q]	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_3_4_r10	*	-	sufficient	sufficient	The proof needs that p and q are integers. Over ℝ the formula also holds for other values where the integrand is defined only for x > 0.
-integration.rubi_1_1_3_3_r41	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[a, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_1_1_3_3_r41	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
-integration.rubi_1_1_3_3_r46	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[a, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_1_1_3_3_r46	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
-integration.rubi_1_1_3_5_r17	all	GtQ[0, Multiply[d, Power[c, -1]]]; GtQ[c, 0]; GtQ[e, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_1_1_3_5_r17	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
+integration.rubi_1_1_3_3_r41	all	NeQ[Rt[Multiply[-1, d, Power[c, -1]], 2], 0]; GtQ[c, 0]; GtQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the condition says the same as d/c < 0. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_3_r41	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are left out.
+integration.rubi_1_1_3_3_r46	all	NeQ[Rt[Multiply[-1, d, Power[c, -1]], 2], 0]; GtQ[c, 0]; GtQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the condition says the same as d/c < 0. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_3_r46	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are left out.
+integration.rubi_1_1_3_5_r17	all	NeQ[Rt[Multiply[-1, d, Power[c, -1]], 2], 0]; GtQ[c, 0]; GtQ[e, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the condition says the same as d/c < 0. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_5_r17	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are left out.
 integration.rubi_1_1_2_14_r2	all	-	-	-	RUBI's tests only choose between rules.
 integration.rubi_1_1_2_14_r2	*	-	exact	exact	
 integration.rubi_1_1_3_8_r10	all	-	-	-	RUBI's tests only choose between rules.
@@ -758,8 +760,8 @@ integration.release4173_1_1_3_2_r97_nondegenerate	+	Or[Or[Or[IntegerQ[Multiply[n
 integration.release4173_1_1_3_2_r97_nondegenerate	*	-	exact	-	Lean proves both directions (theorem `rule97_nondegenerate_range`): if RUBI's conditions hold, the formula holds exactly for these parameters.
 integration.release4173_1_1_3_2_r97_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[0, a]]	can have no value	not examined	
 integration.release4173_1_1_3_2_r97_nondegenerate	added	Or[Or[Or[IntegerQ[Multiply[n, Power[2, -1]]], Not[IntegerQ[n]]], Or[Not[IntegerQ[m]], IntegerQ[p]]], GtQ[b, 0]]	can have no value	not examined	
-integration.rubi_1_2_2_3_r98	all	GtQ[0, Multiply[c, Power[a, -1]]]; GtQ[a, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi_1_2_2_3_r98	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are not real.
+integration.rubi_1_2_2_3_r98	all	NeQ[Rt[Multiply[-1, c, Power[a, -1]], 2], 0]; GtQ[a, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. Over ℝ the condition says the same as c/a < 0. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_2_2_3_r98	*	-	exact	sufficient	Over ℂ the formula also holds for some parameters that are left out.
 integration.rubi_7_2_4_r23	all	NeQ[Add[p, 1], 0]; EqQ[e1, Multiply[c, d1]]; EqQ[e2, Multiply[Multiply[-1, c], d2]]	-	-	RUBI's tests only choose between rules.
 integration.rubi_7_2_4_r23	*	-	exact	exact	
 integration.rubi_1_2_2_1_r6	all	NeQ[c, 0]; NeQ[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
@@ -1213,10 +1215,12 @@ integration.rubi_4_5_1_1_r14	*	-	-	sufficient	The samples found no failure insid
 integration.rubi_4_5_1_1_r18	+	NeQ[Rt[Add[a, b], 2], 0]	-	-	The result contains the root of a + b, so it must have a value.
 integration.rubi_4_5_1_1_r18	added	NeQ[Rt[Add[a, b], 2], 0]	has no value	has no value	
 integration.rubi_4_5_1_1_r18	*	-	-	exact	Without one of the conditions the result has no value: for a = 0, d = 0, or a^2 = b^2 it divides by 0, and for b = 0 it is EllipticPi at phi = pi/2 and m = 1.
+integration.rubi_1_2_2_7_r31	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
 integration.rubi_1_2_2_7_r31	+	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]; NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	The result contains both roots, so they must have a value.
 integration.rubi_1_2_2_7_r31	added	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	has no value	has no value	
 integration.rubi_1_2_2_7_r31	added	NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	has no value	has no value	
 integration.rubi_1_2_2_7_r31	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_2_2_7_r32	PosQ[Multiply[c, Power[a, -1]]]	-	-	-	RUBI's test only chooses between rules; the formula holds for both signs.
 integration.rubi_1_2_2_7_r32	+	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]; NeQ[Rt[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	The result contains both roots, so they must have a value.
 integration.rubi_1_2_2_7_r32	added	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	has no value	has no value	
 integration.rubi_1_2_2_7_r32	added	NeQ[Rt[Add[Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	has no value	has no value	
@@ -1683,6 +1687,7 @@ integration.rubi_7_1_5_r25	GtQ[d, 0]	-	-	-	RUBI's test only chooses between rule
 integration.rubi_8_8_r1	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
 integration.rubi_8_8_r6	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
 integration.rubi_8_8_r10	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
+integration.rubi_8_8_r12	NeQ[Add[Multiply[c, Add[Multiply[b, d], Multiply[-1, a, e]]], e], 0]	-	-	-	RUBI's test only chooses between rules: where it fails, 1 - a c - b c x is a multiple of d + e x, and RUBI uses rule #12 of the section. The derivative of this result is the same.
 integration.rubi_8_8_r14	GtQ[n, 0]	-	-	-	RUBI's test only makes sure that lowering n ends. The derivative of the polylogarithm is the same for every n.
 integration.rubi_1_1_2_8_r173	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
 integration.rubi_1_2_1_2_r90	all	Or[IntegerQ[m], Defined[Log[e]]]; NeQ[e, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant e out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent m is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
@@ -1726,3 +1731,20 @@ integration.rubi_2_3_r84	*	-	sufficient	sufficient
 integration.rubi_2_3_r85	+	Or[NeQ[Add[Multiply[Log[G], w1], Multiply[Multiply[-1, Log[F]], v1]], 0], Defined[Power[Add[a, Multiply[b, Multiply[Power[G, w0], Power[Power[F, v0], -1]]]], n]]]	-	-	If a + b G^w/F^v is a constant, it must not be a negative real number. Over ℝ this follows wherever the integrand has a value.
 integration.rubi_2_3_r85	added	Or[NeQ[Add[Multiply[Log[G], w1], Multiply[Multiply[-1, Log[F]], v1]], 0], Defined[Power[Add[a, Multiply[b, Multiply[Power[G, w0], Power[Power[F, v0], -1]]]], n]]]	has no value	can have no value	Over ℝ the integrand has no value there either: if the base is a constant, the integrand has the power n of that constant times a positive number.
 integration.rubi_2_3_r85	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_3_r40	PosQ[Multiply[d, Power[c, -1]]]	NeQ[Rt[Multiply[d, Power[c, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_3_r40	PosQ[Multiply[b, Power[a, -1]]]	Defined[Log[a]]	-	-	RUBI's test only chooses between rules. Over ℝ the condition is a > 0. It leaves out nothing that RUBI's test allows: for a < 0 and b < 0 the integrand has no real value. Over ℂ it is a ≠ 0.
+integration.rubi_1_1_3_3_r40	follows	Defined[Log[a]]	yes	yes	Over ℝ, RUBI's test b/a > 0 with a < 0 gives b < 0, and then a + b x² < 0 has no square root: the integrand has no value there. Every other instance has a > 0. Over ℂ the condition is a ≠ 0.
+integration.rubi_1_1_3_3_r40	*	-	sufficient	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_1_3_5_r19	PosQ[Multiply[d, Power[c, -1]]]	NeQ[Rt[Multiply[d, Power[c, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_5_r19	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_1_3_1_r55	GtQ[Multiply[a, Power[b, -1]], 0]	NeQ[Rt[Multiply[a, Power[b, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_1_r55	*	-	sufficient	sufficient	The samples found no failure inside the conditions.
+integration.rubi_1_1_3_2_r91	GtQ[Multiply[a, Power[b, -1]], 0]	NeQ[Rt[Multiply[a, Power[b, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.rubi_1_1_3_2_r91	*	-	sufficient	sufficient	The samples found no failure inside the conditions.
+integration.release4173_1_1_3_1_r24	NegQ[Multiply[b, Power[a, -1]]]	NeQ[Rt[Multiply[-1, b, Power[a, -1]], 2], 0]	-	-	Over ℝ the condition says the same as RUBI's test. Over ℂ it says that the root in the result has a value and is not 0.
+integration.release4173_1_1_3_1_r24	*	-	exact	sufficient	For all other parameters the result has no value.
+integration.rubi_5_1_3_r23	*	-	-	sufficient	The conditions d > 0 and g/e < 0 are needed in general: in samples over ℂ with another d or another g/e, the product of the powers and the power of the product differ on an open set of x.
+integration.rubi_5_1_3_r24	*	-	-	sufficient	The conditions d > 0 and g/e < 0 are needed in general: in samples over ℂ with another d or another g/e, the product of the powers and the power of the product differ on an open set of x.
+integration.rubi_5_1_4_r51	*	-	-	sufficient	The conditions d > 0 and g/e < 0 are needed in general: in samples over ℂ with another d or another g/e, the product of the powers and the power of the product differ on an open set of x.
+integration.rubi_5_1_4_r52	*	-	-	sufficient	The conditions d > 0 and g/e < 0 are needed in general: in samples over ℂ with another d or another g/e, the product of the powers and the power of the product differ on an open set of x.
+integration.rubi_9_1_r21	*	-	-	sufficient	The condition b/d > 0 is needed in general: in samples over ℂ with another b/d, the power of the product and the product of the powers differ on an open set of x.
