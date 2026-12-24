@@ -445,13 +445,8 @@ def rule2 : CRule where
   result := (.app2 .mul (.int (-1)) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .sin (.var "x"))) (.pow (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.var "e") (.app1 .cos (.var "x")))) (.int (-1)))))]
   substs := [("I1", (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))]
-  independent := ["a", "b", "c", "d", "e", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
+  independent := ["a", "b", "c", "n", "d", "e"]
+  conditions := [.ne (.var "c") (.int 0)]
   priority := 19602
   description := "RUBI 5.1.5 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:2" "5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m#2"
@@ -464,13 +459,8 @@ def rule1 : CRule where
   result := (.var "I1")
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .cos (.var "x"))) (.pow (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.var "e") (.app1 .sin (.var "x")))) (.int (-1)))))]
   substs := [("I1", (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))]
-  independent := ["a", "b", "c", "d", "e", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
+  independent := ["a", "b", "c", "n", "d", "e"]
+  conditions := [.ne (.var "c") (.int 0)]
   priority := 19663
   description := "RUBI 5.1.5 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:1" "5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n.m#1"

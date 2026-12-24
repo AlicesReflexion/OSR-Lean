@@ -524,20 +524,7 @@ def rule33 : CRule where
   independent := ["d", "e", "p", "f", "g", "q", "a", "b", "c", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2))) (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .nint (.var "p"),
-    .int (.app2 .mul (.int 2) (.var "q")),
-    .nint (.var "q"),
-    .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .int (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q")))]
   priority := 205924
   description := "RUBI 5.1.3 #25"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:25" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#25"
@@ -552,20 +539,7 @@ def rule34 : CRule where
   independent := ["d", "e", "p", "f", "g", "q", "a", "b", "c", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.var "d") (.var "g"))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "d") (.int 2))) (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .nint (.var "p"),
-    .int (.app2 .mul (.int 2) (.var "q")),
-    .nint (.var "q"),
-    .ge (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q"))) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .int (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.var "q")))]
   priority := 205925
   description := "RUBI 5.1.3 #26"
   provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n:26" "5 Inverse trig functions/5.1 Inverse sine/5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n.m#26"

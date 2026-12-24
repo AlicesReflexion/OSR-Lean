@@ -842,14 +842,9 @@ def rule5 : CRule where
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "d") (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app2 .mul (.app1 .cos (.var "x")) (.app1 .sin (.var "x"))) (.int (-1)))))]
   substs := [("I1", (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))]
-  independent := ["a", "b", "c", "d", "e", "n"]
+  independent := ["a", "b", "c", "n", "d", "e"]
   conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0)]
+    .ne (.var "c") (.int 0)]
   priority := 19088
   description := "RUBI 5.1.4 #5"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:5" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#5"

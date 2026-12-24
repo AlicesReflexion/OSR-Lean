@@ -18,7 +18,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem InvValues.complexWith (E : Ext ℂ) : InvValues (Interp.complex.withExt E) :=
+theorem _root_.OSR.FractionalPower.InvValues.complexWith (E : Ext ℂ) : InvValues (Interp.complex.withExt E) :=
   let V := InvValues.complex
   ⟨V.sin_arcsin, V.cos_arcsin, V.cos_arccos, V.sin_arccos, V.sinh_arcsinh, V.cosh_arcsinh, V.arctanh_ln⟩
 
@@ -76,7 +76,7 @@ structure ArcInv (I : Interp 𝕜) (f : Op1) (σ : 𝕜) (u : 𝕜 → 𝕜) (u'
   s_ne : s ≠ 0
   deriv : HasDerivAt (fun v => I.fn f (u v)⁻¹) (σ * (u' * (s * u t ^ 2)⁻¹)) t
 
-theorem InvCalc.arccos_inverse (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) (h' : u' ≠ 0)
+theorem _root_.OSR.FractionalPower.InvCalc.arccos_inverse (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) (h' : u' ≠ 0)
     (h0 : u t ≠ 0) (hN : ∀ᶠ v in 𝓝 t, I.fnDefined .arccos (u v)⁻¹) :
     ArcInv I .arccos 1 u u' (I.root (1 - (u t)⁻¹ ^ 2) 2) t := by
   have hd := hu.fun_inv h0
@@ -86,7 +86,7 @@ theorem InvCalc.arccos_inverse (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜
   rw [mul_inv]
   field_simp
 
-theorem InvCalc.arcsin_inverse (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) (h' : u' ≠ 0)
+theorem _root_.OSR.FractionalPower.InvCalc.arcsin_inverse (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) (h' : u' ≠ 0)
     (h0 : u t ≠ 0) (hN : ∀ᶠ v in 𝓝 t, I.fnDefined .arcsin (u v)⁻¹) :
     ArcInv I .arcsin (-1) u u' (I.root (1 - (u t)⁻¹ ^ 2) 2) t := by
   have hd := hu.fun_inv h0
@@ -96,7 +96,7 @@ theorem InvCalc.arcsin_inverse (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜
   field_simp
 
 /-- The functions at `y = arccos(1/u)`. -/
-theorem InvValues.sec_arccos (V : InvValues I) (F : FunCalc I) {u : 𝕜} (h0 : u ≠ 0)
+theorem _root_.OSR.FractionalPower.InvValues.sec_arccos (V : InvValues I) (F : FunCalc I) {u : 𝕜} (h0 : u ≠ 0)
     (h : I.fnDefined .arccos u⁻¹) :
     I.fnDefined .sec (I.fn .arccos u⁻¹) ∧ I.tanDefined (I.fn .arccos u⁻¹) ∧ I.fn .sec (I.fn .arccos u⁻¹) = u ∧
       I.tan (I.fn .arccos u⁻¹) = I.root (1 - u⁻¹ ^ 2) 2 * u := by
@@ -104,7 +104,7 @@ theorem InvValues.sec_arccos (V : InvValues I) (F : FunCalc I) {u : 𝕜} (h0 : 
   exact ⟨F.sec_of _ c0, F.tan_of _ c0, by rw [F.sec_eq, V.cos_arccos _ h, inv_inv],
     by rw [F.tan_eq, V.cos_arccos _ h, V.sin_arccos _ h, inv_inv]⟩
 
-theorem InvValues.csc_arcsin (V : InvValues I) (F : FunCalc I) {u : 𝕜} (h0 : u ≠ 0)
+theorem _root_.OSR.FractionalPower.InvValues.csc_arcsin (V : InvValues I) (F : FunCalc I) {u : 𝕜} (h0 : u ≠ 0)
     (h : I.fnDefined .arcsin u⁻¹) :
     I.fnDefined .csc (I.fn .arcsin u⁻¹) ∧ I.fnDefined .cot (I.fn .arcsin u⁻¹) ∧ I.fn .csc (I.fn .arcsin u⁻¹) = u ∧
       I.fn .cot (I.fn .arcsin u⁻¹) = I.root (1 - u⁻¹ ^ 2) 2 * u := by

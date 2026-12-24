@@ -1,42 +1,26 @@
 module
 
 public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Algebraic
 
 @[expose] public section
 noncomputable section
 
-/-! Integer powers of a product: moving a factor out of the power, and canceling it. -/
+/-! # Integer powers of products of squares -/
 
-namespace OSR.Rubi.S1_1_2_8
+namespace OSR.Toolkit
 
-section
-open OSR OSR.Calculus OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
-open Lean.Parser.Tactic
-local syntax "project" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| project [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-variable {K : Type} [NontriviallyNormedField K]
+variable {K : Type} [Field K]
 
-theorem extract (W Q L R : ℝ) (p q : ℤ) (fac : Q = L*R)
-    (dq : q<0 → L≠0) (dp : p<0 → Q≠0) :
-    (p+q<0 → L≠0) ∧ (p<0 → R≠0) ∧ W*L^q*Q^p=W*L^(p+q)*R^p := by
-  have parts (h : p<0) : L≠0 ∧ R≠0 := by
-    have hh := dp h
-    rw [fac] at hh
-    exact ⟨left_ne_zero_of_mul hh,right_ne_zero_of_mul hh⟩
-  obtain ⟨h,v⟩ := sumlaw L p q (fun k => (parts k).1) dq
-  refine ⟨h,fun k => (parts k).2,?_⟩
-  rw [fac,mul_zpow,v]
-  ring
+theorem zpow_sq_mul_sq (x y : K) (j : ℤ) : (x ^ 2 * y ^ 2) ^ j = (x ^ j) ^ 2 * (y ^ j) ^ 2 := by
+  rw [← mul_pow, ← mul_pow, ← mul_zpow, ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm j]
 
-theorem remove (W Q L R : ℝ) (p : ℤ) (hp : 0 < p) (den : L≠0) (fac : Q = L*R) :
-    W*Q^p*L⁻¹ = W*R*Q^(p-1) := by
-  obtain ⟨_,v⟩ := sumlaw Q (p-1) 1 (by omega) (by omega)
-  rw [sub_add_cancel,zpow_one] at v
-  calc W*Q^p*L⁻¹ = W*(Q^(p-1)*(L*R))*L⁻¹ := by rw [←fac];nth_rw 1 [v]
-       _ = W*R*Q^(p-1) := by field_simp
+theorem zpow_mul_sq_mul_sq (x y z : K) (j : ℤ) :
+    ((x * y) ^ 2 * z ^ 2) ^ j = (x ^ j * y ^ j) ^ 2 * (z ^ j) ^ 2 := by
+  rw [zpow_sq_mul_sq, mul_zpow]
 
-end
+theorem zpow_add_two_mul_add {z : K} (h : z ≠ 0) (k j : ℤ) (n : ℕ) :
+    z ^ (k + 2 * j + n) = z ^ k * (z ^ j) ^ 2 * z ^ n := by
+  rw [zpow_add₀ h, zpow_add₀ h, mul_comm 2 j, zpow_mul, zpow_natCast]
+  norm_cast
 
-end OSR.Rubi.S1_1_2_8
+end OSR.Toolkit

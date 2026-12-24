@@ -260,6 +260,9 @@ _JUMPS_ARCTAN_U = (" The condition on u has two solutions. The result jumps on t
                    "and on the cut of ln(u) for one of them; for the other one the arctangent is on its cut "
                    "there too (checked numerically at 12 random points each, not proved in Lean). So the exclusion "
                    "is necessary for general parameters.")
+_JUMPS_BY_PI = (" The arctangent, and with it the integrand, jumps there, so for general parameters no function has the "
+                "integrand as its derivative there, and the exclusion is necessary (an argument by hand, not proved "
+                "in Lean).")
 _W1 = "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]"
 _W2 = ("Multiply[2, c, Add[d, Multiply[e, x]], Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], "
        "Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
@@ -1233,7 +1236,19 @@ BRANCH_CUTS = {
        for n, f, w in ((9, "arctanh", "1 - z^2"), (10, "arctan", "1 + z^2"))},
     **{rule: ([], ["Multiply[Power[c, 2], Power[x, 2]]"],
               "the result contains √(c^2 x^2), which has no value where c^2 x^2 is a negative real number.", _NO_ROOT)
-       for rule in (f"rubi:{_551}:33", f"rubi:{_551}:34", f"rubi@{RELEASE}:{_551}.m:25", f"rubi@{RELEASE}:{_551}.m:26")},
+       for rule in (*(f"rubi:{_551}:{n}" for n in (21, 22, 31, 32, 33, 34)),
+                    *(f"rubi@{RELEASE}:{_551}.m:{n}" for n in (15, 16, 25, 26)))},
+    **{f"rubi:{_551}:{n}": ([], ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]"],
+                            "the result contains √(e + d/x^2), which has no value where e + d/x^2 is a negative real number.",
+                            _NO_ROOT) for n in (19, 20, 27, 28)},
+    **{f"rubi:{_534}:{n}": ([], ["Add[1, Multiply[Power[c, 2], Power[x, 2]]]"],
+                            "the result contains √(1 + c^2 x^2), which has no value where 1 + c^2 x^2 is a negative real number.",
+                            _NO_ROOT) for n in (21, 87)},
+    f"rubi:{_534}:25": ([], ["Add[1, Power[Multiply[c, x], 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI),
+    **{f"rubi:{path}:{n}": ([], [f"Add[1, Power[{w}, 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI) for path, n, w in (
+        (_534, 99, "Multiply[c, x]"), (_534, 101, "Power[Multiply[c, x], -1]"),
+        (_534, 102, "Power[Multiply[c, x], -1]"),
+        (f"{_5_3}5.3.6 Exponentials of inverse tangent", 62, "Power[Multiply[a, x], -1]"))},
     **{rule: ([], ["Multiply[-1, Power[c, 2], Power[x, 2]]"],
               "the result contains √(-c^2 x^2), which has no value where c x is a real number other than 0.",
               _NO_ROOT + " For real c and x this is everywhere, so over ℝ the formula as RUBI writes it has no value.")
@@ -3775,6 +3790,11 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                           if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 known = {n for c in free for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
+                # InverseFunctionFreeQ[u, x] and Not[MatchQ[u, form]] are tests of a function u of x.
+                known |= {n for c in si.parse_full_form(conditions)[1:]
+                          for c in [c[1] if c[0] == "Not" and c[1][0] == "MatchQ" else c]
+                          if c[0] in ("InverseFunctionFreeQ", "MatchQ")
+                          for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
                 conditions = ff(["List", *free])

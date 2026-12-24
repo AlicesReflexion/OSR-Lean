@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.IntegrationNum1.Provenance
@@ -267,9 +268,13 @@ def rule21 : CRule where
   independent := ["d", "e", "p", "a", "b", "c", "n"]
   conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 206546
   description := "RUBI 5.5.1 #19"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:19" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#19"
+
+/-- The heads `rule21` uses, with their registered meanings. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.5.1 #20 -/
 def rule22 : CRule where
@@ -282,9 +287,13 @@ def rule22 : CRule where
   independent := ["d", "e", "p", "a", "b", "c", "n"]
   conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 206547
   description := "RUBI 5.5.1 #20"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:20" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#20"
+
+/-- The heads `rule22` uses, with their registered meanings. -/
+noncomputable def rule22.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.5.1 #21 -/
 def rule23 : CRule where
@@ -296,9 +305,13 @@ def rule23 : CRule where
   independent := ["d", "e", "p", "a", "b", "c"]
   conditions := [.ne (.app2 .add (.var "p") (.int 1)) (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))]
   priority := 206548
   description := "RUBI 5.5.1 #21"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:21" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#21"
+
+/-- The heads `rule23` uses, with their registered meanings. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.5.1 #22 -/
 def rule24 : CRule where
@@ -310,9 +323,13 @@ def rule24 : CRule where
   independent := ["d", "e", "p", "a", "b", "c"]
   conditions := [.ne (.app2 .add (.var "p") (.int 1)) (.int 0),
     .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))]
   priority := 206549
   description := "RUBI 5.5.1 #22"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:22" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#22"
+
+/-- The heads `rule24` uses, with their registered meanings. -/
+noncomputable def rule24.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.5.1 #23 -/
 def rule27 : CRule where
@@ -352,7 +369,8 @@ def rule29 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
   conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
-    .ne (.var "d") (.int 0)]
+    .gt (.var "e") (.int 0),
+    .gt (.int 0) (.var "d")]
   priority := 206554
   description := "RUBI 5.5.1 #25"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:25" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#25"
@@ -367,7 +385,8 @@ def rule30 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
   conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
-    .ne (.var "d") (.int 0)]
+    .gt (.var "e") (.int 0),
+    .gt (.int 0) (.var "d")]
   priority := 206555
   description := "RUBI 5.5.1 #26"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:26" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#26"
@@ -383,9 +402,13 @@ def rule31 : CRule where
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
   conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 206556
   description := "RUBI 5.5.1 #27"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:27" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#27"
+
+/-- The heads `rule31` uses, with their registered meanings. -/
+noncomputable def rule31.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.5.1 #28 -/
 def rule32 : CRule where
@@ -398,9 +421,13 @@ def rule32 : CRule where
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
   conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 206557
   description := "RUBI 5.5.1 #28"
   provenance := migrated "rubi:5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n:28" "5 Inverse trig functions/5.5 Inverse secant/5.5.1 u (a+b arcsec(c x))^n.m#28"
+
+/-- The heads `rule32` uses, with their registered meanings. -/
+noncomputable def rule32.heads : List OSR.HeadSem := []
 
 /-- RUBI 5.5.1 #29 -/
 def rule35 : CRule where
