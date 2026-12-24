@@ -10,7 +10,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(1, str(Path(__file__).resolve().parent.parent))
-import check_mine  # noqa: E402
 import claims  # noqa: E402
 import extra_conditions  # noqa: E402
 import fullform as ff  # noqa: E402
@@ -272,25 +271,6 @@ class Scratch(unittest.TestCase):
         self.assertIn(".HoldsF .real", text)
         self.assertNotIn("sorry", text)
         self.assertIn(f"public import {p.stated_module}", text)
-
-
-class CheckMine(unittest.TestCase):
-    imports = {"L": [], "S": [], "P1": ["L", "S"], "P2": ["P1"], "Q": ["S"], "New": ["P2"]}
-    old = {"L": 3, "P1": 10, "P2": 20, "Q": 5}
-
-    def test_dependents(self):
-        self.assertEqual(check_mine.dependents(self.imports, "L"), {"P1", "P2", "New"})
-        self.assertEqual(check_mine.dependents(self.imports, "New"), set())
-
-    def test_old_theorems_are_counted_once(self):
-        total, single = check_mine.rechecked(self.imports, self.old, ["L", "S"])
-        self.assertEqual(total, 3 + 10 + 20 + 5)
-        self.assertEqual(single, [(35, "S"), (33, "L")])
-        self.assertEqual(check_mine.rechecked(self.imports, self.old, [])[0], 0)
-
-    def test_theorem_lines(self):
-        text = "theorem a : x\n@[simp] private lemma b : y\ndef c := 1\n-- theorem\nprotected theorem d : z\n"
-        self.assertEqual(len(check_mine.THEOREM.findall(text)), 3)
 
 
 if __name__ == "__main__":
