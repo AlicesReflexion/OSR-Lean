@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test the ranges of data/condition-ranges.tsv with numbers.
 
-    python3 scripts/check_ranges.py [RULE_ID ...] [--samples N]
+    python3 scripts/check_ranges.py [RULE_ID ...] [--samples N] [--digits N]
 
 For each rule and each domain, random small parameter values are drawn.  At a few points x where
 the integrand has a value, the derivative of the result, with the integrands in place of the
@@ -12,6 +12,8 @@ A condition is wrong if the formula fails although all conditions hold, and a ra
 the formula holds although a condition fails (and the integrand is not 0).  Both are printed with
 the values.  A sample counts as a failure only if it also fails with many more digits: a value that is
 small but not 0, such as a high power of a large base in a denominator, must not be read as 0.
+`--digits` sets their number, 120 by default.  Where exponentials get as large as 10^800, more are
+needed: the coefficient of an integral that remains is the difference of two such values.
 This is a test with samples, not a proof.  It needs mpmath.
 
 Too few points x can make an exact range look sufficient only, so a sample that seems to hold outside
@@ -49,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import fractions
 import pathlib
 import random
 import re
@@ -82,13 +85,14 @@ COMPLEX = [mp.mpc(p, q) for p in (-1, 0, 1, 2) for q in (-1, 1, 0.5)]
 MORE_POINTS = 32
 # A range claimed exact with fewer samples than this outside it is reported as hardly tested.
 FEW = 10
+DIGITS = 120
 
 
 @contextlib.contextmanager
 def many_digits():
     global TOL
     old = TOL
-    with mp.workdps(120):
+    with mp.workdps(DIGITS):
         TOL = mp.mpf(10) ** -80
         try:
             yield
@@ -236,6 +240,37 @@ def real_pi_domain(n, phi, m) -> bool:
             and not (far and near(n, 1)))
 
 
+def exp_integral_ei(z, D: Domain):
+    """ExpIntegralEi as OSR/Heads/ExpIntegralEi.lean defines it; over ℝ with log |z|."""
+    if abs(z) < TOL if D.real else not slit(z):
+        raise NoValue
+    return mp.euler + mp.log(abs(z) if D.real else z) + z * mp.hyp2f2(1, 1, 2, 2, z)
+
+
+def fraction_part(name: str, z):
+    """Numerator[z] or Denominator[z], which have a value only where z is rational.  The samples are
+    fractions with small denominators, so a value without one counts as irrational."""
+    if abs(mp.im(z)) > TOL:
+        raise NoValue
+    q = fractions.Fraction(mp.nstr(mp.re(z), 25)).limit_denominator(1000)
+    if not near(z, mp.mpf(q.numerator) / q.denominator):
+        raise NoValue
+    return mp.mpf(q.numerator if name == "Numerator" else q.denominator)
+
+
+def gamma(args: list, D: Domain):
+    """Gamma[a] and the upper incomplete Gamma[a, z] (OSR/Heads/Gamma.lean, IncompleteGamma.lean)."""
+    a = args[0]
+    if len(args) == 1:
+        if nonpos_int(a):
+            raise NoValue
+        return mp.gamma(a)
+    z = args[1]
+    if not (mp.re(z) > TOL if D.real else slit(z)) and not (is_int(a) and mp.re(a) > TOL):
+        raise NoValue
+    return mp.gammainc(a, z)
+
+
 def value(e, env, D: Domain):
     k = e[0]
     if k == "var":
@@ -284,6 +319,12 @@ def value(e, env, D: Domain):
         if name == "EllipticPi" and not real_pi_domain(*args):
             raise NoValue
         try:
+            if name == "ExpIntegralEi":
+                return exp_integral_ei(*args, D)
+            if name in ("Numerator", "Denominator"):
+                return fraction_part(name, *args)
+            if name == "Gamma":
+                return gamma(args, D)
             return HEADS[name](*args)
         except (TypeError, ValueError, mp.libmp.NoConvergence):  # some complex parameters, AppellF1 far from 0
             raise NotComputed from None
@@ -597,7 +638,12 @@ def main() -> int:
     ap.add_argument("rules", nargs="*")
     ap.add_argument("--samples", type=int, default=400)
     ap.add_argument("--no-self-test", action="store_true")
+    ap.add_argument("--digits", type=int, default=120, help="digits of the second evaluation, at least 120")
     a = ap.parse_args()
+    if a.digits < 120:
+        ap.error("--digits must be at least 120")
+    global DIGITS
+    DIGITS = a.digits
     layout = {c[0]: c for c in (l.rstrip("\n").split("\t") for l in (
         st.ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()) if len(c) > 4}
     lists = tuple(st.load_tsv_index(st.ROOT / "data" / f) for f in ("rubi-rules.tsv", "rubi-release-rules.tsv"))
