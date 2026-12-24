@@ -6,6 +6,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 
@@ -43,7 +44,7 @@ theorem rule7_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
       by
     rw [e0]
     field_simp
-    try ring
+    ring
   have b0 : b + a * (I.fn .cot (e + f * x)) ≠ 0 := fun h => a0 (by rw [e1, h, mul_zero])
   have b1 := L.pow.int_defined _ j b0
   have h4 := L.pow.defined_of_eq j hz (add_comm (j : 𝕜) p)

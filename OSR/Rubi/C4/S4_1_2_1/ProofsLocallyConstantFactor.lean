@@ -7,6 +7,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LocallyConstantTrigonometric
 public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -495,7 +496,7 @@ theorem rule103_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
   have l := product_slope n s0 a0 (z := d + c * (I.sin (e + f * x))) (by
       rw [L.fn.csc_eq]
       field_simp
-      try ring)
+      ring)
     (u' := (I.cos (e + f * x)) * f) (v' := d * (-((I.fn .csc (e + f * x)) * (I.fn .cot (e + f * x)))
       * f)) (z' := c * ((I.cos (e + f * x)) * f)) (by
       rw [L.fn.csc_eq, L.fn.cot_eq]
@@ -557,7 +558,7 @@ theorem rule104_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
   have l := product_slope n s0 a0 (z := d + c * (I.cos (e + f * x))) (by
       rw [L.fn.sec_eq]
       field_simp
-      try ring)
+      ring)
     (u' := -(I.sin (e + f * x)) * f) (v' := d * ((I.fn .sec (e + f * x)) * (I.tan (e + f * x)) * f))
       (z' := c * (-(I.sin (e + f * x)) * f)) (by
       rw [L.fn.sec_eq, L.fn.tan_eq]

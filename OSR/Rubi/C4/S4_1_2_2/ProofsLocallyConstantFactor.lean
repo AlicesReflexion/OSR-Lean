@@ -8,6 +8,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 
@@ -278,8 +279,7 @@ theorem rule76_source_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Po
   simp only [rule76_source, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule76_source] at hv ⊢
-      try grind,
+      slope_values [rule76_source] at hv ⊢,
       ((varies_sin ((env "e")) (b := (env "f")) (by simp_all) t).const_add (0)).congr fun v => by
       slope_values [rule76_source] <;>
       first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) |
@@ -379,8 +379,7 @@ theorem rule78_source_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (Po
   simp only [rule78_source, List.mem_cons, List.not_mem_nil, or_false] at he
   obtain rfl := he
   exact ⟨hF.mono fun v hv => by
-      slope_values [rule78_source] at hv ⊢
-      try grind,
+      slope_values [rule78_source] at hv ⊢,
       ((varies_cos ((env "e")) (b := (env "f")) (by simp_all) t).const_add (0)).congr fun v => by
       slope_values [rule78_source] <;>
       first | rfl | ring1 | (field_simp; ring1) | (field_simp; done) |

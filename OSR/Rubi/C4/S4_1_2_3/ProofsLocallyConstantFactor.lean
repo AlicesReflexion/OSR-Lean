@@ -6,6 +6,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 
@@ -41,7 +42,7 @@ theorem rule31_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       by
     rw [L.fn.csc_eq]
     field_simp
-    try ring
+    ring
   have b0 : b + a * (I.fn .csc (e + f * x)) ≠ 0 := fun h => a0 (by rw [e1, h, mul_zero])
   have b1 := L.pow.int_defined _ j b0
   have h4 := L.pow.defined_of_eq j hz (add_comm (j : 𝕜) p)
@@ -103,7 +104,7 @@ theorem rule37_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
       by
     rw [L.fn.csc_eq]
     field_simp
-    try ring
+    ring
   have b0 : d + c * (I.sin (e + f * x)) ≠ 0 := e1 ▸ mul_ne_zero s0 a0
   have b1 := L.pow.int_defined _ j b0
   have h4 := L.pow.defined_of_eq j hz (add_comm (j : 𝕜) p)
@@ -167,7 +168,7 @@ theorem rule38_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have l := product_slope m a0 n0 (z := b + a * (I.fn .csc (e + f * x))) (by
       rw [L.fn.csc_eq]
       field_simp
-      try ring)
+      ring)
     (u' := b * ((I.cos (e + f * x)) * f)) (v' := -((I.fn .csc (e + f * x)) *
       (I.fn .cot (e + f * x))) * f) (z' := a * (-((I.fn .csc (e + f * x)) * (I.fn .cot (e + f * x)))
       * f)) (by

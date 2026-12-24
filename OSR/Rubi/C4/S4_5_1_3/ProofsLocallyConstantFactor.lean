@@ -6,6 +6,7 @@ public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
 public import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 
@@ -46,7 +47,7 @@ theorem rule6_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
       by
     rw [L.fn.csc_eq]
     field_simp
-    try ring
+    ring
   have l := product_slope (m + -1 * (j : 𝕜)) s0 a0 eb
     (u' := (I.cos (e + f * x)) * f) (v' := b * (-((I.fn .csc (e + f * x)) * (I.fn .cot (e + f * x)))
       * f)) (z' := a * ((I.cos (e + f * x)) * f)) (by
