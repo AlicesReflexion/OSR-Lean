@@ -3771,6 +3771,7 @@ integration.rubi_5_3_6_r10	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_6_r10	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition.
 integration.rubi_5_3_6_r10	*	-	-	sufficient	
 integration.rubi_5_3_6_r30	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_6_r30	*	-	sufficient	sufficient	
 integration.rubi_5_3_6_r30	follows	Or[IntegerQ[p], Defined[Log[c]]]	yes	yes	Over ℂ, ln has a value at every number that is not 0. Over ℝ the integrand is (c (1 + a² x²))^p times other factors, and for a p that is not an integer it has a value only if c > 0.
 integration.rubi_5_3_6_r34	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r34	all	EqQ[Add[c, Multiply[-1, Power[a, 2], d]], 0]	-	-	RUBI's tests only choose between rules.
@@ -3782,8 +3783,10 @@ integration.rubi_5_3_6_r49	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_6_r49	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition.
 integration.rubi_5_3_6_r49	*	-	-	sufficient	
 integration.rubi_5_3_6_r52	all	Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_6_r52	*	-	sufficient	sufficient	
 integration.rubi_5_3_6_r52	follows	Or[IntegerQ[p], Defined[Log[c]]]	yes	yes	Over ℂ, ln has a value at every number that is not 0. Over ℝ RUBI's test c² + a² d² = 0 holds only if c = 0, and then d/(c x) in the result has no value.
 integration.rubi_5_3_6_r54	all	Or[IntegerQ[p], Defined[Log[c]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent: it holds for all c and d with this condition. The formula takes the constant c out of a power. Over ℝ it holds where that power of the constant has a value, too: the constant is positive, or the exponent p is an integer. Over ℂ every constant that is not 0 will do; there ln has a value.
+integration.rubi_5_3_6_r54	*	-	sufficient	sufficient	
 integration.rubi_5_3_6_r54	follows	Or[IntegerQ[p], Defined[Log[c]]]	yes	yes	Over ℂ, ln has a value at every number that is not 0. Over ℝ RUBI's test c² + a² d² = 0 holds only if c = 0, and then d/(c x) in the result has no value.
 integration.rubi_5_3_6_r63	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r63	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
