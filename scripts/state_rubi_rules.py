@@ -956,6 +956,8 @@ BRANCH_CUTS = {
         ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
             (5, ["Add[b, Multiply[Multiply[2, c], Power[x, n]]]"]),
             (7, ["x"]),
+            (13, ["x"]),
+            (14, ["x"]),
             (15, ["x"]),
             (17, ["x"]),
         )),
