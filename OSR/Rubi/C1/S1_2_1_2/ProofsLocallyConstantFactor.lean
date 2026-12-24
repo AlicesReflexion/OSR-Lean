@@ -301,11 +301,15 @@ theorem rule82_v2fractional_real : CRule.HoldsFX rule82.heads rule82 .real := by
   have k0 : ((4 * a * c) + ((-1) * b ^ 2)) * (c)⁻¹ ≠ 0 := by simp_all
   have kd : c ≠ 0 := fun h => k0 (by rw [h, inv_zero, mul_zero])
   have kn : ((4 * a * c) + ((-1) * b ^ 2)) ≠ 0 := fun h => k0 (by rw [h, zero_mul])
+  have kp : (((b) ^ 2 + ((((-1) * 4) * a) * c))) ≠ 0 := fun h => kn (by linear_combination -h)
   have e0 : ((a + (b * x)) + (c * (x) ^ 2)) = (((4 * a * c) + ((-1) * b ^ 2)) * (c)⁻¹) *
       (((((((-1) * a) * c) * (((b) ^ 2 + ((((-1) * 4) * a) * c)))⁻¹) +
       (((((-1) * b) * c) * x) * (((b) ^ 2 + ((((-1) * 4) * a) * c)))⁻¹)) +
       ((((-1) * (c) ^ 2) * (x) ^ 2) * (((b) ^ 2 + ((((-1) * 4) * a) * c)))⁻¹))) := by
-    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
+    rw [show ((4 * a * c) + ((-1) * b ^ 2)) = -(((b) ^ 2 + ((((-1) * 4) * a) * c))) by ring]
+    generalize hD : ((b) ^ 2 + ((((-1) * 4) * a) * c)) = D at *
+    field_simp
+    ring
   exact defined_of_mul_or (by grind) hk e0
 
 theorem rule82_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"

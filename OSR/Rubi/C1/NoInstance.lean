@@ -90,17 +90,6 @@ private theorem half_of_int {p : ℂ} {m k : ℤ} (h1 : -1 < p.re) (h2 : p.re < 
   push_cast at e
   linear_combination e / 2
 
-private theorem quotient_pos {a c : ℂ} (ha : ¬a = 0) (hc : ¬c = 0)
-    (h1 : c.re * (a.re / Complex.normSq a) < c.im * (-a.im / Complex.normSq a)) (h2 : a.im = 0 ∧ a.re < 0 ∨ 0 = a)
-    (h3 : (a.im = 0 ∧ 0 < a.re ∨ a = 0) ∨ c.im = 0 ∧ c.re < 0 ∨ 0 = c) : False := by
-  have a1 := h2.resolve_right fun h => ha h.symm
-  have c1 := (h3.resolve_left fun h => h.elim (fun h => by linarith [a1.2, h.2]) ha).resolve_right
-    fun h => hc h.symm
-  have hn : 0 < Complex.normSq a := Complex.normSq_pos.2 ha
-  rw [c1.1, zero_mul] at h1
-  have := mul_pos_of_neg_of_neg c1.2 (div_neg_of_neg_of_pos a1.2 hn)
-  linarith
-
 private theorem iv1 : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq _ _).2 (by simp)
 
 private theorem iv2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq _ _).2 (by simp)
@@ -134,16 +123,3 @@ theorem OSR.Rubi.S1_1_4_1.rule4_no_complex_instance :
     obtain ⟨-, ⟨hj, h1⟩, -, ⟨-, h2⟩, -, h3⟩ := hc
     rw [hj] at h3
     nlinarith [mul_pos h1 h2]
-
-theorem OSR.Rubi.S1_2_2_1.rule13_no_complex_instance :
-    OSR.Rubi.S1_2_2_1.rule13.NoComplexInstance [] := by
-  intro E _ env
-  constructor <;> intro hc
-  · simp [OSR.Rubi.S1_2_2_1.rule13, Cond.Holds, Defined, eval, intValue?_eq, iv1, iv2, Interp.complex,
-      Interp.withExt] at hc
-    obtain ⟨-, h1, h2, h3, -, -, ha, hc'⟩ := hc
-    exact quotient_pos ha hc' h1.2.2 h2 h3
-  · simp [OSR.Rubi.S1_2_2_1.rule13, CondF, DefinedF, evalF, intValue?_eq, Complex.cpow_neg_one, Interp.complex,
-      Interp.withExt, PowerExt.complexWith] at hc
-    obtain ⟨-, ⟨-, h1⟩, h2, h3, -, -, ha, hc'⟩ := hc
-    exact quotient_pos ha hc' h1.2 h2 h3
