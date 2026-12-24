@@ -532,6 +532,18 @@ def _pi_quartic(b: str) -> list:
             _over(factors, f"Multiply[d, e, {square}]"), _over(factors, f"Multiply[d, e, {s}]")]
 
 
+def _signed(sign: str, u: str) -> str:
+    return f"Multiply[{sign}{u}]" if sign else u
+
+
+def _cubic(s: str, r: str, sign: str) -> list:
+    """The cuts of 1.1.3.1 #57 and #58 and 1.1.3.7 #38 and #40: Y and X in OSR/Toolkit/EllipticCubic.lean."""
+    y, root = f"Multiply[{r}, x]", _signed(sign, "Rt[3, 2]")
+    square = f"Power[Add[Multiply[Add[1, {root}], {s}], {y}], 2]"
+    q = f"Add[Power[{s}, 2], Multiply[-1, {r}, {s}, x], Multiply[Power[{r}, 2], Power[x, 2]]]"
+    return [_over(q, square), _over(f"Multiply[{sign}{s}, Add[{s}, {y}]]", square)]
+
+
 _1227 = "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p"
 _1213 = "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p"
 _1129 = "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p"
@@ -540,11 +552,18 @@ _4522, _4521, _4511 = ("4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^
                        "4 Trig functions/4.5 Secant/4.5.1.1 (a+b sec)^n")
 _4123 = "4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n"
 _CSC_CX = "Csc[Add[c, Multiply[d, x]]]"
+_1131, _1137 = ("1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p",
+                "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p")
+_CUBIC = ("the result contains the square roots of these two terms, which have no value where the term is a negative real "
+          "number or its denominator is 0.")
 _TAKEN_OUT = ("the new integral has a power of the listed expression, which has no value where the expression is a "
               "negative real number, unless the exponent is an integer, although the integrand can have one there.")
 _NO_POWER = " So the exclusion is necessary when the exponent is not an integer; for an integer exponent it is not."
 _FIXED_POWER = " The exponent is not an integer, so the exclusion is necessary."
 BRANCH_CUTS = {
+    **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
+    **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
+                             _CUBIC, _NO_ROOT) for n, g, h in ((38, "-1, ", ""), (40, "", "-1, "))},
     # A constant taken out of a power: (path, ((rule, base of the power in the new integral), ...))
     **{f"{path}:{n}": ([], [cut], _TAKEN_OUT, _NO_POWER) for path, cuts in (
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n", (
@@ -3511,7 +3530,7 @@ def domain_terms(d: dict, terms: list, table: str) -> list:
     ctx = Ctx(d["x"])
     ctx.v2 = True
     ctx.funcs = function_names(d["body"]) | {  # with the constants that a condition gives a value
-        f for c in d["conditions"] if c[0] == "ne" for f in function_names(c[1])}
+        f for c in d["conditions"] if c[0] in ("ne", "eq") for f in function_names(c[1:])}
     if not d["v2"]:  # points left out are themselves a core v2 construct
         d["v2"], d["heads"] = True, []
     out = [conv(si.parse_full_form(t), ctx, False) for t in terms]
