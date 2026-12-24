@@ -231,7 +231,7 @@ def request(digest: str) -> dict:
     common.update(f"{FORMAT}\ndigest length {len(digest)}\n".encode())
     for f in ("scripts/Export.lean", "OSRExport/Discovery.lean", "OSRExport/SettledHeads.lean",
               "OSRExport/RuleIndex.lean", "OSRExport/StandardForm.lean",
-              "OSRText/Json.lean", "OSRText/StandardForm.lean",              "scripts/export.py",
+              "OSRText/Json.lean", "OSRText/StandardForm.lean", "OSRText/Table.lean",              "scripts/export.py",
               "lean-toolchain", "lake-manifest.json", "lakefile.toml"):
         common.update(f"{f} {hasher.file(ROOT / f)}\n".encode())
     for m in ENGINE:

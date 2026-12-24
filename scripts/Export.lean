@@ -1801,11 +1801,10 @@ def layoutSections (rows : Array OSRExport.Discovery.Row) :
 /-- `data/not-migrated.tsv`: the rules with no statement (legacy id, reason).  `#` lines are
 comments and the first other line is the header. -/
 def readNotMigrated (path : System.FilePath) : IO (List (String × String)) := do
-  let lines := ((← IO.FS.readFile path).splitOn "\n").filter fun (l : String) =>
-    !l.isEmpty && !l.startsWith "#"
-  lines.drop 1 |>.mapM fun l => match l.splitOn "\t" with
-    | [id, why] => pure (id, why)
-    | _ => throw <| IO.userError s!"{path}: expected two columns: {l}"
+  let rows := OSRText.tableRows (← IO.FS.readFile path)
+  (rows.toList.drop 1).mapM fun
+    | #[id, why] => pure (id, why)
+    | row => throw <| IO.userError s!"{path}: expected two columns: {row}"
 
 /-- The Integration set and the fractional-power records, discovered from the layout and audited
 section by section, with the cache if `req?` is given (see above). -/

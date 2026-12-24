@@ -4,6 +4,7 @@ import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.OffCutThin
 import OSR.Registry
 import OSRExport.SettledHeads
+import OSRText.Table
 
 /-!
 # Name-based proof discovery (core v2)
@@ -86,24 +87,21 @@ structure Row where
 
 /-- Parse the layout file: `#` lines are comments, the first other line is the header. -/
 def parseLayout (text : String) : Except String (Array Row) := do
-  let lines := (text.splitOn "\n").map (fun (l : String) => l.replace "\r" "")
-    |>.filter fun (l : String) => !l.isEmpty && !l.startsWith "#"
-  match lines with
+  match (OSRText.tableRows text).toList with
   | [] => throw "layout: empty file"
   | hdr :: rest =>
-    unless hdr.splitOn "\t" == columns do
-      throw s!"layout: header is {hdr.splitOn "\t"}, expected {columns}"
+    unless hdr.toList == columns do throw s!"layout: header is {hdr}, expected {columns}"
     let mut out := #[]
     let mut seen : Std.HashSet String := {}
-    for l in rest do
-      match l.splitOn "\t" with
-      | [id, sec, st, pf, decl, thms] =>
+    for cells in rest do
+      match cells with
+      | #[id, sec, st, pf, decl, thms] =>
         if seen.contains id then throw s!"layout: rule {id} is placed twice"
         seen := seen.insert id
         out := out.push { id, sec, statedModule := st.toName, proofsModule := pf.toName,
                           ruleDecl := decl.toName,
                           theorems := ((thms.splitOn " ").filter (!·.isEmpty)).map String.toName }
-      | fs => throw s!"layout: a row has {fs.length} fields, expected {columns.length}: {l}"
+      | _ => throw s!"layout: a row has {cells.size} fields, expected {columns.length}: {cells}"
     return out
 
 def readLayout (path : System.FilePath) : IO (Array Row) := do
@@ -113,12 +111,11 @@ def readLayout (path : System.FilePath) : IO (Array Row) := do
 def parseNotes (text : String) : Except String (Std.HashMap String (List String)) := do
   let mut shared : Std.HashMap String String := {}
   let mut out : Std.HashMap String (List String) := {}
-  for l in text.splitOn "\n" do
-    if l.isEmpty || l.startsWith "#" then continue
-    match l.splitOn "\t" with
+  for row in OSRText.tableRows text do
+    match row.toList with
     | head :: cells =>
       if head.startsWith "=" then
-        let [t] := cells | throw s!"notes: a shared text needs two columns: {l}"
+        let [t] := cells | throw s!"notes: a shared text needs two columns: {row}"
         shared := shared.insert head t
       else
         if out.contains head then throw s!"notes: rule {head} is listed twice"
@@ -142,10 +139,9 @@ def attachNotes (rows : Array Row) (notes : Std.HashMap String (List String)) :
 /-- Parse `data/no-instance.tsv` (id, domain, reason): the domains where a rule has no instance, so
 that a proof there would be vacuous.  `data/no-common-domain.tsv` has the same format. -/
 def parseNoInstance (text : String) : Except String (Std.HashMap String (List Domain)) := do
-  let lines := (text.splitOn "\n").filter fun (l : String) => !l.isEmpty && !l.startsWith "#"
   let mut out : Std.HashMap String (List Domain) := {}
-  for l in lines.drop 1 do
-    let [id, dom, why] := l.splitOn "\t" | throw s!"no-instance: expected three columns: {l}"
+  for row in (OSRText.tableRows text).toList.drop 1 do
+    let #[id, dom, why] := row | throw s!"no-instance: expected three columns: {row}"
     if why.isEmpty then throw s!"no-instance: {id} has no reason"
     let some d := [Domain.real, .complex].find? (·.key == dom)
       | throw s!"no-instance: unknown domain {dom}"
@@ -236,9 +232,8 @@ def claims : List Claim :=
   [false, true].flatMap fun refuted => kinds.flatMap fun kind =>
     [Domain.real, .complex].map fun domain => { kind, refuted, domain }
 
-/-- The claim of a candidate name of `decl`, if it is one. -/
-def claimOf (decl thm : Name) : Option Claim :=
-  claims.find? (candidateName decl · == thm)
+/-- Every claim with its candidate name of `decl`. -/
+def candidates (decl : Name) : List (Claim × Name) := claims.map fun c => (c, candidateName decl c)
 
 /-- The theorem type a claim requires. -/
 def expectedType (decl : Name) (c : Claim) : Lean.Expr :=
@@ -440,13 +435,13 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
   let rule ← evalCRule row.ruleDecl
   unless rule.id == row.id do
     throwError "{row.id}: {row.ruleDecl} has the identifier {rule.id}"
+  let names := candidates row.ruleDecl
   for t in row.theorems do
-    if (claimOf row.ruleDecl t).isNone then
+    unless names.any (·.2 == t) do
       throwError "{row.id}: layout names {t}, which is not a proof name of {row.ruleDecl}"
   let isV1 := rule.isV1
   let mut found := #[]
-  for c in claims do
-    let thm := candidateName row.ruleDecl c
+  for (c, thm) in names do
     if env.contains thm then
       found := found.push (← locateCandidate row isV1 c thm)
   -- A statement and its negation cannot both be proved with the standard axioms; refuse it

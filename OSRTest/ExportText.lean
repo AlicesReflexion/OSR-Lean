@@ -1,4 +1,5 @@
 import OSRText.Json
+import OSRText.Table
 
 /-!
 # The exporter's JSON text is that of `Json.pretty`
@@ -39,3 +40,7 @@ def inLongArray (j : Json) : Bool :=
   let s := Json.str ("".pushn 'x' (50 + i))
   inLongArray s && inLongArray (.arr #[s, 1]) && inLongArray (Json.mkObj [("key", s)]) &&
     inLongArray (Json.mkObj [("a", .arr #[s]), ("key", .arr #[1, s])])
+
+#guard splitByte "a\tb\t\tç" 9 == #["a", "b", "", "ç"]
+#guard splitByte "" 9 == #[""]
+#guard tableRows "# c\nid\twhy\r\n\n1\t\n2\té" == #[#["id", "why"], #["1", ""], #["2", "é"]]
