@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `e21bd58c`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `721c6871`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -285,11 +285,11 @@ Generated from the status at `e21bd58c`. One row per unit of work (a `Proofs<k>`
 | [C3.S3_1_1.Proofs](units/C3.S3_1_1.Proofs.md) | 3.1.1 (a+b log(c x^n))^p | 2 | 0 / 2 / 0 | open |
 | [C3.S3_1_2.Proofs](units/C3.S3_1_2.Proofs.md) | 3.1.2 (d x)^m (a+b log(c x^n))^p | 3 | 2 / 1 / 0 | open |
 | [C3.S3_1_3.Proofs](units/C3.S3_1_3.Proofs.md) | 3.1.3 (d+e x^r)^q (a+b log(c x^n))^p | 6 | 1 / 5 / 0 | open |
-| [C3.S3_1_4.Proofs1](units/C3.S3_1_4.Proofs1.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 5 | 2 / 3 / 0 | open |
+| [C3.S3_1_4.Proofs1](units/C3.S3_1_4.Proofs1.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 4 | 1 / 3 / 0 | open |
 | [C3.S3_1_4.Proofs3](units/C3.S3_1_4.Proofs3.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 1 | 0 / 1 / 0 | open |
-| [C3.S3_1_5.Proofs1](units/C3.S3_1_5.Proofs1.md) | 3.1.5 u (a+b log(c x^n))^p | 2 | 1 / 1 / 0 | open |
+| [C3.S3_1_5.Proofs1](units/C3.S3_1_5.Proofs1.md) | 3.1.5 u (a+b log(c x^n))^p | 1 | 1 / 0 / 0 | open |
 | [C3.S3_2_1.Proofs](units/C3.S3_2_1.Proofs.md) | 3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p | 10 | 0 / 2 / 8 | open |
-| [C3.S3_2_2.Proofs](units/C3.S3_2_2.Proofs.md) | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 8 | 0 / 3 / 5 | open |
+| [C3.S3_2_2.Proofs](units/C3.S3_2_2.Proofs.md) | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 7 | 0 / 2 / 5 | open |
 | [C3.S3_2_2.Proofs2](units/C3.S3_2_2.Proofs2.md) | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 2 | 0 / 0 / 2 | open |
 | [C3.S3_2_3.Proofs](units/C3.S3_2_3.Proofs.md) | 3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s | 6 | 0 / 2 / 4 | open |
 | [C3.S3_2_3.Proofs3](units/C3.S3_2_3.Proofs3.md) | 3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s | 1 | 0 / 0 / 1 | open |
@@ -495,13 +495,12 @@ Generated from the status at `e21bd58c`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_2.Proofs3](units/C5.S5_3_2.Proofs3.md) | 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 2 | 0 / 2 / 0 | open |
 | [C5.S5_3_3.Proofs](units/C5.S5_3_3.Proofs.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 6 | 2 / 2 / 2 | open |
 | [C5.S5_3_3.Proofs2](units/C5.S5_3_3.Proofs2.md) | 5.3.3 (d+e x)^m (a+b arctan(c x^n))^p | 2 | 0 / 0 / 2 | open |
-| [C5.S5_3_4.Proofs1](units/C5.S5_3_4.Proofs1.md) | 5.3.4 u (a+b arctan(c x))^p | 13 | 4 / 6 / 3 | open |
+| [C5.S5_3_4.Proofs1](units/C5.S5_3_4.Proofs1.md) | 5.3.4 u (a+b arctan(c x))^p | 8 | 2 / 4 / 2 | open |
 | [C5.S5_3_4.Proofs11](units/C5.S5_3_4.Proofs11.md) | 5.3.4 u (a+b arctan(c x))^p | 6 | 2 / 0 / 4 | open |
 | [C5.S5_3_4.Proofs19](units/C5.S5_3_4.Proofs19.md) | 5.3.4 u (a+b arctan(c x))^p | 2 | 2 / 0 / 0 | open |
-| [C5.S5_3_4.Proofs2](units/C5.S5_3_4.Proofs2.md) | 5.3.4 u (a+b arctan(c x))^p | 10 | 5 / 4 / 1 | open |
-| [C5.S5_3_4.Proofs3](units/C5.S5_3_4.Proofs3.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 2 / 1 / 1 | open |
-| [C5.S5_3_4.Proofs4](units/C5.S5_3_4.Proofs4.md) | 5.3.4 u (a+b arctan(c x))^p | 14 | 4 / 2 / 8 | open |
-| [C5.S5_3_4.Proofs5](units/C5.S5_3_4.Proofs5.md) | 5.3.4 u (a+b arctan(c x))^p | 9 | 2 / 4 / 3 | open |
+| [C5.S5_3_4.Proofs2](units/C5.S5_3_4.Proofs2.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 2 / 2 / 0 | open |
+| [C5.S5_3_4.Proofs4](units/C5.S5_3_4.Proofs4.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 3 / 1 / 0 | open |
+| [C5.S5_3_4.Proofs5](units/C5.S5_3_4.Proofs5.md) | 5.3.4 u (a+b arctan(c x))^p | 5 | 0 / 4 / 1 | open |
 | [C5.S5_3_4.Proofs6](units/C5.S5_3_4.Proofs6.md) | 5.3.4 u (a+b arctan(c x))^p | 4 | 1 / 1 / 2 | open |
 | [C5.S5_3_4.Proofs7](units/C5.S5_3_4.Proofs7.md) | 5.3.4 u (a+b arctan(c x))^p | 3 | 0 / 0 / 3 | open |
 | [C5.S5_3_4.Proofs8](units/C5.S5_3_4.Proofs8.md) | 5.3.4 u (a+b arctan(c x))^p | 14 | 4 / 3 / 7 | open |
@@ -513,7 +512,7 @@ Generated from the status at `e21bd58c`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_6.Proofs5](units/C5.S5_3_6.Proofs5.md) | 5.3.6 Exponentials of inverse tangent | 25 | 17 / 6 / 2 | open |
 | [C5.S5_3_6.Proofs6](units/C5.S5_3_6.Proofs6.md) | 5.3.6 Exponentials of inverse tangent | 25 | 4 / 8 / 13 | open |
 | [C5.S5_3_6.Proofs7](units/C5.S5_3_6.Proofs7.md) | 5.3.6 Exponentials of inverse tangent | 17 | 3 / 5 / 9 | open |
-| [C5.S5_3_7.Proofs1](units/C5.S5_3_7.Proofs1.md) | 5.3.7 Miscellaneous inverse tangent | 17 | 15 / 2 / 0 | open |
+| [C5.S5_3_7.Proofs1](units/C5.S5_3_7.Proofs1.md) | 5.3.7 Miscellaneous inverse tangent | 11 | 10 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs2](units/C5.S5_3_7.Proofs2.md) | 5.3.7 Miscellaneous inverse tangent | 6 | 5 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs3](units/C5.S5_3_7.Proofs3.md) | 5.3.7 Miscellaneous inverse tangent | 9 | 5 / 4 / 0 | open |
 | [C5.S5_3_7.Proofs4](units/C5.S5_3_7.Proofs4.md) | 5.3.7 Miscellaneous inverse tangent | 25 | 0 / 5 / 20 | open |
@@ -553,7 +552,6 @@ Generated from the status at `e21bd58c`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_1_5.Proofs1](units/C7.S7_1_5.Proofs1.md) | 7.1.5 u (a+b arcsinh(c x))^n | 9 | 2 / 7 / 0 | open |
 | [C7.S7_1_6.Proofs](units/C7.S7_1_6.Proofs.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 6 | 0 / 4 / 2 | open |
 | [C7.S7_1_6.Proofs5](units/C7.S7_1_6.Proofs5.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 2 | 0 / 0 / 2 | open |
-| [C7.S7_2_2.Proofs](units/C7.S7_2_2.Proofs.md) | 7.2.2 (d x)^m (a+b arccosh(c x))^n | 1 | 0 / 0 / 1 | open |
 | [C7.S7_2_2.Proofs2](units/C7.S7_2_2.Proofs2.md) | 7.2.2 (d x)^m (a+b arccosh(c x))^n | 1 | 0 / 0 / 1 | open |
 | [C7.S7_2_3.Proofs](units/C7.S7_2_3.Proofs.md) | 7.2.3 (d+e x^2)^p (a+b arccosh(c x))^n | 14 | 3 / 3 / 8 | open |
 | [C7.S7_2_3.Proofs4](units/C7.S7_2_3.Proofs4.md) | 7.2.3 (d+e x^2)^p (a+b arccosh(c x))^n | 1 | 0 / 0 / 1 | open |

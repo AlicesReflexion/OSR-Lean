@@ -1,5 +1,5 @@
 {
- "commit": "e21bd58c",
+ "commit": "721c6871",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -54094,47 +54094,9 @@
      "score": 1.16,
      "similar": {
       "rule": "3.1.4 #5",
-      "theorem": "OSR.Rubi.S3_1_4.rule5_listRule3_fractional_real",
-      "module": "OSR.Rubi.C3.S3_1_4.Proofs1",
+      "theorem": "OSR.Rubi.S3_1_4.rule5_listRule3_v2fractional_real",
+      "module": "OSR.Rubi.C3.S3_1_4.Proofs11",
       "similarity": 0.9
-     }
-    },
-    {
-     "rule": "3.1.4 #5",
-     "numbering": "release",
-     "id": "integration.rubi_3_1_4_r3",
-     "declaration": "OSR.Rubi.S3_1_4.rule5_listRule3",
-     "theorems": [
-      "OSR.Rubi.S3_1_4.rule5_listRule3_complex",
-      "OSR.Rubi.S3_1_4.rule5_listRule3_fractional_complex",
-      "OSR.Rubi.S3_1_4.rule5_listRule3_v2_complex",
-      "OSR.Rubi.S3_1_4.rule5_listRule3_v2fractional_complex",
-      "OSR.Rubi.S3_1_4.rule5_listRule3_counterexample_complex",
-      "OSR.Rubi.S3_1_4.rule5_listRule3_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., Power[x_, r_]]], q.], Power[Add[a., Multiply[b., Log[Multiply[c., Power[x_, n_]]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m, n, q, r}, x], EqQ[m, Add[r, Multiply[-1, 1]]], IGtQ[p, 0], Or[IntegerQ[m], GtQ[f, 0]], EqQ[r, n]}",
-     "result": "Star[Multiply[Power[f, m], Power[n, -1]], Subst[Int[Multiply[Power[Add[d, Multiply[e, x]], q], Power[Add[a, Multiply[b, Log[Multiply[c, x]]]], p]], x], x, Power[x, n]]]",
-     "exponents": "symbolic exponent (m, n, q, r): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: p is not in the v0.1 FreeQ list, but RUBI's numeric conditions on it only hold for numbers, so the v1 rule declares it independent of x.",
-     "difficulty": "easy",
-     "score": 2.25,
-     "similar": {
-      "rule": "3.1.4 #5",
-      "theorem": "OSR.Rubi.S3_1_4.rule5_listRule3_fractional_real",
-      "module": "OSR.Rubi.C3.S3_1_4.Proofs1",
-      "similarity": 1.0
      }
     },
     {
@@ -54275,7 +54237,7 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 2,
+    "easy": 1,
     "medium": 3
    }
   },
@@ -54379,50 +54341,11 @@
       "module": "OSR.Rubi.C3.S3_1_5.Proofs1",
       "similarity": 1.0
      }
-    },
-    {
-     "rule": "3.1.5 #1",
-     "numbering": "release",
-     "id": "integration.rubi_3_1_5_r1",
-     "declaration": "OSR.Rubi.S3_1_5.rule1",
-     "theorems": [
-      "OSR.Rubi.S3_1_5.rule1_complex",
-      "OSR.Rubi.S3_1_5.rule1_fractional_complex",
-      "OSR.Rubi.S3_1_5.rule1_v2_complex",
-      "OSR.Rubi.S3_1_5.rule1_v2fractional_complex",
-      "OSR.Rubi.S3_1_5.rule1_counterexample_complex",
-      "OSR.Rubi.S3_1_5.rule1_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Add[A., Multiply[B., Log[Multiply[c., Power[Add[d., Multiply[e., x_]], n.]]]]], Power[Sqrt[Add[a_, Multiply[b., Log[Multiply[c., Power[Add[d., Multiply[e., x_]], n.]]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, A, B, n}, x]}",
-     "result": "Add[Multiply[B, Add[d, Multiply[e, x]], Sqrt[Add[a, Multiply[b, Log[Multiply[c, Power[Add[d, Multiply[e, x]], n]]]]]], Power[Multiply[b, e], -1]], Star[Multiply[Add[Multiply[2, A, b], Multiply[-1, B, Add[Multiply[2, a], Multiply[b, n]]]], Power[Multiply[2, b], -1]], Int[Multiply[1, Power[Sqrt[Add[a, Multiply[b, Log[Multiply[c, Power[Add[d, Multiply[e, x]], n]]]]]], -1]], x]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "medium",
-     "score": 3.42,
-     "similar": {
-      "rule": "3.1.5 #1",
-      "theorem": "OSR.Rubi.S3_1_5.rule1_fractional_real",
-      "module": "OSR.Rubi.C3.S3_1_5.Proofs1",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 1,
-    "medium": 1
+    "easy": 1
    }
   },
   "C3.S3_2_1.Proofs": {
@@ -54729,8 +54652,8 @@
      "score": 7.7,
      "similar": {
       "rule": "3.2.2 #1",
-      "theorem": "OSR.Rubi.S3_2_2.rule1_fractional_real",
-      "module": "OSR.Rubi.C3.S3_2_2.Proofs",
+      "theorem": "OSR.Rubi.S3_2_2.rule1_v2fractional_real",
+      "module": "OSR.Rubi.C3.S3_2_2.Proofs6",
       "similarity": 0.87
      }
     },
@@ -54774,8 +54697,8 @@
      "score": 7.86,
      "similar": {
       "rule": "3.2.2 #1",
-      "theorem": "OSR.Rubi.S3_2_2.rule1_fractional_real",
-      "module": "OSR.Rubi.C3.S3_2_2.Proofs",
+      "theorem": "OSR.Rubi.S3_2_2.rule1_v2fractional_real",
+      "module": "OSR.Rubi.C3.S3_2_2.Proofs6",
       "similarity": 0.87
      }
     },
@@ -54926,44 +54849,6 @@
       "rule": "3.2.2 #3",
       "theorem": "OSR.Rubi.S3_2_2.rule3_fractional_real",
       "module": "OSR.Rubi.C3.S3_2_2.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "3.2.2 #1",
-     "numbering": "release",
-     "id": "integration.rubi_3_2_2_r1",
-     "declaration": "OSR.Rubi.S3_2_2.rule1",
-     "theorems": [
-      "OSR.Rubi.S3_2_2.rule1_complex",
-      "OSR.Rubi.S3_2_2.rule1_fractional_complex",
-      "OSR.Rubi.S3_2_2.rule1_v2_complex",
-      "OSR.Rubi.S3_2_2.rule1_v2fractional_complex",
-      "OSR.Rubi.S3_2_2.rule1_counterexample_complex",
-      "OSR.Rubi.S3_2_2.rule1_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[f., Multiply[g., x_]], m.], Add[h., Multiply[i., x_]], Add[A., Multiply[B., Log[Multiply[e., Power[Multiply[Add[a., Multiply[b., x_]], Power[Add[c., Multiply[d., x_]], -1]], n.]]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g, h, i, A, B, m, n}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], EqQ[Add[Multiply[b, f], Multiply[-1, a, g]], 0], EqQ[Add[Multiply[d, h], Multiply[-1, c, i]], 0], IGtQ[m, -2]}",
-     "result": "Add[Multiply[Power[Add[f, Multiply[g, x]], Add[m, 1]], Add[h, Multiply[i, x]], Add[A, Multiply[B, Log[Multiply[e, Power[Multiply[Add[a, Multiply[b, x]], Power[Add[c, Multiply[d, x]], -1]], n]]]]], Power[Multiply[g, Add[m, 2]], -1]], Star[Multiply[i, Add[Multiply[b, c], Multiply[-1, a, d]], Power[Multiply[b, d, Add[m, 2]], -1]], Int[Multiply[Power[Add[f, Multiply[g, x]], m], Add[A, Multiply[-1, B, n], Multiply[B, Log[Multiply[e, Power[Multiply[Add[a, Multiply[b, x]], Power[Add[c, Multiply[d, x]], -1]], n]]]]]], x]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.",
-     "difficulty": "medium",
-     "score": 5.83,
-     "similar": {
-      "rule": "3.2.2 #1",
-      "theorem": "OSR.Rubi.S3_2_2.rule1_fractional_real",
-      "module": "OSR.Rubi.C3.S3_2_2.Proofs",
       "similarity": 1.0
      }
     },
@@ -55226,7 +55111,7 @@
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 3,
+    "medium": 2,
     "hard": 5
    }
   },
@@ -91935,8 +91820,8 @@
      "score": 6.34,
      "similar": {
       "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule5_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.79
      }
     },
@@ -92061,8 +91946,8 @@
      "score": 15.1,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.77
      }
     }
@@ -92080,82 +91965,6 @@
    "chapter": 5,
    "provisional": false,
    "items": [
-    {
-     "rule": "5.3.4 #11",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r7",
-     "declaration": "OSR.Rubi.S5_3_4.rule11",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule11_complex",
-      "OSR.Rubi.S5_3_4.rule11_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule11_v2_complex",
-      "OSR.Rubi.S5_3_4.rule11_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule11_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule11_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., x_]], q.], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], IGtQ[p, 0], IntegerQ[q], Or[Or[GtQ[q, 0], NeQ[a, 0]], IntegerQ[m]]}",
-     "result": "Int[ExpandIntegrand[Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, x]], q]], x], x]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -0.25,
-     "similar": {
-      "rule": "5.3.4 #11",
-      "theorem": "OSR.Rubi.S5_3_4.rule11_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #12",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r8",
-     "declaration": "OSR.Rubi.S5_3_4.rule12",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule12_complex",
-      "OSR.Rubi.S5_3_4.rule12_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule12_v2_complex",
-      "OSR.Rubi.S5_3_4.rule12_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule12_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule12_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Add[d_, Multiply[e., x_]], q.], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], IGtQ[p, 0], IntegerQ[q], Or[Or[GtQ[q, 0], NeQ[a, 0]], IntegerQ[m]]}",
-     "result": "Int[ExpandIntegrand[Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, x]], q]], x], x]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -0.25,
-     "similar": {
-      "rule": "5.3.4 #12",
-      "theorem": "OSR.Rubi.S5_3_4.rule12_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
-      "similarity": 1.0
-     }
-    },
     {
      "rule": "5.3.4 #25",
      "numbering": "release",
@@ -92278,44 +92087,6 @@
      }
     },
     {
-     "rule": "5.3.4 #14",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r14",
-     "declaration": "OSR.Rubi.S5_3_4.rule14",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule14_complex",
-      "OSR.Rubi.S5_3_4.rule14_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule14_v2_complex",
-      "OSR.Rubi.S5_3_4.rule14_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule14_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule14_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Add[a., Multiply[b., Acot[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[q, 0]}",
-     "result": "Add[Multiply[b, Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Multiply[2, c, q, Add[Multiply[2, q], 1]], -1]], Multiply[x, Power[Add[d, Multiply[e, Power[x, 2]]], q], Add[a, Multiply[b, Acot[Multiply[c, x]]]], Power[Add[Multiply[2, q], 1], -1]], Star[Multiply[2, d, q, Power[Add[Multiply[2, q], 1], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Add[a, Multiply[b, Acot[Multiply[c, x]]]]], x]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The projected angle …",
-     "difficulty": "medium",
-     "score": 4.58,
-     "similar": {
-      "rule": "5.3.4 #14",
-      "theorem": "OSR.Rubi.S5_3_4.rule14_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.4 #4",
      "numbering": "release",
      "id": "integration.release4173_5_3_4_r4",
@@ -92392,44 +92163,6 @@
      }
     },
     {
-     "rule": "5.3.4 #5",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r5",
-     "declaration": "OSR.Rubi.S5_3_4.rule5",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule5_complex",
-      "OSR.Rubi.S5_3_4.rule5_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule5_v2_complex",
-      "OSR.Rubi.S5_3_4.rule5_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule5_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule5_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.], Power[Add[d_, Multiply[e., x_]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], IGtQ[p, 0], EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0], LtQ[m, -1]}",
-     "result": "Add[Star[Multiply[1, Power[d, -1]], Int[Multiply[Power[Multiply[f, x], m], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[e, Power[Multiply[d, f], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 1]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, x]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; the proof uses the real interpretation and was not carried to ℂ.",
-     "difficulty": "medium",
-     "score": 5.67,
-     "similar": {
-      "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.4 #6",
      "numbering": "release",
      "id": "integration.release4173_5_3_4_r6",
@@ -92462,8 +92195,8 @@
      "score": 5.89,
      "similar": {
       "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule5_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.94
      }
     },
@@ -92500,8 +92233,8 @@
      "score": 6.16,
      "similar": {
       "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule5_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.98
      }
     },
@@ -92538,55 +92271,17 @@
      "score": 6.55,
      "similar": {
       "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule5_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.88
-     }
-    },
-    {
-     "rule": "5.3.4 #16",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r16",
-     "declaration": "OSR.Rubi.S5_3_4.rule16",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule16_complex",
-      "OSR.Rubi.S5_3_4.rule16_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule16_v2_complex",
-      "OSR.Rubi.S5_3_4.rule16_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule16_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule16_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[q, 0], GtQ[p, 1]}",
-     "result": "Add[Multiply[b, p, Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Multiply[2, c, q, Add[Multiply[2, q], 1]], -1]], Multiply[x, Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Add[Multiply[2, q], 1], -1]], Star[Multiply[2, d, q, Power[Add[Multiply[2, q], 1], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]], Star[Multiply[Power[b, 2], d, p, Add[p, Multiply[-1, 1]], Power[Multiply[2, q, Add[Multiply[2, q], 1]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 2]]]], x]]]",
-     "exponents": "symbolic exponent (p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The source order guards allow real exponents. The OSR input admits integer p, q. A separate theorem uses real powers on the open components where their bases are positive. The real projection uses arctan(1/(c*x)) with c*x != 0. The released native input remains finite a…",
-     "difficulty": "hard",
-     "score": 13.5,
-     "similar": {
-      "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
-      "similarity": 1.0
      }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 4,
-    "medium": 6,
-    "hard": 3
+    "easy": 2,
+    "medium": 4,
+    "hard": 2
    }
   },
   "C5.S5_3_4.Proofs11": {
@@ -92929,44 +92624,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "5.3.4 #32",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r26",
-     "declaration": "OSR.Rubi.S5_3_4.rule32",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule32_complex",
-      "OSR.Rubi.S5_3_4.rule32_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule32_v2_complex",
-      "OSR.Rubi.S5_3_4.rule32_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule32_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule32_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], Power[Power[Add[d_, Multiply[e., Power[x_, 2]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]]}",
-     "result": "Add[Multiply[-1, b, Power[Multiply[c, d, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]], Multiply[x, Add[a, Multiply[b, Acot[Multiply[c, x]]]], Power[Multiply[d, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -2.25,
-     "similar": {
-      "rule": "5.3.4 #32",
-      "theorem": "OSR.Rubi.S5_3_4.rule32_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.4 #31",
      "numbering": "release",
      "id": "integration.rubi_5_3_4_r25",
@@ -93006,85 +92663,9 @@
      "score": -2.13,
      "similar": {
       "rule": "5.3.4 #32",
-      "theorem": "OSR.Rubi.S5_3_4.rule32_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
+      "theorem": "OSR.Rubi.S5_3_4.rule32_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.95
-     }
-    },
-    {
-     "rule": "5.3.4 #51",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r43",
-     "declaration": "OSR.Rubi.S5_3_4.rule51",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule51_complex",
-      "OSR.Rubi.S5_3_4.rule51_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule51_v2_complex",
-      "OSR.Rubi.S5_3_4.rule51_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule51_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule51_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], IntegerQ[q], IGtQ[p, 0]}",
-     "result": "Int[ExpandIntegrand[Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, Power[x, 2]]], q], x], x]",
-     "exponents": "integer exponents only: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -0.58,
-     "similar": {
-      "rule": "5.3.4 #51",
-      "theorem": "OSR.Rubi.S5_3_4.rule51_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #52",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r44",
-     "declaration": "OSR.Rubi.S5_3_4.rule52",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule52_complex",
-      "OSR.Rubi.S5_3_4.rule52_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule52_v2_complex",
-      "OSR.Rubi.S5_3_4.rule52_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule52_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule52_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], IntegerQ[q], IGtQ[p, 0]}",
-     "result": "Int[ExpandIntegrand[Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, Power[x, 2]]], q], x], x]",
-     "exponents": "integer exponents only: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -0.58,
-     "similar": {
-      "rule": "5.3.4 #52",
-      "theorem": "OSR.Rubi.S5_3_4.rule52_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
-      "similarity": 1.0
      }
     },
     {
@@ -93178,44 +92759,6 @@
      }
     },
     {
-     "rule": "5.3.4 #34",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r34",
-     "declaration": "OSR.Rubi.S5_3_4.rule34",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule34_complex",
-      "OSR.Rubi.S5_3_4.rule34_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule34_v2_complex",
-      "OSR.Rubi.S5_3_4.rule34_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule34_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule34_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Add[a., Multiply[b., Acot[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], LtQ[q, -1], NeQ[q, Multiply[-3, Power[2, -1]]]}",
-     "result": "Add[Multiply[-1, b, Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Multiply[4, c, d, Power[Add[q, 1], 2]], -1]], Multiply[-1, x, Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Add[a, Multiply[b, Acot[Multiply[c, x]]]], Power[Multiply[2, d, Add[q, 1]], -1]], Star[Multiply[Add[Multiply[2, q], 3], Power[Multiply[2, d, Add[q, 1]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Add[a, Multiply[b, Acot[Multiply[c, x]]]]], x]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The projected angle …",
-     "difficulty": "medium",
-     "score": 5.25,
-     "similar": {
-      "rule": "5.3.4 #34",
-      "theorem": "OSR.Rubi.S5_3_4.rule34_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.4 #44",
      "numbering": "release",
      "id": "integration.rubi_5_3_4_r38",
@@ -93252,257 +92795,12 @@
       "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
       "similarity": 1.0
      }
-    },
-    {
-     "rule": "5.3.4 #36",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r30",
-     "declaration": "OSR.Rubi.S5_3_4.rule36",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule36_complex",
-      "OSR.Rubi.S5_3_4.rule36_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule36_v2_complex",
-      "OSR.Rubi.S5_3_4.rule36_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule36_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule36_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p_], Power[Power[Add[d_, Multiply[e., Power[x_, 2]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 1]}",
-     "result": "Add[Multiply[-1, b, p, Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Multiply[c, d, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]], Multiply[x, Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Multiply[d, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]], Multiply[-1, Star[Multiply[Power[b, 2], p, Add[p, Multiply[-1, 1]]], Int[Multiply[Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 2]]], Power[Power[Add[d, Multiply[e, Power[x, 2]]], Multiply[3, Power[2, -1]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (p): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "medium",
-     "score": 5.92,
-     "similar": {
-      "rule": "5.3.4 #36",
-      "theorem": "OSR.Rubi.S5_3_4.rule36_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #38",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r32",
-     "declaration": "OSR.Rubi.S5_3_4.rule38",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule38_complex",
-      "OSR.Rubi.S5_3_4.rule38_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule38_v2_complex",
-      "OSR.Rubi.S5_3_4.rule38_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule38_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule38_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], LtQ[q, -1], GtQ[p, 1], NeQ[q, Multiply[-3, Power[2, -1]]]}",
-     "result": "Add[Multiply[-1, b, p, Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Multiply[4, c, d, Power[Add[q, 1], 2]], -1]], Multiply[-1, x, Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Multiply[2, d, Add[q, 1]], -1]], Star[Multiply[Add[Multiply[2, q], 3], Power[Multiply[2, d, Add[q, 1]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[Power[b, 2], p, Add[p, Multiply[-1, 1]], Power[Multiply[4, Power[Add[q, 1], 2]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 2]]]], x]]]]",
-     "exponents": "symbolic exponent (p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 13.83,
-     "similar": {
-      "rule": "5.3.4 #38",
-      "theorem": "OSR.Rubi.S5_3_4.rule38_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 5,
-    "medium": 4,
-    "hard": 1
-   }
-  },
-  "C5.S5_3_4.Proofs3": {
-   "unit": "C5.S5_3_4.Proofs3",
-   "path": "OSR/Rubi/C5/S5_3_4/Proofs3.lean",
-   "section": "5.3.4",
-   "title": "u (a+b arctan(c x))^p",
-   "chapter": 5,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "5.3.4 #65",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r57",
-     "declaration": "OSR.Rubi.S5_3_4.rule65",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule65_complex",
-      "OSR.Rubi.S5_3_4.rule65_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule65_v2_complex",
-      "OSR.Rubi.S5_3_4.rule65_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule65_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule65_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Add[a., Multiply[b., Atan[Multiply[c., x_]]]], Power[Add[d_, Multiply[e., Power[x_, 2]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], IntegerQ[m], Not[And[EqQ[m, 1], NeQ[a, 0]]]}",
-     "result": "Int[ExpandIntegrand[Add[a, Multiply[b, Atan[Multiply[c, x]]]], Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, 2]]], -1]], x], x]",
-     "exponents": "integer exponents only: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -0.42,
-     "similar": {
-      "rule": "5.3.4 #65",
-      "theorem": "OSR.Rubi.S5_3_4.rule65_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #66",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r58",
-     "declaration": "OSR.Rubi.S5_3_4.rule66",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule66_complex",
-      "OSR.Rubi.S5_3_4.rule66_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule66_v2_complex",
-      "OSR.Rubi.S5_3_4.rule66_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule66_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule66_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Add[a., Multiply[b., Acot[Multiply[c., x_]]]], Power[Add[d_, Multiply[e., Power[x_, 2]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], IntegerQ[m], Not[And[EqQ[m, 1], NeQ[a, 0]]]}",
-     "result": "Int[ExpandIntegrand[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, 2]]], -1]], x], x]",
-     "exponents": "integer exponents only: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": -0.42,
-     "similar": {
-      "rule": "5.3.4 #66",
-      "theorem": "OSR.Rubi.S5_3_4.rule66_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #72",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r72",
-     "declaration": "OSR.Rubi.S5_3_4.rule72",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule72_complex",
-      "OSR.Rubi.S5_3_4.rule72_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule72_v2_complex",
-      "OSR.Rubi.S5_3_4.rule72_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule72_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule72_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, 2], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Add[a., Multiply[b., Acot[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], LtQ[q, -1], NeQ[q, Multiply[-5, Power[2, -1]]]}",
-     "result": "Add[Multiply[b, Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Multiply[4, Power[c, 3], d, Power[Add[q, 1], 2]], -1]], Multiply[x, Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Add[a, Multiply[b, Acot[Multiply[c, x]]]], Power[Multiply[2, Power[c, 2], d, Add[q, 1]], -1]], Multiply[-1, Star[Multiply[1, Power[Multiply[2, Power[c, 2], d, Add[q, 1]], -1]], Int[Multiply[Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Add[a, Multiply[b, Acot[Multiply[c, x]]]]], x]]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The real square-base projection requires integer q from definedness of the input. The source order guard allows nonintegral q. A separate exact real-power theorem establishes the derivative on a positive quadratic and an open principal-angle branch. The projected angle …",
-     "difficulty": "medium",
-     "score": 5.58,
-     "similar": {
-      "rule": "5.3.4 #72",
-      "theorem": "OSR.Rubi.S5_3_4.rule72_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #76",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r76",
-     "declaration": "OSR.Rubi.S5_3_4.rule76",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule76_complex",
-      "OSR.Rubi.S5_3_4.rule76_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule76_v2_complex",
-      "OSR.Rubi.S5_3_4.rule76_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule76_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule76_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Add[a., Multiply[b., Acot[Multiply[c., x_]]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], EqQ[e, Multiply[Power[c, 2], d]], EqQ[Add[m, Multiply[2, q], 2], 0], LtQ[q, -1]}",
-     "result": "Add[Multiply[-1, b, Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Multiply[c, d, Power[m, 2]], -1]], Multiply[-1, f, Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Add[a, Multiply[b, Acot[Multiply[c, x]]]], Power[Multiply[Power[c, 2], d, m], -1]], Star[Multiply[Power[f, 2], Add[m, Multiply[-1, 1]], Power[Multiply[Power[c, 2], d, m], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 2]]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Add[a, Multiply[b, Acot[Multiply[c, x]]]]], x]]]",
-     "exponents": "symbolic exponent (m, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The source fixes m=-2q-2 and q < -1. For the integer-power projection q <= -2 entails m >= 2. Source exponent pairs can also be fractional. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides …",
-     "difficulty": "hard",
-     "score": 7.17,
-     "similar": {
-      "rule": "5.3.4 #76",
-      "theorem": "OSR.Rubi.S5_3_4.rule76_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
     "easy": 2,
-    "medium": 1,
-    "hard": 1
+    "medium": 2
    }
   },
   "C5.S5_3_4.Proofs4": {
@@ -93649,82 +92947,6 @@
      }
     },
     {
-     "rule": "5.3.4 #97",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r89",
-     "declaration": "OSR.Rubi.S5_3_4.rule97",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule97_complex",
-      "OSR.Rubi.S5_3_4.rule97_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule97_v2_complex",
-      "OSR.Rubi.S5_3_4.rule97_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule97_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule97_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.], Power[Multiply[Power[x_, 2], Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 0]}",
-     "result": "Add[Multiply[-1, Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Multiply[d, x], -1]], Star[Multiply[b, c, p], Int[Multiply[Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Multiply[x, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]], x]]]",
-     "exponents": "symbolic exponent (p): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
-     "difficulty": "easy",
-     "score": 2.5,
-     "similar": {
-      "rule": "5.3.4 #97",
-      "theorem": "OSR.Rubi.S5_3_4.rule97_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #98",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r98",
-     "declaration": "OSR.Rubi.S5_3_4.rule98",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule98_complex",
-      "OSR.Rubi.S5_3_4.rule98_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule98_v2_complex",
-      "OSR.Rubi.S5_3_4.rule98_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule98_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule98_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.], Power[Multiply[Power[x_, 2], Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 0]}",
-     "result": "Add[Multiply[-1, Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Multiply[d, x], -1]], Multiply[-1, Star[Multiply[b, c, p], Int[Multiply[Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Multiply[x, Sqrt[Add[d, Multiply[e, Power[x, 2]]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (p): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The source order guards allow real exponents. The OSR input admits integer p. A separate theorem uses real powers on the open components where their bases are positive. The real projection uses arctan(1/(c*x)) with c*x != 0. The real input denominator forces strict posi…",
-     "difficulty": "medium",
-     "score": 2.67,
-     "similar": {
-      "rule": "5.3.4 #98",
-      "theorem": "OSR.Rubi.S5_3_4.rule98_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.4 #94",
      "numbering": "release",
      "id": "integration.rubi_5_3_4_r86",
@@ -93761,317 +92983,12 @@
       "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
       "similarity": 1.0
      }
-    },
-    {
-     "rule": "5.3.4 #102",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r102",
-     "declaration": "OSR.Rubi.S5_3_4.rule102",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule102_complex",
-      "OSR.Rubi.S5_3_4.rule102_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule102_v2_complex",
-      "OSR.Rubi.S5_3_4.rule102_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule102_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule102_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], IntegersQ[p, Multiply[2, q]], LtQ[q, -1], IGtQ[m, 1], NeQ[p, -1]}",
-     "result": "Add[Star[Multiply[1, Power[e, -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, 2]]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[d, Power[e, -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, 2]]], Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive qu…",
-     "difficulty": "hard",
-     "score": 6.75,
-     "similar": {
-      "rule": "5.3.4 #102",
-      "theorem": "OSR.Rubi.S5_3_4.rule102_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #87",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r79",
-     "declaration": "OSR.Rubi.S5_3_4.rule87",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule87_complex",
-      "OSR.Rubi.S5_3_4.rule87_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule87_v2_complex",
-      "OSR.Rubi.S5_3_4.rule87_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule87_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule87_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[q, 0], IGtQ[p, 0], Or[RationalQ[m], And[EqQ[p, 1], IntegerQ[q]]]}",
-     "result": "Add[Star[d, Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p]], x]], Star[Multiply[Power[c, 2], d, Power[Power[f, 2], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 2]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p]], x]]]",
-     "exponents": "symbolic exponent (m, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 7.0,
-     "similar": {
-      "rule": "5.3.4 #87",
-      "theorem": "OSR.Rubi.S5_3_4.rule87_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #88",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r80",
-     "declaration": "OSR.Rubi.S5_3_4.rule88",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule88_complex",
-      "OSR.Rubi.S5_3_4.rule88_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule88_v2_complex",
-      "OSR.Rubi.S5_3_4.rule88_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule88_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule88_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q.], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[q, 0], IGtQ[p, 0], Or[RationalQ[m], And[EqQ[p, 1], IntegerQ[q]]]}",
-     "result": "Add[Star[d, Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]], Star[Multiply[Power[c, 2], d, Power[Power[f, 2], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 2]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]]]",
-     "exponents": "symbolic exponent (m, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 7.0,
-     "similar": {
-      "rule": "5.3.4 #88",
-      "theorem": "OSR.Rubi.S5_3_4.rule88_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #100",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r100",
-     "declaration": "OSR.Rubi.S5_3_4.rule100",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule100_complex",
-      "OSR.Rubi.S5_3_4.rule100_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule100_v2_complex",
-      "OSR.Rubi.S5_3_4.rule100_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule100_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule100_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 0], LtQ[m, -1], NeQ[m, -2]}",
-     "result": "Add[Multiply[Power[Multiply[f, x], Add[m, 1]], Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Multiply[d, f, Add[m, 1]], -1]], Star[Multiply[b, c, p, Power[Multiply[f, Add[m, 1]], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]], Multiply[-1, Star[Multiply[Power[c, 2], Add[m, 2], Power[Multiply[Power[f, 2], Add[m, 1]], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 2]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m, p): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The source uses m < -1, m != -2 and p>0. Its input forces f*x and the square root to be nonzero on the source neighbourhood. The real-power companion covers positive bases. The real projection uses arctan(1/(c*x)) on c*x != 0. The native positive-domain proof also cover…",
-     "difficulty": "hard",
-     "score": 11.33,
-     "similar": {
-      "rule": "5.3.4 #100",
-      "theorem": "OSR.Rubi.S5_3_4.rule100_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #99",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r91",
-     "declaration": "OSR.Rubi.S5_3_4.rule99",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule99_complex",
-      "OSR.Rubi.S5_3_4.rule99_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule99_v2_complex",
-      "OSR.Rubi.S5_3_4.rule99_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule99_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule99_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 0], LtQ[m, -1], NeQ[m, -2]}",
-     "result": "Add[Multiply[Power[Multiply[f, x], Add[m, 1]], Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Multiply[d, f, Add[m, 1]], -1]], Multiply[-1, Star[Multiply[b, c, p, Power[Multiply[f, Add[m, 1]], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 1]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]]], Multiply[-1, Star[Multiply[Power[c, 2], Add[m, 2], Power[Multiply[Power[f, 2], Add[m, 1]], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, 2]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m, p): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
-     "difficulty": "hard",
-     "score": 11.5,
-     "similar": {
-      "rule": "5.3.4 #99",
-      "theorem": "OSR.Rubi.S5_3_4.rule99_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #90",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r90",
-     "declaration": "OSR.Rubi.S5_3_4.rule90",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule90_complex",
-      "OSR.Rubi.S5_3_4.rule90_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule90_v2_complex",
-      "OSR.Rubi.S5_3_4.rule90_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule90_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule90_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 0], GtQ[m, 1]}",
-     "result": "Add[Multiply[f, Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Multiply[Power[c, 2], d, m], -1]], Star[Multiply[b, f, p, Power[Multiply[c, m], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]], Multiply[-1, Star[Multiply[Power[f, 2], Add[m, Multiply[-1, 1]], Power[Multiply[Power[c, 2], m], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 2]]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m, p): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The source order guards allow real exponents. The OSR input admits integer m, p. A separate theorem uses real powers on the open components where their bases are positive. The real projection uses arctan(1/(c*x)) with c*x != 0. The real input denominator forces strict p…",
-     "difficulty": "hard",
-     "score": 11.75,
-     "similar": {
-      "rule": "5.3.4 #90",
-      "theorem": "OSR.Rubi.S5_3_4.rule90_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #89",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r89",
-     "declaration": "OSR.Rubi.S5_3_4.rule89",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule89_complex",
-      "OSR.Rubi.S5_3_4.rule89_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule89_v2_complex",
-      "OSR.Rubi.S5_3_4.rule89_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule89_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule89_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], EqQ[e, Multiply[Power[c, 2], d]], GtQ[p, 0], GtQ[m, 1]}",
-     "result": "Add[Multiply[f, Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Sqrt[Add[d, Multiply[e, Power[x, 2]]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Multiply[Power[c, 2], d, m], -1]], Multiply[-1, Star[Multiply[b, f, p, Power[Multiply[c, m], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]]], Multiply[-1, Star[Multiply[Power[f, 2], Add[m, Multiply[-1, 1]], Power[Multiply[Power[c, 2], m], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 2]]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m, p): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "independence: m, p are not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares them independent.",
-     "difficulty": "hard",
-     "score": 11.92,
-     "similar": {
-      "rule": "5.3.4 #89",
-      "theorem": "OSR.Rubi.S5_3_4.rule89_listRule81_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #78",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r78",
-     "declaration": "OSR.Rubi.S5_3_4.rule78",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule78_complex",
-      "OSR.Rubi.S5_3_4.rule78_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule78_v2_complex",
-      "OSR.Rubi.S5_3_4.rule78_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule78_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule78_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, m}, x], EqQ[e, Multiply[Power[c, 2], d]], EqQ[Add[m, Multiply[2, q], 2], 0], LtQ[q, -1], GtQ[p, 1]}",
-     "result": "Add[Multiply[-1, b, p, Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 1]]], Power[Multiply[c, d, Power[m, 2]], -1]], Multiply[-1, f, Power[Multiply[f, x], Add[m, Multiply[-1, 1]]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Multiply[Power[c, 2], d, m], -1]], Multiply[-1, Star[Multiply[Power[b, 2], p, Add[p, Multiply[-1, 1]], Power[Power[m, 2], -1]], Int[Multiply[Power[Multiply[f, x], m], Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], Add[p, Multiply[-1, 2]]]], x]]], Star[Multiply[Power[f, 2], Add[m, Multiply[-1, 1]], Power[Multiply[Power[c, 2], d, m], -1]], Int[Multiply[Power[Multiply[f, x], Add[m, Multiply[-1, 2]]], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]]]",
-     "exponents": "symbolic exponent (m, p, q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The source fixes m=-2q-2 with q < -1 and p>1. The projection uses integer p,q,m; its real-power companion treats positive bases. The real projection uses arctan(1/(c*x)) on c*x != 0. The native source at c=0 can be finite and nonzero while its output divides by c.",
-     "difficulty": "hard",
-     "score": 15.83,
-     "similar": {
-      "rule": "5.3.4 #78",
-      "theorem": "OSR.Rubi.S5_3_4.rule78_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 4,
-    "medium": 2,
-    "hard": 8
+    "easy": 3,
+    "medium": 1
    }
   },
   "C5.S5_3_4.Proofs5": {
@@ -94082,82 +92999,6 @@
    "chapter": 5,
    "provisional": false,
    "items": [
-    {
-     "rule": "5.3.4 #121",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r109",
-     "declaration": "OSR.Rubi.S5_3_4.rule121",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule121_complex",
-      "OSR.Rubi.S5_3_4.rule121_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule121_v2_complex",
-      "OSR.Rubi.S5_3_4.rule121_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule121_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule121_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[f_, Multiply[g., x_]], m.], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.], Power[Add[d_, Multiply[e., Power[x_, 2]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g}, x], IGtQ[p, 0], EqQ[e, Multiply[Power[c, 2], d]], IGtQ[m, 0]}",
-     "result": "Int[ExpandIntegrand[Multiply[Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, Power[x, 2]]], -1]], Power[Add[f, Multiply[g, x]], m], x], x]",
-     "exponents": "integer exponents only: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 0.08,
-     "similar": {
-      "rule": "5.3.4 #121",
-      "theorem": "OSR.Rubi.S5_3_4.rule121_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #122",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r110",
-     "declaration": "OSR.Rubi.S5_3_4.rule122",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule122_complex",
-      "OSR.Rubi.S5_3_4.rule122_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule122_v2_complex",
-      "OSR.Rubi.S5_3_4.rule122_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule122_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule122_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[f_, Multiply[g., x_]], m.], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.], Power[Add[d_, Multiply[e., Power[x_, 2]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g}, x], IGtQ[p, 0], EqQ[e, Multiply[Power[c, 2], d]], IGtQ[m, 0]}",
-     "result": "Int[ExpandIntegrand[Multiply[Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p], Power[Add[d, Multiply[e, Power[x, 2]]], -1]], Power[Add[f, Multiply[g, x]], m], x], x]",
-     "exponents": "integer exponents only: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 0.08,
-     "similar": {
-      "rule": "5.3.4 #122",
-      "theorem": "OSR.Rubi.S5_3_4.rule122_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
-      "similarity": 1.0
-     }
-    },
     {
      "rule": "5.3.4 #108",
      "numbering": "release",
@@ -94332,82 +93173,6 @@
      }
     },
     {
-     "rule": "5.3.4 #103",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_4_r95",
-     "declaration": "OSR.Rubi.S5_3_4.rule103",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule103_complex",
-      "OSR.Rubi.S5_3_4.rule103_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule103_v2_complex",
-      "OSR.Rubi.S5_3_4.rule103_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule103_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule103_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Atan[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], IntegersQ[p, Multiply[2, q]], LtQ[q, -1], ILtQ[m, 0], NeQ[p, -1]}",
-     "result": "Add[Star[Multiply[1, Power[d, -1]], Int[Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[e, Power[d, -1]], Int[Multiply[Power[x, Add[m, 2]], Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Atan[Multiply[c, x]]]], p]], x]]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; the proof uses the real interpretation and was not carried to ℂ.",
-     "difficulty": "hard",
-     "score": 6.25,
-     "similar": {
-      "rule": "5.3.4 #103",
-      "theorem": "OSR.Rubi.S5_3_4.rule103_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.4 #104",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_4_r104",
-     "declaration": "OSR.Rubi.S5_3_4.rule104",
-     "theorems": [
-      "OSR.Rubi.S5_3_4.rule104_complex",
-      "OSR.Rubi.S5_3_4.rule104_fractional_complex",
-      "OSR.Rubi.S5_3_4.rule104_v2_complex",
-      "OSR.Rubi.S5_3_4.rule104_v2fractional_complex",
-      "OSR.Rubi.S5_3_4.rule104_counterexample_complex",
-      "OSR.Rubi.S5_3_4.rule104_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m_], Power[Add[d_, Multiply[e., Power[x_, 2]]], q_], Power[Add[a., Multiply[b., Acot[Multiply[c., x_]]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[e, Multiply[Power[c, 2], d]], IntegersQ[p, Multiply[2, q]], LtQ[q, -1], ILtQ[m, 0], NeQ[p, -1]}",
-     "result": "Add[Star[Multiply[1, Power[d, -1]], Int[Multiply[Power[x, m], Power[Add[d, Multiply[e, Power[x, 2]]], Add[q, 1]], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]], Multiply[-1, Star[Multiply[e, Power[d, -1]], Int[Multiply[Power[x, Add[m, 2]], Power[Add[d, Multiply[e, Power[x, 2]]], q], Power[Add[a, Multiply[b, Acot[Multiply[c, x]]]], p]], x]]]]",
-     "exponents": "symbolic exponent (q): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: Source definedness with q < -1 forces the quadratic to be nonzero. The reciprocal-angle projection and the source coefficient relation then force nonzero d and e. The OSR rule covers integer q; the separate weighted integrand identity also covers real q on a positive qu…",
-     "difficulty": "hard",
-     "score": 6.25,
-     "similar": {
-      "rule": "5.3.4 #104",
-      "theorem": "OSR.Rubi.S5_3_4.rule104_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.4 #110",
      "numbering": "release",
      "id": "integration.rubi_5_3_4_r102",
@@ -94455,9 +93220,8 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 2,
     "medium": 4,
-    "hard": 3
+    "hard": 1
    }
   },
   "C5.S5_3_4.Proofs6": {
@@ -94802,8 +93566,8 @@
      "score": 2.17,
      "similar": {
       "rule": "5.3.4 #98",
-      "theorem": "OSR.Rubi.S5_3_4.rule98_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
+      "theorem": "OSR.Rubi.S5_3_4.rule98_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.9
      }
     },
@@ -94838,8 +93602,8 @@
      "score": 2.18,
      "similar": {
       "rule": "5.3.4 #97",
-      "theorem": "OSR.Rubi.S5_3_4.rule97_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
+      "theorem": "OSR.Rubi.S5_3_4.rule97_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.91
      }
     },
@@ -94946,8 +93710,8 @@
      "score": 3.98,
      "similar": {
       "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule5_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.84
      }
     },
@@ -94982,8 +93746,8 @@
      "score": 4.01,
      "similar": {
       "rule": "5.3.4 #104",
-      "theorem": "OSR.Rubi.S5_3_4.rule104_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
+      "theorem": "OSR.Rubi.S5_3_4.rule104_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.79
      }
     },
@@ -95162,8 +93926,8 @@
      "score": 6.61,
      "similar": {
       "rule": "5.3.4 #88",
-      "theorem": "OSR.Rubi.S5_3_4.rule88_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
+      "theorem": "OSR.Rubi.S5_3_4.rule88_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.72
      }
     },
@@ -95322,8 +94086,8 @@
      "score": 4.04,
      "similar": {
       "rule": "5.3.4 #5",
-      "theorem": "OSR.Rubi.S5_3_4.rule5_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule5_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.78
      }
     },
@@ -95358,8 +94122,8 @@
      "score": 4.08,
      "similar": {
       "rule": "5.3.4 #104",
-      "theorem": "OSR.Rubi.S5_3_4.rule104_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
+      "theorem": "OSR.Rubi.S5_3_4.rule104_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.75
      }
     }
@@ -96394,8 +95158,8 @@
      "score": 4.71,
      "similar": {
       "rule": "5.3.7 #17",
-      "theorem": "OSR.Rubi.S5_3_7.rule17_listRule17_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_7.rule17_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_7.Proofs14",
       "similarity": 0.7
      }
     },
@@ -96590,8 +95354,8 @@
      "score": -0.04,
      "similar": {
       "rule": "5.3.4 #32",
-      "theorem": "OSR.Rubi.S5_3_4.rule32_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
+      "theorem": "OSR.Rubi.S5_3_4.rule32_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.72
      }
     },
@@ -97058,8 +95822,8 @@
      "score": 6.38,
      "similar": {
       "rule": "5.3.4 #103",
-      "theorem": "OSR.Rubi.S5_3_4.rule103_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs5",
+      "theorem": "OSR.Rubi.S5_3_4.rule103_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.7
      }
     },
@@ -97346,8 +96110,8 @@
      "score": 8.05,
      "similar": {
       "rule": "5.3.4 #72",
-      "theorem": "OSR.Rubi.S5_3_4.rule72_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
+      "theorem": "OSR.Rubi.S5_3_4.rule72_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.72
      }
     },
@@ -97902,8 +96666,8 @@
      "score": 8.17,
      "similar": {
       "rule": "5.3.4 #72",
-      "theorem": "OSR.Rubi.S5_3_4.rule72_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
+      "theorem": "OSR.Rubi.S5_3_4.rule72_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.71
      }
     },
@@ -97974,8 +96738,8 @@
      "score": 8.65,
      "similar": {
       "rule": "5.3.4 #72",
-      "theorem": "OSR.Rubi.S5_3_4.rule72_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
+      "theorem": "OSR.Rubi.S5_3_4.rule72_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.67
      }
     },
@@ -98082,8 +96846,8 @@
      "score": 12.34,
      "similar": {
       "rule": "5.3.4 #76",
-      "theorem": "OSR.Rubi.S5_3_4.rule76_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs3",
+      "theorem": "OSR.Rubi.S5_3_4.rule76_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.71
      }
     }
@@ -98184,82 +96948,6 @@
       "theorem": "OSR.Rubi.S5_3_7.rule19_corrected_fractional_real",
       "module": "OSR.Rubi.C5.S5_3_7.Proofs11",
       "similarity": 0.93
-     }
-    },
-    {
-     "rule": "5.3.7 #21",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_7_r21",
-     "declaration": "OSR.Rubi.S5_3_7.rule21",
-     "theorems": [
-      "OSR.Rubi.S5_3_7.rule21_complex",
-      "OSR.Rubi.S5_3_7.rule21_fractional_complex",
-      "OSR.Rubi.S5_3_7.rule21_v2_complex",
-      "OSR.Rubi.S5_3_7.rule21_v2fractional_complex",
-      "OSR.Rubi.S5_3_7.rule21_counterexample_complex",
-      "OSR.Rubi.S5_3_7.rule21_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Atan[Multiply[c., x_, Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]]], m.], Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, m}, x], EqQ[Add[b, Power[c, 2]], 0], NeQ[m, -1]}",
-     "result": "Multiply[Power[Atan[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]], Add[m, 1]], Power[Multiply[c, Add[m, 1]], -1]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "conditions: RUBI's EqQ[Add[b, Power[c, 2]], 0]; NeQ[m, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.",
-     "difficulty": "easy",
-     "score": -3.33,
-     "similar": {
-      "rule": "5.3.7 #21",
-      "theorem": "OSR.Rubi.S5_3_7.rule21_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.7 #22",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_7_r22",
-     "declaration": "OSR.Rubi.S5_3_7.rule22",
-     "theorems": [
-      "OSR.Rubi.S5_3_7.rule22_complex",
-      "OSR.Rubi.S5_3_7.rule22_fractional_complex",
-      "OSR.Rubi.S5_3_7.rule22_v2_complex",
-      "OSR.Rubi.S5_3_7.rule22_v2fractional_complex",
-      "OSR.Rubi.S5_3_7.rule22_counterexample_complex",
-      "OSR.Rubi.S5_3_7.rule22_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Acot[Multiply[c., x_, Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]]], m.], Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, m}, x], EqQ[Add[b, Power[c, 2]], 0], NeQ[m, -1]}",
-     "result": "Multiply[-1, Power[Acot[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]], Add[m, 1]], Power[Multiply[c, Add[m, 1]], -1]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: The pinned reciprocal ArcCot representation covers nonzero arguments; the native zero argument has value π/2. The source requires m ≠ -1. The proof covers every integer m ≠ -1 on the represented real domain. At a=2, b=-1, c=1 and x=0, native ArcCot can cross its discont…",
-     "difficulty": "easy",
-     "score": -3.25,
-     "similar": {
-      "rule": "5.3.7 #22",
-      "theorem": "OSR.Rubi.S5_3_7.rule22_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
-      "similarity": 1.0
      }
     },
     {
@@ -98498,82 +97186,6 @@
      }
     },
     {
-     "rule": "5.3.7 #23",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_7_r23",
-     "declaration": "OSR.Rubi.S5_3_7.rule23",
-     "theorems": [
-      "OSR.Rubi.S5_3_7.rule23_complex",
-      "OSR.Rubi.S5_3_7.rule23_fractional_complex",
-      "OSR.Rubi.S5_3_7.rule23_v2_complex",
-      "OSR.Rubi.S5_3_7.rule23_v2fractional_complex",
-      "OSR.Rubi.S5_3_7.rule23_counterexample_complex",
-      "OSR.Rubi.S5_3_7.rule23_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Atan[Multiply[c., x_, Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]]], m.], Power[Sqrt[Add[d., Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m}, x], EqQ[Add[b, Power[c, 2]], 0], EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]}",
-     "result": "Star[Multiply[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], Int[Multiply[Power[Atan[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]], m], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], x]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
-     "difficulty": "easy",
-     "score": 1.58,
-     "similar": {
-      "rule": "5.3.7 #23",
-      "theorem": "OSR.Rubi.S5_3_7.rule23_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.7 #24",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_7_r24",
-     "declaration": "OSR.Rubi.S5_3_7.rule24",
-     "theorems": [
-      "OSR.Rubi.S5_3_7.rule24_complex",
-      "OSR.Rubi.S5_3_7.rule24_fractional_complex",
-      "OSR.Rubi.S5_3_7.rule24_v2_complex",
-      "OSR.Rubi.S5_3_7.rule24_v2fractional_complex",
-      "OSR.Rubi.S5_3_7.rule24_counterexample_complex",
-      "OSR.Rubi.S5_3_7.rule24_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Acot[Multiply[c., x_, Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]]], m.], Power[Sqrt[Add[d., Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m}, x], EqQ[Add[b, Power[c, 2]], 0], EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]}",
-     "result": "Star[Multiply[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], Int[Multiply[Power[Acot[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]], m], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], x]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "scope: Both roots are positive on the source domain. The relation b*d=a*e makes the derivative of their ratio zero; m must evaluate to an integer. The projected ArcCot(u)=arctan(1/u) excludes u=0.",
-     "difficulty": "easy",
-     "score": 1.58,
-     "similar": {
-      "rule": "5.3.7 #24",
-      "theorem": "OSR.Rubi.S5_3_7.rule24_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.7 #25",
      "numbering": "release",
      "id": "integration.rubi_5_3_7_r25",
@@ -98612,44 +97224,6 @@
      }
     },
     {
-     "rule": "5.3.7 #18",
-     "numbering": "release",
-     "id": "integration.rubi_5_3_7_r18",
-     "declaration": "OSR.Rubi.S5_3_7.rule18",
-     "theorems": [
-      "OSR.Rubi.S5_3_7.rule18_complex",
-      "OSR.Rubi.S5_3_7.rule18_fractional_complex",
-      "OSR.Rubi.S5_3_7.rule18_v2_complex",
-      "OSR.Rubi.S5_3_7.rule18_v2fractional_complex",
-      "OSR.Rubi.S5_3_7.rule18_counterexample_complex",
-      "OSR.Rubi.S5_3_7.rule18_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[d., x_], m.], Acot[Multiply[c., x_, Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m}, x], EqQ[Add[b, Power[c, 2]], 0], NeQ[m, -1]}",
-     "result": "Add[Multiply[Power[Multiply[d, x], Add[m, 1]], Acot[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]], Power[Multiply[d, Add[m, 1]], -1]], Star[Multiply[c, Power[Multiply[d, Add[m, 1]], -1]], Int[Multiply[Power[Multiply[d, x], Add[m, 1]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], x]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals (provisional mapping); no complex proof is given yet.",
-     "difficulty": "easy",
-     "score": 2.5,
-     "similar": {
-      "rule": "5.3.7 #18",
-      "theorem": "OSR.Rubi.S5_3_7.rule18_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "5.3.7 #6",
      "numbering": "release",
      "id": "integration.rubi_5_3_7_r6",
@@ -98683,44 +97257,6 @@
      "similar": {
       "rule": "5.3.7 #6",
       "theorem": "OSR.Rubi.S5_3_7.rule6_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "5.3.7 #17",
-     "numbering": "release",
-     "id": "integration.release4173_5_3_7_r17",
-     "declaration": "OSR.Rubi.S5_3_7.rule17",
-     "theorems": [
-      "OSR.Rubi.S5_3_7.rule17_complex",
-      "OSR.Rubi.S5_3_7.rule17_fractional_complex",
-      "OSR.Rubi.S5_3_7.rule17_v2_complex",
-      "OSR.Rubi.S5_3_7.rule17_v2fractional_complex",
-      "OSR.Rubi.S5_3_7.rule17_counterexample_complex",
-      "OSR.Rubi.S5_3_7.rule17_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[d., x_], m.], Atan[Multiply[c., x_, Power[Sqrt[Add[a., Multiply[b., Power[x_, 2]]]], -1]]]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m}, x], EqQ[Add[b, Power[c, 2]], 0], NeQ[m, -1]}",
-     "result": "Add[Multiply[Power[Multiply[d, x], Add[m, 1]], Atan[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]], Power[Multiply[d, Add[m, 1]], -1]], Multiply[-1, Star[Multiply[c, Power[Multiply[d, Add[m, 1]], -1]], Int[Multiply[Power[Multiply[d, x], Add[m, 1]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "nonzero: RUBI's pattern cannot match with d = 0 or m = 0 or c = 0 or b = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions d ≠ 0, m ≠ 0, c ≠ 0, b ≠ 0, which RUBI's rule leaves to its pattern.",
-     "difficulty": "medium",
-     "score": 2.67,
-     "similar": {
-      "rule": "5.3.7 #17",
-      "theorem": "OSR.Rubi.S5_3_7.rule17_listRule17_fractional_real",
       "module": "OSR.Rubi.C5.S5_3_7.Proofs1",
       "similarity": 1.0
      }
@@ -98766,8 +97302,8 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 15,
-    "medium": 2
+    "easy": 10,
+    "medium": 1
    }
   },
   "C5.S5_3_7.Proofs2": {
@@ -100021,8 +98557,8 @@
      "score": 14.13,
      "similar": {
       "rule": "5.3.4 #89",
-      "theorem": "OSR.Rubi.S5_3_4.rule89_listRule81_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
+      "theorem": "OSR.Rubi.S5_3_4.rule89_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.66
      }
     },
@@ -100057,8 +98593,8 @@
      "score": 14.14,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.65
      }
     },
@@ -100093,8 +98629,8 @@
      "score": 14.29,
      "similar": {
       "rule": "5.3.4 #89",
-      "theorem": "OSR.Rubi.S5_3_4.rule89_listRule81_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs4",
+      "theorem": "OSR.Rubi.S5_3_4.rule89_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.66
      }
     },
@@ -100129,8 +98665,8 @@
      "score": 14.31,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.65
      }
     },
@@ -100201,8 +98737,8 @@
      "score": 17.53,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.74
      }
     },
@@ -100273,8 +98809,8 @@
      "score": 17.7,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.74
      }
     }
@@ -100648,8 +99184,8 @@
      "score": 16.19,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.76
      }
     },
@@ -100720,8 +99256,8 @@
      "score": 16.36,
      "similar": {
       "rule": "5.3.4 #16",
-      "theorem": "OSR.Rubi.S5_3_4.rule16_fractional_real",
-      "module": "OSR.Rubi.C5.S5_3_4.Proofs1",
+      "theorem": "OSR.Rubi.S5_3_4.rule16_v2fractional_real",
+      "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
       "similarity": 0.76
      }
     }
@@ -109413,58 +107949,6 @@
    "claimed_by": "",
    "counts": {
     "hard": 2
-   }
-  },
-  "C7.S7_2_2.Proofs": {
-   "unit": "C7.S7_2_2.Proofs",
-   "path": "OSR/Rubi/C7/S7_2_2/Proofs.lean",
-   "section": "7.2.2",
-   "title": "(d x)^m (a+b arccosh(c x))^n",
-   "chapter": 7,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "7.2.2 #5",
-     "numbering": "release",
-     "id": "integration.rubi_7_2_2_r5",
-     "declaration": "OSR.Rubi.S7_2_2.rule5",
-     "theorems": [
-      "OSR.Rubi.S7_2_2.rule5_complex",
-      "OSR.Rubi.S7_2_2.rule5_fractional_complex",
-      "OSR.Rubi.S7_2_2.rule5_v2_complex",
-      "OSR.Rubi.S7_2_2.rule5_v2fractional_complex",
-      "OSR.Rubi.S7_2_2.rule5_counterexample_complex",
-      "OSR.Rubi.S7_2_2.rule5_fractional_counterexample_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Power[Add[a., Multiply[b., Acosh[Multiply[c., x_]]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c}, x], IGtQ[m, 0], LtQ[n, -2]}",
-     "result": "Add[Multiply[Power[x, m], Sqrt[Add[1, Multiply[c, x]]], Sqrt[Add[-1, Multiply[c, x]]], Power[Add[a, Multiply[b, Acosh[Multiply[c, x]]]], Add[n, 1]], Power[Multiply[b, c, Add[n, 1]], -1]], Star[Multiply[m, Power[Multiply[b, c, Add[n, 1]], -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, 1]]], Power[Add[a, Multiply[b, Acosh[Multiply[c, x]]]], Add[n, 1]], Power[Multiply[Sqrt[Add[1, Multiply[c, x]]], Sqrt[Add[-1, Multiply[c, x]]]], -1]], x]], Multiply[-1, Star[Multiply[c, Add[m, 1], Power[Multiply[b, Add[n, 1]], -1]], Int[Multiply[Power[x, Add[m, 1]], Power[Add[a, Multiply[b, Acosh[Multiply[c, x]]]], Add[n, 1]], Power[Multiply[Sqrt[Add[1, Multiply[c, x]]], Sqrt[Add[-1, Multiply[c, x]]]], -1]], x]]]]",
-     "exponents": "symbolic exponent (n): fully proved only under fractional_powers/1",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "complex: not proved; the proof was written before transc1#arccosh had a complex interpretation.",
-     "difficulty": "hard",
-     "score": 11.75,
-     "similar": {
-      "rule": "7.2.2 #5",
-      "theorem": "OSR.Rubi.S7_2_2.rule5_fractional_real",
-      "module": "OSR.Rubi.C7.S7_2_2.Proofs",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
    }
   },
   "C7.S7_2_2.Proofs2": {
@@ -129008,8 +127492,8 @@
    "score": -2.13,
    "similar": {
     "rule": "5.3.4 #32",
-    "theorem": "OSR.Rubi.S5_3_4.rule32_fractional_real",
-    "module": "OSR.Rubi.C5.S5_3_4.Proofs2",
+    "theorem": "OSR.Rubi.S5_3_4.rule32_v2fractional_real",
+    "module": "OSR.Rubi.C5.S5_3_4.Proofs21",
     "similarity": 0.95
    }
   },

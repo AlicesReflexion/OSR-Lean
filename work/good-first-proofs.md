@@ -473,7 +473,7 @@ result:     Add[Multiply[1, Power[Multiply[Power[d, 2], x], -1]], Multiply[-1, C
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rule31_real`, `rule31_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 5.3.4 #32, `OSR.Rubi.S5_3_4.rule32_fractional_real` in `OSR.Rubi.C5.S5_3_4.Proofs2` (similarity 0.95).
+- Closest proved rule: 5.3.4 #32, `OSR.Rubi.S5_3_4.rule32_v2fractional_real` in `OSR.Rubi.C5.S5_3_4.Proofs21` (similarity 0.95).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
