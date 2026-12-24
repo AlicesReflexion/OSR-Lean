@@ -1,16 +1,14 @@
 module
 
-public import OSR.Rubi.C7.S7_3_6.Stated
 public import OSR.Rubi.C7.S7_3_6.StatedLocallyConstantFactor
 public import OSR.Toolkit.ConjugatePowers
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.NoCommonDomain
 
 @[expose] public section
 
-/-! # Rubi section 7.3.6: rule 39 over ℂ, and rule 82, which has no common domain over ℝ -/
+/-! # Rubi section 7.3.6: rule 39 over ℂ -/
 
 namespace OSR.Rubi.S7_3_6
 
@@ -108,24 +106,5 @@ theorem rule39_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
 theorem rule39_v2fractional_complex : CRule.HoldsFX rule39.heads rule39 .complex :=
   holdsFX_bases ⟨rfl, rfl, rfl, rfl⟩ (by simp [Supported, rule39.heads]) rule39_cut (.inl rfl)
     fun E => rule39_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E) (bases_complex E _ _ _ _ _ (by simp [rule39]))
-
-/-- `arctanh (1/w)` is real for `|w| > 1` and `arctanh w` for `|w| < 1`. -/
-theorem rule82_no_common_real_domain : rule82.NoCommonRealDomain [] := by
-  refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
-  obtain ⟨w, hw, -, hI⟩ := hO
-  have hI := hI _ (List.mem_singleton_self _)
-  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rule82])]; simp [rule82]
-  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rule82])]; simp [rule82]
-  have hc : w "c" = env "c" := by rw [hw "c" (by simp [rule82])]; simp [rule82]
-  have hx : w "x" = v := by rw [hw "x" (by simp [rule82])]; simp [rule82]
-  simp only [rule82, List.lookup] at hF hI
-  simp only [DefinedF, evalF, ha, hb, hc, hx, ↓evalF_neg_one, ↓definedF_neg_one] at hF hI
-  simp [Interp.real, Interp.withExt, -mul_inv_rev] at hF hI
-  have h3 : env "c" * (env "a" + env "b" * v) ≠ 0 := mul_ne_zero hF.1.1 hF.1.2
-  generalize env "c" * (env "a" + env "b" * v) = z at *
-  have h1 : z ^ 2 < 1 := by nlinarith [hI.1, hI.2]
-  have h2 : (z⁻¹) ^ 2 < 1 := by nlinarith [hF.2.1, hF.2.2]
-  have h4 : z ^ 2 * (z⁻¹) ^ 2 = 1 := by field_simp
-  nlinarith [sq_nonneg z, sq_nonneg z⁻¹]
 
 end OSR.Rubi.S7_3_6

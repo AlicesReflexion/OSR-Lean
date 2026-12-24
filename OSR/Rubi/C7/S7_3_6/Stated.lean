@@ -57,6 +57,9 @@ def rule1 : CRule where
   description := "Reduce the exponential of an odd integer times an inverse hyperbolic tangent."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp39HyperRules_revision, locator := Toolkit.Statements.path ++ "#1", license := some "MIT"}]}
 
+/-- The heads `rule1` uses. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
+
 abbrev weight := Expr.pow (Toolkit.Statements.lp39HyperRules_mul (.var "c") Toolkit.Statements.x) (.var "m")
 
 /-- Rubi 7.3.6, release cell 2. -/
@@ -73,6 +76,9 @@ def rule2 : CRule where
   priority := 6765
   description := "Reduce the same exponential under a monomial weight."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp39HyperRules_revision, locator := Toolkit.Statements.path ++ "#2", license := some "MIT"}]}
+
+/-- The heads `rule2` uses. -/
+noncomputable def rule2.heads : List OSR.HeadSem := []
 
 end
 
@@ -93,6 +99,9 @@ def rule41 : CRule where
   priority := 6802
   description := "Integrate under the printed RUBI conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp40HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#41", license := some "MIT"}]}
+
+/-- The heads `rule41` uses. -/
+noncomputable def rule41.heads : List OSR.HeadSem := []
 
 /-- Rubi 7.3.6, release cell 43. -/
 def rule43 : CRule where
@@ -149,6 +158,9 @@ def rule48 : CRule where
   description := "Rubi 7.3.6 cell 48 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#48", license := some "MIT"}]}
 
+/-- The heads `rule48` uses. -/
+noncomputable def rule48.heads : List OSR.HeadSem := []
+
 /-- Rubi 7.3.6, release cell 49. -/
 def rule49 : CRule where
   id := "integration.release4173_7_3_6_r49"
@@ -164,6 +176,9 @@ def rule49 : CRule where
   priority := 6810
   description := "Rubi 7.3.6 cell 49 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#49", license := some "MIT"}]}
+
+/-- The heads `rule49` uses. -/
+noncomputable def rule49.heads : List OSR.HeadSem := []
 
 end
 
@@ -208,6 +223,9 @@ def rule18 : CRule where
   description := "Rubi 7.3.6 cell 18 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#18", license := some "MIT"}]}
 
+/-- The heads `rule18` uses. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
+
 /-- Rubi 7.3.6, release cell 29. -/
 def rule29 : CRule where
   id := "integration.release4173_7_3_6_r29"
@@ -225,6 +243,9 @@ def rule29 : CRule where
   description := "Rubi 7.3.6 cell 29 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#29", license := some "MIT"}]}
 
+/-- The heads `rule29` uses. -/
+noncomputable def rule29.heads : List OSR.HeadSem := []
+
 /-- Rubi 7.3.6, release cell 61. -/
 def rule61 : CRule where
   id := "integration.release4173_7_3_6_r61"
@@ -241,6 +262,9 @@ def rule61 : CRule where
   priority := 6822
   description := "Rubi 7.3.6 cell 61 from the 4.17.3.0 release."
   provenance := {method := .derived, sources := [{name := "Rubi", revision := some Toolkit.Statements.lp50HyperRules_revision, locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#61", license := some "MIT"}]}
+
+/-- The heads `rule61` uses. -/
+noncomputable def rule61.heads : List OSR.HeadSem := []
 
 end
 
@@ -504,6 +528,9 @@ def rule3_exponent : CRule where
   description := "RUBI 7.3.3 #3"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:3" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#3"
 
+/-- The heads `rule3_exponent` uses. -/
+noncomputable def rule3_exponent.heads : List OSR.HeadSem := []
+
 /-- Rubi 4.17.3.0 7.3.6 #4 -/
 def rule4 : CRule where
   id := "integration.release4173_7_3_6_r4"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:4"
@@ -516,6 +543,9 @@ def rule4 : CRule where
   priority := 207542
   description := "Rubi 4.17.3.0 7.3.6 #4"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#4"
+
+/-- The heads `rule4` uses. -/
+noncomputable def rule4.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #8 -/
 def rule8 : CRule where
@@ -578,6 +608,9 @@ def rule13_exponent : CRule where
   description := "RUBI 7.3.3 #13"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:13" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#13"
 
+/-- The heads `rule13_exponent` uses. -/
+noncomputable def rule13_exponent.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #14 -/
 def rule14_exponent : CRule where
   id := "integration.rubi_7_3_3_expo_r14"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:14"
@@ -612,6 +645,9 @@ def rule15_exponent : CRule where
   description := "RUBI 7.3.3 #15"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:15" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#15"
 
+/-- The heads `rule15_exponent` uses. -/
+noncomputable def rule15_exponent.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #16 -/
 def rule16_exponent : CRule where
   id := "integration.rubi_7_3_3_expo_r16"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:16"
@@ -626,6 +662,9 @@ def rule16_exponent : CRule where
   description := "RUBI 7.3.3 #16"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:16" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#16"
 
+/-- The heads `rule16_exponent` uses. -/
+noncomputable def rule16_exponent.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #17 -/
 def rule17_exponent : CRule where
   id := "integration.rubi_7_3_3_expo_r17"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:17"
@@ -639,6 +678,9 @@ def rule17_exponent : CRule where
   priority := 207555
   description := "RUBI 7.3.3 #17"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:17" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#17"
+
+/-- The heads `rule17_exponent` uses. -/
+noncomputable def rule17_exponent.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #19 -/
 def rule19_exponent : CRule where
@@ -688,6 +730,9 @@ def rule22_exponent : CRule where
   description := "RUBI 7.3.3 #22"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:22" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#22"
 
+/-- The heads `rule22_exponent` uses. -/
+noncomputable def rule22_exponent.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #23 -/
 def rule23 : CRule where
   id := "integration.rubi_7_3_3_r23"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:23"
@@ -723,6 +768,9 @@ def rule25 : CRule where
   description := "RUBI 7.3.3 #24"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:24" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#24"
 
+/-- The heads `rule25` uses. -/
+noncomputable def rule25.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #25 -/
 def rule26 : CRule where
   id := "integration.rubi_7_3_3_r25"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:25"
@@ -757,6 +805,9 @@ def rule27 : CRule where
   description := "RUBI 7.3.3 #26"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:26" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#26"
 
+/-- The heads `rule27` uses. -/
+noncomputable def rule27.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #27 -/
 def rule28 : CRule where
   id := "integration.rubi_7_3_3_r27"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:27"
@@ -770,6 +821,9 @@ def rule28 : CRule where
   priority := 207565
   description := "RUBI 7.3.3 #27"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:27" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#27"
+
+/-- The heads `rule28` uses. -/
+noncomputable def rule28.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #29 -/
 def rule30 : CRule where
@@ -837,6 +891,9 @@ def rule50 : CRule where
   description := "RUBI 7.3.3 #48"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:48" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#48"
 
+/-- The heads `rule50` uses. -/
+noncomputable def rule50.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #49 -/
 def rule51 : CRule where
   id := "integration.rubi_7_3_3_r49"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:49"
@@ -850,6 +907,9 @@ def rule51 : CRule where
   priority := 207587
   description := "RUBI 7.3.3 #49"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:49" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#49"
+
+/-- The heads `rule51` uses. -/
+noncomputable def rule51.heads : List OSR.HeadSem := []
 
 /-- Rubi 4.17.3.0 7.3.6 #52 -/
 def rule52 : CRule where
@@ -903,6 +963,9 @@ def rule54 : CRule where
   description := "Rubi 4.17.3.0 7.3.6 #54"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#54"
 
+/-- The heads `rule54` uses. -/
+noncomputable def rule54.heads : List OSR.HeadSem := []
+
 /-- Rubi 4.17.3.0 7.3.6 #55 -/
 def rule55 : CRule where
   id := "integration.release4173_7_3_6_r55"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:55"
@@ -918,6 +981,9 @@ def rule55 : CRule where
   description := "Rubi 4.17.3.0 7.3.6 #55"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#55"
 
+/-- The heads `rule55` uses. -/
+noncomputable def rule55.heads : List OSR.HeadSem := []
+
 /-- Rubi 4.17.3.0 7.3.6 #56 -/
 def rule56 : CRule where
   id := "integration.release4173_7_3_6_r56"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:56"
@@ -931,6 +997,9 @@ def rule56 : CRule where
   priority := 207592
   description := "Rubi 4.17.3.0 7.3.6 #56"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#56"
+
+/-- The heads `rule56` uses. -/
+noncomputable def rule56.heads : List OSR.HeadSem := []
 
 /-- Rubi 4.17.3.0 7.3.6 #57 -/
 def rule57 : CRule where
@@ -965,6 +1034,9 @@ def rule58 : CRule where
   priority := 207594
   description := "Rubi 4.17.3.0 7.3.6 #58"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#58"
+
+/-- The heads `rule58` uses. -/
+noncomputable def rule58.heads : List OSR.HeadSem := []
 
 /-- Rubi 4.17.3.0 7.3.6 #59 -/
 def rule59 : CRule where
@@ -1018,6 +1090,9 @@ def rule62 : CRule where
   description := "RUBI 7.3.3 #57"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:57" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#57"
 
+/-- The heads `rule62` uses. -/
+noncomputable def rule62.heads : List OSR.HeadSem := []
+
 /-- Rubi 4.17.3.0 7.3.6 #63 -/
 def rule63 : CRule where
   id := "integration.release4173_7_3_6_r63"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:63"
@@ -1032,6 +1107,9 @@ def rule63 : CRule where
   priority := 207599
   description := "Rubi 4.17.3.0 7.3.6 #63"
   provenance := release "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#63"
+
+/-- The heads `rule63` uses. -/
+noncomputable def rule63.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #58 -/
 def rule64 : CRule where
@@ -1048,6 +1126,9 @@ def rule64 : CRule where
   description := "RUBI 7.3.3 #58"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:58" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#58"
 
+/-- The heads `rule64` uses. -/
+noncomputable def rule64.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #59 -/
 def rule65 : CRule where
   id := "integration.rubi_7_3_3_r59"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:59"
@@ -1063,6 +1144,9 @@ def rule65 : CRule where
   description := "RUBI 7.3.3 #59"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:59" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#59"
 
+/-- The heads `rule65` uses. -/
+noncomputable def rule65.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #61 -/
 def rule67 : CRule where
   id := "integration.rubi_7_3_3_r61"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:61"
@@ -1076,6 +1160,9 @@ def rule67 : CRule where
   description := "RUBI 7.3.3 #61"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:61" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#61"
 
+/-- The heads `rule67` uses. -/
+noncomputable def rule67.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #62 -/
 def rule68 : CRule where
   id := "integration.rubi_7_3_3_r62"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:62"
@@ -1088,6 +1175,9 @@ def rule68 : CRule where
   priority := 207604
   description := "RUBI 7.3.3 #62"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:62" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#62"
+
+/-- The heads `rule68` uses. -/
+noncomputable def rule68.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #63 -/
 def rule69 : CRule where
@@ -1119,6 +1209,9 @@ def rule70 : CRule where
   priority := 207606
   description := "RUBI 7.3.3 #64"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:64" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#64"
+
+/-- The heads `rule70` uses. -/
+noncomputable def rule70.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #65 -/
 def rule71 : CRule where
@@ -1152,6 +1245,9 @@ def rule72 : CRule where
   priority := 207608
   description := "RUBI 7.3.3 #66"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:66" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#66"
+
+/-- The heads `rule72` uses. -/
+noncomputable def rule72.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.3 #67 -/
 def rule73 : CRule where
@@ -1247,6 +1343,9 @@ def rule78 : CRule where
   description := "RUBI 7.3.3 #72"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:72" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#72"
 
+/-- The heads `rule78` uses. -/
+noncomputable def rule78.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #73 -/
 def rule79 : CRule where
   id := "integration.rubi_7_3_3_r73"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:73"
@@ -1262,6 +1361,9 @@ def rule79 : CRule where
   description := "RUBI 7.3.3 #73"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:73" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#73"
 
+/-- The heads `rule79` uses. -/
+noncomputable def rule79.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.3.3 #74 -/
 def rule80 : CRule where
   id := "integration.rubi_7_3_3_r74"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:74"
@@ -1276,6 +1378,9 @@ def rule80 : CRule where
   priority := 207616
   description := "RUBI 7.3.3 #74"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:74" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#74"
+
+/-- The heads `rule80` uses. -/
+noncomputable def rule80.heads : List OSR.HeadSem := []
 
 end
 

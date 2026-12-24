@@ -38,10 +38,11 @@ theorem rule1_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [C.left, C.right, (C.prod _).1, L.pow_ne (C.left _), L.pow_ne (C.right _), z1, z2, *]
   · linear_combination -e1
 
-theorem rule1_v2fractional_real : rule1.HoldsF .real := rule1_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule1_v2fractional_real : CRule.HoldsFX rule1.heads rule1 .real :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => rule1_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule1_v2fractional_complex : rule1.HoldsF .complex :=
-  rule1_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule1_v2fractional_complex : CRule.HoldsFX rule1.heads rule1 .complex :=
+  ⟨by simp [Supported, rule1.heads], fun E _ => rule1_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule2_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule2.conditions rule2.body rule2.result rule2.integrals := by
@@ -62,10 +63,11 @@ theorem rule2_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [C.left, C.right, (C.prod _).1, L.pow_ne (C.left _), L.pow_ne (C.right _), z1, z2, *]
   · linear_combination -P.pow (env "c" * t) (env "m") * e1
 
-theorem rule2_v2fractional_real : rule2.HoldsF .real := rule2_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule2_v2fractional_real : CRule.HoldsFX rule2.heads rule2 .real :=
+  ⟨by simp [Supported, rule2.heads], fun E _ => rule2_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule2_v2fractional_complex : rule2.HoldsF .complex :=
-  rule2_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule2_v2fractional_complex : CRule.HoldsFX rule2.heads rule2 .complex :=
+  ⟨by simp [Supported, rule2.heads], fun E _ => rule2_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule3_exponent_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule3_exponent.conditions rule3_exponent.body rule3_exponent.result rule3_exponent.integrals := by
@@ -85,10 +87,11 @@ theorem rule3_exponent_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [C.left, C.right, (C.prod _).1, L.pow_ne (C.left _), L.pow_ne (C.right _), z1, z2, *]
   · ring
 
-theorem rule3_exponent_v2fractional_real : rule3_exponent.HoldsF .real := rule3_exponent_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule3_exponent_v2fractional_real : CRule.HoldsFX rule3_exponent.heads rule3_exponent .real :=
+  ⟨by simp [Supported, rule3_exponent.heads], fun E _ => rule3_exponent_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule3_exponent_v2fractional_complex : rule3_exponent.HoldsF .complex :=
-  rule3_exponent_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule3_exponent_v2fractional_complex : CRule.HoldsFX rule3_exponent.heads rule3_exponent .complex :=
+  ⟨by simp [Supported, rule3_exponent.heads], fun E _ => rule3_exponent_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule4_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
@@ -108,10 +111,11 @@ theorem rule4_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [C.left, C.right, (C.prod _).1, L.pow_ne (C.left _), L.pow_ne (C.right _), z1, z2, *]
   · ring
 
-theorem rule4_v2fractional_real : rule4.HoldsF .real := rule4_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule4_v2fractional_real : CRule.HoldsFX rule4.heads rule4 .real :=
+  ⟨by simp [Supported, rule4.heads], fun E _ => rule4_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule4_v2fractional_complex : rule4.HoldsF .complex :=
-  rule4_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex :=
+  ⟨by simp [Supported, rule4.heads], fun E _ => rule4_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule16_exponent_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule16_exponent.conditions rule16_exponent.body rule16_exponent.result rule16_exponent.integrals := by
@@ -138,10 +142,11 @@ theorem rule16_exponent_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [*]
   · rw [e2]; linear_combination -P.pow (env "c") (env "p") * e1
 
-theorem rule16_exponent_v2fractional_real : rule16_exponent.HoldsF .real := rule16_exponent_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule16_exponent_v2fractional_real : CRule.HoldsFX rule16_exponent.heads rule16_exponent .real :=
+  ⟨by simp [Supported, rule16_exponent.heads], fun E _ => rule16_exponent_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule16_exponent_v2fractional_complex : rule16_exponent.HoldsF .complex :=
-  rule16_exponent_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule16_exponent_v2fractional_complex : CRule.HoldsFX rule16_exponent.heads rule16_exponent .complex :=
+  ⟨by simp [Supported, rule16_exponent.heads], fun E _ => rule16_exponent_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule17_exponent_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule17_exponent.conditions rule17_exponent.body rule17_exponent.result rule17_exponent.integrals := by
@@ -168,10 +173,11 @@ theorem rule17_exponent_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [*]
   · rw [e2]; linear_combination -P.pow (env "c") (env "p") * e1
 
-theorem rule17_exponent_v2fractional_real : rule17_exponent.HoldsF .real := rule17_exponent_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule17_exponent_v2fractional_real : CRule.HoldsFX rule17_exponent.heads rule17_exponent .real :=
+  ⟨by simp [Supported, rule17_exponent.heads], fun E _ => rule17_exponent_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule17_exponent_v2fractional_complex : rule17_exponent.HoldsF .complex :=
-  rule17_exponent_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule17_exponent_v2fractional_complex : CRule.HoldsFX rule17_exponent.heads rule17_exponent .complex :=
+  ⟨by simp [Supported, rule17_exponent.heads], fun E _ => rule17_exponent_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule18_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
@@ -198,10 +204,11 @@ theorem rule18_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [*]
   · rw [e2]; linear_combination -P.pow (env "c") (env "p") * e1
 
-theorem rule18_v2fractional_real : rule18.HoldsF .real := rule18_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule18_v2fractional_real : CRule.HoldsFX rule18.heads rule18 .real :=
+  ⟨by simp [Supported, rule18.heads], fun E _ => rule18_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule18_v2fractional_complex : rule18.HoldsF .complex :=
-  rule18_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex :=
+  ⟨by simp [Supported, rule18.heads], fun E _ => rule18_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule27_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule27.conditions rule27.body rule27.result rule27.integrals := by
@@ -228,10 +235,11 @@ theorem rule27_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [*]
   · rw [e2]; linear_combination -P.pow (env "c") (env "p") * P.pow t (env "m") * e1
 
-theorem rule27_v2fractional_real : rule27.HoldsF .real := rule27_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule27_v2fractional_real : CRule.HoldsFX rule27.heads rule27 .real :=
+  ⟨by simp [Supported, rule27.heads], fun E _ => rule27_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule27_v2fractional_complex : rule27.HoldsF .complex :=
-  rule27_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule27_v2fractional_complex : CRule.HoldsFX rule27.heads rule27 .complex :=
+  ⟨by simp [Supported, rule27.heads], fun E _ => rule27_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule28_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule28.conditions rule28.body rule28.result rule28.integrals := by
@@ -258,10 +266,11 @@ theorem rule28_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [*]
   · rw [e2]; linear_combination -P.pow (env "c") (env "p") * P.pow t (env "m") * e1
 
-theorem rule28_v2fractional_real : rule28.HoldsF .real := rule28_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule28_v2fractional_real : CRule.HoldsFX rule28.heads rule28 .real :=
+  ⟨by simp [Supported, rule28.heads], fun E _ => rule28_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule28_v2fractional_complex : rule28.HoldsF .complex :=
-  rule28_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule28_v2fractional_complex : CRule.HoldsFX rule28.heads rule28 .complex :=
+  ⟨by simp [Supported, rule28.heads], fun E _ => rule28_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule29_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule29.conditions rule29.body rule29.result rule29.integrals := by
@@ -288,10 +297,11 @@ theorem rule29_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [*]
   · rw [e2]; linear_combination -P.pow (env "c") (env "p") * P.pow t (env "m") * e1
 
-theorem rule29_v2fractional_real : rule29.HoldsF .real := rule29_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule29_v2fractional_real : CRule.HoldsFX rule29.heads rule29 .real :=
+  ⟨by simp [Supported, rule29.heads], fun E _ => rule29_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule29_v2fractional_complex : rule29.HoldsF .complex :=
-  rule29_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule29_v2fractional_complex : CRule.HoldsFX rule29.heads rule29 .complex :=
+  ⟨by simp [Supported, rule29.heads], fun E _ => rule29_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 theorem rule33_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
     AntiderivRecHoldsF I P "x" rule33.conditions rule33.body rule33.result rule33.integrals := by
@@ -342,9 +352,10 @@ theorem rule41_holdsF (F : FunLaws I P) (J : PowerIdentities I P) :
   · simp [C.left, C.right, (C.prod _).1, L.pow_ne (C.left _), L.pow_ne (C.right _), z1, z2, *]
   · ring
 
-theorem rule41_v2fractional_real : rule41.HoldsF .real := rule41_holdsF FunLaws.real (PowerIdentities.realWith Interp.real.ext)
+theorem rule41_v2fractional_real : CRule.HoldsFX rule41.heads rule41 .real :=
+  ⟨by simp [Supported, rule41.heads], fun E _ => rule41_holdsF (FunLaws.realWith E) (PowerIdentities.realWith E)⟩
 
-theorem rule41_v2fractional_complex : rule41.HoldsF .complex :=
-  rule41_holdsF FunLaws.complex (PowerIdentities.complexWith Interp.complex.ext)
+theorem rule41_v2fractional_complex : CRule.HoldsFX rule41.heads rule41 .complex :=
+  ⟨by simp [Supported, rule41.heads], fun E _ => rule41_holdsF (FunLaws.complexWith E) (PowerIdentities.complexWith E)⟩
 
 end OSR.Rubi.S7_3_6

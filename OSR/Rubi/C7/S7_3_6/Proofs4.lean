@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.NoCommonDomain
 public import OSR.HeadSemantics
 public import OSR.Toolkit.BranchCutLogarithm
 public import Mathlib.Analysis.Real.Pi.Bounds
@@ -163,6 +164,30 @@ theorem rule82_v2fractional_complex : CRule.HoldsFX rule82.heads rule82 .complex
         congr 2
         field_simp
       · simp [rule82, evalF, recEnv, PowerExt.complexWith, Complex.cpow_neg_one, hk]
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- `arctanh (1/w)` is real for `|w| > 1` and `arctanh w` for `|w| < 1`. -/
+theorem rule82_no_common_real_domain : rule82.NoCommonRealDomain [] := by
+  refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, -, hI⟩ := hO
+  have hI := hI _ (List.mem_singleton_self _)
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rule82])]; simp [rule82]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rule82])]; simp [rule82]
+  have hc : w "c" = env "c" := by rw [hw "c" (by simp [rule82])]; simp [rule82]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rule82])]; simp [rule82]
+  simp only [rule82, List.lookup] at hF hI
+  simp only [DefinedF, evalF, ha, hb, hc, hx, ↓evalF_neg_one, ↓definedF_neg_one] at hF hI
+  simp [Interp.real, Interp.withExt, -mul_inv_rev] at hF hI
+  have h3 : env "c" * (env "a" + env "b" * v) ≠ 0 := mul_ne_zero hF.1.1 hF.1.2
+  generalize env "c" * (env "a" + env "b" * v) = z at *
+  have h1 : z ^ 2 < 1 := by nlinarith [hI.1, hI.2]
+  have h2 : (z⁻¹) ^ 2 < 1 := by nlinarith [hF.2.1, hF.2.2]
+  have h4 : z ^ 2 * (z⁻¹) ^ 2 = 1 := by field_simp
+  nlinarith [sq_nonneg z, sq_nonneg z⁻¹]
 
 end
 

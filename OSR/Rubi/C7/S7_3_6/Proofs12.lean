@@ -49,9 +49,11 @@ theorem rule13_exponent_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     rw [← eU, ← em, hd']
     ring
 
-theorem rule13_exponent_v2fractional_real : rule13_exponent.HoldsF .real := rule13_exponent_holdsF FunLaws.real
+theorem rule13_exponent_v2fractional_real : CRule.HoldsFX rule13_exponent.heads rule13_exponent .real :=
+  ⟨by simp [Supported, rule13_exponent.heads], fun E _ => rule13_exponent_holdsF (FunLaws.realWith E)⟩
 
-theorem rule13_exponent_v2fractional_complex : rule13_exponent.HoldsF .complex := rule13_exponent_holdsF FunLaws.complex
+theorem rule13_exponent_v2fractional_complex : CRule.HoldsFX rule13_exponent.heads rule13_exponent .complex :=
+  ⟨by simp [Supported, rule13_exponent.heads], fun E _ => rule13_exponent_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule15_exponent_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule15_exponent.conditions rule15_exponent.body rule15_exponent.result := by
@@ -77,9 +79,11 @@ theorem rule15_exponent_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     generalize eU : env "c" + env "d" * t ^ 2 = u at u0 ⊢
     field_simp
 
-theorem rule15_exponent_v2fractional_real : rule15_exponent.HoldsF .real := rule15_exponent_holdsF FunLaws.real
+theorem rule15_exponent_v2fractional_real : CRule.HoldsFX rule15_exponent.heads rule15_exponent .real :=
+  ⟨by simp [Supported, rule15_exponent.heads], fun E _ => rule15_exponent_holdsF (FunLaws.realWith E)⟩
 
-theorem rule15_exponent_v2fractional_complex : rule15_exponent.HoldsF .complex := rule15_exponent_holdsF FunLaws.complex
+theorem rule15_exponent_v2fractional_complex : CRule.HoldsFX rule15_exponent.heads rule15_exponent .complex :=
+  ⟨by simp [Supported, rule15_exponent.heads], fun E _ => rule15_exponent_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule22_exponent_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule22_exponent.conditions rule22_exponent.body rule22_exponent.result := by
@@ -116,9 +120,11 @@ theorem rule22_exponent_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     rw [← eU, ← em, hd']
     ring
 
-theorem rule22_exponent_v2fractional_real : rule22_exponent.HoldsF .real := rule22_exponent_holdsF FunLaws.real
+theorem rule22_exponent_v2fractional_real : CRule.HoldsFX rule22_exponent.heads rule22_exponent .real :=
+  ⟨by simp [Supported, rule22_exponent.heads], fun E _ => rule22_exponent_holdsF (FunLaws.realWith E)⟩
 
-theorem rule22_exponent_v2fractional_complex : rule22_exponent.HoldsF .complex := rule22_exponent_holdsF FunLaws.complex
+theorem rule22_exponent_v2fractional_complex : CRule.HoldsFX rule22_exponent.heads rule22_exponent .complex :=
+  ⟨by simp [Supported, rule22_exponent.heads], fun E _ => rule22_exponent_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule25_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule25.conditions rule25.body rule25.result := by
@@ -155,9 +161,11 @@ theorem rule25_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     rw [← eU, ← em, hd']
     ring
 
-theorem rule25_v2fractional_real : rule25.HoldsF .real := rule25_holdsF FunLaws.real
+theorem rule25_v2fractional_real : CRule.HoldsFX rule25.heads rule25 .real :=
+  ⟨by simp [Supported, rule25.heads], fun E _ => rule25_holdsF (FunLaws.realWith E)⟩
 
-theorem rule25_v2fractional_complex : rule25.HoldsF .complex := rule25_holdsF FunLaws.complex
+theorem rule25_v2fractional_complex : CRule.HoldsFX rule25.heads rule25 .complex :=
+  ⟨by simp [Supported, rule25.heads], fun E _ => rule25_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule67_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule67.conditions rule67.body rule67.result := by
@@ -183,9 +191,11 @@ theorem rule67_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     generalize eU : env "c" + env "d" * t ^ 2 = u at u0 ⊢
     field_simp
 
-theorem rule67_v2fractional_real : rule67.HoldsF .real := rule67_holdsF FunLaws.real
+theorem rule67_v2fractional_real : CRule.HoldsFX rule67.heads rule67 .real :=
+  ⟨by simp [Supported, rule67.heads], fun E _ => rule67_holdsF (FunLaws.realWith E)⟩
 
-theorem rule67_v2fractional_complex : rule67.HoldsF .complex := rule67_holdsF FunLaws.complex
+theorem rule67_v2fractional_complex : CRule.HoldsFX rule67.heads rule67 .complex :=
+  ⟨by simp [Supported, rule67.heads], fun E _ => rule67_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule68_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule68.conditions rule68.body rule68.result := by
@@ -221,9 +231,11 @@ theorem rule68_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     rw [← eU, ← em, hd']
     ring
 
-theorem rule68_v2fractional_real : rule68.HoldsF .real := rule68_holdsF FunLaws.real
+theorem rule68_v2fractional_real : CRule.HoldsFX rule68.heads rule68 .real :=
+  ⟨by simp [Supported, rule68.heads], fun E _ => rule68_holdsF (FunLaws.realWith E)⟩
 
-theorem rule68_v2fractional_complex : rule68.HoldsF .complex := rule68_holdsF FunLaws.complex
+theorem rule68_v2fractional_complex : CRule.HoldsFX rule68.heads rule68 .complex :=
+  ⟨by simp [Supported, rule68.heads], fun E _ => rule68_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule70_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule70.conditions rule70.body rule70.result := by
@@ -259,9 +271,11 @@ theorem rule70_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     rw [← eU, ← em, hd']
     ring
 
-theorem rule70_v2fractional_real : rule70.HoldsF .real := rule70_holdsF FunLaws.real
+theorem rule70_v2fractional_real : CRule.HoldsFX rule70.heads rule70 .real :=
+  ⟨by simp [Supported, rule70.heads], fun E _ => rule70_holdsF (FunLaws.realWith E)⟩
 
-theorem rule70_v2fractional_complex : rule70.HoldsF .complex := rule70_holdsF FunLaws.complex
+theorem rule70_v2fractional_complex : CRule.HoldsFX rule70.heads rule70 .complex :=
+  ⟨by simp [Supported, rule70.heads], fun E _ => rule70_holdsF (FunLaws.complexWith E)⟩
 
 theorem rule72_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     AntiderivHoldsUnderF I P "x" rule72.conditions rule72.body rule72.result := by
@@ -297,9 +311,11 @@ theorem rule72_holdsF [CharZero 𝕜] (F : FunLaws I P) :
     rw [← eU, ← em, hd']
     ring
 
-theorem rule72_v2fractional_real : rule72.HoldsF .real := rule72_holdsF FunLaws.real
+theorem rule72_v2fractional_real : CRule.HoldsFX rule72.heads rule72 .real :=
+  ⟨by simp [Supported, rule72.heads], fun E _ => rule72_holdsF (FunLaws.realWith E)⟩
 
-theorem rule72_v2fractional_complex : rule72.HoldsF .complex := rule72_holdsF FunLaws.complex
+theorem rule72_v2fractional_complex : CRule.HoldsFX rule72.heads rule72 .complex :=
+  ⟨by simp [Supported, rule72.heads], fun E _ => rule72_holdsF (FunLaws.complexWith E)⟩
 
 /-- `(c + d x)^p = (c - a c x)^p` and `exp(2 p arctanh(1/(a x)))`: their product is a constant times `(1 + a x)^p`. -/
 theorem rule56_holdsF [CharZero 𝕜] (F : FunLaws I P) :
@@ -348,8 +364,10 @@ theorem rule56_holdsF [CharZero 𝕜] (F : FunLaws I P) :
   field_simp
   ring
 
-theorem rule56_v2fractional_real : rule56.HoldsF .real := rule56_holdsF FunLaws.real
+theorem rule56_v2fractional_real : CRule.HoldsFX rule56.heads rule56 .real :=
+  ⟨by simp [Supported, rule56.heads], fun E _ => rule56_holdsF (FunLaws.realWith E)⟩
 
-theorem rule56_v2fractional_complex : rule56.HoldsF .complex := rule56_holdsF FunLaws.complex
+theorem rule56_v2fractional_complex : CRule.HoldsFX rule56.heads rule56 .complex :=
+  ⟨by simp [Supported, rule56.heads], fun E _ => rule56_holdsF (FunLaws.complexWith E)⟩
 
 end OSR.Rubi.S7_3_6
