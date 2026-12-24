@@ -834,6 +834,22 @@ conditions: {FreeQ[{a, b, c, d, e, f, A, B, n}, x], NeQ[Add[Multiply[b, c], Mult
 result:     Multiply[-2, b, B, Cos[Add[e, Multiply[f, x]]], Power[Add[c, Multiply[d, Sin[Add[e, Multiply[f, x]]]]], Add[n, 1]], Power[Multiply[d, f, Add[Multiply[2, n], 3], Sqrt[Add[a, Multiply[b, Sin[Add[e, Multiply[f, x]]]]]]], -1]]
 ```
 
+## [C1.S1_1_3_8.Proofs1](units/C1.S1_1_3_8.Proofs1.md)
+
+### 1.1.3.8 #1 `rule1` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule1_real`, `rule1_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: symbolic exponent (m, n, q, r): fully proved only under fractional_powers/1.
+- Closest proved rule: 1.1.3.8 #2, `OSR.Rubi.S1_1_3_8.rule2_fractional_real` in `OSR.Rubi.C1.S1_1_3_8.Proofs7` (similarity 0.84).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
+
+```
+pattern:    Int[Multiply[Power[x_, m.], Add[e_, Multiply[f., Power[x_, q.]], Multiply[g., Power[x_, r.]], Multiply[h., Power[x_, n.]]], Power[Power[Add[a_, Multiply[c., Power[x_, n.]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]
+conditions: {FreeQ[{a, c, e, f, g, h, m, n}, x], EqQ[q, Multiply[n, Power[4, -1]]], EqQ[r, Multiply[3, n, Power[4, -1]]], EqQ[Add[Multiply[4, m], Multiply[-1, n], 4], 0], EqQ[Add[Multiply[c, e], Multiply[a, h]], 0]}
+result:     Multiply[-1, Add[Multiply[2, a, g], Multiply[4, a, h, Power[x, Multiply[n, Power[4, -1]]]], Multiply[-1, 2, c, f, Power[x, Multiply[n, Power[2, -1]]]]], Power[Multiply[a, c, n, Sqrt[Add[a, Multiply[c, Power[x, n]]]]], -1]]
+```
+
 ## [C8.S8_1.Proofs5](units/C8.S8_1.Proofs5.md)
 
 ### 8.1 #52 `rule52` (easy)
@@ -944,20 +960,4 @@ result:     Multiply[Power[e, 2], Power[Add[d, Multiply[e, x]], Add[m, Multiply[
 pattern:    Int[Multiply[Add[A., Multiply[B., cos[Add[d., Multiply[e., x_]]]]], Power[Add[a., Multiply[b., cos[Add[d., Multiply[e., x_]]]], Multiply[c., sin[Add[d., Multiply[e., x_]]]]], -1]], x_symbol]
 conditions: {FreeQ[{a, b, c, d, e, A, B}, x], NeQ[Add[Power[b, 2], Power[c, 2]], 0], EqQ[Add[Multiply[A, Add[Power[b, 2], Power[c, 2]]], Multiply[-1, a, b, B]], 0]}
 result:     Add[Multiply[b, B, x, Power[Add[Power[b, 2], Power[c, 2]], -1]], Multiply[c, B, Log[Add[a, Multiply[b, Cos[Add[d, Multiply[e, x]]]], Multiply[c, Sin[Add[d, Multiply[e, x]]]]]], Power[Multiply[e, Add[Power[b, 2], Power[c, 2]]], -1]]]
-```
-
-## [C1.S1_1_2_9.Proofs3](units/C1.S1_1_2_9.Proofs3.md)
-
-### 1.1.2.9 #64 `rule64` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule64_real`, `rule64_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m, n, p): fully proved only under fractional_powers/1.
-- Closest proved rule: 1.1.2.9 #40, `OSR.Rubi.S1_1_2_9.rule40_nondegenerate_fractional_real` in `OSR.Rubi.C1.S1_1_2_9.Proofs2` (similarity 0.89).
-- Finding: nonzero: RUBI's pattern cannot match with d = 0 or e = 0 or m = 0 or g = 0 or n = 0 or a = 0 or c = 0 or p = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions d ≠ 0, e ≠ 0, m ≠ 0, g ≠ 0, n ≠ 0, a ≠ 0, c ≠ 0, p ≠ 0, which R…
-
-```
-pattern:    Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Add[f., Multiply[g., x_]], n_], Power[Add[a_, Multiply[c., Power[x_, 2]]], p_]], x_symbol]
-conditions: {FreeQ[{a, c, d, e, f, g, m, n, p}, x], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0], EqQ[Add[m, p], 0], EqQ[Add[m, Multiply[-1, n], Multiply[-1, 2]], 0]}
-result:     Multiply[-1, Power[e, 2], Power[Add[d, Multiply[e, x]], Add[m, Multiply[-1, 1]]], Power[Add[f, Multiply[g, x]], Add[n, 1]], Power[Add[a, Multiply[c, Power[x, 2]]], Add[p, 1]], Power[Multiply[c, Add[n, 1], Add[Multiply[e, f], Multiply[d, g]]], -1]]
 ```
