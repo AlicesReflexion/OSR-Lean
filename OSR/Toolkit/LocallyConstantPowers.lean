@@ -100,4 +100,21 @@ theorem holdsFX_cut_near_rec {hs : List HeadSem} {r : CRule} {n : String} {H e :
   simp only [CRule.HoldsShapeF, CRule.HoldsShapeOfF, CRule.offCut, h1, h2, h4]
   exact key
 
+/-! The last step: the factor cancels the powers that the new integral has. -/
+
+section Cancel
+variable {F : Type} [Field F] {x y z : F}
+
+theorem mul_ratio_cancel (hx : x ≠ 0) (hz : z ≠ 0) {u e : F} : 0 + x * y * z⁻¹ * (u * x⁻¹ * z * e) = u * y * e := by
+  field_simp; ring
+
+theorem ratio_mul_cancel (hx : x ≠ 0) (hz : z ≠ 0) {u e : F} : 0 + y * (x * z)⁻¹ * (u * x * z * e) = u * y * e := by
+  field_simp; ring
+
+theorem ratio_cancel (hz : z ≠ 0) {u e : F} : 0 + y * z⁻¹ * (u * z * e) = u * y * e := by field_simp; ring
+
+theorem ratio_cancel₁ (hz : z ≠ 0) {e : F} : 0 + y * z⁻¹ * (z * e) = y * e := by field_simp; ring
+
+end Cancel
+
 end OSR.Toolkit

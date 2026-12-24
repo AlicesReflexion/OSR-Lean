@@ -3,35 +3,20 @@ module
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
 public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ExponentialPowerQuadratic
-public import OSR.Toolkit.LocallyConstantOffCut
 public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.LocallyConstantScale
+public import OSR.Toolkit.ExponentialPowerQuadratic
 
 @[expose] public section
 
 /-! # Rubi section 5.3.6: a constant or a locally constant factor taken out of the integral
 
-The factors are quotients of powers of proportional bases.  Over ℝ a power of `x` has a value for `x > 0` only, unless the exponent is an
-integer; the forms `rule<n>_real_form` have absolute values there, and hold for `x < 0` too. -/
+The factors are quotients of powers of proportional bases.  Proofs17 has the forms over ℝ for `x < 0`. -/
 
 namespace OSR.Rubi.S5_3_6
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 set_option linter.unusedSimpArgs false
-
-variable {𝕜 : Type} [Field 𝕜] {x y z : 𝕜}
-
-private theorem mul_ratio_cancel (hx : x ≠ 0) (hz : z ≠ 0) {u e : 𝕜} : 0 + x * y * z⁻¹ * (u * x⁻¹ * z * e) = u * y * e := by
-  field_simp; ring
-
-private theorem ratio_mul_cancel (hx : x ≠ 0) (hz : z ≠ 0) {u e : 𝕜} : 0 + y * (x * z)⁻¹ * (u * x * z * e) = u * y * e := by
-  field_simp; ring
-
-private theorem ratio_cancel (hz : z ≠ 0) {u e : 𝕜} : 0 + y * z⁻¹ * (u * z * e) = u * y * e := by field_simp; ring
-
-private theorem ratio_cancel₁ (hz : z ≠ 0) {e : 𝕜} : 0 + y * z⁻¹ * (z * e) = y * e := by field_simp; ring
 
 theorem rule10_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x" rule10.conditions
     rule10.body rule10.offCutComplex :=

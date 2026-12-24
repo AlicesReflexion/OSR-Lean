@@ -3,10 +3,10 @@ module
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
 public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ExponentialPowerQuadratic
 public import OSR.Toolkit.LocallyConstantOffCut
 public import OSR.Toolkit.LocallyConstantPowers
 public import OSR.Toolkit.LocallyConstantScale
+public import OSR.Toolkit.ExponentialPowerQuadratic
 
 @[expose] public section
 
@@ -17,7 +17,6 @@ namespace OSR.Rubi.S5_3_6
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 set_option linter.unusedSimpArgs false
-
 
 private theorem pair_cancel {𝕜 : Type} [Field 𝕜] {x y z w u e : 𝕜} (hx : x ≠ 0) (hz : z ≠ 0) (hw : w ≠ 0) :
     0 + x * y * (z * w)⁻¹ * (u * x⁻¹ * z * w * e) = u * y * e := by field_simp; ring
