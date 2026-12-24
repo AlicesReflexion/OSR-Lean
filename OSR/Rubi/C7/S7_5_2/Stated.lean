@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.IntegrationNum1.Provenance
@@ -157,17 +158,14 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.app1 .sech (.var "x"))) (.app1 .tanh (.var "x"))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.app2 .mul (.var "f") (.app1 .sech (.var "x")))) (.var "m"))))]
   substs := [("I1", (.app1 .arccosh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0),
+    .or (.int (.var "m")) (.gt (.var "d") (.int 0))]
   priority := 207749
   description := "RUBI 7.5.2 #9"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:9" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#9"
+
+/-- The heads `rule11` uses. -/
+noncomputable def rule11.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #10 -/
 def rule12 : CRule where
@@ -178,17 +176,14 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")) (.app1 .csch (.var "x"))) (.app1 .coth (.var "x"))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.app2 .mul (.var "f") (.app1 .csch (.var "x")))) (.var "m"))))]
   substs := [("I1", (.app1 .arcsinh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0),
+    .or (.int (.var "m")) (.gt (.var "d") (.int 0))]
   priority := 207750
   description := "RUBI 7.5.2 #10"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:10" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant.m#10"
+
+/-- The heads `rule12` uses. -/
+noncomputable def rule12.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.2 #11 -/
 def rule13 : CRule where

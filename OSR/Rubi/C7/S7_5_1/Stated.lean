@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Calculus
 public import OSR.Expr
 public import OSR.IntegrationNum1.Provenance
@@ -29,6 +30,9 @@ def rule1 : CRule where
   description := "RUBI 7.5.1 #1"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:1" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#1"
 
+/-- The heads `rule1` uses. -/
+noncomputable def rule1.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.1 #2 -/
 def rule2 : CRule where
   id := "integration.rubi_7_5_1_r2"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:2"
@@ -50,13 +54,13 @@ def rule3 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .sech (.var "x"))) (.app1 .tanh (.var "x"))))]
   substs := [("I1", (.app1 .arccosh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
   priority := 207701
   description := "RUBI 7.5.1 #3"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:3" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#3"
+
+/-- The heads `rule3` uses. -/
+noncomputable def rule3.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #4 -/
 def rule4 : CRule where
@@ -67,13 +71,13 @@ def rule4 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.app1 .csch (.var "x"))) (.app1 .coth (.var "x"))))]
   substs := [("I1", (.app1 .arcsinh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := []
   priority := 207702
   description := "RUBI 7.5.1 #4"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:4" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#4"
+
+/-- The heads `rule4` uses. -/
+noncomputable def rule4.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #5 -/
 def rule5 : CRule where
@@ -122,6 +126,9 @@ def rule7 : CRule where
   description := "RUBI 7.5.1 #7"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:7" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#7"
 
+/-- The heads `rule7` uses. -/
+noncomputable def rule7.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.1 #8 -/
 def rule8 : CRule where
   id := "integration.rubi_7_5_1_r8"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:8"
@@ -144,16 +151,13 @@ def rule9 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app1 .sech (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.app1 .tanh (.var "x"))))]
   substs := [("I1", (.app1 .arccosh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["m", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .int (.var "m"),
-    .or (.gt (.var "n") (.int 0)) (.gt (.int (-1)) (.var "m")),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 207707
   description := "RUBI 7.5.1 #9"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:9" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#9"
+
+/-- The heads `rule9` uses. -/
+noncomputable def rule9.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #10 -/
 def rule10 : CRule where
@@ -164,16 +168,13 @@ def rule10 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.pow (.app1 .csch (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.app1 .coth (.var "x"))))]
   substs := [("I1", (.app1 .arcsinh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))]
   independent := ["m", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .int (.var "m"),
-    .or (.gt (.var "n") (.int 0)) (.gt (.int (-1)) (.var "m")),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0))]
   priority := 207708
   description := "RUBI 7.5.1 #10"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:10" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#10"
+
+/-- The heads `rule10` uses. -/
+noncomputable def rule10.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #11 -/
 def rule11 : CRule where
@@ -192,6 +193,9 @@ def rule11 : CRule where
   description := "RUBI 7.5.1 #11"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:11" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#11"
 
+/-- The heads `rule11` uses. -/
+noncomputable def rule11.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.1 #12 -/
 def rule12 : CRule where
   id := "integration.rubi_7_5_1_r12"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:12"
@@ -209,6 +213,9 @@ def rule12 : CRule where
   description := "RUBI 7.5.1 #12"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:12" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#12"
 
+/-- The heads `rule12` uses. -/
+noncomputable def rule12.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.1 #13 -/
 def rule13 : CRule where
   id := "integration.rubi_7_5_1_r13"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:13"
@@ -225,6 +232,9 @@ def rule13 : CRule where
   priority := 207711
   description := "RUBI 7.5.1 #13"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:13" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#13"
+
+/-- The heads `rule13` uses. -/
+noncomputable def rule13.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #14 -/
 def rule14 : CRule where
@@ -252,16 +262,13 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 207715
   description := "RUBI 7.5.1 #15"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:15" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#15"
+
+/-- The heads `rule17` uses. -/
+noncomputable def rule17.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #16 -/
 def rule18 : CRule where
@@ -272,16 +279,13 @@ def rule18 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 207716
   description := "RUBI 7.5.1 #16"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:16" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#16"
+
+/-- The heads `rule18` uses. -/
+noncomputable def rule18.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #17 -/
 def rule19 : CRule where
@@ -292,18 +296,15 @@ def rule19 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .gt (.var "e") (.int 0),
-    .gt (.int 0) (.var "d"),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .gt (.int 0) (.var "d")]
   priority := 207717
   description := "RUBI 7.5.1 #17"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:17" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#17"
+
+/-- The heads `rule19` uses. -/
+noncomputable def rule19.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #18 -/
 def rule20 : CRule where
@@ -314,18 +315,15 @@ def rule20 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.var "d"))) (.int 0),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .gt (.var "e") (.int 0),
-    .gt (.int 0) (.var "d"),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .gt (.int 0) (.var "d")]
   priority := 207718
   description := "RUBI 7.5.1 #18"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:18" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#18"
+
+/-- The heads `rule20` uses. -/
+noncomputable def rule20.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #19 -/
 def rule21 : CRule where
@@ -336,18 +334,15 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 207719
   description := "RUBI 7.5.1 #19"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:19" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#19"
+
+/-- The heads `rule21` uses. -/
+noncomputable def rule21.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #20 -/
 def rule22 : CRule where
@@ -358,18 +353,15 @@ def rule22 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.var "d"))) (.int 0),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 207720
   description := "RUBI 7.5.1 #20"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:20" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#20"
+
+/-- The heads `rule22` uses. -/
+noncomputable def rule22.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #21 -/
 def rule23 : CRule where
@@ -388,6 +380,9 @@ def rule23 : CRule where
   description := "RUBI 7.5.1 #21"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:21" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#21"
 
+/-- The heads `rule23` uses. -/
+noncomputable def rule23.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.1 #22 -/
 def rule24 : CRule where
   id := "integration.rubi_7_5_1_r22"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:22"
@@ -405,6 +400,9 @@ def rule24 : CRule where
   description := "RUBI 7.5.1 #22"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:22" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#22"
 
+/-- The heads `rule24` uses. -/
+noncomputable def rule24.heads : List OSR.HeadSem := []
+
 /-- RUBI 7.5.1 #23 -/
 def rule27 : CRule where
   id := "integration.rubi_7_5_1_r23"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:23"
@@ -414,18 +412,13 @@ def rule27 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "m"),
-    .int (.var "p"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 207725
   description := "RUBI 7.5.1 #23"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:23" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#23"
+
+/-- The heads `rule27` uses. -/
+noncomputable def rule27.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #24 -/
 def rule28 : CRule where
@@ -436,18 +429,13 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "m"),
-    .int (.var "p"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.var "p")]
   priority := 207726
   description := "RUBI 7.5.1 #24"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:24" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#24"
+
+/-- The heads `rule28` uses. -/
+noncomputable def rule28.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #25 -/
 def rule29 : CRule where
@@ -458,20 +446,15 @@ def rule29 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .gt (.var "e") (.int 0),
-    .gt (.int 0) (.var "d"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .gt (.int 0) (.var "d")]
   priority := 207727
   description := "RUBI 7.5.1 #25"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:25" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#25"
+
+/-- The heads `rule29` uses. -/
+noncomputable def rule29.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #26 -/
 def rule30 : CRule where
@@ -482,20 +465,15 @@ def rule30 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.var "d"))) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
     .gt (.var "e") (.int 0),
-    .gt (.int 0) (.var "d"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .gt (.int 0) (.var "d")]
   priority := 207728
   description := "RUBI 7.5.1 #26"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:26" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#26"
+
+/-- The heads `rule30` uses. -/
+noncomputable def rule30.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #27 -/
 def rule31 : CRule where
@@ -506,20 +484,15 @@ def rule31 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccosh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 207729
   description := "RUBI 7.5.1 #27"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:27" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#27"
+
+/-- The heads `rule31` uses. -/
+noncomputable def rule31.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #28 -/
 def rule32 : CRule where
@@ -530,20 +503,15 @@ def rule32 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh (.app2 .mul (.var "x") (.pow (.var "c") (.int (-1))))))) (.var "n"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["m", "d", "e", "p", "a", "b", "c", "n"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .eq (.app2 .add (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.var "d"))) (.int 0),
-    .int (.var "m"),
-    .int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))),
-    .or (.ge (.int 0) (.var "e")) (.ge (.var "d") (.int 0)),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+  conditions := [.int (.app2 .add (.var "p") (.pow (.int 2) (.int (-1)))),
+    .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   priority := 207730
   description := "RUBI 7.5.1 #28"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n:28" "7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.1 u (a+b arcsech(c x))^n.m#28"
+
+/-- The heads `rule32` uses. -/
+noncomputable def rule32.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.5.1 #29 -/
 def rule35 : CRule where
