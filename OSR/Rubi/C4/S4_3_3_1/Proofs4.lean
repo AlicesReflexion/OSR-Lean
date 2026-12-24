@@ -162,8 +162,6 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) (O : OrderLaws I) :
   subst eD1 eD2
   ring
 
-theorem rule7_fractional_real : rule7.HoldsF .real := rule7_reduction Laws.real .real
-
 theorem rule7_fractional_complex : rule7.HoldsF .complex := rule7_reduction Laws.complex .complex
 
 end OSR.Rubi.S4_3_3_1

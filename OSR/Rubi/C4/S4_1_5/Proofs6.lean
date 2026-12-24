@@ -82,9 +82,6 @@ theorem rule21_linear [CharZero 𝕜] (L : Laws I P) :
   generalize (a * I.cos (c + d * x) + b * I.sin (c + d * x)) ^ k = U at *
   field_simp
 
-theorem rule21_fractional_real : rule21.HoldsF .real :=
-  rule21_linear Laws.real
-
 theorem rule21_fractional_complex : rule21.HoldsF .complex :=
   rule21_linear Laws.complex
 
@@ -121,9 +118,6 @@ theorem rule22_linear [CharZero 𝕜] (L : Laws I P) :
   generalize (a * I.cos (c + d * x) + b * I.sin (c + d * x)) ^ k = U at *
   field_simp
 
-theorem rule22_fractional_real : rule22.HoldsF .real :=
-  rule22_linear Laws.real
-
 theorem rule22_fractional_complex : rule22.HoldsF .complex :=
   rule22_linear Laws.complex
 
@@ -159,9 +153,6 @@ theorem rule40_linear [CharZero 𝕜] (L : Laws I P) :
   generalize (b * I.cos (c + d * x) + a * I.sin (c + d * x)) ^ k = V at *
   generalize (a * I.cos (c + d * x) + b * I.sin (c + d * x)) ^ k = U at *
   field_simp
-
-theorem rule40_fractional_real : rule40.HoldsF .real :=
-  rule40_linear Laws.real
 
 theorem rule40_fractional_complex : rule40.HoldsF .complex :=
   rule40_linear Laws.complex
