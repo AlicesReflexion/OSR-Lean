@@ -78,6 +78,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExcludedPoints.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExcludedPoints.lean) | Rules that leave out points. |
 | [`Exponential.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Exponential.lean) | Exponentials of linear and quadratic functions, and nested powers. |
 | [`ExponentialBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialBase.lean) | Exponentials `F^(q x)` whose exponent is not constant. |
+| [`ExponentialForm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialForm.lean) | Sine and cosine as rational functions of one exponential. |
 | [`ExponentialPowerQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialPowerQuadratic.lean) | Products `(α + β x) (c + d x²)ᵖ exp(n Y)`, where `Y' = k/(c + d x²)`. |
 | [`ExponentialRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRoot.lean) | The substitution `y = F ^ (e (c + d x) / k)`. |
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
@@ -153,6 +154,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LocallyConstantSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantSlope.lean) | The logarithmic derivative of a product of powers, as an expression. |
 | [`LocallyConstantSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantSquares.lean) | Factors of perfect squares and of products. |
 | [`LocallyConstantSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantSum.lean) | Results that are a sum of integrals with locally constant factors. |
+| [`LocallyConstantSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantSums.lean) | A sum of a sine and a cosine is not constant near any point. |
 | [`LocallyConstantTrigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantTrigonometric.lean) | Trigonometric bases vary. |
 | [`LogAbs.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogAbs.lean) | `ln\|v\|` over ℝ. |
 | [`LogIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogIntegral.lean) | Lemmas for the rules with `LogIntegral`. |
@@ -264,6 +266,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`TrigSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigSubstitution.lean) | Substitutions `y = T(a + k x) / δ` for a trigonometric or hyperbolic function `T`. |
 | [`TrigUnknown.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigUnknown.lean) | An unknown function of a trigonometric or hyperbolic function. |
 | [`Trigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Trigonometric.lean) | Derivatives of the trigonometric functions, sample values, and rules with constant residual integrals. |
+| [`TrigonometricRadicands.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigonometricRadicands.lean) | Square roots of `a + b sin (c + d x)` near a point, for both domains. |
 | [`TrigonometricValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigonometricValues.lean) | Sines and cosines at small literals over ℂ as real values, and signs of values at 1. |
 | [`TrinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialProducts.lean) | Products of powers of `a + b x + c x²` and `a + b x² + c x⁴`: domains, signs, and corrected rules. |
 | [`TrinomialSupport.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialSupport.lean) | Support for the trinomial proofs of section 1.2.3, with their global `simp` lemmas. |
