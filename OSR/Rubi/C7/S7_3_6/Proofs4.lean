@@ -157,7 +157,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- `arctanh (1/w)` is real for `|w| > 1` and `arctanh w` for `|w| < 1`. -/
-theorem rule82_no_common_real_domain : rule82.NoCommonRealDomain [] := by
+theorem rule82_no_common_real_domain : rule82.NoCommonRealDomain rule82.heads := by
   refine CRule.noCommonRealDomain_of fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, -, hI⟩ := hO
   have hI := hI _ (List.mem_singleton_self _)
