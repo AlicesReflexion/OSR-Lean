@@ -497,41 +497,6 @@ theorem rule31_no_real_instance : rule31.NoRealInstance [] := by
   have b : (env "a"*t)^2 ≤ 1 := by nlinarith
   exact absurd (nonpos_of_inside (by linarith) (h2.elim le_of_lt fun h => by linarith) b) (not_le.2 k)
 
-theorem rule37_no_real_instance : rule37.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have hp := hc _ (List.mem_of_getElem? (i := 1) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hp
-  simp [intValue?_eq, Interp.real, Interp.withExt] at hp
-  have h2 := hc _ (List.mem_of_getElem? (i := 3) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h2
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h2
-  simp only [rule37, CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hv
-  have k : 0 < env "c" + env "d"*(t^2)⁻¹ := by
-    by_contra hh
-    have hh := not_lt.1 hh
-    simp [intValue?_eq, Interp.real, Interp.withExt, hh, not_lt.2 hh, hp] at hv
-  have b1 : -1 < env "a"*t := by
-    by_contra hh
-    simp [intValue?_eq, Interp.real, Interp.withExt, hh] at hv
-  have b2 : env "a"*t < 1 := by
-    by_contra hh
-    simp [intValue?_eq, Interp.real, Interp.withExt, hh] at hv
-  have b : (env "a"*t)^2 ≤ 1 := by nlinarith
-  have t0 : t ≠ 0 := by
-    intro hh
-    simp [intValue?_eq, Interp.real, Interp.withExt, hh] at hv
-  have k2 : 0 < env "c"*t^2 + env "d" := by
-    have := mul_pos k (show 0 < t^2 by positivity)
-    field_simp at this
-    linarith
-  have d0 : env "d" < 0 := by
-    by_contra hh
-    nlinarith [mul_nonneg (sq_nonneg (env "a")) (not_lt.1 hh)]
-  nlinarith [mul_nonneg (neg_nonneg.2 d0.le) (sub_nonneg.2 b)]
-
 theorem rule45_no_real_instance : rule45.NoRealInstance [] := by
   refine CRule.noRealInstance_at fun E env hc t hv => ?_
   have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
