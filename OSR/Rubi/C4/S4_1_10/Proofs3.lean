@@ -114,7 +114,7 @@ theorem rule13_reduction [CharZero 𝕜] (L : Laws I P) (H : EulerLaws I) :
   generalize env "c" = c, env "d" = d, env "m" = m, env "e" = e, env "f" = f, env "ι" = ι at *
   have hq1 := hc
   have hw1 : ι ≠ 0 := fun h => (one_ne_zero : (1 : 𝕜) ≠ 0) (by linear_combination hq1 - ι * h)
-  refine ⟨⟨hF, hF⟩, ?_⟩
+  refine ⟨by tauto, ?_⟩
   refine eq_of_relation ((P.pow (c + d * x) m * ι) / 2) (H.exp_neg hq1 (v := -1 * ι * (e + f * x)) (u := e + f * x) (by ring)) ?_
   refine eq_of_relation ((-(P.pow (c + d * x) m * ι)) / 2) (H.exp hq1 (v := ι * (e + f * x)) (u := e + f * x) (by ring)) ?_
   refine eq_of_relation (-(P.pow (c + d * x) m * I.sin (e + f * x))) hq1 ?_
