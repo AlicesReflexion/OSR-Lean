@@ -32,32 +32,46 @@ theorem Laws.reciprocal_power (L : Laws I P) (J : PowerIdentities I P) {t m : �
     simp
   · rw [h2, mul_inv_cancel₀ (L.pow_ne h)]
 
+/-- `Laws.subst_one` with the value `z` of the new antiderivative in place of the environment of the substitution. -/
+theorem Laws.subst_value (L : Laws I P) {x n : String} {cs : List Cond} {F G H g : Expr}
+    (h : ∀ env : String → 𝕜, Conds I P env cs → ∃ (c : 𝕜) (y : 𝕜 → 𝕜),
+      (∀ v, val I P (Function.update env x v) g = y v) ∧ ∀ t : 𝕜,
+      (∀ᶠ v in 𝓝 t, Dom I P (Function.update env x v) F) → ∃ g' : 𝕜,
+        Dom I P (Function.update env x t) g ∧ HasStrictDerivAt y g' t ∧ g' ≠ 0 ∧
+        Dom I P (Function.update env x (y t)) H ∧
+        val I P (Function.update env x t) F = c * (val I P (Function.update env x (y t)) H * g') ∧
+        ∀ z : 𝕜, Dom I P (Function.update (Function.update env n z) x t) G ∧
+          val I P (Function.update (Function.update env n z) x t) G = c * z) :
+    AntiderivSubstHoldsF I P x cs F G [(n, H)] [(n, g)] := by
+  refine L.subst_one fun env hc => ?_
+  obtain ⟨c, y, hy, h⟩ := h env hc
+  refine ⟨c, y, hy, fun t hF => ?_⟩
+  obtain ⟨g', h1, h2, h3, h4, h5, h6⟩ := h t hF
+  refine ⟨g', h1, h2, h3, h4, h5, fun Φ => ?_⟩
+  have e : substEnvF I P env [n] [(n, g)] Φ x t = Function.update (Function.update env n (Φ n (y t))) x t := by
+    unfold substEnvF
+    congr 1
+    funext k
+    by_cases hk : k = n
+    · subst hk
+      simp [substAtF, (L.read _ _).1, hy]
+    · simp [hk]
+  rw [e]
+  exact h6 _
+
 /-- **The substitution `y = 1/x`**: `∫ F dx = -c (∫ H dy)[y = 1/x]` for `F(x) = c H(1/x)/x²`, with a constant `c`. -/
-theorem Laws.subst_reciprocal (L : Laws I P) {x n : String} {cs : List Cond} {F G H : Expr} (hx : n ≠ x)
+theorem Laws.subst_reciprocal (L : Laws I P) {x n : String} {cs : List Cond} {F G H : Expr}
     (h : ∀ env : String → 𝕜, Conds I P env cs → ∃ c : 𝕜, ∀ t : 𝕜, Dom I P (Function.update env x t) F →
       t ≠ 0 ∧ Dom I P (Function.update env x t⁻¹) H ∧
         val I P (Function.update env x t) F = c * (val I P (Function.update env x t⁻¹) H * (t ^ 2)⁻¹) ∧
         ∀ z : 𝕜, Dom I P (Function.update (Function.update env n z) x t) G ∧
           val I P (Function.update (Function.update env n z) x t) G = -c * z) :
     AntiderivSubstHoldsF I P x cs F G [(n, H)] [(n, .app2 .mul (.int 1) (.pow (.var x) (.int (-1))))] := by
-  refine L.subst_one fun env hc => ?_
+  refine L.subst_value fun env hc => ?_
   obtain ⟨c, h⟩ := h env hc
-  have hg : ∀ v, val I P (Function.update env x v) (.app2 .mul (.int 1) (.pow (.var x) (.int (-1)))) = v⁻¹ := fun v => by
-    simp [val]
-  refine ⟨-c, fun v => v⁻¹, hg, fun t hF => ?_⟩
+  refine ⟨-c, fun v => v⁻¹, fun v => by simp [val], fun t hF => ?_⟩
   obtain ⟨t0, h1, h2, h3⟩ := h t hF.self_of_nhds
-  refine ⟨-(t ^ 2)⁻¹, by simp [Dom, val, t0], hasStrictDerivAt_inv t0, neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 t0)),
-    h1, by rw [h2]; ring, fun Φ => ?_⟩
-  have e : substEnvF I P env [n] [(n, .app2 .mul (.int 1) (.pow (.var x) (.int (-1))))] Φ x t =
-      Function.update (Function.update env n (Φ n t⁻¹)) x t := by
-    unfold substEnvF
-    congr 1
-    funext k
-    by_cases hk : k = n
-    · subst hk
-      simp [substAtF, (L.read _ _).1, hg]
-    · simp [hk]
-  rw [e]
-  exact h3 _
+  exact ⟨-(t ^ 2)⁻¹, by simp [Dom, val, t0], hasStrictDerivAt_inv t0, neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 t0)),
+    h1, by rw [h2]; ring, h3⟩
 
 end OSR.Toolkit

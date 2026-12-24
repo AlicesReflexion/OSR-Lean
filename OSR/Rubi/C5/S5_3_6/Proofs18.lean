@@ -24,7 +24,7 @@ theorem rule44_v2fractional_complex : CRule.HoldsFX rule44.heads rule44 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨1, fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨1, fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule44.heads) (by simp [rule44.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -54,7 +54,7 @@ theorem rule45_v2fractional_complex : CRule.HoldsFX rule45.heads rule45 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨1, fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨1, fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule45.heads) (by simp [rule45.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -85,7 +85,7 @@ theorem rule46_v2fractional_complex : CRule.HoldsFX rule46.heads rule46 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨1, fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨1, fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule46.heads) (by simp [rule46.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -111,7 +111,7 @@ theorem rule48_v2fractional_complex : CRule.HoldsFX rule48.heads rule48 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨1, fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨1, fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule48.heads) (by simp [rule48.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -144,7 +144,7 @@ theorem rule52_v2fractional_complex : CRule.HoldsFX rule52.heads rule52 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule52.heads) (by simp [rule52.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -175,7 +175,7 @@ theorem rule53_v2fractional_complex : CRule.HoldsFX rule53.heads rule53 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule53.heads) (by simp [rule53.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -207,7 +207,7 @@ theorem rule55_v2fractional_complex : CRule.HoldsFX rule55.heads rule55 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule55.heads) (by simp [rule55.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -239,7 +239,7 @@ theorem rule68_v2fractional_complex : CRule.HoldsFX rule68.heads rule68 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule68.heads) (by simp [rule68.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -275,7 +275,7 @@ theorem rule69_v2fractional_complex : CRule.HoldsFX rule69.heads rule69 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule69.heads) (by simp [rule69.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
@@ -312,7 +312,7 @@ theorem rule70_v2fractional_complex : CRule.HoldsFX rule70.heads rule70 .complex
     (fun E _ => cutThin_arctan_inv (c := "a") (by decide) (by decide)) fun E hE => ?_
   have L := Laws.offLog E
   have J := PowerIdentities.offLog E
-  refine L.subst_reciprocal (n := "I1") (by decide) fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
+  refine L.subst_reciprocal (n := "I1") fun env hc => ⟨(offLogPower E).pow (env "c") (env "p"), fun t ht => ?_⟩
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule70.heads) (by simp [rule70.heads]) hE
   replace hi : (offLog E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'

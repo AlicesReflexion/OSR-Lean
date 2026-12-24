@@ -1461,12 +1461,12 @@ BRANCH_CUTS = {
         "negative real number, unless m is an integer.", " The integrand has a value there."),
     **{rule: ([], cuts, _ARCTAN_BODY, _INTEGRAND_JUMPS) for cuts, rules in _ARCTAN_BODIES for rule in rules},
     f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:71": (
-        [], ["Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]", "Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]"],
+        [], ["Multiply[ImaginaryI, c, Add[a, Multiply[b, x]]]", "Add[1, Power[Power[Multiply[c, Add[a, Multiply[b, x]]], -1], 2]]"],
         "the integrand contains an arctangent that jumps, or the result has a power of i c (a + b x) where this is a negative real "
         "number. The power has no value there, unless the exponent is an integer, although the integrand has one.", _NO_POWER),
     f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:74": (
-        [], ["Add[1, Power[Power[Add[a, Multiply[b, x]], -1], 2]]", "Add[1, Multiply[-1, ImaginaryI, Add[a, Multiply[b, x]]]]",
-             "Add[-1, Multiply[ImaginaryI, Add[a, Multiply[b, x]]]]"],
+        [], ["Add[1, Multiply[-1, ImaginaryI, Add[a, Multiply[b, x]]]]", "Add[-1, Multiply[ImaginaryI, Add[a, Multiply[b, x]]]]",
+             "Add[1, Power[Power[Add[a, Multiply[b, x]], -1], 2]]"],
         "the integrand contains an arctangent that jumps, or the result has powers of 1 - i (a + b x) and -1 + i (a + b x) where one of "
         "them is a negative real number. The power has no value there, unless the exponent is an integer, although the integrand can "
         "have one.", _NO_POWER),
