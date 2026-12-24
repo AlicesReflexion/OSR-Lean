@@ -5717,6 +5717,139 @@ integration.rubi_5_5_1_r12	all	NeQ[d, 0]; NeQ[e, 0]; Defined[Rt[Add[Multiply[-1,
 integration.rubi_5_5_1_r12	added	NeQ[d, 0]	has no value	has no value	
 integration.rubi_5_5_1_r12	added	Defined[Rt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]], 2]]	has no value	has no value	
 integration.rubi_5_5_1_r12	*	-	-	sufficient	
+integration.release4173_1_1_1_2_r11	all	NeQ[Add[Multiply[b, c], Multiply[-1, Multiply[a, d]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_2_r11	follows	NeQ[Add[Multiply[b, c], Multiply[-1, Multiply[a, d]]], 0]	yes	yes	RUBI's equation b c + a d = 0 gives b c - a d = 2 b c, and b and c are not 0.
+integration.release4173_1_1_1_2_r11	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_2_r32	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_2_r32	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_2_r33	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_2_r33	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_4_r28	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_4_r28	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_4_r29	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_1_1_4_r29	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_1_4_r29	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_1_4_r29	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_3_1_r21	all	NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_1_r21	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_7_r42	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_7_r42	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_7_r43	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_7_r43	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_7_r66	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_7_r66	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_7_r69	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_7_r69	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_2_r98	all	NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_2_r98	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_8_r149	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_8_r149	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_8_r180	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_8_r180	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_8_r181	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_8_r181	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_9_r98	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_9_r98	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_2_9_r165	all	NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_9_r165	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_2_1_1_r8	all	NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_1_r8	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_1_r17	all	NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_1_r17	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_2_1_1_r9	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_1_r9	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_1_r9	all	NeQ[c, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_1_r9	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_1_r11	all	NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_1_r11	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_2_1_2_r54	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_2_r54	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_2_1_2_r57	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_2_r57	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_2_r72	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_2_r72	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_2_r73	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_2_r73	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_2_r80	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_2_r80	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_2_r81	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_2_r81	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_2_1_2_r62	all	NeQ[Add[Power[b, 2], Multiply[-1, Multiply[4, a, c]]], 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_1_2_r62	added	NeQ[Add[Power[b, 2], Multiply[-1, Multiply[4, a, c]]], 0]	has no value	has no value	For b^2 = 4 a c the denominator of the new integrand is 0 at the point of the substitution.
+integration.release4173_1_2_1_2_r62	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_3_r64	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_3_r64	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_3_r65	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_3_r65	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_2_1_3_r93	all	NeQ[e, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_1_3_r93	*	-	exact	exact	For all other parameters the result has no value.
+integration.release4173_1_1_1_3_r22	all	EqQ[Add[Multiply[2, b, d, e], Multiply[-1, Multiply[f, Add[Multiply[b, c], Multiply[a, d]]]]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.release4173_1_1_1_3_r22	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_1_3_r20	all	EqQ[Add[Multiply[2, b, d, e], Multiply[-1, Multiply[f, Add[Multiply[b, c], Multiply[a, d]]]]], 0]; NeQ[b, 0]; NeQ[d, 0]; NeQ[f, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_1_1_3_r20	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_2_r34	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_2_r34	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.release4173_1_2_1_2_r40	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, Multiply[b, d, e]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.release4173_1_2_1_2_r40	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_2_r33	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, Multiply[b, d, e]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_2_r33	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.release4173_1_2_1_2_r16	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, Multiply[b, e]]], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.release4173_1_2_1_2_r16	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_2_r61	all	EqQ[Add[Multiply[2, c, d], Multiply[-1, Multiply[b, e]]], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_2_r61	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_2_8_r124	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_1_2_8_r124	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_2_9_r142	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_1_2_9_r142	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_3_r141	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, Multiply[b, d, e]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_3_r141	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_4_r30	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, Multiply[b, d, e]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_4_r30	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_4_r31	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_4_r31	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_5_r14	all	EqQ[Add[Multiply[c, e], Multiply[-1, b, f]], 0]; NeQ[e, 0]; NeQ[Add[Power[e, 2], Multiply[-1, 4, d, f]], 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_5_r14	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_6_r25	all	EqQ[Add[Multiply[c, e], Multiply[-1, b, f]], 0]; EqQ[Add[Multiply[h, e], Multiply[-1, 2, g, f]], 0]; NeQ[e, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_6_r25	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_6_r28	all	EqQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; EqQ[Add[Multiply[2, h, d], Multiply[-1, g, e]], 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_6_r28	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_6_r31	all	EqQ[Add[Multiply[a, Power[h, 2], e], Multiply[2, g, h, Add[Multiply[c, d], Multiply[-1, a, f]]], Multiply[-1, Power[g, 2], c, e]], 0]; NeQ[a, 0]; NeQ[g, 0]; NeQ[h, 0]; NeQ[Add[Multiply[a, e, h], Multiply[2, c, d, g]], 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_6_r31	added	NeQ[Add[Multiply[a, e, h], Multiply[2, c, d, g]], 0]	has no value	has no value	If a e h + 2 c d g = 0, the denominator of the new integrand is 0 at the point of the substitution.
+integration.rubi_1_2_1_6_r31	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.release4173_1_2_2_7_r5	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; EqQ[Add[Multiply[B, d], Multiply[A, e]], 0]; NeQ[a, 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.release4173_1_2_2_7_r5	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.release4173_1_2_2_7_r6	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; EqQ[Add[Multiply[B, d], Multiply[A, e]], 0]; NeQ[a, 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.release4173_1_2_2_7_r6	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_2_7_r9	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, a, Power[e, 2]]], 0]; EqQ[Add[Multiply[B, d], Multiply[A, e]], 0]; NeQ[a, 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_2_7_r9	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_3_3_r29	all	EqQ[Add[Multiply[b, Power[c, 3]], Multiply[-1, 4, a, Power[d, 3]]], 0]; EqQ[Add[Multiply[2, d, e], Multiply[c, f]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_3_3_r29	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_3_3_r30	all	EqQ[Add[Multiply[b, Power[c, 3]], Multiply[8, a, Power[d, 3]]], 0]; EqQ[Add[Multiply[2, d, e], Multiply[c, f]], 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[e, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_3_3_r30	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_3_3_r33	all	EqQ[Add[Multiply[b, Power[g, 3]], Multiply[-1, 8, a, Power[h, 3]]], 0]; EqQ[Add[Power[g, 2], Multiply[2, f, h]], 0]; EqQ[Add[Multiply[b, d, f], Multiply[b, c, g], Multiply[-1, 4, a, e, h]], 0]; NeQ[g, 0]; NeQ[h, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_3_3_r33	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_3_3_r34	all	EqQ[Add[Multiply[b, Power[g, 3]], Multiply[-1, 8, a, Power[h, 3]]], 0]; EqQ[Add[Power[g, 2], Multiply[2, f, h]], 0]; EqQ[Add[Multiply[b, c, g], Multiply[-1, 4, a, e, h]], 0]; NeQ[e, 0]; NeQ[g, 0]; NeQ[h, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_3_3_r34	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_6_r30	all	EqQ[Add[Multiply[Power[h, 2], Add[Multiply[b, d], Multiply[-1, a, e]]], Multiply[-1, 2, g, h, Add[Multiply[c, d], Multiply[-1, a, f]]], Multiply[Power[g, 2], Add[Multiply[c, e], Multiply[-1, b, f]]]], 0]; NeQ[g, 0]; NeQ[Add[Multiply[b, g], Multiply[-1, 2, a, h]], 0]; NeQ[Add[Multiply[2, a, e, h], Multiply[-1, 2, b, d, h], Multiply[-1, b, e, g], Multiply[4, c, d, g]], 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_6_r30	follows	NeQ[g, 0]	yes	yes	For g = 0 RUBI's equation gives h^2 (b d - a e) = 0, so h = 0, since RUBI asks for b d ≠ a e; then the integrand is 0 everywhere.
+integration.rubi_1_2_1_6_r30	follows	NeQ[Add[Multiply[b, g], Multiply[-1, 2, a, h]], 0]	yes	yes	If b g = 2 a h, RUBI's equation is (a h^2 - c g^2) (2 d h - e g) = 0; the first factor is not 0 because b^2 ≠ 4 a c, and the second is not 0 because b d ≠ a e.
+integration.rubi_1_2_1_6_r30	follows	NeQ[Add[Multiply[2, a, e, h], Multiply[-1, 2, b, d, h], Multiply[-1, b, e, g], Multiply[4, c, d, g]], 0]	yes	yes	RUBI's equation gives g (b g - 2 a h) (e^2 - 4 d f) = (2 d h - e g) (2 a e h - 2 b d h - b e g + 4 c d g), and RUBI asks for e^2 ≠ 4 d f.
+integration.rubi_1_2_1_6_r30	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_6_r32	all	EqQ[Add[Multiply[b, Power[h, 2], d], Multiply[-1, 2, g, h, Add[Multiply[c, d], Multiply[-1, a, f]]], Multiply[-1, Power[g, 2], b, f]], 0]; NeQ[g, 0]; NeQ[Add[Multiply[b, g], Multiply[-1, 2, a, h]], 0]; NeQ[Add[Multiply[b, h], Multiply[-1, 2, c, g]], 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_6_r32	follows	NeQ[Add[Multiply[b, g], Multiply[-1, 2, a, h]], 0]	yes	yes	RUBI's equation is d h (b h - 2 c g) = f g (b g - 2 a h). If b g = 2 a h, then h ≠ 0 and b h = 2 c g, so b^2 = 4 a c, which RUBI excludes.
+integration.rubi_1_2_1_6_r32	follows	NeQ[Add[Multiply[b, h], Multiply[-1, 2, c, g]], 0]	yes	yes	RUBI's equation is d h (b h - 2 c g) = f g (b g - 2 a h). If b h = 2 c g, then b g = 2 a h, so b^2 = 4 a c, which RUBI excludes.
+integration.rubi_1_2_1_6_r32	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_3_3_r26	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_1_3_3_r26	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_3_3_r25	all	EqQ[Add[Power[c, 2], Multiply[-1, b, Power[d, 2]]], 0]; NeQ[a, 0]; NeQ[d, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_3_3_r25	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_1_3_r76	all	EqQ[Add[Multiply[4, c, Add[a, Multiply[-1, d]]], Multiply[-1, Power[Add[b, Multiply[-1, e]], 2]]], 0]; EqQ[Add[Multiply[e, f, Add[b, Multiply[-1, e]]], Multiply[-1, 2, g, Add[Multiply[b, d], Multiply[-1, a, e]]]], 0]; NeQ[Add[Multiply[b, d], Multiply[-1, a, e]], 0]; NeQ[Add[a, Multiply[-1, d]], 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_2_1_3_r76	follows	NeQ[Add[a, Multiply[-1, d]], 0]	yes	yes	For a = d RUBI's first equation gives b = e, so b d = a e, which RUBI excludes.
+integration.rubi_1_2_1_3_r76	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_3_2_p_r4	all	EqQ[Add[Multiply[B, d], Multiply[-1, 4, A, e]], 0]; NeQ[e, 0]	-	-	RUBI's inequalities only choose between rules or follow from the others.
+integration.rubi_1_3_2_p_r4	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_2_8_r175	all	Or[NeQ[a, 0], NeQ[b, 0]]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_8_r175	*	-	exact	exact	For d = 0 the result has no value; for a = b = 0 the integrand is 0 everywhere.
 integration.rubi_7_1_3_r1	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_1_3_r1	all	EqQ[e, Multiply[Power[c, 2], d]]; NeQ[b, 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. For b = 0 or c = 0 the result has no value. Over ℝ the logarithm has no value where its argument is negative; the variant _real_form has ln|a + b arcsinh(c x)|.
 integration.rubi_7_1_3_r1	*	-	-	sufficient	

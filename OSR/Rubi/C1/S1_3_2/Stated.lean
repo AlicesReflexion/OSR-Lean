@@ -108,14 +108,6 @@ def rule16_p : CRule where
   substs := [("I1", (.app2 .add (.app2 .mul (.var "d") (.pow (.app2 .mul (.int 4) (.var "e")) (.int (-1)))) (.var "x")))]
   independent := ["A", "B", "a", "b", "c", "d", "e"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "B") (.var "d")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "A")) (.var "e"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.app2 .add (.app2 .mul (.int 141) (.pow (.var "d") (.int 3))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 752)) (.var "c")) (.var "d")) (.var "e"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 400)) (.var "b")) (.pow (.var "e") (.int 2))))) (.app2 .mul (.app2 .mul (.int 16) (.pow (.var "e") (.int 2))) (.app2 .add (.app2 .mul (.int 71) (.pow (.var "c") (.int 2))) (.app2 .mul (.app2 .mul (.int 100) (.var "a")) (.var "e"))))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.int 144) (.pow (.app2 .add (.app2 .mul (.int 3) (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 8)) (.var "c")) (.var "e"))) (.int 3))) (.app2 .mul (.int 125) (.pow (.app2 .add (.app2 .add (.pow (.var "d") (.int 3)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "c")) (.var "d")) (.var "e"))) (.app2 .mul (.app2 .mul (.int 8) (.var "b")) (.pow (.var "e") (.int 2)))) (.int 2)))) (.int 0),
-    .ne (.var "A") (.int 0),
-    .ne (.var "B") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0)]
   priority := 203092
   description := "RUBI 1.3.2 #4"

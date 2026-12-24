@@ -26,10 +26,7 @@ def rule8 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))) (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   substs := [("I1", (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x")) (.pow (.var "b") (.int (-1))))))]
   independent := ["a", "b", "c"]
-  conditions := [.rat (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))),
-    .or (.eq (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))) (.int 2)) (.int 1)) (.nrat (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
+  conditions := [.ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 201475
   description := "Rubi 4.17.3.0 1.2.1.1 #8"
@@ -47,11 +44,7 @@ def listRule17 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))) (.app2 .mul (.int (-1)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   substs := [("I1", (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x")) (.pow (.var "b") (.int (-1))))))]
   independent := ["a", "b", "c"]
-  conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .rat (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))),
-    .or (.eq (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.pow (.pow (.var "b") (.int 2)) (.int (-1)))))) (.int 2)) (.int 1)) (.nrat (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
+  conditions := [.ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 201502
   description := "RUBI 1.2.1.1 #17"
