@@ -5994,7 +5994,7 @@ integration.rubi_5_3_4_r115	=2397	=2398	=4804	=13	=499	=5183	=5321	=4495
 integration.rubi_5_3_4_r15	=500	=491	=3424	=4594
 integration.rubi_5_3_4_r23	=71	=13	=501	=491	=3182	=4594
 integration.rubi_5_3_4_r27	=74	=13	=502	=319	=3360	=4594
-integration.rubi_5_3_4_r3	=2397	=2398	=5242	=13	=491	=5183	=5322	=4495
+integration.rubi_5_3_4_r3	=2397	=2398	=5242	=13	=491	range: the statement has NeQ[d, 0] and NeQ[e, 0] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]) and of the nonzero parameters of its pattern. The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.rubi_5_3_4_r3_real_form has its absolute value.	=4532
 integration.rubi_5_3_4_r31	=93	=13	=503	=319	=3360	=4594
 integration.rubi_5_3_4_r33	=93	=13	=504	=319	=3360	=4594
 integration.rubi_5_3_4_r45	=120	=13	=505	=506	=3421
@@ -8967,7 +8967,7 @@ integration.release4173_5_3_2_r8	scope: The source excludes m=-1. The proof cove
 integration.release4173_5_3_2_r16	independence: the v1 scalar environment keeps m, n, p constant in x in addition to the source FreeQ list.	=1580
 integration.release4173_5_3_4_r1	=1650	=13	=495	=5183	=5320	=4531	=4532
 integration.release4173_5_3_4_r2	=1650	=13	=495	=5183	=5320	=4531	=4532
-integration.release4173_5_3_4_r4	=2397	=2398	=5242	=13	=491	=5183	=5322	=4495
+integration.release4173_5_3_4_r4	=2397	=2398	=5242	=13	=491	range: the statement has NeQ[d, 0] and NeQ[e, 0] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]) and of the nonzero parameters of its pattern. The rule is integration by parts, and for d = 0 or e = 0 the logarithm in the result has no value. The relation between c, d, and e only makes the remaining integral elementary or a dilogarithm, and the exponent p can be any number. Over ℝ the logarithm has no value where x/(d + e x) has the other sign than e; the variant integration.release4173_5_3_4_r4_real_form has its absolute value.	=4532
 integration.release4173_5_3_4_r6	=1650	=13	=506	=5183	range: the statement has NeQ[d, 0] in place of RUBI's tests (IGtQ[p, 0]; EqQ[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]], 0]; LtQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The relation between c, d, and e is not needed: the integrand is split by partial fractions.	=4531	=4532
 integration.release4173_5_3_4_r14	=1582	=1583	=1359	=4594
 integration.release4173_5_3_4_r16	scope: The source order guards allow real exponents. The OSR input admits integer p, q. A separate theorem uses real powers on the open components where their bases are positive. The real projection uses arctan(1/(c*x)) with c*x != 0. The released native input remains finite and nonzero at c=0. The first coefficient in its result then divides by zero.	=1584	=1359	=4594
@@ -16590,3 +16590,5 @@ integration.rubi_5_3_7_r77_nonconstant	=4502	=4503	=5315	=4505
 integration.rubi_5_3_7_r78_nonconstant	=4506	=4507	=5316	=4505
 integration.rubi_5_3_7_r79_nonconstant	=4506	=4507	=5316	=4505
 integration.rubi_5_3_4_r116_corrected	corrected: the two terms of the result with the other sign, since the derivative of arccot(c x) is -c/(1 + c^2 x^2). integration.rubi_5_3_4_r116 itself is as RUBI prints it, and it is false: for a = 0, b = c = d = e = f = p = 1, g = i, and x = 2 the integrand ln(1 + 2 i) arccot(2)/5 is about 0.0746 + 0.1027 i, and the derivative of the result is about -0.0746 - 0.1027 i.
+integration.rubi_5_3_4_r3_real_form	corrected: for ℝ, ln|2 - 2/(1 + e x/d)| for ln(2 - 2/(1 + e x/d)) in the result and in the remaining integral. The argument is 2 e x/(d + e x), and where it is negative the printed result has no value over ℝ, although the integrand has one. integration.rubi_5_3_4_r3 itself is as RUBI prints it, and is proved over ℂ.
+integration.release4173_5_3_4_r4_real_form	corrected: for ℝ, ln|2 - 2/(1 + e x/d)| for ln(2 - 2/(1 + e x/d)) in the result and in the remaining integral. The argument is 2 e x/(d + e x), and where it is negative the printed result has no value over ℝ, although the integrand has one. integration.release4173_5_3_4_r4 itself is as RUBI prints it, and is proved over ℂ.

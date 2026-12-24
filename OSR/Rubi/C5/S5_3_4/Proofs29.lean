@@ -228,8 +228,7 @@ theorem rule3_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   cutThin_cons_of_deriv (fun env _ => cutThin_arctan _ env (by simp)) fun env hc t hF => by
     simp only [rule3] at hc hF ⊢
     read_rule at hc hF ⊢
-    obtain ⟨hcd, e0⟩ := hc
-    have d0 : env "d" ≠ 0 := fun h => e0 (by simpa [h] using hcd)
+    obtain ⟨d0, e0⟩ := hc
     have key : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧ env "d" + env "e" * v ≠ 0 := hF.mono fun v hv => by
       have h1 : ¬v * (env "d" + env "e" * v) = 0 := by tauto
       exact ⟨left_ne_zero_of_mul h1, right_ne_zero_of_mul h1⟩
@@ -246,8 +245,7 @@ theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
   read_rule at hc ht ⊢
   have L := Laws.offLog E
   have A := ArctanCalc.offLog E
-  obtain ⟨hcd, e0⟩ := hc
-  have d0 : env "d" ≠ 0 := fun h => e0 (by simpa [h] using hcd)
+  obtain ⟨d0, e0⟩ := hc
   obtain ⟨⟨⟨hA, hP⟩, h1⟩, hS, -⟩ := ht
   have t0 := left_ne_zero_of_mul h1
   have u0 := right_ne_zero_of_mul h1
@@ -273,8 +271,7 @@ theorem rule4_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   cutThin_cons_of_deriv (fun env _ => cutThin_arccot (by decide) env (by simp)) fun env hc t hF => by
     simp only [rule4] at hc hF ⊢
     read_rule at hc hF ⊢
-    obtain ⟨hcd, e0⟩ := hc
-    have d0 : env "d" ≠ 0 := fun h => e0 (by simpa [h] using hcd)
+    obtain ⟨d0, e0⟩ := hc
     have key : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧ env "d" + env "e" * v ≠ 0 := hF.mono fun v hv => by
       have h1 : ¬v * (env "d" + env "e" * v) = 0 := by tauto
       exact ⟨left_ne_zero_of_mul h1, right_ne_zero_of_mul h1⟩
@@ -291,8 +288,7 @@ theorem rule4_v2fractional_complex : CRule.HoldsFX rule4.heads rule4 .complex :=
   read_rule at hc ht ⊢
   have L := Laws.offLog E
   have A := ArctanCalc.offLog E
-  obtain ⟨hcd, e0⟩ := hc
-  have d0 : env "d" ≠ 0 := fun h => e0 (by simpa [h] using hcd)
+  obtain ⟨d0, e0⟩ := hc
   obtain ⟨⟨⟨hA, hP⟩, h1⟩, hS, -⟩ := ht
   have t0 := left_ne_zero_of_mul h1
   have u0 := right_ne_zero_of_mul h1

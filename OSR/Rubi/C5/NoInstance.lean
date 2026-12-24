@@ -2,8 +2,6 @@ module
 
 public import OSR.Toolkit.NoInstance
 public import OSR.Rubi.C5.S5_3_3.Stated
-public import OSR.Rubi.C5.S5_3_4.Stated
-public import OSR.Rubi.C5.S5_3_4.Stated2
 public import OSR.Rubi.C5.S5_3_6.Proofs1
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
@@ -44,32 +42,6 @@ theorem rule2_no_real_instance : rule2.NoRealInstance [] := by
   linarith
 
 end OSR.Rubi.S5_3_3
-
-namespace OSR.Rubi.S5_3_4
-
-theorem rule3_no_real_instance : rule3.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 1) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-theorem rule4_no_real_instance : rule4.NoRealInstance [] := by
-  refine CRule.noRealInstance_at fun E env hc t hv => ?_
-  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
-  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
-  have n_e := hc _ (List.mem_of_getElem? (i := 1) rfl)
-  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
-  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
-  have k : 0 < env "c"^2*env "d"^2+env "e"^2 := by positivity
-  linarith
-
-end OSR.Rubi.S5_3_4
 
 namespace OSR.Rubi.S5_3_6
 
