@@ -1,5 +1,5 @@
 {
- "commit": "961e0a4e",
+ "commit": "274968a5",
  "units": {
   "C1.S1_1_1_1.Proofs1": {
    "unit": "C1.S1_1_1_1.Proofs1",
@@ -5995,8 +5995,8 @@
      "score": 10.36,
      "similar": {
       "rule": "1.2.2.3 #26",
-      "theorem": "OSR.Rubi.S1_2_2_3.rule26_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_2_3.Proofs13",
+      "theorem": "OSR.Rubi.S1_2_2_3.rule26_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_2_3.Proofs16",
       "similarity": 0.74
      }
     },
@@ -6899,8 +6899,8 @@
      "score": 13.9,
      "similar": {
       "rule": "1.3.1 #15",
-      "theorem": "OSR.Rubi.S1_3_1.rule15_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_3_1.Proofs",
+      "theorem": "OSR.Rubi.S1_3_1.rule15_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_1.Proofs3",
       "similarity": 0.73
      }
     }
@@ -7370,8 +7370,8 @@
      "score": 13.98,
      "similar": {
       "rule": "1.3.1 #15",
-      "theorem": "OSR.Rubi.S1_3_1.rule15_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_3_1.Proofs",
+      "theorem": "OSR.Rubi.S1_3_1.rule15_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_1.Proofs3",
       "similarity": 0.73
      }
     }
@@ -14481,8 +14481,8 @@
      "score": 1.82,
      "similar": {
       "rule": "1.1.3.3 #41",
-      "theorem": "OSR.Rubi.S1_1_3_3.rule41_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_1_3_3.Proofs2",
+      "theorem": "OSR.Rubi.S1_1_3_3.rule41_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_1_3_3.Proofs10",
       "similarity": 0.8
      }
     },
@@ -26040,8 +26040,8 @@
      "score": 10.97,
      "similar": {
       "rule": "1.3.1 #15",
-      "theorem": "OSR.Rubi.S1_3_1.rule15_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_3_1.Proofs",
+      "theorem": "OSR.Rubi.S1_3_1.rule15_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_1.Proofs3",
       "similarity": 0.74
      }
     }
@@ -34821,8 +34821,8 @@
      "score": 11.99,
      "similar": {
       "rule": "1.3.2 #6",
-      "theorem": "OSR.Rubi.S1_3_2.rule6_nondegenerate_v2fractional_real",
-      "module": "OSR.Rubi.C1.S1_3_2.Proofs2",
+      "theorem": "OSR.Rubi.S1_3_2.rule6_complexCoefficients_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_2.Proofs4",
       "similarity": 0.77
      }
     },
@@ -38011,8 +38011,8 @@
      "score": 6.25,
      "similar": {
       "rule": "1.2.3.4 #120",
-      "theorem": "OSR.Rubi.S1_2_3_4.listRule120_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs6",
+      "theorem": "OSR.Rubi.S1_2_3_4.listRule120_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_2_3_4.Proofs14",
       "similarity": 0.89
      }
     },
@@ -41872,8 +41872,8 @@
      "score": 9.45,
      "similar": {
       "rule": "1.3.2 #2",
-      "theorem": "OSR.Rubi.S1_3_2.rule2_nondegenerate_v2fractional_real",
-      "module": "OSR.Rubi.C1.S1_3_2.Proofs2",
+      "theorem": "OSR.Rubi.S1_3_2.rule2_complexCoefficients_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_2.Proofs4",
       "similarity": 0.72
      }
     },
@@ -45378,8 +45378,8 @@
      "score": 12.92,
      "similar": {
       "rule": "1.3.1 #15",
-      "theorem": "OSR.Rubi.S1_3_1.rule15_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C1.S1_3_1.Proofs",
+      "theorem": "OSR.Rubi.S1_3_1.rule15_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C1.S1_3_1.Proofs3",
       "similarity": 0.75
      }
     }
@@ -116801,8 +116801,8 @@
      "score": 2.98,
      "similar": {
       "rule": "9.3 #59",
-      "theorem": "OSR.Rubi.S9_3.rule59_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C9.S9_3.Proofs3",
+      "theorem": "OSR.Rubi.S9_3.rule59_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C9.S9_3.Proofs10",
       "similarity": 0.75
      }
     },
@@ -117340,8 +117340,8 @@
      "score": 4.92,
      "similar": {
       "rule": "9.3 #59",
-      "theorem": "OSR.Rubi.S9_3.rule59_nondegenerate_fractional_real",
-      "module": "OSR.Rubi.C9.S9_3.Proofs3",
+      "theorem": "OSR.Rubi.S9_3.rule59_complexCoefficients_fractional_real",
+      "module": "OSR.Rubi.C9.S9_3.Proofs10",
       "similarity": 0.67
      }
     }
