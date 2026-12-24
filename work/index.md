@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `2e8b31e2`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_1_6.Proofs](units/C1.S1_1_1_6.Proofs.md) | 1.1.1.6 P(x) (a+b x)^m (c+d x)^n (e+f x)^p | 4 | 0 / 1 / 3 | open |
 | [C1.S1_1_1_7.Proofs](units/C1.S1_1_1_7.Proofs.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_1_7.Proofs2](units/C1.S1_1_1_7.Proofs2.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 2 | 0 / 0 / 2 | open |
-| [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md) | 1.1.2.1 (a+b x^2)^p | 14 | 10 / 3 / 1 | open |
+| [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md) | 1.1.2.1 (a+b x^2)^p | 11 | 8 / 2 / 1 | open |
 | [C1.S1_1_2_1.Proofs2](units/C1.S1_1_2_1.Proofs2.md) | 1.1.2.1 (a+b x^2)^p | 4 | 0 / 3 / 1 | open |
 | [C1.S1_1_2_1.Proofs3](units/C1.S1_1_2_1.Proofs3.md) | 1.1.2.1 (a+b x^2)^p | 1 | 1 / 0 / 0 | open |
 | [C1.S1_1_2_10.Proofs](units/C1.S1_1_2_10.Proofs.md) | 1.1.2.10 P(x) (a+b x^2)^p | 2 | 0 / 0 / 2 | open |
@@ -45,7 +45,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_2_12.Proofs3](units/C1.S1_1_2_12.Proofs3.md) | 1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_2_13.Proofs](units/C1.S1_1_2_13.Proofs.md) | 1.1.2.13 P(x) (e x)^m (c+d x)^n (a+b x^2)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_1_2_14.Proofs](units/C1.S1_1_2_14.Proofs.md) | 1.1.2.14 P(x) (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_2_2.Proofs1](units/C1.S1_1_2_2.Proofs1.md) | 1.1.2.2 (c x)^m (a+b x^2)^p | 4 | 1 / 3 / 0 | open |
+| [C1.S1_1_2_2.Proofs1](units/C1.S1_1_2_2.Proofs1.md) | 1.1.2.2 (c x)^m (a+b x^2)^p | 3 | 1 / 2 / 0 | open |
 | [C1.S1_1_2_2.Proofs3](units/C1.S1_1_2_2.Proofs3.md) | 1.1.2.2 (c x)^m (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_2_2.Proofs5](units/C1.S1_1_2_2.Proofs5.md) | 1.1.2.2 (c x)^m (a+b x^2)^p | 2 | 1 / 0 / 1 | open |
 | [C1.S1_1_2_3.Proofs1](units/C1.S1_1_2_3.Proofs1.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 3 | 1 / 1 / 1 | open |
@@ -55,7 +55,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_2_3.Proofs4](units/C1.S1_1_2_3.Proofs4.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 2 | 1 / 1 / 0 | open |
 | [C1.S1_1_2_3.Proofs7](units/C1.S1_1_2_3.Proofs7.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_2_3.Proofs9](units/C1.S1_1_2_3.Proofs9.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_4.Proofs1](units/C1.S1_1_2_4.Proofs1.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 4 | 0 / 2 / 2 | open |
+| [C1.S1_1_2_4.Proofs1](units/C1.S1_1_2_4.Proofs1.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 4 | 0 / 3 / 1 | open |
 | [C1.S1_1_2_4.Proofs3](units/C1.S1_1_2_4.Proofs3.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_2_4.Proofs4](units/C1.S1_1_2_4.Proofs4.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_2_4.Proofs7](units/C1.S1_1_2_4.Proofs7.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 1 | 1 / 0 / 0 | open |
@@ -65,14 +65,14 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_2_6.Proofs3](units/C1.S1_1_2_6.Proofs3.md) | 1.1.2.6 (g x)^m (a+b x^2)^p (c+d x^2)^q (e+f x^2)^r | 1 | 1 / 0 / 0 | open |
 | [C1.S1_1_2_7.Proofs1](units/C1.S1_1_2_7.Proofs1.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 4 | 1 / 3 / 0 | open |
 | [C1.S1_1_2_7.Proofs2](units/C1.S1_1_2_7.Proofs2.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 5 | 0 / 5 / 0 | open |
-| [C1.S1_1_2_7.Proofs3](units/C1.S1_1_2_7.Proofs3.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 10 | 2 / 2 / 6 | open |
+| [C1.S1_1_2_7.Proofs3](units/C1.S1_1_2_7.Proofs3.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 10 | 2 / 1 / 7 | open |
 | [C1.S1_1_2_7.Proofs5](units/C1.S1_1_2_7.Proofs5.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_2_7.Proofs6](units/C1.S1_1_2_7.Proofs6.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_2_8.Proofs1](units/C1.S1_1_2_8.Proofs1.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 3 | 0 / 3 / 0 | open |
 | [C1.S1_1_2_8.Proofs2](units/C1.S1_1_2_8.Proofs2.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 2 | 1 / 0 / 1 | open |
 | [C1.S1_1_2_8.Proofs3](units/C1.S1_1_2_8.Proofs3.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_2_8.Proofs4](units/C1.S1_1_2_8.Proofs4.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 3 | 0 / 1 / 2 | open |
-| [C1.S1_1_2_8.Proofs5](units/C1.S1_1_2_8.Proofs5.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 8 | 4 / 1 / 3 | open |
+| [C1.S1_1_2_8.Proofs5](units/C1.S1_1_2_8.Proofs5.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 7 | 3 / 1 / 3 | open |
 | [C1.S1_1_2_8.Proofs6](units/C1.S1_1_2_8.Proofs6.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 13 | 0 / 3 / 10 | open |
 | [C1.S1_1_2_8.Proofs7](units/C1.S1_1_2_8.Proofs7.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 2 | 0 / 0 / 2 | open |
 | [C1.S1_1_2_9.Proofs1](units/C1.S1_1_2_9.Proofs1.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 5 | 2 / 1 / 2 | open |
@@ -81,7 +81,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_2_9.Proofs3](units/C1.S1_1_2_9.Proofs3.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 4 | 3 / 1 / 0 | open |
 | [C1.S1_1_2_9.Proofs4](units/C1.S1_1_2_9.Proofs4.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 4 | 0 / 1 / 3 | open |
 | [C1.S1_1_2_9.Proofs5](units/C1.S1_1_2_9.Proofs5.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_2_9.Proofs6](units/C1.S1_1_2_9.Proofs6.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 9 | 0 / 1 / 8 | open |
+| [C1.S1_1_2_9.Proofs6](units/C1.S1_1_2_9.Proofs6.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 8 | 0 / 0 / 8 | open |
 | [C1.S1_1_2_9.Proofs8](units/C1.S1_1_2_9.Proofs8.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 2 | 0 / 1 / 1 | open |
 | [C1.S1_1_3_1.Proofs1](units/C1.S1_1_3_1.Proofs1.md) | 1.1.3.1 (a+b x^n)^p | 4 | 1 / 3 / 0 | open |
 | [C1.S1_1_3_1.Proofs11](units/C1.S1_1_3_1.Proofs11.md) | 1.1.3.1 (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
@@ -90,7 +90,6 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_3_1.Proofs5](units/C1.S1_1_3_1.Proofs5.md) | 1.1.3.1 (a+b x^n)^p | 2 | 0 / 1 / 1 | open |
 | [C1.S1_1_3_1.Proofs7](units/C1.S1_1_3_1.Proofs7.md) | 1.1.3.1 (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
 | [C1.S1_1_3_1.Proofs8](units/C1.S1_1_3_1.Proofs8.md) | 1.1.3.1 (a+b x^n)^p | 7 | 0 / 6 / 1 | open |
-| [C1.S1_1_3_2.Proofs1](units/C1.S1_1_3_2.Proofs1.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_3_2.Proofs10](units/C1.S1_1_3_2.Proofs10.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 9 | 1 / 3 / 5 | open |
 | [C1.S1_1_3_2.Proofs14](units/C1.S1_1_3_2.Proofs14.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_1_3_2.Proofs2](units/C1.S1_1_3_2.Proofs2.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
@@ -132,13 +131,13 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_4_3.Proofs2](units/C1.S1_1_4_3.Proofs2.md) | 1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_4_4.Proofs](units/C1.S1_1_4_4.Proofs.md) | 1.1.4.4 P(x) (c x)^m (a x^j+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_4_4.Proofs2](units/C1.S1_1_4_4.Proofs2.md) | 1.1.4.4 P(x) (c x)^m (a x^j+b x^n)^p | 5 | 4 / 0 / 1 | open |
-| [C1.S1_2_1_1.Proofs1](units/C1.S1_2_1_1.Proofs1.md) | 1.2.1.1 (a+b x+c x^2)^p | 9 | 4 / 2 / 3 | open |
+| [C1.S1_2_1_1.Proofs1](units/C1.S1_2_1_1.Proofs1.md) | 1.2.1.1 (a+b x+c x^2)^p | 8 | 3 / 2 / 3 | open |
 | [C1.S1_2_1_1.Proofs2](units/C1.S1_2_1_1.Proofs2.md) | 1.2.1.1 (a+b x+c x^2)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_1_1.Proofs3](units/C1.S1_2_1_1.Proofs3.md) | 1.2.1.1 (a+b x+c x^2)^p | 5 | 0 / 2 / 3 | open |
 | [C1.S1_2_1_1.Proofs4](units/C1.S1_2_1_1.Proofs4.md) | 1.2.1.1 (a+b x+c x^2)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_1_1.Proofs5](units/C1.S1_2_1_1.Proofs5.md) | 1.2.1.1 (a+b x+c x^2)^p | 1 | 1 / 0 / 0 | open |
 | [C1.S1_2_1_2.Proofs1](units/C1.S1_2_1_2.Proofs1.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 8 | 4 / 3 / 1 | open |
-| [C1.S1_2_1_2.Proofs10](units/C1.S1_2_1_2.Proofs10.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 7 | 0 / 6 / 1 | open |
+| [C1.S1_2_1_2.Proofs10](units/C1.S1_2_1_2.Proofs10.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 4 | 0 / 4 / 0 | open |
 | [C1.S1_2_1_2.Proofs12](units/C1.S1_2_1_2.Proofs12.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_2_1_2.Proofs13](units/C1.S1_2_1_2.Proofs13.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 2 | 1 / 1 / 0 | open |
 | [C1.S1_2_1_2.Proofs2](units/C1.S1_2_1_2.Proofs2.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 1 / 2 / 0 | open |
@@ -146,7 +145,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_1_2.Proofs4](units/C1.S1_2_1_2.Proofs4.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 7 | 0 / 0 / 7 | open |
 | [C1.S1_2_1_2.Proofs5](units/C1.S1_2_1_2.Proofs5.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 4 | 0 / 4 / 0 | open |
 | [C1.S1_2_1_2.Proofs6](units/C1.S1_2_1_2.Proofs6.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 7 | 0 / 5 / 2 | open |
-| [C1.S1_2_1_2.Proofs7](units/C1.S1_2_1_2.Proofs7.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 9 | 3 / 4 / 2 | open |
+| [C1.S1_2_1_2.Proofs7](units/C1.S1_2_1_2.Proofs7.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 8 | 2 / 4 / 2 | open |
 | [C1.S1_2_1_2.Proofs8](units/C1.S1_2_1_2.Proofs8.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_2_1_2.Proofs9](units/C1.S1_2_1_2.Proofs9.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_2_1_3.Proofs1](units/C1.S1_2_1_3.Proofs1.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 3 | 1 / 0 / 2 | csp256 |
@@ -154,10 +153,10 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_1_3.Proofs2](units/C1.S1_2_1_3.Proofs2.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 4 | 3 / 0 / 1 | csp256 |
 | [C1.S1_2_1_3.Proofs3](units/C1.S1_2_1_3.Proofs3.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 5 | 3 / 0 / 2 | csp256 |
 | [C1.S1_2_1_3.Proofs4](units/C1.S1_2_1_3.Proofs4.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 5 | 1 / 2 / 2 | csp256 |
-| [C1.S1_2_1_3.Proofs6](units/C1.S1_2_1_3.Proofs6.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 11 | 0 / 3 / 8 | open |
+| [C1.S1_2_1_3.Proofs6](units/C1.S1_2_1_3.Proofs6.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 9 | 0 / 1 / 8 | open |
 | [C1.S1_2_1_3.Proofs8](units/C1.S1_2_1_3.Proofs8.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 2 | 0 / 1 / 1 | open |
 | [C1.S1_2_1_3List.Proofs3](units/C1.S1_2_1_3List.Proofs3.md) | 1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p | 3 | 1 / 1 / 1 | open |
-| [C1.S1_2_1_3List.Proofs4](units/C1.S1_2_1_3List.Proofs4.md) | 1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p | 5 | 0 / 1 / 4 | open |
+| [C1.S1_2_1_3List.Proofs4](units/C1.S1_2_1_3List.Proofs4.md) | 1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p | 4 | 0 / 0 / 4 | open |
 | [C1.S1_2_1_3List.Proofs5](units/C1.S1_2_1_3List.Proofs5.md) | 1.2.1.3 (d+e x)^m (f+g x) (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_1_4.Proofs1](units/C1.S1_2_1_4.Proofs1.md) | 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_1_4.Proofs2](units/C1.S1_2_1_4.Proofs2.md) | 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 0 / 2 / 0 | open |
@@ -180,14 +179,14 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_1_8.Proofs](units/C1.S1_2_1_8.Proofs.md) | 1.2.1.8 P(x) (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_1_9.Proofs3](units/C1.S1_2_1_9.Proofs3.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 15 | 0 / 3 / 12 | open |
 | [C1.S1_2_2_1.Proofs1](units/C1.S1_2_2_1.Proofs1.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 5 | 5 / 0 / 0 | open |
-| [C1.S1_2_2_1.Proofs2](units/C1.S1_2_2_1.Proofs2.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 0 / 1 / 1 | open |
+| [C1.S1_2_2_1.Proofs2](units/C1.S1_2_2_1.Proofs2.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_1.Proofs3](units/C1.S1_2_2_1.Proofs3.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 5 | 0 / 2 / 3 | open |
 | [C1.S1_2_2_1.Proofs4](units/C1.S1_2_2_1.Proofs4.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 8 | 0 / 0 / 8 | open |
 | [C1.S1_2_2_1.Proofs5](units/C1.S1_2_2_1.Proofs5.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 3 | 0 / 1 / 2 | open |
-| [C1.S1_2_2_1.Proofs6](units/C1.S1_2_2_1.Proofs6.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 0 / 2 / 0 | open |
+| [C1.S1_2_2_1.Proofs6](units/C1.S1_2_2_1.Proofs6.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_2_2.Proofs1](units/C1.S1_2_2_2.Proofs1.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 4 | 2 / 2 / 0 | open |
 | [C1.S1_2_2_2.Proofs2](units/C1.S1_2_2_2.Proofs2.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 5 | 2 / 0 / 3 | open |
-| [C1.S1_2_2_2.Proofs4](units/C1.S1_2_2_2.Proofs4.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 4 | 0 / 2 / 2 | open |
+| [C1.S1_2_2_2.Proofs4](units/C1.S1_2_2_2.Proofs4.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 3 | 0 / 1 / 2 | open |
 | [C1.S1_2_2_2.Proofs5](units/C1.S1_2_2_2.Proofs5.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_2.Proofs6](units/C1.S1_2_2_2.Proofs6.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_2.Proofs7](units/C1.S1_2_2_2.Proofs7.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
@@ -195,14 +194,14 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_2_3.Proofs11](units/C1.S1_2_2_3.Proofs11.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_2_2_3.Proofs2](units/C1.S1_2_2_3.Proofs2.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 8 | 2 / 2 / 4 | open |
 | [C1.S1_2_2_3.Proofs3](units/C1.S1_2_2_3.Proofs3.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 2 / 2 / 3 | open |
-| [C1.S1_2_2_3.Proofs4](units/C1.S1_2_2_3.Proofs4.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 3 / 4 | open |
-| [C1.S1_2_2_3.Proofs5](units/C1.S1_2_2_3.Proofs5.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 8 | 1 / 5 / 2 | open |
+| [C1.S1_2_2_3.Proofs4](units/C1.S1_2_2_3.Proofs4.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 5 | 0 / 2 / 3 | open |
+| [C1.S1_2_2_3.Proofs5](units/C1.S1_2_2_3.Proofs5.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 6 | 1 / 3 / 2 | open |
 | [C1.S1_2_2_3.Proofs6](units/C1.S1_2_2_3.Proofs6.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
 | [C1.S1_2_2_3.Proofs7](units/C1.S1_2_2_3.Proofs7.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 9 | 0 / 6 / 3 | open |
 | [C1.S1_2_2_3.Proofs8](units/C1.S1_2_2_3.Proofs8.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 0 / 7 | open |
 | [C1.S1_2_2_4.Proofs1](units/C1.S1_2_2_4.Proofs1.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_2_4.Proofs2](units/C1.S1_2_2_4.Proofs2.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_4.Proofs4](units/C1.S1_2_2_4.Proofs4.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 4 | 0 / 1 / 3 | open |
+| [C1.S1_2_2_4.Proofs4](units/C1.S1_2_2_4.Proofs4.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 1 / 1 | open |
 | [C1.S1_2_2_4.Proofs5](units/C1.S1_2_2_4.Proofs5.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 2 / 0 | open |
 | [C1.S1_2_2_4.Proofs7](units/C1.S1_2_2_4.Proofs7.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 12 | 0 / 4 / 8 | open |
 | [C1.S1_2_2_4.Proofs8](units/C1.S1_2_2_4.Proofs8.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
@@ -219,7 +218,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_2_2_8.Proofs2](units/C1.S1_2_2_8.Proofs2.md) | 1.2.2.8 P(x) (d+e x)^q (a+b x^2+c x^4)^p | 4 | 0 / 0 / 4 | open |
 | [C1.S1_2_3_1.Proofs](units/C1.S1_2_3_1.Proofs.md) | 1.2.3.1 (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_3_1.Proofs2](units/C1.S1_2_3_1.Proofs2.md) | 1.2.3.1 (a+b x^n+c x^(2 n))^p | 2 | 0 / 1 / 1 | open |
-| [C1.S1_2_3_2.Proofs3](units/C1.S1_2_3_2.Proofs3.md) | 1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p | 6 | 0 / 5 / 1 | open |
+| [C1.S1_2_3_2.Proofs3](units/C1.S1_2_3_2.Proofs3.md) | 1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p | 5 | 0 / 4 / 1 | open |
 | [C1.S1_2_3_2.Proofs4](units/C1.S1_2_3_2.Proofs4.md) | 1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_3_2.Proofs5](units/C1.S1_2_3_2.Proofs5.md) | 1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
 | [C1.S1_2_3_3.Proofs1](units/C1.S1_2_3_3.Proofs1.md) | 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 2 | 1 / 0 / 1 | open |
@@ -270,26 +269,26 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_4_3.Proofs4](units/C1.S1_4_3.Proofs4.md) | 1.4.3 Miscellaneous algebraic functions | 3 | 2 / 0 / 1 | open |
 | [C1.S1_4_3.Proofs5](units/C1.S1_4_3.Proofs5.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [C1.S1_4_3.Proofs6](units/C1.S1_4_3.Proofs6.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 1 / 0 | open |
-| [C2.S2_1.Proofs](units/C2.S2_1.Proofs.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 2 | 0 / 2 / 0 | open |
+| [C2.S2_1.Proofs](units/C2.S2_1.Proofs.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
 | [C2.S2_1.Proofs3](units/C2.S2_1.Proofs3.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
 | [C2.S2_1.Proofs4](units/C2.S2_1.Proofs4.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
 | [C2.S2_1.Proofs5](units/C2.S2_1.Proofs5.md) | 2.1 (c+d x)^m (a+b (F^(g (e+f x)))^n)^p | 1 | 1 / 0 / 0 | open |
 | [C2.S2_2.Proofs](units/C2.S2_2.Proofs.md) | 2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
-| [C2.S2_2.Proofs2](units/C2.S2_2.Proofs2.md) | 2.2 (c+d x)^m (F^(g (e+f x)))^n (a+b (F^(g (e+f x)))^n)^p | 1 | 0 / 1 / 0 | open |
-| [C2.S2_3.Proofs1](units/C2.S2_3.Proofs1.md) | 2.3 Miscellaneous exponentials | 10 | 7 / 3 / 0 | open |
+| [C2.S2_3.Proofs1](units/C2.S2_3.Proofs1.md) | 2.3 Miscellaneous exponentials | 9 | 6 / 3 / 0 | open |
 | [C2.S2_3.Proofs10](units/C2.S2_3.Proofs10.md) | 2.3 Miscellaneous exponentials | 2 | 0 / 0 / 2 | open |
 | [C2.S2_3.Proofs11](units/C2.S2_3.Proofs11.md) | 2.3 Miscellaneous exponentials | 6 | 1 / 3 / 2 | open |
 | [C2.S2_3.Proofs13](units/C2.S2_3.Proofs13.md) | 2.3 Miscellaneous exponentials | 2 | 2 / 0 / 0 | open |
 | [C2.S2_3.Proofs2](units/C2.S2_3.Proofs2.md) | 2.3 Miscellaneous exponentials | 3 | 1 / 1 / 1 | open |
-| [C2.S2_3.Proofs3](units/C2.S2_3.Proofs3.md) | 2.3 Miscellaneous exponentials | 3 | 0 / 3 / 0 | open |
-| [C2.S2_3.Proofs4](units/C2.S2_3.Proofs4.md) | 2.3 Miscellaneous exponentials | 9 | 2 / 6 / 1 | open |
-| [C2.S2_3.Proofs5](units/C2.S2_3.Proofs5.md) | 2.3 Miscellaneous exponentials | 7 | 3 / 4 / 0 | open |
+| [C2.S2_3.Proofs3](units/C2.S2_3.Proofs3.md) | 2.3 Miscellaneous exponentials | 1 | 0 / 1 / 0 | open |
+| [C2.S2_3.Proofs4](units/C2.S2_3.Proofs4.md) | 2.3 Miscellaneous exponentials | 8 | 2 / 5 / 1 | open |
+| [C2.S2_3.Proofs5](units/C2.S2_3.Proofs5.md) | 2.3 Miscellaneous exponentials | 6 | 3 / 3 / 0 | open |
 | [C2.S2_3.Proofs6](units/C2.S2_3.Proofs6.md) | 2.3 Miscellaneous exponentials | 3 | 0 / 3 / 0 | open |
 | [C2.S2_3.Proofs9](units/C2.S2_3.Proofs9.md) | 2.3 Miscellaneous exponentials | 3 | 0 / 3 / 0 | open |
+| [C2.S2_3.ProofsConstantFactor](units/C2.S2_3.ProofsConstantFactor.md) | 2.3 Miscellaneous exponentials | 1 | 0 / 1 / 0 | open |
 | [C3.S3_1_1.Proofs](units/C3.S3_1_1.Proofs.md) | 3.1.1 (a+b log(c x^n))^p | 2 | 0 / 2 / 0 | open |
 | [C3.S3_1_2.Proofs](units/C3.S3_1_2.Proofs.md) | 3.1.2 (d x)^m (a+b log(c x^n))^p | 3 | 2 / 1 / 0 | open |
 | [C3.S3_1_3.Proofs](units/C3.S3_1_3.Proofs.md) | 3.1.3 (d+e x^r)^q (a+b log(c x^n))^p | 6 | 1 / 5 / 0 | open |
-| [C3.S3_1_4.Proofs1](units/C3.S3_1_4.Proofs1.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 4 | 1 / 3 / 0 | open |
+| [C3.S3_1_4.Proofs1](units/C3.S3_1_4.Proofs1.md) | 3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p | 3 | 0 / 3 / 0 | open |
 | [C3.S3_1_5.Proofs1](units/C3.S3_1_5.Proofs1.md) | 3.1.5 u (a+b log(c x^n))^p | 1 | 1 / 0 / 0 | open |
 | [C3.S3_2_1.Proofs](units/C3.S3_2_1.Proofs.md) | 3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p | 10 | 0 / 2 / 8 | open |
 | [C3.S3_2_2.Proofs](units/C3.S3_2_2.Proofs.md) | 3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p | 7 | 0 / 2 / 5 | open |
@@ -321,7 +320,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_1_0_3.Proofs](units/C4.S4_1_0_3.Proofs.md) | 4.1.0.3 (a csc)^m (b sec)^n | 5 | 2 / 3 / 0 | open |
 | [C4.S4_1_10.Proofs1](units/C4.S4_1_10.Proofs1.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_10.Proofs2](units/C4.S4_1_10.Proofs2.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_10.Proofs3](units/C4.S4_1_10.Proofs3.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 9 | 0 / 4 / 5 | open |
+| [C4.S4_1_10.Proofs3](units/C4.S4_1_10.Proofs3.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 8 | 0 / 6 / 2 | open |
 | [C4.S4_1_10.Proofs4](units/C4.S4_1_10.Proofs4.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_10.Proofs5](units/C4.S4_1_10.Proofs5.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 2 | 2 / 0 / 0 | open |
 | [C4.S4_1_12.Proofs11](units/C4.S4_1_12.Proofs11.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 0 / 2 | open |
@@ -344,18 +343,18 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_1_1_3.Proofs1](units/C4.S4_1_1_3.Proofs1.md) | 4.1.1.3 (g tan)^p (a+b sin)^m | 4 | 0 / 2 / 2 | open |
 | [C4.S4_1_1_3.Proofs2](units/C4.S4_1_1_3.Proofs2.md) | 4.1.1.3 (g tan)^p (a+b sin)^m | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_1_3.Proofs3](units/C4.S4_1_1_3.Proofs3.md) | 4.1.1.3 (g tan)^p (a+b sin)^m | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_2_1.Proofs1](units/C4.S4_1_2_1.Proofs1.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 4 | 2 / 2 / 0 | open |
+| [C4.S4_1_2_1.Proofs1](units/C4.S4_1_2_1.Proofs1.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 1 / 2 / 0 | open |
 | [C4.S4_1_2_1.Proofs14](units/C4.S4_1_2_1.Proofs14.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_1_2_1.Proofs2](units/C4.S4_1_2_1.Proofs2.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 7 | 0 / 6 / 1 | open |
 | [C4.S4_1_2_1.Proofs3](units/C4.S4_1_2_1.Proofs3.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 4 | 0 / 1 / 3 | open |
 | [C4.S4_1_2_1.Proofs4](units/C4.S4_1_2_1.Proofs4.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 7 | 2 / 4 / 1 | open |
 | [C4.S4_1_2_1.Proofs5](units/C4.S4_1_2_1.Proofs5.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 6 | 1 / 4 / 1 | open |
 | [C4.S4_1_2_1.Proofs6](units/C4.S4_1_2_1.Proofs6.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
-| [C4.S4_1_2_2.Proofs1](units/C4.S4_1_2_2.Proofs1.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 3 | 0 / 3 / 0 | open |
+| [C4.S4_1_2_2.Proofs1](units/C4.S4_1_2_2.Proofs1.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 2 | 0 / 2 / 0 | open |
 | [C4.S4_1_2_2.Proofs2](units/C4.S4_1_2_2.Proofs2.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
 | [C4.S4_1_2_2.Proofs3](units/C4.S4_1_2_2.Proofs3.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 9 | 0 / 1 / 8 | open |
-| [C4.S4_1_2_2.Proofs4](units/C4.S4_1_2_2.Proofs4.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 4 | 0 / 1 / 3 | open |
-| [C4.S4_1_2_2.Proofs5](units/C4.S4_1_2_2.Proofs5.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 6 | 0 / 6 / 0 | open |
+| [C4.S4_1_2_2.Proofs4](units/C4.S4_1_2_2.Proofs4.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 4 | 1 / 0 / 3 | open |
+| [C4.S4_1_2_2.Proofs5](units/C4.S4_1_2_2.Proofs5.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 4 | 0 / 4 / 0 | open |
 | [C4.S4_1_2_3.Proofs1](units/C4.S4_1_2_3.Proofs1.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 8 | 2 / 2 / 4 | open |
 | [C4.S4_1_2_3.Proofs2](units/C4.S4_1_2_3.Proofs2.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 6 | 0 / 6 / 0 | open |
 | [C4.S4_1_2_3.Proofs4](units/C4.S4_1_2_3.Proofs4.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
@@ -432,10 +431,10 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_5_1_3.Proofs2](units/C4.S4_5_1_3.Proofs2.md) | 4.5.1.3 (d sin)^n (a+b sec)^m | 2 | 1 / 1 / 0 | open |
 | [C4.S4_5_1_4.Proofs](units/C4.S4_5_1_4.Proofs.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 10 | 7 / 2 / 1 | open |
 | [C4.S4_5_1_4.Proofs2](units/C4.S4_5_1_4.Proofs2.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_2_1.Proofs1](units/C4.S4_5_2_1.Proofs1.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 9 | 1 / 5 / 3 | open |
+| [C4.S4_5_2_1.Proofs1](units/C4.S4_5_2_1.Proofs1.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 8 | 1 / 4 / 3 | open |
 | [C4.S4_5_2_1.Proofs2](units/C4.S4_5_2_1.Proofs2.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 8 | 3 / 2 / 3 | open |
 | [C4.S4_5_2_1.Proofs3](units/C4.S4_5_2_1.Proofs3.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 2 | 0 / 2 / 0 | open |
-| [C4.S4_5_2_2.Proofs1](units/C4.S4_5_2_2.Proofs1.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 11 | 2 / 4 / 5 | open |
+| [C4.S4_5_2_2.Proofs1](units/C4.S4_5_2_2.Proofs1.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 9 | 2 / 3 / 4 | open |
 | [C4.S4_5_2_2.Proofs2](units/C4.S4_5_2_2.Proofs2.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 8 | 0 / 5 / 3 | open |
 | [C4.S4_5_2_2.Proofs4](units/C4.S4_5_2_2.Proofs4.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 0 / 4 | open |
 | [C4.S4_5_2_2.Proofs7](units/C4.S4_5_2_2.Proofs7.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
@@ -476,7 +475,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_7_9.Proofs2](units/C4.S4_7_9.Proofs2.md) | 4.7.9 Active trig functions | 3 | 0 / 2 / 1 | open |
 | [C4.S4_7_9.Proofs3](units/C4.S4_7_9.Proofs3.md) | 4.7.9 Active trig functions | 4 | 4 / 0 / 0 | open |
 | [C4.S4_7_9.Proofs4](units/C4.S4_7_9.Proofs4.md) | 4.7.9 Active trig functions | 7 | 7 / 0 / 0 | open |
-| [C4.S4_7_9.Proofs5](units/C4.S4_7_9.Proofs5.md) | 4.7.9 Active trig functions | 16 | 0 / 6 / 10 | open |
+| [C4.S4_7_9.Proofs5](units/C4.S4_7_9.Proofs5.md) | 4.7.9 Active trig functions | 14 | 0 / 6 / 8 | open |
 | [C5.S5_1_2.Proofs](units/C5.S5_1_2.Proofs.md) | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 2 | 1 / 1 / 0 | open |
 | [C5.S5_1_2.Proofs2](units/C5.S5_1_2.Proofs2.md) | 5.1.2 (d x)^m (a+b arcsin(c x))^n | 2 | 0 / 0 / 2 | open |
 | [C5.S5_1_3.Proofs1](units/C5.S5_1_3.Proofs1.md) | 5.1.3 (d+e x^2)^p (a+b arcsin(c x))^n | 12 | 4 / 2 / 6 | open |
@@ -486,7 +485,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_1_4.Proofs4](units/C5.S5_1_4.Proofs4.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 2 | 0 / 2 / 0 | open |
 | [C5.S5_1_4.Proofs8](units/C5.S5_1_4.Proofs8.md) | 5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n | 2 | 0 / 0 / 2 | open |
 | [C5.S5_1_5.Proofs1](units/C5.S5_1_5.Proofs1.md) | 5.1.5 u (a+b arcsin(c x))^n | 2 | 2 / 0 / 0 | open |
-| [C5.S5_1_5.Proofs2](units/C5.S5_1_5.Proofs2.md) | 5.1.5 u (a+b arcsin(c x))^n | 10 | 4 / 6 / 0 | open |
+| [C5.S5_1_5.Proofs2](units/C5.S5_1_5.Proofs2.md) | 5.1.5 u (a+b arcsin(c x))^n | 6 | 4 / 2 / 0 | open |
 | [C5.S5_1_6.Proofs2](units/C5.S5_1_6.Proofs2.md) | 5.1.6 Miscellaneous inverse sine | 6 | 0 / 4 / 2 | open |
 | [C5.S5_1_6.Proofs3](units/C5.S5_1_6.Proofs3.md) | 5.1.6 Miscellaneous inverse sine | 4 | 4 / 0 / 0 | open |
 | [C5.S5_1_6.Proofs7](units/C5.S5_1_6.Proofs7.md) | 5.1.6 Miscellaneous inverse sine | 2 | 0 / 2 / 0 | open |
@@ -513,7 +512,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C5.S5_3_6.Proofs3](units/C5.S5_3_6.Proofs3.md) | 5.3.6 Exponentials of inverse tangent | 1 | 0 / 1 / 0 | open |
 | [C5.S5_3_6.Proofs5](units/C5.S5_3_6.Proofs5.md) | 5.3.6 Exponentials of inverse tangent | 23 | 17 / 4 / 2 | open |
 | [C5.S5_3_6.Proofs6](units/C5.S5_3_6.Proofs6.md) | 5.3.6 Exponentials of inverse tangent | 25 | 6 / 12 / 7 | open |
-| [C5.S5_3_6.Proofs7](units/C5.S5_3_6.Proofs7.md) | 5.3.6 Exponentials of inverse tangent | 17 | 3 / 7 / 7 | open |
+| [C5.S5_3_6.Proofs7](units/C5.S5_3_6.Proofs7.md) | 5.3.6 Exponentials of inverse tangent | 17 | 3 / 6 / 8 | open |
 | [C5.S5_3_7.Proofs1](units/C5.S5_3_7.Proofs1.md) | 5.3.7 Miscellaneous inverse tangent | 11 | 10 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs2](units/C5.S5_3_7.Proofs2.md) | 5.3.7 Miscellaneous inverse tangent | 6 | 5 / 1 / 0 | open |
 | [C5.S5_3_7.Proofs3](units/C5.S5_3_7.Proofs3.md) | 5.3.7 Miscellaneous inverse tangent | 9 | 5 / 4 / 0 | open |
@@ -533,10 +532,10 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C6.S6_1_12.Proofs5](units/C6.S6_1_12.Proofs5.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 4 | 0 / 4 / 0 | open |
 | [C6.S6_1_12.Proofs7](units/C6.S6_1_12.Proofs7.md) | 6.1.12 (e x)^m (a+b sinh(c+d x^n))^p | 1 | 1 / 0 / 0 | open |
 | [C6.S6_3_12.Proofs3](units/C6.S6_3_12.Proofs3.md) | 6.3.12 (d+e x)^m tanh(a+b x+c x^2)^n | 1 | 1 / 0 / 0 | open |
-| [C6.S6_7_7.Proofs1](units/C6.S6_7_7.Proofs1.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 5 | 1 / 4 / 0 | open |
-| [C6.S6_7_7.Proofs2](units/C6.S6_7_7.Proofs2.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 4 | 1 / 3 / 0 | open |
+| [C6.S6_7_7.Proofs1](units/C6.S6_7_7.Proofs1.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 1 | 1 / 0 / 0 | open |
+| [C6.S6_7_7.Proofs2](units/C6.S6_7_7.Proofs2.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 3 | 1 / 2 / 0 | open |
 | [C6.S6_7_7.Proofs5](units/C6.S6_7_7.Proofs5.md) | 6.7.7 F^(c (a+b x)) hyper(d+e x)^n | 1 | 0 / 1 / 0 | open |
-| [C6.S6_7_8.Proofs1](units/C6.S6_7_8.Proofs1.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 21 | 5 / 11 / 5 | open |
+| [C6.S6_7_8.Proofs1](units/C6.S6_7_8.Proofs1.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 21 | 5 / 7 / 9 | open |
 | [C6.S6_7_8.Proofs2](units/C6.S6_7_8.Proofs2.md) | 6.7.8 u hyper(a+b log(c x^n))^p | 23 | 10 / 12 / 1 | open |
 | [C6.S6_7_9.Proofs1](units/C6.S6_7_9.Proofs1.md) | 6.7.9 Active hyperbolic functions | 10 | 1 / 0 / 9 | open |
 | [C6.S6_7_9.Proofs2](units/C6.S6_7_9.Proofs2.md) | 6.7.9 Active hyperbolic functions | 10 | 0 / 2 / 8 | open |
@@ -549,7 +548,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_1_4.Proofs2](units/C7.S7_1_4.Proofs2.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 0 / 1 / 0 | open |
 | [C7.S7_1_4.Proofs3](units/C7.S7_1_4.Proofs3.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 0 / 1 / 0 | open |
 | [C7.S7_1_4.Proofs7](units/C7.S7_1_4.Proofs7.md) | 7.1.4 (f x)^m (d+e x^2)^p (a+b arcsinh(c x))^n | 1 | 0 / 0 / 1 | open |
-| [C7.S7_1_5.Proofs1](units/C7.S7_1_5.Proofs1.md) | 7.1.5 u (a+b arcsinh(c x))^n | 9 | 2 / 7 / 0 | open |
+| [C7.S7_1_5.Proofs1](units/C7.S7_1_5.Proofs1.md) | 7.1.5 u (a+b arcsinh(c x))^n | 7 | 2 / 5 / 0 | open |
 | [C7.S7_1_6.Proofs](units/C7.S7_1_6.Proofs.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 6 | 0 / 4 / 2 | open |
 | [C7.S7_1_6.Proofs5](units/C7.S7_1_6.Proofs5.md) | 7.1.6 Miscellaneous inverse hyperbolic sine | 2 | 0 / 0 / 2 | open |
 | [C7.S7_2_2.Proofs2](units/C7.S7_2_2.Proofs2.md) | 7.2.2 (d x)^m (a+b arccosh(c x))^n | 1 | 0 / 0 / 1 | open |
@@ -570,7 +569,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_3_2.Proofs](units/C7.S7_3_2.Proofs.md) | 7.3.2 (d x)^m (a+b arctanh(c x^n))^p | 4 | 2 / 0 / 2 | open |
 | [C7.S7_3_3.Proofs](units/C7.S7_3_3.Proofs.md) | 7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p | 6 | 0 / 4 / 2 | open |
 | [C7.S7_3_3.Proofs3](units/C7.S7_3_3.Proofs3.md) | 7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p | 2 | 0 / 0 / 2 | open |
-| [C7.S7_3_3List.Proofs](units/C7.S7_3_3List.Proofs.md) | 7.3.3 Exponentials of inverse hyperbolic tangent | 11 | 5 / 5 / 1 | open |
+| [C7.S7_3_3List.Proofs](units/C7.S7_3_3List.Proofs.md) | 7.3.3 Exponentials of inverse hyperbolic tangent | 11 | 4 / 6 / 1 | open |
 | [C7.S7_3_4.Proofs1](units/C7.S7_3_4.Proofs1.md) | 7.3.4 u (a+b arctanh(c x))^p | 5 | 1 / 3 / 1 | csp256 |
 | [C7.S7_3_4.Proofs10](units/C7.S7_3_4.Proofs10.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 2 / 0 / 0 | open |
 | [C7.S7_3_4.Proofs19](units/C7.S7_3_4.Proofs19.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 1 / 1 / 0 | open |
@@ -583,7 +582,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_3_5.Proofs](units/C7.S7_3_5.Proofs.md) | 7.3.5 u (a+b arctanh(c+d x))^p | 7 | 2 / 4 / 1 | open |
 | [C7.S7_3_6.Proofs1](units/C7.S7_3_6.Proofs1.md) | 7.3.6 Exponentials of inverse hyperbolic tangent | 13 | 13 / 0 / 0 | open |
 | [C7.S7_3_6.Proofs2](units/C7.S7_3_6.Proofs2.md) | 7.3.6 Exponentials of inverse hyperbolic tangent | 15 | 6 / 7 / 2 | open |
-| [C7.S7_3_6.Proofs3](units/C7.S7_3_6.Proofs3.md) | 7.3.6 Exponentials of inverse hyperbolic tangent | 22 | 8 / 10 / 4 | open |
+| [C7.S7_3_6.Proofs3](units/C7.S7_3_6.Proofs3.md) | 7.3.6 Exponentials of inverse hyperbolic tangent | 21 | 7 / 10 / 4 | open |
 | [C7.S7_3_6.Proofs4](units/C7.S7_3_6.Proofs4.md) | 7.3.6 Exponentials of inverse hyperbolic tangent | 9 | 1 / 4 / 4 | open |
 | [C7.S7_3_6.Proofs5](units/C7.S7_3_6.Proofs5.md) | 7.3.6 Exponentials of inverse hyperbolic tangent | 1 | 0 / 1 / 0 | open |
 | [C7.S7_3_7.Proofs1](units/C7.S7_3_7.Proofs1.md) | 7.3.7 Miscellaneous inverse hyperbolic tangent | 8 | 6 / 2 / 0 | open |
@@ -610,7 +609,7 @@ Generated from the status at `166a0390`. One row per unit of work (a `Proofs<k>`
 | [C9.S9_1List.Proofs](units/C9.S9_1List.Proofs.md) | 9.1 Integrand simplification rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_2.Proofs](units/C9.S9_2.Proofs.md) | 9.2 Piecewise linear functions | 13 | 1 / 8 / 4 | open |
 | [C9.S9_2List.Proofs](units/C9.S9_2List.Proofs.md) | 9.2 Derivative integration rules | 14 | 3 / 8 / 3 | open |
-| [C9.S9_3.Proofs3](units/C9.S9_3.Proofs3.md) | 9.3 Miscellaneous integration rules | 2 | 1 / 1 / 0 | open |
+| [C9.S9_3.Proofs3](units/C9.S9_3.Proofs3.md) | 9.3 Miscellaneous integration rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_3.Proofs4](units/C9.S9_3.Proofs4.md) | 9.3 Miscellaneous integration rules | 1 | 1 / 0 / 0 | open |
 | [C9.S9_3.Proofs5](units/C9.S9_3.Proofs5.md) | 9.3 Miscellaneous integration rules | 2 | 0 / 2 / 0 | open |
 | [C9.S9_3.Proofs6](units/C9.S9_3.Proofs6.md) | 9.3 Miscellaneous integration rules | 25 | 5 / 13 / 7 | open |
