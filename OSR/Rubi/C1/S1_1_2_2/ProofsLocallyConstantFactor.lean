@@ -35,7 +35,7 @@ theorem rule10_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   slope_values [rule10] at hc hF hz ⊢
   have x0 : x ≠ 0 := right_ne_zero_of_mul (N.radicand (fun y => env "c" * y) (env "c") x
     (by simpa using (hasStrictDerivAt_id x).const_mul (env "c"))
-    (hN.mono fun v hv => by slope_values [rule10] at hv; exact hv.1) fun _ => hc.2.1)
+    (hN.mono fun v hv => by slope_values [rule10] at hv; exact hv.1) fun _ => hc.2.2.1)
   generalize env "a" = a, env "b" = b, env "c" = c at *
   obtain ⟨h0, h1, h2⟩ := hF
   have d1 : P.powDefined (a + b * x ^ 2) (5 * 4⁻¹) :=
@@ -76,12 +76,19 @@ theorem rule10_v2fractional_real : CRule.HoldsFX rule10.heads rule10 .real := by
   have N := NearLaws.realWith E
   have x0 : x ≠ 0 := right_ne_zero_of_mul (N.radicand (fun y => env "c" * y) (env "c") x
     (by simpa using (hasStrictDerivAt_id x).const_mul (env "c"))
-    (hF.mono fun v hv => by slope_values [rule10] at hv; exact hv.1) fun _ => hc.2.1)
+    (hF.mono fun v hv => by slope_values [rule10] at hv; exact hv.1) fun _ => hc.2.2.1)
+  have b0 : 0 < env "b" := by
+    have h := positive_of_defined hc.1
+    slope_values [rule10] at h
+    exact h
   generalize env "a" = a, env "b" = b, env "c" = c at *
-  have h : 0 < b * a⁻¹ := hc.1.2
-  have h2 : 0 < a * b⁻¹ := by simpa [mul_comm] using inv_pos.2 h
+  have hT : (PowerExt.realWith E).powDefined (a + b * x ^ 2) (5 * 4⁻¹) :=
+    hx.2.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 5 (by decide)
+      ⟨k, by exact_mod_cast hk⟩
+  have u0 : 0 < a + b * x ^ 2 := hT.resolve_right fun ⟨_, k, hk⟩ =>
+    not_quarter 5 (by decide) ⟨k, by exact_mod_cast hk⟩
   have h3 : 0 < 1 + a * (b * x ^ 2)⁻¹ := by
-    rw [mul_inv, ← mul_assoc]
+    rw [show 1 + a * (b * x ^ 2)⁻¹ = (a + b * x ^ 2) * (b * x ^ 2)⁻¹ by field_simp; ring]
     positivity
   exact .inl h3
 

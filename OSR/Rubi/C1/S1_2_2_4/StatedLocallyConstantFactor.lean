@@ -28,9 +28,7 @@ def rule101 : CRule where
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.int 3)) (.app2 .root (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.int 2))) (.app2 .root (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.var "b") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.app2 .mul (.var "a") (.pow (.pow (.var "x") (.int 4)) (.int (-1))))) (.int 2))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 3)))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "e") (.app2 .mul (.var "d") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.int 2)) (.app2 .root (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.var "b") (.pow (.pow (.var "x") (.int 2)) (.int (-1))))) (.app2 .mul (.var "a") (.pow (.pow (.var "x") (.int 4)) (.int (-1))))) (.int 2))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "m"]
-  conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
-    .ne (.var "m") (.int 0),
+  conditions := [.int (.app2 .mul (.var "m") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0),
     .ne (.var "e") (.int 0),
     .ne (.var "a") (.int 0),

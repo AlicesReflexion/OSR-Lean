@@ -75,7 +75,7 @@ theorem rule59_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env "p" =
       p at *
   generalize I.ext.fn "k" [p] = K at *
-  obtain ⟨q, q2, ⟨i, hi⟩, _, _, ⟨_, j, hj⟩, hc⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, q, q2, ⟨i, hi⟩, hc⟩ := hc
   obtain ⟨h1', h2⟩ := hF
   have u0' := L.pow.ne_zero _ _ h1'
   have h1 : P.powDefined (d + e * x) p := by
@@ -102,7 +102,7 @@ theorem rule59_v2fractional_real : CRule.HoldsFX rule59.heads rule59 .real := by
   slope_values [rule59] at hc hx ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env "p" =
       p at *
-  obtain ⟨q, q2, ⟨i, hi⟩, -⟩ := hc
+  obtain ⟨-, q, q2, ⟨i, hi⟩, -⟩ := hc
   have h1 := L.pow.shift_defined _ _ (1 - i) hx.1
   rw [show m + ((1 - i : ℤ) : ℝ) = p by push_cast; linear_combination hi] at h1
   exact defined_of_eq_product h1 hx.2 (by linear_combination (-x) * q - x ^ 2 * q2)

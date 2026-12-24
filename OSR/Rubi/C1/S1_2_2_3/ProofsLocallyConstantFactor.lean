@@ -304,7 +304,7 @@ theorem rule109_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
       (env "c" * (4 * x ^ 3)) x ?_
       (hN.mono fun v hv => by slope_values [rule109] at hv; exact hv.1) fun _ => ?_
     · simpa using ((hasStrictDerivAt_pow 4 x).const_mul (env "c")).const_add (env "a")
-    · exact mul_ne_zero hc.2.2.1 (mul_ne_zero (by norm_num) (pow_ne_zero 3 x0))
+    · exact mul_ne_zero hc.2.1 (mul_ne_zero (by norm_num) (pow_ne_zero 3 x0))
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   obtain ⟨hz2, hz1, x1⟩ := hz
   have x0 := L.pow.ne_zero _ _ x1
@@ -345,7 +345,7 @@ theorem rule109_v2fractional_real : CRule.HoldsFX rule109.heads rule109 .real :=
       (env "c" * (4 * x ^ 3)) x ?_
       (hF.mono fun v hv => by slope_values [rule109] at hv; exact hv.1) fun _ => ?_
     · simpa using ((hasStrictDerivAt_pow 4 x).const_mul (env "c")).const_add (env "a")
-    · exact mul_ne_zero hc.2.2.1 (mul_ne_zero (by norm_num) (pow_ne_zero 3 x0))
+    · exact mul_ne_zero hc.2.1 (mul_ne_zero (by norm_num) (pow_ne_zero 3 x0))
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e at *
   obtain ⟨h2, h1, h3⟩ := hx
   have u0 := L.of_root_ne h1 h3

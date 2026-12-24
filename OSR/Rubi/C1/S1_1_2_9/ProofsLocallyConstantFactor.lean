@@ -32,7 +32,7 @@ theorem rule10_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" =
       m, env "n" = n, env "p" = p at *
   generalize I.ext.fn "k" [m] = K at *
-  obtain ⟨hm, q, _, ⟨_, j, hj⟩, hc⟩ := hc
+  obtain ⟨⟨_, j, hj⟩, hm, q, hc⟩ := hc
   subst hm
   obtain ⟨⟨h1, h2⟩, h3⟩ := hF
   have e0 : c * e + d * f * x ^ 2 = (c + d * x) * (e + f * x) := by grind
@@ -50,7 +50,7 @@ theorem rule10_v2fractional_real : CRule.HoldsFX rule10.heads rule10 .real := by
   slope_values [rule10] at hc hx ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" =
       m, env "n" = n, env "p" = p at *
-  obtain ⟨hm, q, -⟩ := hc
+  obtain ⟨-, hm, q, -⟩ := hc
   obtain ⟨⟨h1, h2⟩, -⟩ := hx
   subst hm
   exact defined_of_eq_product h1 h2 (by linear_combination (-x) * q)
@@ -90,8 +90,15 @@ theorem rule86_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   have o0 : ((a * (d)⁻¹) + ((c * (e)⁻¹) * x)) = ((a * (d)⁻¹) + ((c * x) * (e)⁻¹)) := by ring
   simp only [o0] at hz0 hz1 ⊢
   have h1 : P.powDefined (a + (c * (x) ^ 2)) p := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have e0 : (a + (c * (x) ^ 2)) = (1) * (((d + (e * x))) * (((a * (d)⁻¹) + ((c * x) * (e)⁻¹)))) :=
       by grind
@@ -152,8 +159,15 @@ theorem rule4_holdsF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   have v0 := L.pow.ne_zero _ _ hz0
   have u0 : (d + (e * x)) ≠ 0 := fun h => mul_ne_zero k0 v0 (e0.symm.trans h)
   have h1 : P.powDefined (d + (e * x)) m := by
-    first | exact hF | exact hF.1 | exact hF.2 | exact hF.1.1 | exact hF.1.2 | exact hF.2.1 | exact
-      hF.2.2 |
+    first
+      | exact hF
+      | exact hF.1
+      | exact hF.2
+      | exact hF.1.1
+      | exact hF.1.2
+      | exact hF.2.1
+      | exact hF.2.2
+      | 
       exact hF.1.1.1 | exact hF.1.1.2 | exact hF.1.2.1 | exact hF.2.1.1 | exact hF.2.1.2 | grind
   have a0 := L.alg.ne_zero _ _ h1
   have b0 := L.alg.ne_zero _ _ hz0

@@ -144,7 +144,6 @@ def rule7 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.int 5) (.pow (.int 4) (.int (-1))))) (.int (-1)))))]
   independent := ["a", "b"]
   conditions := [.gt (.var "a") (.int 0),
-    .gt (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0),
     .ne (.var "b") (.int 0)]
   priority := 200394
   description := "RUBI 1.1.3.1 #9"

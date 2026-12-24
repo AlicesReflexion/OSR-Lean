@@ -72,11 +72,18 @@ theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real := by
   have x0 : x ≠ 0 := by simpa [val] using hp _ (List.mem_singleton_self _)
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
   slope_values [rule23] at hc hx ⊢
+  have b0 : 0 < env "b" := by
+    have h := positive_of_defined hc.1
+    slope_values [rule23] at h
+    exact h
   generalize env "a" = a, env "b" = b at *
-  have h : 0 < b * a⁻¹ := hc.1.2
-  have h2 : 0 < a * b⁻¹ := by simpa [mul_comm] using inv_pos.2 h
+  have hT : (PowerExt.realWith E).powDefined (a + b * x ^ 4) (5 * 4⁻¹) :=
+    hx.1.resolve_left fun ⟨k, hk, _⟩ => not_quarter 5 (by decide)
+      ⟨k, by exact_mod_cast hk⟩
+  have u0 : 0 < a + b * x ^ 4 := hT.resolve_right fun ⟨_, k, hk⟩ =>
+    not_quarter 5 (by decide) ⟨k, by exact_mod_cast hk⟩
   have h3 : 0 < 1 + a * (b * x ^ 4)⁻¹ := by
-    rw [mul_inv, ← mul_assoc]
+    rw [show 1 + a * (b * x ^ 4)⁻¹ = (a + b * x ^ 4) * (b * x ^ 4)⁻¹ by field_simp; ring]
     positivity
   exact ⟨.inl h3, .inr ⟨x0, 0, by simp⟩⟩
 
