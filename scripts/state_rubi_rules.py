@@ -521,7 +521,8 @@ _NO_ROOT = (" The integrand has a value there. The result has none, so for the f
 # Rules with a factor that RUBI takes as it is: core v2 states it as an unknown function of x.
 UNKNOWN_FACTORS = {*(f"rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:{n}"
                      for n in (87, 88, 89)), "rubi:9 Miscellaneous/9.4 Miscellaneous integration rules:7",
-                   *(f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}" for n in (48, 63))}
+                   *(f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}" for n in (48, 63)),
+                   *(f"rubi:{_5_3}5.3.4 u (a+b arctan(c x))^p:{n}" for n in range(111, 115))}
 _1112 = "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
 _PI = ("the result contains EllipticPi[n, phi, m], and over ℂ it has no value where 1 - n sin(phi)^2 or 1 - m sin(phi)^2 is a "
        "negative real number or 0. ")
@@ -4092,6 +4093,15 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                           for c in [c[1] if c[0] == "Not" and c[1][0] == "MatchQ" else c]
                           if c[0] in ("InverseFunctionFreeQ", "MatchQ")
                           for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
+                # EqQ[u^2 - (1 - 2 I/(I + c x))^2, 0] compares a function u of x with a term in x.
+                in_x, others = set(), set()
+                for c in si.parse_full_form(conditions)[1:]:
+                    names = set(re.findall(r"\b[A-Za-z]\w*\b", ff(c)))
+                    if c[0] == "EqQ" and "x" in names:
+                        in_x |= names
+                    elif c[0] != "FreeQ":
+                        others |= names
+                known |= in_x - others
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
                 conditions = ff(["List", *free, *shapes])
