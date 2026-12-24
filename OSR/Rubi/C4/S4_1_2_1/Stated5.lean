@@ -30,6 +30,7 @@ def rule73_nondegenerate : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0),
     .gt (.app2 .add (.var "c") (.app2 .mul (.int (-1)) (.var "d"))) (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.pow (.app2 .add (.var "a") (.var "b")) (.int (-1))))]
   priority := 204008
   description := "RUBI 4.1.2.1 #72"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:72" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#72"
@@ -52,6 +53,7 @@ def rule74_nondegenerate : CRule where
     .ne (.var "f") (.int 0),
     .ne (.var "d") (.int 0),
     .gt (.app2 .add (.var "c") (.var "d")) (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "b"))) (.int (-1))))]
   priority := 204009
   description := "RUBI 4.1.2.1 #73"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:73" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#73"

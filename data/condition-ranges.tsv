@@ -1212,7 +1212,7 @@ integration.rubi_4_5_1_1_r14	added	NeQ[Rt[Add[a, b], 2], 0]	has no value	has no 
 integration.rubi_4_5_1_1_r14	*	-	-	sufficient	The samples found no failure inside the conditions.
 integration.rubi_4_5_1_1_r18	+	NeQ[Rt[Add[a, b], 2], 0]	-	-	The result contains the root of a + b, so it must have a value.
 integration.rubi_4_5_1_1_r18	added	NeQ[Rt[Add[a, b], 2], 0]	has no value	has no value	
-integration.rubi_4_5_1_1_r18	*	-	-	sufficient	The samples found no failure inside the conditions.
+integration.rubi_4_5_1_1_r18	*	-	-	exact	Without one of the conditions the result has no value: for a = 0, d = 0, or a^2 = b^2 it divides by 0, and for b = 0 it is EllipticPi at phi = pi/2 and m = 1.
 integration.rubi_1_2_2_7_r31	+	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]; NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	-	-	The result contains both roots, so they must have a value.
 integration.rubi_1_2_2_7_r31	added	NeQ[Rt[Multiply[B, Power[A, -1]], 2], 0]	has no value	has no value	
 integration.rubi_1_2_2_7_r31	added	NeQ[Rt[Add[Multiply[-1, b], Multiply[c, d, Power[e, -1]], Multiply[a, e, Power[d, -1]]], 2], 0]	has no value	has no value	
@@ -1243,8 +1243,8 @@ integration.rubi_1_1_2_9_r162	added	NeQ[Add[Multiply[Rt[Multiply[-4, a, c], 2], 
 integration.rubi_1_1_2_9_r162	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
 integration.rubi_1_1_2_9_r162	*	-	-	sufficient	The samples found no failure inside the conditions.
 integration.rubi_4_1_3_1_r39	+	GtQ[Power[a, 2], 0]	-	-	With RUBI's conditions this says that a is real. They also allow every imaginary a, and there the derivative of the result is minus the integrand in an open part of the plane: for example at a = i/2, b = 2, e = 0, f = 1, A = B = 1, and x = -1.653098 + 0.13413606 i, where the integral over the next 0.001 is -3.038287539*10^-6 - 8.010783619*10^-6 i and the result changes by the opposite number. The sign comes from a product of square roots; a form of the result that also holds for imaginary a is open.
-integration.rubi_4_1_3_1_r39	added	GtQ[Power[a, 2], 0]	-	fails	At a = i/2, b = 2, f = 1, e = 0, A = B = 1, and x = -1.653098 + 0.13413606 i the derivative is minus the integrand.
-integration.rubi_4_1_3_1_r39	*	-	exact	sufficient	Over ℂ the formula also holds for imaginary a in the other parts of the plane.
+integration.rubi_4_1_3_1_r39	added	GtQ[Power[a, 2], 0]	-	can fail	At a = i/2, b = 2, f = 1, e = 0, A = B = 1, and x = -1.653098 + 0.13413606 i the derivative is minus the integrand.
+integration.rubi_4_1_3_1_r39	*	-	sufficient	sufficient	The formula also holds for a = 0. Over ℂ the formula also holds for imaginary a in the other parts of the plane.
 integration.release4173_4_3_4_2_r23	all	NeQ[Add[Power[a, 2], Power[b, 2]], 0]	-	-	RUBI's tests only choose between rules.
 integration.release4173_4_3_4_2_r23	*	-	sufficient, no sample outside	exact	
 integration.rubi_4_1_0_2_r4	all	NeQ[f, 0]; NeQ[Add[n, Multiply[-1, 1]], 0]	-	-	RUBI's tests only choose between rules.
@@ -1446,3 +1446,6 @@ integration.release4173_7_3_4_r104	all	NeQ[d, 0]	-	-	RUBI's tests only choose be
 integration.release4173_7_3_4_r104	*	-	exact	exact	For all other parameters the result has no value.
 integration.release4173_7_3_4_r143	all	-	-	-	RUBI's tests only choose between rules.
 integration.release4173_7_3_4_r143	*	-	exact	exact	The formula holds for all parameters.
+integration.rubi_4_1_2_1_r75	+	GtQ[Power[d, 2], 0]	-	-	With RUBI's conditions this says that d is real. They also allow an imaginary d, and there the derivative of the result is minus the integrand in an open part of the plane: for example at c = 1, d = i, b = 2 + 2 i, e = 0, f = 1, and x = -2 + i/10, where the integral over the next 0.001 is 0.00095678000 - 0.00097574025 i and the result changes by the opposite number.
+integration.rubi_4_1_2_1_r75	added	GtQ[Power[d, 2], 0]	-	can fail	
+integration.rubi_4_1_2_1_r75	*	-	-	sufficient	Over ℂ the formula also holds for imaginary d in the other parts of the plane.
